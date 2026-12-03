@@ -35,13 +35,9 @@ A Buzz!-style quiz show for up to 8 players. The TV shows the game and everyone 
 
 `shield-app/` is a tiny Android TV app that opens the game full screen with its own icon on the home screen. It isn't a browser. It goes straight to the game at `192.168.1.22:8899`. If it can't connect, it shows a retry screen and opens the game by itself once the container is back. To point it somewhere else, press **Back** on the remote and choose **Change server address**.
 
-**Build the APK for free with GitHub (no Android Studio needed):**
-1. Open this repo's **Actions** tab. The "Build Shield APK" job runs by itself whenever `shield-app/` changes (or press **Run workflow**) and takes about 3 minutes.
-2. Open the finished run and download the **QuizShowdownTV** artifact. It's a zip containing `QuizShowdownTV.apk`.
-
-**Install it on the Shield:**
-- Easiest: install **Send Files to TV** on the Shield and your phone (or use **Downloader**), send the APK across and open it. Allow "install unknown apps" when asked.
-- Or with ADB: `adb connect <shield-ip>` then `adb install QuizShowdownTV.apk`.
+**Install or update it on the Shield (easiest):** open the **Downloader** app on the Shield and enter
+`https://github.com/Tassel8062/Quiz/releases/latest/download/QuizShowdownTV.apk`.
+That link always points to the newest build. GitHub rebuilds it automatically whenever `shield-app/` changes. Press **Back** in the app to see which version you have.
 
 **On the remote:** **OK** starts the game (or "Play again"), and **Back** opens a menu with Reload, Change server and Exit.
 
@@ -68,7 +64,9 @@ This downloads the latest version from this repo, keeps your own questions and y
 
 ## Buzzer sounds 🔔
 
-When joining, each player picks a face, a colour and a wacky buzzer sound (clown honk, duck, boing, air horn, slide whistle, bike bell, laser, cow, sleigh bells, raspberry, cuckoo or doot doot). The TV plays your sound when you buzz in or lock in an answer, and you can change it from the lobby.
+Sound effects are real CC0 recordings (credits in `app/public/sfx/CREDITS.txt`), plus a few synthesised wacky ones.
+
+When joining, each player picks a face, a colour and a wacky buzzer sound (boing, shop bell, gong, ding dong, party popper, cannon, clown honk, air horn, duck, cow, slide whistle or raspberry). The TV plays your sound when you buzz in or lock in an answer, and you can change it from the lobby.
 
 ## Question banks 🎄
 

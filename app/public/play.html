@@ -16,6 +16,8 @@
   html, body { height: 100%; background: var(--night); color: #fff; font-family: var(--body); font-weight: 800;
     overscroll-behavior: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
   body { background: radial-gradient(ellipse 90% 50% at 50% 0%, #2c3fc4, var(--navy) 55%, var(--night)); min-height: 100dvh; transition: background .3s; }
+  body.hot { background: radial-gradient(circle at 50% 40%, #b0101f, #3a0510 75%); }
+  body.hot.beat { background: radial-gradient(circle at 50% 40%, #ff3045, #6a0a18 75%); }
   body.good { background: radial-gradient(circle at 50% 35%, #3cf08a, #0b8a3e 70%); } body.bad { background: radial-gradient(circle at 50% 35%, #ff6b78, #b0101f 70%); } body.boom { background: #1a0508; }
   #app { min-height: 100dvh; display: flex; flex-direction: column; padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom)); }
 
@@ -135,6 +137,7 @@
   let joinErr = '', editing = false;
   let hostSettings = JSON.parse(LS.get('qs_settings') || 'null') || { questionsPerRound: 5, categories: [] };
 
+  SFX.preloadBuzzers();
   const conn = QS.connect('player', onMsg, ok => {
     document.getElementById('offline').hidden = ok;
     if (ok && token) conn.send({ type: 'join', token, ...prof });
@@ -157,7 +160,18 @@
   const av = p => `<div class="av" style="--pc:${pc(p)}">${esc(p.avatar || p.name[0])}</div>`;
   const vib = x => { try { navigator.vibrate && navigator.vibrate(x); } catch (e) {} };
 
+  function bombTension() {
+    const live = S.phase === 'question' && S.bomb && !S.bomb.exploded;
+    const mine = live && S.bomb.holderId === S.youId;
+    if (mine) {
+      if (!SFX.tension.running) SFX.tension.start({ quiet: true, heat: S.bomb.heat, onBeat: () => { vib(50); document.body.classList.add('beat'); setTimeout(() => document.body.classList.remove('beat'), 160); } });
+      SFX.tension.update(S.bomb.heat);
+    } else if (SFX.tension.running) SFX.tension.stop();
+    document.body.classList.toggle('hot', !!mine);
+  }
+
   function feedback() {
+    bombTension();
     if (!prev || !S.youId) return;
     if (S.phase === 'question' && S.buzz && S.buzz.currentId === S.youId && (!prev.buzz || prev.buzz.currentId !== S.youId)) vib([60, 40, 60]);
     if (S.bomb && S.bomb.holderId === S.youId && (!prev.bomb || prev.bomb.holderId !== S.youId) && S.phase === 'question') { vib(200); SFX.play('pop'); }
@@ -246,7 +260,7 @@
         extra = `<div class="bombbar"><span class="sticker" style="--bg:var(--red);--fg:#fff;font-size:22px">💣 You've got the bomb!</span></div>`;
         canAnswer = !b.feedback;
         info = b.feedback ? (b.feedback.right ? '✔ Right! Passing it on…' : '✖ Wrong! Try again…') : 'Answer to pass it on!';
-      } else { const h = P(b.holderId); info = `💣 ${esc(h ? h.name : '')} has the bomb. Heckle them!`; }
+      } else { const h = P(b.holderId); info = `💣 ${esc(h ? h.name : '')} has the bomb.${b.heat > .6 ? ' It\'s getting hot!' : ' Heckle them!'}`; }
     } else {
       canAnswer = !answered;
       info = answered ? 'Locked in! Eyes on the TV 📺' : `Pick your answer <span id="cnt"></span>`;
@@ -267,7 +281,7 @@
     else if (r.choice == null && t === 'buzzin' && !r.delta) { face = '👀'; title = 'Nobody got you there'; mood = ''; }
     else if (r.choice == null && !r.delta) { face = '⏰'; title = "Time's up!"; mood = 'bad'; }
     else { face = '😬'; title = 'Not quite!'; mood = 'bad'; }
-    document.body.className = mood;
+    document.body.classList.remove('good', 'bad', 'hot'); if (mood) document.body.classList.add(mood);
     const pts = r.delta ? `<span class="sticker pts pop" style="--bg:${r.delta > 0 ? 'var(--yellow)' : '#fff'};--r:-4deg">${r.delta > 0 ? '+' : ''}${fmt(r.delta)}</span>` : '';
     const streak = r.correct && m.streak >= 2 ? `<span class="sticker pop" style="--bg:#ff7a00;--fg:#fff;--r:3deg">🔥 ${m.streak} in a row!</span>` : '';
     return `<div class="centre"><div class="huge pop">${face}</div><div class="big">${title}</div>${pts}${streak}
@@ -276,7 +290,7 @@
 
   function explodeScreen() {
     const ex = S.bomb.exploded;
-    if (ex.playerId === S.youId) { document.body.className = 'boom'; return `<div class="centre"><div class="huge pop">💥</div><div class="big">Kaboom!</div><span class="sticker pts" style="--bg:#fff">−500</span><div class="mid">It went off in your hands!</div></div>${hostBar()}${meBar()}`; }
+    if (ex.playerId === S.youId) { document.body.classList.remove('hot'); document.body.classList.add('boom'); return `<div class="centre"><div class="huge pop">💥</div><div class="big">Kaboom!</div><span class="sticker pts" style="--bg:#fff">−500</span><div class="mid">It went off in your hands!</div></div>${hostBar()}${meBar()}`; }
     const p = P(ex.playerId);
     return `<div class="centre"><div class="huge pop">😅</div><div class="big">Phew!</div><div class="mid">It blew up on <b>${esc(p ? p.name : 'someone')}</b>.</div></div>${hostBar()}${meBar()}`;
   }
@@ -303,7 +317,7 @@
     if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + JSON.stringify(S.categories) + JSON.stringify(hostSettings);
     if (S.question) k += S.question.text + S.myAnswer + m.answered;
     if (S.buzz) k += JSON.stringify(S.buzz);
-    if (S.bomb) k += S.bomb.holderId + JSON.stringify(S.bomb.feedback) + !!S.bomb.exploded;
+    if (S.bomb) k += S.bomb.holderId + JSON.stringify(S.bomb.feedback) + !!S.bomb.exploded + (S.bomb.heat > .6);
     return k;
   }
 
@@ -314,7 +328,7 @@
     if (nmEl) prof.name = nmEl.value;
     const focused = nmEl && document.activeElement === nmEl;
     key = k;
-    if (!['reveal', 'bombExplode'].includes(S && S.phase)) document.body.className = '';
+    if (!['reveal', 'bombExplode'].includes(S && S.phase)) { document.body.classList.remove('good', 'bad', 'boom'); }
     if (!S) { $app.innerHTML = '<div class="centre"><div class="mid">Connecting…</div></div>'; return; }
     if (!S.youId || !me()) {
       $app.innerHTML = joinScreen();

@@ -82,6 +82,26 @@
   .bombside { text-align: center; }
   .bomb { font-size: calc(var(--u)*12); line-height: 1; display: inline-block; animation: wob var(--spd, 1s) ease-in-out infinite; filter: drop-shadow(calc(var(--u)*.5) calc(var(--u)*.5) 0 var(--ink)); }
 
+  /* ---- bomb tension ---- */
+  #danger { position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: 0; transition: opacity 1s;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(255,20,40,.35) 75%, rgba(255,0,20,.75) 100%); }
+  #danger::after { content: ''; position: absolute; inset: 0; background: rgba(255,0,30,.22); opacity: 0; }
+  #danger.thump::after { animation: thumpflash .35s ease-out; }
+  @keyframes thumpflash { 0% { opacity: 1; } 100% { opacity: 0; } }
+  #screen.thump { animation: thumpscale .3s ease-out; }
+  @keyframes thumpscale { 0% { transform: scale(1.012); } 100% { transform: scale(1); } }
+  #screen.tremble { animation: trem .11s linear infinite; }
+  @keyframes trem { 0% { transform: translate(0,0); } 25% { transform: translate(calc(var(--amp)*-1), calc(var(--amp)*.6)); } 50% { transform: translate(var(--amp), calc(var(--amp)*-.4)); } 75% { transform: translate(calc(var(--amp)*-.5), calc(var(--amp)*-.8)); } 100% { transform: translate(0,0); } }
+  .bombscale { position: relative; display: inline-block; transition: transform 1s cubic-bezier(.2,1.4,.4,1); }
+  .bombglow { position: absolute; left: 50%; top: 18%; width: calc(var(--u)*14); height: calc(var(--u)*14); margin-left: calc(var(--u)*-2); border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,210,60,.95), rgba(255,90,0,.5) 35%, transparent 70%); opacity: .2; animation: flicker .12s steps(2) infinite; transition: opacity 1s; pointer-events: none; }
+  @keyframes flicker { 0% { transform: scale(.85); } 100% { transform: scale(1.1); } }
+  .heatmsg { --bg: var(--red); --fg: #fff; font-size: calc(var(--u)*2); margin-top: calc(var(--u)*1.2); animation: throb .4s ease-in-out infinite alternate; }
+  .pod.hot::before { content: ''; position: absolute; bottom: 30%; left: 50%; width: calc(var(--u)*18); height: calc(var(--u)*46); transform: translateX(-50%); pointer-events: none; z-index: -1;
+    background: linear-gradient(to top, rgba(255,40,50,.55), rgba(255,40,50,0) 85%); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); animation: spot 1s ease-in-out infinite alternate; }
+  @keyframes spot { from { opacity: .6; } to { opacity: 1; } }
+  .flybomb { position: absolute; left: 0; top: 0; font-size: calc(var(--u)*6); line-height: 1; z-index: 7; pointer-events: none; filter: drop-shadow(calc(var(--u)*.4) calc(var(--u)*.4) 0 var(--ink)); }
+
   /* ---- podiums ---- */
   .podiums { display: flex; justify-content: center; align-items: flex-end; gap: calc(var(--u)*1.2); height: calc(var(--u)*11.4); flex: none; margin-top: auto; }
   .pod { position: relative; width: calc(var(--u)*10.2); display: flex; flex-direction: column; align-items: center; transition: transform .3s, opacity .3s; }
@@ -188,6 +208,7 @@
   <div id="sparkles"></div>
   <div class="floor"></div>
   <div id="screen"></div>
+  <div id="danger"></div>
   <div id="fx"></div>
   <div class="conn" id="conn">Connecting…</div>
   <div class="soundhint" id="soundhint" hidden>Press OK on the remote to turn on sound 🔊</div>
@@ -202,6 +223,7 @@
 
   (function () { let h = ''; for (let i = 0; i < 22; i++) h += `<i class="sparkle" style="left:${Math.random() * 100}%;top:${Math.random() * 60}%;animation-delay:${-Math.random() * 3}s;animation-duration:${2 + Math.random() * 3}s"></i>`; document.getElementById('sparkles').innerHTML = h; })();
 
+  SFX.preloadAll();
   function soundHint() { const ok = SFX.unlock(); document.getElementById('soundhint').hidden = ok || (S && S.phase !== 'lobby'); }
   setTimeout(soundHint, 800);
 
@@ -256,7 +278,7 @@
           if (S.buzz.locked.includes(p.id)) cls.push('lock');
           if (S.buzz.currentId === p.id) cls.push('active', 'lit');
         } else if (t === 'bomb' && S.bomb) {
-          if (S.bomb.holderId === p.id) { cls.push('active', 'lit'); tag = '<span class="tag">💣</span>'; }
+          if (S.bomb.holderId === p.id) { cls.push('active', 'lit', 'hot'); tag = '<span class="tag">💣</span>'; }
         } else if (p.answered) cls.push('lit');
       }
       if (S.phase === 'reveal' && S.reveal) {
@@ -300,7 +322,7 @@
       const h = P(S.bomb.holderId);
       return `${top(`<span class="sticker" style="--r:2deg">Bomb ${S.bomb.number} of ${S.bomb.total}</span>`)}${qcard(q, false)}
         <div class="status"><span class="sticker" style="--bg:${pc(h)};--fg:#fff;font-size:calc(var(--u)*2.2)">${esc(h ? h.avatar + ' ' + h.name : '')} has the bomb!</span></div>
-        <div class="bombrow">${answersHTML(q)}<div class="bombside"><div class="bomb" id="bomb">💣</div></div></div>${podiumsHTML()}`;
+        <div class="bombrow">${answersHTML(q)}<div class="bombside"><div class="bombscale" id="bombscale"><div class="bombglow" id="bombglow"></div><div class="bomb" id="bomb">💣</div></div><div><span class="sticker heatmsg" id="heatmsg" hidden></span></div></div></div>${podiumsHTML()}`;
     } else {
       const n = S.players.filter(p => p.connected && p.answered).length, live = S.players.filter(p => p.connected).length;
       status = `<span class="sticker" style="--bg:#fff;--r:-1deg" id="answered">${n} of ${live} locked in</span>`;
@@ -405,8 +427,43 @@
       d.innerHTML = S.bomb.feedback.right ? '<span class="sticker" style="--bg:#2bd9a5;--r:-6deg">Passed on!</span>' : '<span class="sticker" style="--bg:var(--red);--fg:#fff;--r:6deg">Still holding!</span>';
       $screen.appendChild(d);
     }
-    const bomb = document.getElementById('bomb');
-    if (bomb && S.bomb) bomb.style.setProperty('--spd', (1.1 - S.bomb.heat * .85).toFixed(2) + 's');
+    bombVisuals();
+  }
+
+  function bombVisuals() {
+    const live = S.phase === 'question' && S.bomb && !S.bomb.exploded;
+    const heat = live ? S.bomb.heat : 0;
+    document.getElementById('danger').style.opacity = live ? (.15 + heat * .85).toFixed(2) : 0;
+    const scr = document.getElementById('screen');
+    scr.classList.toggle('tremble', live && heat > .7);
+    scr.style.setProperty('--amp', `calc(var(--u)*${((heat - .7) * 1.2).toFixed(2)})`);
+    if (!live) return;
+    const bomb = document.getElementById('bomb'), sc = document.getElementById('bombscale'), glow = document.getElementById('bombglow'), msg = document.getElementById('heatmsg');
+    if (bomb) bomb.style.setProperty('--spd', (1.1 - heat * .9).toFixed(2) + 's');
+    if (sc) sc.style.transform = `scale(${(1 + heat * .45).toFixed(3)})`;
+    if (glow) glow.style.opacity = (.2 + heat * .8).toFixed(2);
+    if (msg) {
+      const t = heat > .85 ? 'Any second now…' : heat > .6 ? "It's getting hot!" : heat > .35 ? 'Tick tock…' : '';
+      msg.hidden = !t; if (t && msg.textContent !== t) msg.textContent = t;
+    }
+  }
+
+  function rectOf(id) {
+    const st = document.getElementById('stage').getBoundingClientRect();
+    const el = document.querySelector(`.pod[data-id="${id}"] .head`);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { x: r.left - st.left + r.width / 2, y: r.top - st.top + r.height / 2 };
+  }
+  function flyBomb(from, to) {
+    if (!from || !to) return;
+    const el = document.createElement('div'); el.className = 'flybomb'; el.textContent = '💣';
+    document.getElementById('stage').appendChild(el);
+    const h = el.offsetHeight / 2, w = el.offsetWidth / 2;
+    const mx = (from.x + to.x) / 2, my = Math.min(from.y, to.y) - document.getElementById('stage').offsetHeight * .25;
+    const tf = (x, y, r, s) => `translate(${x - w}px, ${y - h}px) rotate(${r}deg) scale(${s})`;
+    el.animate([{ transform: tf(from.x, from.y, 0, .8) }, { transform: tf(mx, my, 200, 1.5) }, { transform: tf(to.x, to.y, 400, .9) }], { duration: 700, easing: 'cubic-bezier(.4,0,.4,1)' })
+      .onfinish = () => el.remove();
   }
 
   function bounce(id) {
@@ -429,11 +486,19 @@
       for (const x of s.players) { const b = before(x.id); if (!b || b.sound !== x.sound) { SFX.buzzer(x.sound); break; } }
     }
     if (s.phase !== p.phase) {
-      if (s.phase === 'roundIntro') SFX.play('sting');
+      if (s.phase === 'roundIntro') {
+        SFX.play('sting');
+        const last = s.roundIndex === s.roundCount - 1;
+        setTimeout(() => last ? SFX.say('final-round') : SFX.say('round', String(Math.min(5, s.roundIndex + 1))), 500);
+      }
       if (s.phase === 'reveal') { SFX.play('timeup'); setTimeout(() => SFX.play(s.reveal.results.some(r => r.correct) ? 'correct' : 'wrong'), 450); }
       if (s.phase === 'bombExplode') { SFX.play('boom'); const f = document.createElement('div'); f.className = 'flash'; $fx.appendChild(f); setTimeout(() => f.remove(), 800); }
       if (s.phase === 'roundScores') SFX.play('score');
-      if (s.phase === 'gameOver') { SFX.play('drumroll'); setTimeout(() => SFX.play('fanfare'), 1500); }
+      if (s.phase === 'gameOver') {
+        SFX.play('drumroll');
+        const r = s.ranking.map(id => s.players.find(x => x.id === id)), tie = r[1] && r[1].score === r[0].score;
+        setTimeout(() => { SFX.play('fanfare'); SFX.say(tie ? 'its-a-tie' : 'congratulations'); }, 1500);
+      }
     }
     if (s.phase === 'question' && s.question && (!p.question || p.question.text !== s.question.text)) SFX.play(s.round.type === 'bomb' ? 'pop' : 'whoosh');
     if (s.buzz && s.buzz.currentId && (!p.buzz || p.buzz.currentId !== s.buzz.currentId)) { const x = P(s.buzz.currentId); if (x) SFX.buzzer(x.sound); }
@@ -446,13 +511,28 @@
       const newly = s.players.filter(x => x.answered && !(before(x.id) || {}).answered);
       newly.forEach((x, i) => setTimeout(() => { SFX.buzzer(x.sound, { quiet: true }); bounce(x.id); }, i * 120));
     }
+    const bombLive = st => st.phase === 'question' && st.bomb && !st.bomb.exploded;
+    if (bombLive(s)) {
+      if (!SFX.tension.running) SFX.tension.start({ heat: s.bomb.heat, onBeat: thump });
+      SFX.tension.update(s.bomb.heat);
+      if (bombLive(p) && p.bomb.heat < .7 && s.bomb.heat >= .7) SFX.say('hurry-up');
+      if (bombLive(p) && p.bomb.holderId !== s.bomb.holderId) SFX.play('whoosh');
+    } else if (SFX.tension.running) SFX.tension.stop();
     if (s.phase === 'reveal' && p.phase !== 'reveal' && s.players.some(x => x.streak >= 3 && x.streak > ((before(x.id) || {}).streak || 0))) setTimeout(() => SFX.play('streak'), 1100);
+  }
+
+  function thump() {
+    const d = document.getElementById('danger'), scr = document.getElementById('screen');
+    [d, scr].forEach(el => { el.classList.remove('thump'); void el.offsetWidth; el.classList.add('thump'); });
   }
 
   function onState() {
     endsAt = S.remainingMs != null ? performance.now() + S.remainingMs : null;
     totalMs = S.totalMs;
+    const passed = prev && prev.bomb && S.bomb && prev.phase === 'question' && S.phase === 'question' && prev.bomb.holderId !== S.bomb.holderId && prev.bomb.number === S.bomb.number;
+    const from = passed ? rectOf(prev.bomb.holderId) : null;
     render();
+    if (passed) flyBomb(from, rectOf(S.bomb.holderId));
     sounds();
     if (S.phase !== 'lobby') document.getElementById('soundhint').hidden = true;
   }
@@ -471,9 +551,7 @@
       if (sec !== lastSec && S.phase === 'question' && sec > 0) SFX.play(sec <= 5 ? 'tick' : 'tock');
       lastSec = sec;
     }
-    if (S.phase === 'question' && S.bomb && !S.bomb.exploded) {
-      if (t - lastBomb > 700 - S.bomb.heat * 540) { lastBomb = t; SFX.play('bombTick'); }
-    }
+
   }
   requestAnimationFrame(loop);
 })();

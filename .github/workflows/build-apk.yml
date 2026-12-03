@@ -5,6 +5,9 @@ on:
     paths: ['shield-app/**', '.github/workflows/build-apk.yml']
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,3 +31,15 @@ jobs:
         with:
           name: QuizShowdownTV
           path: shield-app/QuizShowdownTV.apk
+      - name: Publish as the latest Shield app download
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: shield-latest
+          name: Shield app (latest)
+          make_latest: true
+          files: shield-app/QuizShowdownTV.apk
+          body: |
+            Latest Quiz Showdown app for the Nvidia Shield, rebuilt automatically.
+            On the Shield, open Downloader and enter:
+            https://github.com/Tassel8062/Quiz/releases/latest/download/QuizShowdownTV.apk

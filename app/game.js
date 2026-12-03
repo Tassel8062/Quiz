@@ -13,7 +13,7 @@ const COLOURS = [
 ];
 
 const AVATARS = ['🎅', '🦌', '⛄', '🐧', '🦊', '🐸', '🐼', '🐵', '🦄', '🐙', '🦖', '👽', '🤖', '👻', '🐱', '🐶'];
-const SOUNDS = ['honk', 'quack', 'boing', 'airhorn', 'slide', 'bell', 'laser', 'moo', 'jingle', 'raspberry', 'cuckoo', 'doot'];
+const SOUNDS = ['boing', 'bell', 'gong', 'doorbell', 'popper', 'cannon', 'honk', 'airhorn', 'quack', 'moo', 'slide', 'raspberry'];
 
 const ROUND_DEFS = {
   points: {
@@ -96,6 +96,7 @@ class Game {
   clearTimers() {
     clearTimeout(this.timer); this.timer = null;
     clearTimeout(this.fuseTimer); this.fuseTimer = null;
+    clearInterval(this.heatTimer); this.heatTimer = null;
   }
   schedule(ms, fn) {
     clearTimeout(this.timer);
@@ -453,6 +454,9 @@ class Game {
     b.fuseStart = this.now();
     clearTimeout(this.fuseTimer);
     this.fuseTimer = setTimeout(() => this.explode(), fuse);
+    // keep screens updated as the fuse burns down, so the tension builds smoothly
+    clearInterval(this.heatTimer);
+    this.heatTimer = setInterval(() => { if (this.phase === 'question' && this.bomb && !this.bomb.exploded) this.changed(); }, 1000);
     this.nextBombQuestion();
   }
 
@@ -500,6 +504,7 @@ class Game {
 
   explode() {
     clearTimeout(this.timer);
+    clearInterval(this.heatTimer); this.heatTimer = null;
     const b = this.bomb;
     if (!b) return;
     const holder = this.player(b.holderId);

@@ -65,6 +65,10 @@ public class MainActivity extends Activity {
         showGame(currentServer());
     }
 
+    private String appVersion() {
+        try { return "v" + getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
+    }
+
     private SharedPreferences prefs() { return getSharedPreferences(PREFS, MODE_PRIVATE); }
 
     private String currentServer() {
@@ -204,7 +208,7 @@ public class MainActivity extends Activity {
     private void showMenu() {
         String[] items = {"Back to the game", "Reload", "Change server address (now " + currentServer() + ")", "Exit"};
         new AlertDialog.Builder(this)
-                .setTitle("Quiz Showdown")
+                .setTitle("Quiz Showdown " + appVersion())
                 .setItems(items, (d, which) -> {
                     if (which == 1) web.reload();
                     else if (which == 2) { web.destroy(); web = null; showSetup(null); }

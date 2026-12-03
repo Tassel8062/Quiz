@@ -1,0 +1,8 @@
+Quiz Showdown sound effects. All CC0 1.0 (public domain), no attribution required, credited anyway with thanks:
+
+- SFX Kit by Wyzowl (github.com/wyzowl/sfx-kit): bells, doorbell, popper, hits, booms, risers, applause,
+  fireworks, ticks, notifications, pops, whooshes
+- "100 CC0 SFX" and "25 CC0 bang / firework SFX" by rubberduck (opengameart.org): spring boing, gong, cannon, explosion
+- Voiceover Pack by Kenney (kenney.nl): announcer voice
+
+Converted to mono MP3 and loudness-normalised for the game.
