@@ -5,6 +5,8 @@ import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -139,13 +141,16 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER);
-        root.setBackgroundColor(Color.parseColor("#1a0b3d"));
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{Color.parseColor("#5a22b0"), Color.parseColor("#46178f"), Color.parseColor("#25076b")});
+        root.setBackground(bg);
         int pad = dp(48);
         root.setPadding(pad, pad, pad, pad);
 
         TextView title = new TextView(this);
         title.setText("QUIZ SHOWDOWN");
-        title.setTextColor(Color.parseColor("#ffcf3f"));
+        title.setTextColor(Color.WHITE);
+        title.setShadowLayer(1f, 0f, dp(4), Color.parseColor("#ff3d8b"));
         title.setTextSize(48);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setGravity(Gravity.CENTER);
@@ -169,6 +174,8 @@ public class MainActivity extends Activity {
         setupInput.setImeOptions(EditorInfo.IME_ACTION_GO);
         setupInput.setText(prefs().getString(KEY_SERVER, ""));
         setupInput.setGravity(Gravity.CENTER);
+        setupInput.setPadding(dp(16), dp(12), dp(16), dp(12));
+        setupInput.setBackground(rounded(Color.parseColor("#33000000"), Color.parseColor("#55ffffff")));
         setupInput.setOnEditorActionListener((v, actionId, ev) -> { connect(); return true; });
         root.addView(setupInput, new LinearLayout.LayoutParams(dp(520), LinearLayout.LayoutParams.WRAP_CONTENT));
 
@@ -176,6 +183,7 @@ public class MainActivity extends Activity {
         go.setText("Connect");
         go.setTextSize(22);
         go.setOnClickListener(v -> connect());
+        styleButton(go, Color.parseColor("#2bd9a5"), Color.parseColor("#053d2c"));
         LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(dp(320), LinearLayout.LayoutParams.WRAP_CONTENT);
         gp.topMargin = dp(16);
         root.addView(go, gp);
@@ -184,6 +192,7 @@ public class MainActivity extends Activity {
         scan.setText("Search my network");
         scan.setTextSize(18);
         scan.setOnClickListener(v -> startScan());
+        styleButton(scan, Color.parseColor("#33ffffff"), Color.WHITE);
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(dp(320), LinearLayout.LayoutParams.WRAP_CONTENT);
         sp.topMargin = dp(8);
         root.addView(scan, sp);
@@ -208,6 +217,25 @@ public class MainActivity extends Activity {
         if (!v.contains(":")) v = v + ":" + DEFAULT_PORT;
         prefs().edit().putString(KEY_SERVER, v).apply();
         showGame(v);
+    }
+
+    private GradientDrawable rounded(int fill, int stroke) {
+        GradientDrawable d = new GradientDrawable();
+        d.setCornerRadius(dp(14));
+        d.setColor(fill);
+        if (stroke != 0) d.setStroke(dp(3), stroke);
+        return d;
+    }
+
+    private void styleButton(Button b, int fill, int text) {
+        StateListDrawable s = new StateListDrawable();
+        s.addState(new int[]{android.R.attr.state_focused}, rounded(fill, Color.WHITE));
+        s.addState(new int[]{}, rounded(fill, 0));
+        b.setBackground(s);
+        b.setTextColor(text);
+        b.setAllCaps(false);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setPadding(dp(16), dp(14), dp(16), dp(14));
     }
 
     private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }

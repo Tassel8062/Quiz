@@ -12,6 +12,9 @@ const COLOURS = [
   { id: 'cyan', hex: '#1fe0e0', name: 'Cyan' },
 ];
 
+const AVATARS = ['🎅', '🦌', '⛄', '🐧', '🦊', '🐸', '🐼', '🐵', '🦄', '🐙', '🦖', '👽', '🤖', '👻', '🐱', '🐶'];
+const SOUNDS = ['honk', 'quack', 'boing', 'airhorn', 'slide', 'bell', 'laser', 'moo', 'jingle', 'raspberry', 'cuckoo', 'doot'];
+
 const ROUND_DEFS = {
   points: {
     name: 'Point Builder',
@@ -119,7 +122,7 @@ class Game {
   }
 
   // ---------- players ----------
-  join({ name, colour, token }) {
+  join({ name, colour, token, avatar, sound }) {
     name = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 14);
     if (token) {
       const existing = this.players.find(p => p.token === token);
@@ -137,12 +140,24 @@ class Game {
     }
     const taken = new Set(this.players.map(p => p.colour));
     let col = COLOURS.find(c => c.id === colour && !taken.has(c.id)) || COLOURS.find(c => !taken.has(c.id));
+    const takenAv = new Set(this.players.map(p => p.avatar));
+    const av = AVATARS.includes(avatar) && !takenAv.has(avatar) ? avatar : (AVATARS.find(a => !takenAv.has(a)) || AVATARS[0]);
     const p = {
       id: randId(6), token: randId(16), name, colour: col.id, score: 0, connected: true, joinedAt: this.now(),
+      avatar: av, sound: SOUNDS.includes(sound) ? sound : SOUNDS[this.players.length % SOUNDS.length], streak: 0,
     };
     this.players.push(p);
     this.changed();
     return { player: p };
+  }
+
+  updateProfile(id, { avatar, sound, colour }) {
+    const p = this.player(id);
+    if (!p) return;
+    if (AVATARS.includes(avatar) && !this.players.some(o => o !== p && o.avatar === avatar)) p.avatar = avatar;
+    if (SOUNDS.includes(sound)) p.sound = sound;
+    if (COLOURS.some(c => c.id === colour) && !this.players.some(o => o !== p && o.colour === colour)) p.colour = colour;
+    this.changed();
   }
 
   setConnected(id, val) {
@@ -230,7 +245,7 @@ class Game {
       const r = settings.rounds.filter(x => ROUND_DEFS[x]);
       if (r.length) this.settings.rounds = r;
     }
-    for (const p of this.players) p.score = 0;
+    for (const p of this.players) { p.score = 0; p.streak = 0; }
     this.resetToLobby();
     this.nextRound();
   }
@@ -253,6 +268,7 @@ class Game {
     this.q = null; this.reveal = null; this.bomb = null; this.buzz = null;
     if (this.roundIndex >= this.settings.rounds.length) return this.gameOver();
     this.qIndex = 0;
+    this.roundStart = new Map(this.players.map(p => [p.id, p.score]));
     this.phase = 'roundIntro';
     this.setDeadline(T.roundIntro);
     this.schedule(T.roundIntro, () => {
@@ -327,6 +343,8 @@ class Game {
           else if (p.connected || a) d = -500;
         }
         if (d) { q.deltas.set(p.id, d); p.score += d; }
+        if (right) p.streak = (p.streak || 0) + 1;
+        else if (p.connected || a) p.streak = 0;
       }
     }
     // buzz deltas are applied live
@@ -386,6 +404,7 @@ class Game {
     if (choice === this.q.correct) {
       this.q.deltas.set(p.id, 750);
       p.score += 750;
+      p.streak = (p.streak || 0) + 1;
       b.currentId = null;
       clearTimeout(this.timer);
       this.doReveal();
@@ -400,6 +419,7 @@ class Game {
     if (timedOut && !this.q.answers.has(p.id)) this.q.answers.set(p.id, { choice: null, at: this.now() });
     this.q.deltas.set(p.id, (this.q.deltas.get(p.id) || 0) - 250);
     p.score -= 250;
+    p.streak = 0;
     b.locked.add(p.id);
     b.currentId = null;
     const remaining = this.connected().filter(x => !b.locked.has(x.id));
@@ -468,6 +488,7 @@ class Game {
     if (!b || b.exploded || b.holderId !== p.id || this.q.locked) return;
     this.q.locked = true;
     const right = choice === this.q.correct;
+    p.streak = right ? (p.streak || 0) + 1 : 0;
     b.feedback = { playerId: p.id, choice, correct: this.q.correct, right };
     this.changed();
     this.schedule(T.bombFeedback, () => {
@@ -509,9 +530,13 @@ class Game {
       settings: this.settings,
       players: this.players.map(p => ({
         id: p.id, name: p.name, colour: p.colour, score: p.score, connected: p.connected,
+        avatar: p.avatar, sound: p.sound, streak: p.streak || 0,
+        roundGain: this.roundStart && this.roundStart.has(p.id) ? p.score - this.roundStart.get(p.id) : 0,
         answered: !!(this.q && this.q.answers && this.q.answers.has(p.id)),
       })),
       colours: COLOURS,
+      avatars: AVATARS,
+      sounds: SOUNDS,
       roundDefs: ROUND_DEFS,
     };
     if (this.q) {
@@ -547,4 +572,4 @@ class Game {
   }
 }
 
-module.exports = { Game, COLOURS, ROUND_DEFS, DEFAULT_ROUNDS, T };
+module.exports = { Game, COLOURS, AVATARS, SOUNDS, ROUND_DEFS, DEFAULT_ROUNDS, T };

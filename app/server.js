@@ -6,6 +6,7 @@ const os = require('os');
 const { WebSocketServer } = require('ws');
 const QRCode = require('qrcode');
 const { Game } = require('./game');
+const { parseBank, categoryFromFilename } = require('./questions-format');
 
 const PORT = Number(process.env.PORT || 8899);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
@@ -25,14 +26,12 @@ function validQ(q) {
 let builtIn = [];
 function loadBuiltIn() {
   builtIn = [];
-  for (const f of fs.readdirSync(QUESTIONS_DIR).filter(f => f.endsWith('.json')).sort()) {
+  for (const f of fs.readdirSync(QUESTIONS_DIR).filter(f => /\.(json|csv)$/i.test(f)).sort()) {
     try {
-      const data = JSON.parse(fs.readFileSync(path.join(QUESTIONS_DIR, f), 'utf8'));
-      for (const q of data.questions || []) {
-        const item = { ...q, category: q.category || data.category };
-        if (validQ(item)) builtIn.push(item);
-        else console.warn(`Skipping invalid question in ${f}:`, q.q);
-      }
+      const { questions, errors } = parseBank(fs.readFileSync(path.join(QUESTIONS_DIR, f), 'utf8'), f);
+      const fallback = categoryFromFilename(f) || 'General';
+      for (const q of questions) builtIn.push({ ...q, category: q.category || fallback });
+      if (errors.length) console.warn(`${f}: skipped ${errors.length} bad row(s), e.g. ${errors[0]}`);
     } catch (e) { console.error(`Could not read ${f}:`, e.message); }
   }
   console.log(`Loaded ${builtIn.length} built-in questions`);
@@ -102,14 +101,14 @@ function send(c, msg) { if (c.ws.readyState === 1) c.ws.send(JSON.stringify(msg)
 // ---------- http ----------
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
+  '.svg': 'image/svg+xml', '.csv': 'text/csv; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.json': 'application/json', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
 };
 const ROUTES = { '/': 'play.html', '/play': 'play.html', '/tv': 'tv.html', '/admin': 'admin.html' };
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let b = '';
-    req.on('data', d => { b += d; if (b.length > 1e6) { reject(new Error('too big')); req.destroy(); } });
+    req.on('data', d => { b += d; if (b.length > 8e6) { reject(new Error('too big')); req.destroy(); } });
     req.on('end', () => resolve(b));
   });
 }
@@ -137,6 +136,37 @@ const server = http.createServer(async (req, res) => {
       }
       custom = custom.concat(clean); saveCustom(custom); broadcast();
       return json(res, 200, { ok: true, added: clean.length, total: custom.length });
+    }
+    if (p === '/api/import' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req) || '{}');
+      const { questions, errors } = parseBank(body.text || '', body.filename || '');
+      const fallback = String(body.category || '').trim().slice(0, 30) || categoryFromFilename(body.filename) || 'Custom';
+      for (const q of questions) if (!q.category) q.category = fallback;
+      const cats = {};
+      for (const q of questions) cats[q.category] = (cats[q.category] || 0) + 1;
+      if (body.dryRun) return json(res, 200, { count: questions.length, errors, categories: cats, preview: questions.slice(0, 300) });
+      if (!questions.length) return json(res, 400, { error: errors[0] || 'No questions found.' });
+      if (body.mode === 'replace') custom = custom.filter(q => !cats[q.category]);
+      const seen = new Set(allQuestions().map(q => q.q.toLowerCase()));
+      let dupes = 0;
+      const fresh = questions.filter(q => { const k = q.q.toLowerCase(); if (seen.has(k)) { dupes++; return false; } seen.add(k); return true; });
+      custom = custom.concat(fresh); saveCustom(custom); broadcast();
+      return json(res, 200, { ok: true, added: fresh.length, duplicates: dupes, errors: errors.length, total: custom.length });
+    }
+    if (p === '/api/export' && req.method === 'GET') {
+      const cell = v => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      const lines = ['question,correct,wrong1,wrong2,wrong3,category'].concat(custom.map(q => {
+        const wrong = q.options.filter((_, i) => i !== q.answer);
+        return [q.q, q.options[q.answer], ...wrong, q.category].map(cell).join(',');
+      }));
+      res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="my-questions.csv"' });
+      return res.end('\uFEFF' + lines.join('\r\n'));
+    }
+    if (p === '/api/custom' && req.method === 'DELETE' && url.searchParams.has('category')) {
+      const cat = url.searchParams.get('category');
+      const before = custom.length;
+      custom = custom.filter(q => q.category !== cat); saveCustom(custom); broadcast();
+      return json(res, 200, { ok: true, removed: before - custom.length });
     }
     if (p === '/api/custom' && req.method === 'DELETE') {
       const i = Number(url.searchParams.get('i'));
@@ -185,6 +215,7 @@ wss.on('connection', (ws, req) => {
       }
       case 'leave': if (c.playerId) { game.leave(c.playerId); c.playerId = null; sendState(c); } break;
       case 'answer': if (c.playerId) game.answer(c.playerId, m.choice); break;
+      case 'profile': if (c.playerId) game.updateProfile(c.playerId, m); break;
       case 'buzz': if (c.playerId) game.buzzIn(c.playerId); break;
       case 'start': if (who) game.start(who, m.settings || {}); break;
       case 'playAgain': if (who) game.playAgain(who); break;

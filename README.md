@@ -58,17 +58,52 @@ A Buzz!-style quiz show for up to 8 players. The TV shows the game and everyone 
 4. **Pass the Bomb**: answer right to pass the bomb on. Holding it when it explodes costs 500.
 5. **The Final Countdown**: right is +1,000; wrong or no answer is −500.
 
-## Add your own questions 🎄
+## Updating to a new version
 
-Go to **`http://<NAS-IP>:8899/admin`** on any phone or laptop to add family in-jokes ("Who burnt the turkey in 2019?"). They're saved on the NAS in `app/data/custom-questions.json`, appear straight away as a **Family** category, and survive restarts.
-
-To add lots at once, drop a JSON file into `app/questions/` in this format, then run `docker restart quiz-showdown`:
-```json
-{ "category": "Our Family", "questions": [
-  { "q": "Who always falls asleep after dinner?", "options": ["Grandad", "Dad", "The dog", "Aunty Sue"], "answer": 0 }
-]}
+On the NAS, run:
+```sh
+sh /share/Docker_Config/quiz-showdown/update.sh
 ```
-`answer` is the position of the right option, starting at 0. The game shuffles the order on screen anyway.
+This downloads the latest version from this repo, keeps your own questions and your compose file, and restarts the container. (The first time, copy `update.sh` into the folder yourself.) A new Shield app is only needed when `shield-app/` changes. GitHub builds it in the **Actions** tab.
+
+## Buzzer sounds 🔔
+
+When joining, each player picks a face, a colour and a wacky buzzer sound (clown honk, duck, boing, air horn, slide whistle, bike bell, laser, cow, sleigh bells, raspberry, cuckoo or doot doot). The TV plays your sound when you buzz in or lock in an answer, and you can change it from the lobby.
+
+## Question banks 🎄
+
+Manage questions at **`http://192.168.1.22:8899/admin`**, where you can:
+- **Upload a file** (CSV or JSON) with a preview before anything is saved. Choose whether to add to or replace a category.
+- **Make questions with AI:** type a subject, copy the ready-made prompt into ChatGPT, Claude or Gemini, and paste the answer back in.
+- **Add one question** by hand, delete single questions or whole categories, and **export** everything as CSV.
+
+Uploaded questions are saved on the NAS in `app/data/custom-questions.json` and appear as categories the host can pick.
+
+### The standard format: CSV (recommended)
+
+Works with Excel, Google Sheets, Numbers or any AI chatbot. [Template](app/public/question-template.csv)
+
+```csv
+question,correct,wrong1,wrong2,wrong3,category
+Who always falls asleep after dinner?,Grandad,Dad,The dog,Aunty Sue,Family
+"In 'Home Alone', where are the family flying to?",Paris,London,Rome,New York,Christmas Films
+```
+- The first row must be the headings. Column order doesn't matter.
+- `category` is optional. Rows without one use the category you choose on upload, or the file name.
+- Put text containing commas in "double quotes". Semicolon- and tab-separated files work too.
+
+### JSON alternative
+
+```json
+{ "category": "Family",
+  "questions": [
+    { "question": "Who burnt the turkey?", "correct": "Dad", "wrong": ["Mum", "Nan", "The dog"] }
+  ] }
+```
+
+**Rules:** exactly 3 wrong answers per question, all 4 answers different, questions up to 220 characters and answers up to 80. The game shuffles the answer order each time, and duplicate questions are skipped.
+
+**Permanent built-in banks:** `.csv` or `.json` files dropped in `app/questions/` load when the container starts.
 
 ## Troubleshooting
 - **Phones can't connect:** check `PUBLIC_URL` has the NAS's real IP and the phones are on the home Wi-Fi rather than mobile data or a guest network.

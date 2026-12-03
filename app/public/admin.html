@@ -3,92 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quiz Showdown: your own questions</title>
+<title>Quiz Showdown: questions</title>
+<link rel="stylesheet" href="/fonts.css">
 <style>
+  :root { --purple: #46178f; --purple2: #25076b; --ink: #1d1033; --mint: #2bd9a5; --pink: #ff3d8b; --line: #e4dcf2; --soft: #f6f2fc; --muted: #6b5a8a; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, Roboto, "Segoe UI", Arial, sans-serif; background: #12082b; color: #fff; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
-  h1 { margin: 0 0 4px; color: #ffcf3f; }
-  p.sub { margin: 0 0 24px; color: rgba(255,255,255,.7); line-height: 1.5; }
-  .card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 18px; margin-bottom: 20px; }
-  label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.7); margin: 12px 0 6px; }
-  input[type=text], textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.3); color: #fff; font-size: 16px; font-family: inherit; }
-  textarea { min-height: 70px; resize: vertical; }
+  body { margin: 0; font-family: 'Nunito', -apple-system, Roboto, Arial, sans-serif; font-weight: 700; background: var(--purple); color: var(--ink); }
+  header { background: var(--purple2); color: #fff; padding: 22px 16px; }
+  header div { max-width: 860px; margin: 0 auto; }
+  h1 { font-family: 'Fredoka', sans-serif; margin: 0; font-size: 30px; }
+  header p { margin: 6px 0 0; opacity: .8; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 18px; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
+  h2 { font-family: 'Fredoka', sans-serif; margin: 0 0 6px; font-size: 22px; }
+  .sub { color: var(--muted); margin: 0 0 14px; line-height: 1.5; font-weight: 700; }
+  label { display: block; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; }
+  input[type=text], textarea, select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--soft); color: var(--ink); font-size: 15px; font-family: inherit; font-weight: 700; }
+  textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  button, .btn { border: 0; border-radius: 10px; padding: 11px 18px; font-weight: 900; font-size: 15px; cursor: pointer; font-family: inherit; display: inline-block; text-decoration: none; }
+  .go { background: var(--mint); color: #053d2c; box-shadow: 0 3px 0 #138a66; }
+  .dark { background: var(--ink); color: #fff; }
+  .ghost { background: var(--soft); color: var(--ink); border: 2px solid var(--line); }
+  .small { padding: 6px 10px; font-size: 13px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .grow { flex: 1; min-width: 180px; }
+  .drop { border: 3px dashed var(--line); border-radius: 14px; padding: 26px; text-align: center; background: var(--soft); cursor: pointer; transition: .2s; }
+  .drop.over { border-color: var(--purple); background: #ece3fb; }
+  .drop b { font-family: 'Fredoka', sans-serif; font-size: 20px; display: block; margin-bottom: 4px; }
+  .msg { font-weight: 900; margin-top: 12px; }
+  .ok { color: #1a8a3c; } .bad { color: #d61f33; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 6px; border-bottom: 2px solid var(--line); }
+  td { padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.c { color: #1a8a3c; font-weight: 900; }
+  .scroll { max-height: 340px; overflow: auto; border: 2px solid var(--line); border-radius: 10px; }
+  .errs { background: #fff1f2; border-radius: 10px; padding: 10px 14px; color: #a1122a; font-size: 13px; max-height: 140px; overflow: auto; margin-top: 10px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .tabs button { background: var(--soft); border: 2px solid var(--line); color: var(--ink); }
+  .tabs button.on { background: var(--purple); color: #fff; border-color: var(--purple); }
   .opt { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
-  .opt input[type=radio] { width: 22px; height: 22px; accent-color: #22c55e; flex: none; }
-  .opt i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
-  button { border: 0; border-radius: 10px; padding: 12px 18px; font-weight: 800; font-size: 16px; cursor: pointer; }
-  .go { background: #ffcf3f; color: #2a1600; }
-  .del { background: rgba(255,255,255,.1); color: #fff; padding: 6px 10px; font-size: 13px; }
-  .msg { margin-left: 12px; font-weight: 700; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.1); }
-  li .q { flex: 1; }
-  li small { color: rgba(255,255,255,.6); display: block; margin-top: 4px; }
-  li b.ok { color: #4ade80; }
-  .hint { font-size: 14px; color: rgba(255,255,255,.65); }
-  code { background: rgba(0,0,0,.35); padding: 2px 6px; border-radius: 6px; }
+  .opt i { width: 26px; height: 26px; border-radius: 6px; flex: none; display: grid; place-items: center; }
+  .opt i svg { width: 16px; height: 16px; }
+  .cat { border: 2px solid var(--line); border-radius: 12px; margin-top: 10px; overflow: hidden; }
+  .cat summary { padding: 12px 14px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 900; background: var(--soft); }
+  .cat summary span { flex: 1; }
+  .cat ul { list-style: none; margin: 0; padding: 0 14px; }
+  .cat li { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .cat li div { flex: 1; } .cat li small { color: var(--muted); display: block; margin-top: 2px; }
+  code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+  pre { background: var(--ink); color: #e9e2ff; padding: 14px; border-radius: 10px; overflow: auto; font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; }
 </style>
 </head>
 <body>
+<header><div><h1>🎤 Quiz Showdown: questions</h1><p id="count">Loading…</p></div></header>
 <main>
-  <h1>Your own questions</h1>
-  <p class="sub">Add family in-jokes, questions about each other, anything you like. They're saved on your NAS and show up straight away as a category the host can pick (or mixed in with everything else).</p>
 
-  <form class="card" id="f">
-    <label for="q">Question</label>
-    <textarea id="q" required maxlength="200" placeholder="Who burnt the turkey in 2019?"></textarea>
-    <label>Answers (tick the right one)</label>
-    <div id="opts"></div>
-    <label for="cat">Category</label>
-    <input type="text" id="cat" value="Family" maxlength="30">
-    <div style="margin-top:16px;display:flex;align-items:center"><button class="go" type="submit">Add question</button><span class="msg" id="msg"></span></div>
-  </form>
+  <section class="card">
+    <h2>📥 Upload a question bank</h2>
+    <p class="sub">Use a <b>CSV</b> (from Excel, Google Sheets or an AI chatbot) or a <b>JSON</b> file. <a href="/question-template.csv" download>Download the template</a>, fill it in, then drop it here.</p>
+    <div class="tabs"><button class="on" data-tab="file">File</button><button data-tab="paste">Paste text</button></div>
+    <div id="tab-file"><div class="drop" id="drop"><b>Drop a .csv or .json file here</b>or tap to choose one<input type="file" id="file" accept=".csv,.json,.txt,text/csv,application/json" hidden></div></div>
+    <div id="tab-paste" hidden><textarea id="paste" placeholder="question,correct,wrong1,wrong2,wrong3,category&#10;Who burnt the turkey?,Dad,Mum,Nan,The dog,Family"></textarea>
+      <div style="margin-top:8px"><button class="dark" id="checkPaste">Check it</button></div></div>
+    <div class="row" style="margin-top:4px">
+      <div class="grow"><label for="defcat">Category (for rows without one)</label><input type="text" id="defcat" maxlength="30" placeholder="Uses the file name if blank"></div>
+      <div class="grow"><label for="mode">If that category already exists</label><select id="mode"><option value="add">Add to it</option><option value="replace">Replace it</option></select></div>
+    </div>
+    <div id="preview"></div>
+  </section>
 
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">Saved questions</h2><span class="hint" id="count"></span></div>
-    <ul id="list"></ul>
-  </div>
+  <section class="card">
+    <h2>🤖 Make questions with AI</h2>
+    <p class="sub">Type a subject and copy the prompt into ChatGPT, Claude or Gemini. Paste what it gives back into the <b>Paste text</b> tab above and check it before importing. AI sometimes gets facts wrong, so give the preview a quick read.</p>
+    <div class="row">
+      <div class="grow"><label for="aisub">Subject</label><input type="text" id="aisub" placeholder="e.g. 80s films, Doctor Who, the Lake District"></div>
+      <div><label for="ain">How many</label><select id="ain"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
+      <div><label for="aid">Difficulty</label><select id="aid"><option>easy</option><option selected>medium</option><option>hard</option><option>mixed</option></select></div>
+    </div>
+    <div style="margin-top:12px" class="row"><button class="dark" id="copyPrompt">Copy AI prompt</button><span class="msg" id="aimsg"></span></div>
+  </section>
 
-  <div class="card hint">
-    <b>Adding loads at once?</b> Put a JSON file in the <code>questions</code> folder (copy the layout of any file there) and restart the container.
-  </div>
+  <section class="card">
+    <h2>✏️ Add one question</h2>
+    <label for="q">Question</label><textarea id="q" style="min-height:64px;font-family:inherit;font-size:15px" maxlength="220" placeholder="Who burnt the turkey in 2019?"></textarea>
+    <label>Answers (tick the right one)</label><div id="opts"></div>
+    <label for="cat">Category</label><input type="text" id="cat" value="Family" maxlength="30">
+    <div class="row" style="margin-top:14px"><button class="go" id="addOne">Add question</button><span class="msg" id="onemsg"></span></div>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2 class="grow" style="margin:0">📚 Your questions</h2><a class="btn ghost small" href="/api/export">Export as CSV</a></div>
+    <div id="list"></div>
+  </section>
+
+  <section class="card">
+    <h2>📄 The file format</h2>
+    <p class="sub"><b>CSV:</b> the first row must be these headings. Column order doesn't matter, and <code>category</code> is optional. Put text with commas inside "double quotes".</p>
+    <pre>question,correct,wrong1,wrong2,wrong3,category
+Who always falls asleep after dinner?,Grandad,Dad,The dog,Aunty Sue,Family
+"In 'Home Alone', where are the family flying to?",Paris,London,Rome,New York,Christmas Films</pre>
+    <p class="sub"><b>JSON:</b></p>
+    <pre>{ "category": "Family",
+  "questions": [
+    { "question": "Who burnt the turkey?", "correct": "Dad", "wrong": ["Mum", "Nan", "The dog"] }
+  ] }</pre>
+    <p class="sub">Rules: 3 wrong answers per question, all 4 answers different, questions up to 220 characters and answers up to 80. The game shuffles the answer order every time. Duplicate questions are skipped automatically.</p>
+  </section>
 </main>
+<script src="/common.js"></script>
 <script>
-const COLS = ['#2f7bff', '#ff8a00', '#22c55e', '#facc15'];
-const opts = document.getElementById('opts');
-opts.innerHTML = COLS.map((c, i) => `<div class="opt"><input type="radio" name="ans" value="${i}" ${i === 0 ? 'checked' : ''} aria-label="Correct answer ${i + 1}"><i style="background:${c}"></i><input type="text" class="o" required maxlength="60" placeholder="Answer ${i + 1}"></div>`).join('');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const { ANSWER_COLOURS, SHAPES, esc } = QS;
+const $ = id => document.getElementById(id);
+let pending = null; // {text, filename}
 
-async function load() {
-  const r = await fetch('/api/custom'); const d = await r.json();
-  document.getElementById('count').textContent = `${d.questions.length} yours · ${d.builtInCount} built-in`;
-  document.getElementById('list').innerHTML = d.questions.map((q, i) => `<li><div class="q"><b>${esc(q.q)}</b>
-    <small>${q.options.map((o, j) => j === q.answer ? `<b class="ok">✓ ${esc(o)}</b>` : esc(o)).join(' · ')} — <i>${esc(q.category)}</i></small></div>
-    <button class="del" data-i="${i}">Delete</button></li>`).reverse().join('') || '<li class="hint">None yet. Add your first one above!</li>';
+// tabs
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+  $('tab-file').hidden = b.dataset.tab !== 'file'; $('tab-paste').hidden = b.dataset.tab !== 'paste';
+});
+
+// file drop
+const drop = $('drop');
+drop.onclick = () => $('file').click();
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); };
+$('file').onchange = e => { if (e.target.files[0]) readFile(e.target.files[0]); e.target.value = ''; };
+function readFile(f) { const r = new FileReader(); r.onload = () => check(r.result, f.name); r.readAsText(f); }
+$('checkPaste').onclick = () => check($('paste').value, 'pasted.csv');
+$('defcat').oninput = () => pending && check(pending.text, pending.filename);
+
+async function api(path, body, method = 'POST') {
+  const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  return r.json();
 }
-document.getElementById('list').addEventListener('click', async e => {
-  const i = e.target.dataset.i; if (i == null || !confirm('Delete this question?')) return;
-  await fetch('/api/custom?i=' + i, { method: 'DELETE' }); load();
-});
-document.getElementById('f').addEventListener('submit', async e => {
-  e.preventDefault();
-  const body = {
-    q: document.getElementById('q').value,
-    options: [...document.querySelectorAll('.o')].map(i => i.value),
-    answer: Number(document.querySelector('input[name=ans]:checked').value),
-    category: document.getElementById('cat').value,
-  };
-  const r = await fetch('/api/custom', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  const d = await r.json();
-  const m = document.getElementById('msg');
-  if (d.ok) {
-    m.style.color = '#4ade80'; m.textContent = 'Added!';
-    document.getElementById('q').value = ''; document.querySelectorAll('.o').forEach(i => i.value = '');
-    document.getElementById('q').focus(); load();
-  } else { m.style.color = '#f87171'; m.textContent = d.error; }
+
+async function check(text, filename) {
+  pending = { text, filename };
+  const d = await api('/api/import', { text, filename, category: $('defcat').value, dryRun: true });
+  const cats = Object.entries(d.categories || {}).map(([c, n]) => `<b>${esc(c)}</b> (${n})`).join(', ');
+  let h = `<div class="msg ${d.count ? 'ok' : 'bad'}">${d.count ? `✔ ${d.count} question${d.count === 1 ? '' : 's'} ready: ${cats}` : '✖ No usable questions found'}</div>`;
+  if (d.errors && d.errors.length) h += `<div class="errs"><b>${d.errors.length} row${d.errors.length === 1 ? '' : 's'} will be skipped:</b><br>${d.errors.slice(0, 50).map(esc).join('<br>')}</div>`;
+  if (d.count) {
+    h += `<div class="scroll"><table><tr><th>Question</th><th>Correct</th><th>Wrong answers</th><th>Category</th></tr>${d.preview.map(q => `<tr><td>${esc(q.q)}</td><td class="c">${esc(q.options[0])}</td><td>${q.options.slice(1).map(esc).join(' · ')}</td><td>${esc(q.category)}</td></tr>`).join('')}</table></div>
+      <div class="row" style="margin-top:12px"><button class="go" id="doImport">Import ${d.count} question${d.count === 1 ? '' : 's'}</button><button class="ghost" id="cancelImport">Cancel</button></div>`;
+  }
+  $('preview').innerHTML = h;
+  if (d.count) {
+    $('doImport').onclick = async () => {
+      const r = await api('/api/import', { ...pending, category: $('defcat').value, mode: $('mode').value });
+      $('preview').innerHTML = r.ok ? `<div class="msg ok">🎉 Added ${r.added} question${r.added === 1 ? '' : 's'}${r.duplicates ? ` (${r.duplicates} duplicate${r.duplicates === 1 ? '' : 's'} skipped)` : ''}. They're ready to play now.</div>` : `<div class="msg bad">${esc(r.error)}</div>`;
+      pending = null; $('paste').value = ''; load();
+    };
+    $('cancelImport').onclick = () => { pending = null; $('preview').innerHTML = ''; };
+  }
+}
+
+// AI prompt
+$('copyPrompt').onclick = async () => {
+  const subj = $('aisub').value.trim();
+  if (!subj) { $('aimsg').innerHTML = '<span class="bad">Type a subject first</span>'; return; }
+  const cat = subj.replace(/\b\w/g, c => c.toUpperCase()).slice(0, 30);
+  const prompt = `Write ${$('ain').value} ${$('aid').value}-difficulty multiple-choice quiz questions about "${subj}" for a family quiz night (adults, UK).
+
+Rules:
+- Each question has exactly 1 correct answer and 3 plausible but clearly wrong answers.
+- Only use facts you are confident are true and that won't change over time. No trick questions.
+- Keep questions under 200 characters and answers under 60 characters.
+- No duplicate answers within a question.
+
+Reply with ONLY a CSV code block, no other text, in exactly this format:
+question,correct,wrong1,wrong2,wrong3,category
+"<question>","<correct answer>","<wrong>","<wrong>","<wrong>","${cat}"`;
+  try { await navigator.clipboard.writeText(prompt); $('aimsg').innerHTML = '<span class="ok">✔ Copied! Paste it into your AI chatbot.</span>'; }
+  catch (e) { $('paste').value = prompt; document.querySelector('[data-tab=paste]').click(); $('aimsg').innerHTML = 'Couldn\'t copy automatically, so the prompt is in the Paste box. Copy it from there.'; }
+};
+
+// single question
+$('opts').innerHTML = ANSWER_COLOURS.map((c, i) => `<div class="opt"><input type="radio" name="ans" value="${i}" ${i === 0 ? 'checked' : ''} aria-label="Correct answer ${i + 1}"><i style="background:${c.hex}">${SHAPES[c.shape]}</i><input type="text" class="o" maxlength="80" placeholder="Answer ${i + 1}"></div>`).join('');
+$('addOne').onclick = async () => {
+  const opts = [...document.querySelectorAll('.o')].map(i => i.value);
+  const ans = Number(document.querySelector('input[name=ans]:checked').value);
+  const r = await api('/api/custom', { q: $('q').value, options: opts, answer: ans, category: $('cat').value });
+  const m = $('onemsg');
+  if (r.ok) { m.className = 'msg ok'; m.textContent = 'Added!'; $('q').value = ''; document.querySelectorAll('.o').forEach(i => i.value = ''); $('q').focus(); load(); }
+  else { m.className = 'msg bad'; m.textContent = r.error; }
   setTimeout(() => m.textContent = '', 3000);
-});
+};
+
+// list
+async function load() {
+  const d = await (await fetch('/api/custom')).json();
+  $('count').textContent = `${d.questions.length} of your own · ${d.builtInCount} built-in`;
+  const groups = {};
+  d.questions.forEach((q, i) => (groups[q.category] = groups[q.category] || []).push({ ...q, i }));
+  const names = Object.keys(groups).sort();
+  $('list').innerHTML = names.length ? names.map(c => `<details class="cat"><summary><span>${esc(c)}</span><small>${groups[c].length}</small><button class="ghost small" data-delcat="${esc(c)}">Delete all</button></summary>
+    <ul>${groups[c].map(q => `<li><div>${esc(q.q)}<small><span class="ok">✔ ${esc(q.options[q.answer])}</span> · ${q.options.filter((_, j) => j !== q.answer).map(esc).join(' · ')}</small></div><button class="ghost small" data-del="${q.i}">Delete</button></li>`).join('')}</ul></details>`).join('')
+    : '<p class="sub" style="margin-top:12px">None yet. Upload a file or add one above!</p>';
+}
+$('list').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  e.preventDefault();
+  if (b.dataset.delcat != null) { if (confirm(`Delete every question in "${b.dataset.delcat}"?`)) { await api('/api/custom?category=' + encodeURIComponent(b.dataset.delcat), null, 'DELETE'); load(); } }
+  else if (b.dataset.del != null) { if (confirm('Delete this question?')) { await api('/api/custom?i=' + b.dataset.del, null, 'DELETE'); load(); } }
+};
 load();
 </script>
 </body>
