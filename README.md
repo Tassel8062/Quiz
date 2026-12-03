@@ -33,7 +33,7 @@ A Buzz!-style quiz show for up to 8 players. The TV shows the game and everyone 
 
 ## 2. Put it on the Shield
 
-`shield-app/` is a tiny Android TV app that opens the game full screen with its own icon on the home screen. It isn't a browser. The first time it starts, it searches your network for the game, so you just press **Connect**.
+`shield-app/` is a tiny Android TV app that opens the game full screen with its own icon on the home screen. It isn't a browser. It goes straight to the game at `192.168.1.22:8899`. If it can't connect, it shows a retry screen and opens the game by itself once the container is back. To point it somewhere else, press **Back** on the remote and choose **Change server address**.
 
 **Build the APK for free with GitHub (no Android Studio needed):**
 1. Open this repo's **Actions** tab. The "Build Shield APK" job runs by itself whenever `shield-app/` changes (or press **Run workflow**) and takes about 3 minutes.

@@ -48,6 +48,8 @@ public class MainActivity extends Activity {
     private static final String PREFS = "quiz";
     private static final String KEY_SERVER = "server";
     private static final int DEFAULT_PORT = 8899;
+    /** Your NAS. The app goes straight here; change it from the Back-button menu if it ever moves. */
+    private static final String DEFAULT_SERVER = "192.168.1.22:8899";
 
     private WebView web;
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -60,12 +62,15 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        String server = prefs().getString(KEY_SERVER, "");
-        if (server.isEmpty()) showSetup(null);
-        else showGame(server);
+        showGame(currentServer());
     }
 
     private SharedPreferences prefs() { return getSharedPreferences(PREFS, MODE_PRIVATE); }
+
+    private String currentServer() {
+        String s = prefs().getString(KEY_SERVER, "");
+        return s.isEmpty() ? DEFAULT_SERVER : s;
+    }
 
     private void immersive() {
         getWindow().getDecorView().setSystemUiVisibility(
@@ -83,6 +88,8 @@ public class MainActivity extends Activity {
     // ------------------------------------------------------------------ game
     private void showGame(String server) {
         stopScan();
+        errorShowing = false;
+        ui.removeCallbacks(retryTick);
         loadFailed = false;
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#090418"));
@@ -110,7 +117,78 @@ public class MainActivity extends Activity {
     private void failed(String server) {
         if (loadFailed) return;
         loadFailed = true;
-        showSetup("Couldn't reach the game at " + server + ". Is the container running?");
+        ui.post(() -> showError(server));
+    }
+
+    private final Runnable retryTick = new Runnable() {
+        @Override public void run() {
+            final String server = currentServer();
+            new Thread(() -> {
+                boolean up = probe(server);
+                ui.post(() -> {
+                    if (web != null) return;
+                    if (up) showGame(server);
+                    else if (setupStatus != null && errorShowing) { setupStatus.setText("Still trying " + server + "…"); ui.postDelayed(retryTick, 5000); }
+                });
+            }).start();
+        }
+    };
+    private boolean errorShowing = false;
+
+    private void showError(String server) {
+        if (web != null) { web.destroy(); web = null; }
+        errorShowing = true;
+        LinearLayout root = baseLayout();
+        root.addView(text("📡", 64, Color.WHITE, false));
+        root.addView(text("Can't reach the quiz", 40, Color.parseColor("#ffe14d"), true));
+        TextView sub = text("Is the quiz-showdown container running on the NAS?\nThe game will open by itself as soon as it's back.", 20, Color.WHITE, false);
+        sub.setPadding(0, dp(12), 0, dp(24));
+        root.addView(sub);
+        Button retry = new Button(this);
+        retry.setText("Try again now");
+        styleButton(retry, Color.parseColor("#2bd9a5"), Color.parseColor("#053d2c"));
+        retry.setOnClickListener(v -> { ui.removeCallbacks(retryTick); setupStatus.setText("Connecting…"); ui.post(retryTick); });
+        root.addView(retry, buttonParams(0));
+        Button change = new Button(this);
+        change.setText("Change address");
+        styleButton(change, Color.parseColor("#33ffffff"), Color.WHITE);
+        change.setOnClickListener(v -> { errorShowing = false; ui.removeCallbacks(retryTick); showSetup(null); });
+        root.addView(change, buttonParams(8));
+        setupStatus = text("Trying " + server + "…", 18, Color.parseColor("#22e1ff"), false);
+        setupStatus.setPadding(0, dp(16), 0, 0);
+        root.addView(setupStatus);
+        setContentView(root);
+        immersive();
+        retry.requestFocus();
+        ui.removeCallbacks(retryTick);
+        ui.postDelayed(retryTick, 5000);
+    }
+
+    private LinearLayout baseLayout() {
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setGravity(Gravity.CENTER);
+        root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{Color.parseColor("#1c2a8a"), Color.parseColor("#0b0f3a")}));
+        int pad = dp(48);
+        root.setPadding(pad, pad, pad, pad);
+        return root;
+    }
+
+    private TextView text(String t, int size, int colour, boolean bold) {
+        TextView v = new TextView(this);
+        v.setText(t);
+        v.setTextSize(size);
+        v.setTextColor(colour);
+        v.setGravity(Gravity.CENTER);
+        if (bold) v.setTypeface(Typeface.DEFAULT_BOLD);
+        return v;
+    }
+
+    private LinearLayout.LayoutParams buttonParams(int topDp) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(340), LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(topDp);
+        return lp;
     }
 
     @Override
@@ -124,7 +202,7 @@ public class MainActivity extends Activity {
     }
 
     private void showMenu() {
-        String[] items = {"Back to the game", "Reload", "Change server address", "Exit"};
+        String[] items = {"Back to the game", "Reload", "Change server address (now " + currentServer() + ")", "Exit"};
         new AlertDialog.Builder(this)
                 .setTitle("Quiz Showdown")
                 .setItems(items, (d, which) -> {
@@ -141,23 +219,21 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER);
-        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.parseColor("#5a22b0"), Color.parseColor("#46178f"), Color.parseColor("#25076b")});
-        root.setBackground(bg);
+        root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{Color.parseColor("#1c2a8a"), Color.parseColor("#0b0f3a")}));
         int pad = dp(48);
         root.setPadding(pad, pad, pad, pad);
 
         TextView title = new TextView(this);
         title.setText("QUIZ SHOWDOWN");
-        title.setTextColor(Color.WHITE);
-        title.setShadowLayer(1f, 0f, dp(4), Color.parseColor("#ff3d8b"));
+        title.setTextColor(Color.parseColor("#ffe14d"));
         title.setTextSize(48);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setGravity(Gravity.CENTER);
         root.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText(message != null ? message : "Enter your NAS address and port, e.g. 192.168.1.50:" + DEFAULT_PORT);
+        sub.setText(message != null ? message : "Quiz server address (normally " + DEFAULT_SERVER + ")");
         sub.setTextColor(message != null ? Color.parseColor("#ffb4b4") : Color.WHITE);
         sub.setTextSize(20);
         sub.setGravity(Gravity.CENTER);
@@ -167,15 +243,15 @@ public class MainActivity extends Activity {
         setupInput = new EditText(this);
         setupInput.setSingleLine(true);
         setupInput.setTextSize(28);
-        setupInput.setTextColor(Color.WHITE);
-        setupInput.setHintTextColor(Color.parseColor("#88ffffff"));
+        setupInput.setTextColor(Color.parseColor("#0b0f3a"));
+        setupInput.setHintTextColor(Color.parseColor("#7a7f9a"));
         setupInput.setHint("192.168.1.50:" + DEFAULT_PORT);
         setupInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         setupInput.setImeOptions(EditorInfo.IME_ACTION_GO);
-        setupInput.setText(prefs().getString(KEY_SERVER, ""));
+        setupInput.setText(currentServer());
         setupInput.setGravity(Gravity.CENTER);
         setupInput.setPadding(dp(16), dp(12), dp(16), dp(12));
-        setupInput.setBackground(rounded(Color.parseColor("#33000000"), Color.parseColor("#55ffffff")));
+        setupInput.setBackground(rounded(Color.WHITE, Color.parseColor("#ffe14d")));
         setupInput.setOnEditorActionListener((v, actionId, ev) -> { connect(); return true; });
         root.addView(setupInput, new LinearLayout.LayoutParams(dp(520), LinearLayout.LayoutParams.WRAP_CONTENT));
 
@@ -206,8 +282,7 @@ public class MainActivity extends Activity {
 
         setContentView(root);
         immersive();
-        if (setupInput.getText().length() == 0) { startScan(); go.requestFocus(); }
-        else go.requestFocus();
+        go.requestFocus();
     }
 
     private void connect() {
@@ -306,6 +381,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         stopScan();
+        ui.removeCallbacks(retryTick);
         if (web != null) web.destroy();
         super.onDestroy();
     }

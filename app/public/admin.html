@@ -6,22 +6,22 @@
 <title>Quiz Showdown: questions</title>
 <link rel="stylesheet" href="/fonts.css">
 <style>
-  :root { --purple: #46178f; --purple2: #25076b; --ink: #1d1033; --mint: #2bd9a5; --pink: #ff3d8b; --line: #e4dcf2; --soft: #f6f2fc; --muted: #6b5a8a; }
+  :root { --purple: #1c2a8a; --purple2: #0b0f3a; --ink: #1d1033; --mint: #2bd9a5; --pink: #ff3d8b; --line: #e4dcf2; --soft: #f6f2fc; --muted: #6b5a8a; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'Nunito', -apple-system, Roboto, Arial, sans-serif; font-weight: 700; background: var(--purple); color: var(--ink); }
   header { background: var(--purple2); color: #fff; padding: 22px 16px; }
   header div { max-width: 860px; margin: 0 auto; }
-  h1 { font-family: 'Fredoka', sans-serif; margin: 0; font-size: 30px; }
+  h1 { font-family: 'Lilita One', 'Fredoka', sans-serif; text-transform: uppercase; letter-spacing: .5px; color: #ffe14d; margin: 0; font-size: 30px; }
   header p { margin: 6px 0 0; opacity: .8; }
   main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
-  .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 18px; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
-  h2 { font-family: 'Fredoka', sans-serif; margin: 0 0 6px; font-size: 22px; }
+  .card { background: #fff6d8; border-radius: 16px; padding: 20px; margin-bottom: 18px; border: 3px solid #0a0a1f; box-shadow: 6px 6px 0 #0a0a1f; }
+  h2 { font-family: 'Lilita One', 'Fredoka', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .3px; margin: 0 0 6px; font-size: 22px; }
   .sub { color: var(--muted); margin: 0 0 14px; line-height: 1.5; font-weight: 700; }
   label { display: block; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; }
   input[type=text], textarea, select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--soft); color: var(--ink); font-size: 15px; font-family: inherit; font-weight: 700; }
   textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
   button, .btn { border: 0; border-radius: 10px; padding: 11px 18px; font-weight: 900; font-size: 15px; cursor: pointer; font-family: inherit; display: inline-block; text-decoration: none; }
-  .go { background: var(--mint); color: #053d2c; box-shadow: 0 3px 0 #138a66; }
+  .go { background: var(--mint); color: #0a0a1f; border: 3px solid #0a0a1f; box-shadow: 3px 3px 0 #0a0a1f; }
   .dark { background: var(--ink); color: #fff; }
   .ghost { background: var(--soft); color: var(--ink); border: 2px solid var(--line); }
   .small { padding: 6px 10px; font-size: 13px; }
@@ -112,7 +112,7 @@ Who always falls asleep after dinner?,Grandad,Dad,The dog,Aunty Sue,Family
 </main>
 <script src="/common.js"></script>
 <script>
-const { ANSWER_COLOURS, SHAPES, esc } = QS;
+const { ANSWER_COLOURS, esc } = QS;
 const $ = id => document.getElementById(id);
 let pending = null; // {text, filename}
 
@@ -180,7 +180,7 @@ question,correct,wrong1,wrong2,wrong3,category
 };
 
 // single question
-$('opts').innerHTML = ANSWER_COLOURS.map((c, i) => `<div class="opt"><input type="radio" name="ans" value="${i}" ${i === 0 ? 'checked' : ''} aria-label="Correct answer ${i + 1}"><i style="background:${c.hex}">${SHAPES[c.shape]}</i><input type="text" class="o" maxlength="80" placeholder="Answer ${i + 1}"></div>`).join('');
+$('opts').innerHTML = ANSWER_COLOURS.map((c, i) => `<div class="opt"><input type="radio" name="ans" value="${i}" ${i === 0 ? 'checked' : ''} aria-label="Correct answer ${i + 1}"><i style="background:${c.hex};border-radius:50%;border:3px solid #0a0a1f"></i><input type="text" class="o" maxlength="80" placeholder="Answer ${i + 1}"></div>`).join('');
 $('addOne').onclick = async () => {
   const opts = [...document.querySelectorAll('.o')].map(i => i.value);
   const ans = Number(document.querySelector('input[name=ans]:checked').value);

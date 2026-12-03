@@ -3,118 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#46178f">
+<meta name="theme-color" content="#0b0f3a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Quiz Showdown</title>
 <link rel="stylesheet" href="/fonts.css">
 <style>
-  :root { --purple: #46178f; --purple2: #25076b; --ink: #1d1033; --gold: #ffc21a; --pink: #ff3d8b; --mint: #2bd9a5; --me: #888;
-    --head: 'Fredoka', 'Nunito', -apple-system, Roboto, Arial, sans-serif; --body: 'Nunito', -apple-system, Roboto, Arial, sans-serif; }
+  :root { --night: #0b0f3a; --navy: #141c63; --ink: #0a0a1f; --cream: #fff6d8; --pink: #ff2e88; --yellow: #ffe14d; --cyan: #22e1ff; --red: #ff2433; --mint: #2bd9a5; --me: #888;
+    --title: 'Lilita One', 'Fredoka', Impact, sans-serif; --body: 'Nunito', -apple-system, Roboto, Arial, sans-serif;
+    --ol: 3px solid var(--ink); --sh: 4px 4px 0 var(--ink); }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; background: var(--purple); color: #fff; font-family: var(--body); font-weight: 800;
+  html, body { height: 100%; background: var(--night); color: #fff; font-family: var(--body); font-weight: 800;
     overscroll-behavior: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
-  body { background: radial-gradient(circle at 50% 20%, #5a22b0, var(--purple) 55%, var(--purple2)); min-height: 100dvh; transition: background .3s; }
-  body.good { background: #26890c; } body.bad { background: #e21b3c; } body.boom { background: #1d1033; }
+  body { background: radial-gradient(ellipse 90% 50% at 50% 0%, #2c3fc4, var(--navy) 55%, var(--night)); min-height: 100dvh; transition: background .3s; }
+  body.good { background: radial-gradient(circle at 50% 35%, #3cf08a, #0b8a3e 70%); } body.bad { background: radial-gradient(circle at 50% 35%, #ff6b78, #b0101f 70%); } body.boom { background: #1a0508; }
   #app { min-height: 100dvh; display: flex; flex-direction: column; padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom)); }
 
-  .logo { font-family: var(--head); font-weight: 700; text-align: center; line-height: .92; font-size: 44px; color: #fff;
-    text-shadow: 0 3px 0 var(--pink), 0 6px 0 var(--purple2); }
-  .tag { text-align: center; color: var(--gold); font-family: var(--head); font-weight: 600; font-size: 15px; margin-top: 10px; }
-  .card { background: #fff; color: var(--ink); border-radius: 16px; padding: 16px; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
-  .card + .card { margin-top: 14px; }
-  label, .lbl { display: block; font-size: 13px; font-weight: 900; color: #6b5a8a; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .06em; }
-  input[type=text] { width: 100%; font-family: var(--body); font-size: 22px; font-weight: 900; padding: 12px 14px; border-radius: 12px; border: 3px solid #d9d0ea;
-    background: #f6f2fc; color: var(--ink); outline: none; -webkit-user-select: text; user-select: text; }
-  input[type=text]:focus { border-color: var(--purple); }
+  .title { font-family: var(--title); text-transform: uppercase; text-align: center; line-height: .92; color: var(--yellow); letter-spacing: 1px;
+    -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; text-shadow: 3px 4px 0 var(--ink); }
+  .logo { font-size: 50px; }
+  .sticker { display: inline-block; font-family: var(--title); text-transform: uppercase; letter-spacing: .03em; font-size: 15px; padding: 4px 12px; background: var(--bg, var(--yellow));
+    color: var(--fg, var(--ink)); border: var(--ol); box-shadow: var(--sh); border-radius: 8px; transform: rotate(var(--r, -2deg)); white-space: nowrap; }
+  .tagwrap { text-align: center; margin-top: 12px; }
+  .card { background: var(--cream); color: var(--ink); border: var(--ol); box-shadow: 6px 6px 0 var(--ink); border-radius: 16px; padding: 16px; }
+  .card + .card { margin-top: 16px; }
+  label, .lbl { display: block; font-family: var(--title); font-size: 15px; color: var(--ink); margin: 0 0 8px; text-transform: uppercase; letter-spacing: .04em; }
+  input[type=text] { width: 100%; font-family: var(--body); font-size: 22px; font-weight: 900; padding: 12px 14px; border-radius: 12px; border: var(--ol);
+    background: #fff; color: var(--ink); outline: none; -webkit-user-select: text; user-select: text; box-shadow: inset 0 3px 0 rgba(0,0,0,.08); }
+  input[type=text]:focus { box-shadow: 0 0 0 4px var(--yellow); }
   .grid { display: grid; gap: 8px; }
   .avs { grid-template-columns: repeat(8, 1fr); }
-  .avs button { aspect-ratio: 1; border-radius: 50%; border: 3px solid transparent; background: #efe9f8; font-size: 22px; line-height: 1; padding: 0; }
-  .avs button.sel { background: var(--me); border-color: var(--ink); transform: scale(1.12); }
+  .avs button { aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(10,10,31,.2); background: #fff; font-size: 22px; line-height: 1; padding: 0; }
+  .avs button.sel { background: var(--me); border: var(--ol); transform: scale(1.15) rotate(-6deg); box-shadow: 2px 2px 0 var(--ink); }
   .avs button:disabled { opacity: .2; }
   .cols { grid-template-columns: repeat(8, 1fr); }
-  .cols button { aspect-ratio: 1; border-radius: 50%; border: 3px solid transparent; background: var(--c); box-shadow: inset 0 -4px 0 rgba(0,0,0,.25); }
-  .cols button.sel { border-color: var(--ink); transform: scale(1.15); }
+  .cols button { aspect-ratio: 1; border-radius: 50%; border: var(--ol); background: var(--c); box-shadow: inset 0 -4px 0 rgba(0,0,0,.25); }
+  .cols button.sel { transform: scale(1.2); box-shadow: 0 0 0 3px var(--yellow), 2px 2px 0 3px var(--ink); }
   .cols button:disabled { opacity: .15; }
   .snds { grid-template-columns: repeat(3, 1fr); }
-  .snds button { border: 3px solid transparent; background: #efe9f8; border-radius: 12px; padding: 8px 4px; font-family: var(--body); font-weight: 900; font-size: 12px; color: var(--ink); line-height: 1.15; }
+  .snds button { border: 2px solid rgba(10,10,31,.2); background: #fff; border-radius: 12px; padding: 8px 4px; font-family: var(--body); font-weight: 900; font-size: 12px; color: var(--ink); line-height: 1.15; }
   .snds button span { display: block; font-size: 24px; margin-bottom: 2px; }
-  .snds button.sel { border-color: var(--purple); background: #e6dbfa; }
+  .snds button.sel { border: var(--ol); background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-2deg); }
 
-  .btn { display: block; width: 100%; border: 0; border-radius: 14px; padding: 16px; font-family: var(--head); font-size: 24px; font-weight: 700; color: #fff;
-    background: var(--ink); box-shadow: 0 5px 0 #000; letter-spacing: .02em; }
-  .btn.go { background: var(--mint); color: #053d2c; box-shadow: 0 5px 0 #138a66; }
-  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #000; }
-  .btn.alt { background: rgba(255,255,255,.15); box-shadow: none; font-size: 18px; padding: 12px; }
+  .btn { display: block; width: 100%; border: var(--ol); border-radius: 14px; padding: 14px; font-family: var(--title); font-size: 26px; color: var(--ink); text-transform: uppercase;
+    background: var(--yellow); box-shadow: 5px 5px 0 var(--ink); letter-spacing: .03em; }
+  .btn.go { background: var(--mint); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn.alt { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.4); box-shadow: none; font-family: var(--body); font-weight: 900; font-size: 16px; text-transform: none; padding: 11px; }
   .link { background: none; border: 0; color: rgba(255,255,255,.75); font-family: var(--body); font-weight: 800; font-size: 14px; text-decoration: underline; padding: 10px; display: block; margin: 0 auto; }
-  .err { color: #e21b3c; font-weight: 900; text-align: center; min-height: 20px; margin: 10px 0 4px; }
+  .err { color: #d1102a; font-weight: 900; text-align: center; min-height: 20px; margin: 10px 0 4px; }
   .grow { flex: 1; }
 
-  /* bottom name bar, Kahoot style */
-  .me { display: flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 12px 8px 8px; margin-top: 12px; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+  .me { display: flex; align-items: center; gap: 10px; background: var(--ink); border: 3px solid var(--me); border-radius: 14px; padding: 6px 12px 6px 6px; margin-top: 12px; }
   .me .av { --s: 38px; }
   .me .nm { flex: 1; font-weight: 900; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .me .sc { font-family: var(--head); font-weight: 700; font-size: 20px; background: var(--ink); color: #fff; border-radius: 10px; padding: 2px 10px; }
-  .topline { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 900; margin-bottom: 10px; opacity: .9; }
-  .topline .pill { background: rgba(0,0,0,.25); padding: 4px 10px; border-radius: 999px; }
+  .me .sc { font-family: var(--title); font-size: 22px; color: var(--yellow); }
+  .topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .topline .sticker { font-size: 13px; }
 
-  .av { width: var(--s); height: var(--s); border-radius: 50%; background: var(--pc); display: grid; place-items: center; font-size: calc(var(--s)*.58); line-height: 1; border: 3px solid #fff; flex: none; }
+  .av { width: var(--s); height: var(--s); border-radius: 50%; background: var(--pc); display: grid; place-items: center; font-size: calc(var(--s)*.58); line-height: 1; border: var(--ol); flex: none; }
 
-  .centre { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; }
-  .big { font-family: var(--head); font-size: 38px; font-weight: 700; line-height: 1.05; }
-  .mid { font-size: 18px; line-height: 1.4; max-width: 320px; opacity: .92; }
-  .huge { font-size: 96px; line-height: 1; }
-  .pts { font-family: var(--head); font-size: 40px; font-weight: 700; background: rgba(0,0,0,.25); padding: 4px 22px; border-radius: 999px; }
-  .streak { background: #ff7a00; padding: 6px 14px; border-radius: 999px; font-weight: 900; }
-  .ans-was { background: rgba(0,0,0,.22); border-radius: 12px; padding: 10px 14px; font-size: 16px; }
+  .centre { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; }
+  .big { font-family: var(--title); font-size: 40px; text-transform: uppercase; line-height: 1; color: #fff; -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; text-shadow: 3px 4px 0 var(--ink); }
+  .mid { font-size: 18px; line-height: 1.4; max-width: 320px; }
+  .huge { font-size: 96px; line-height: 1; filter: drop-shadow(4px 4px 0 var(--ink)); }
+  .pts { font-size: 38px; }
+  .ans-was { background: #fff; color: var(--ink); border: var(--ol); box-shadow: var(--sh); border-radius: 14px; padding: 10px 14px; font-size: 16px; }
   .pop { animation: pop .45s cubic-bezier(.2,1.8,.4,1) both; }
-  @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes pop { from { transform: scale(.3) rotate(var(--r, 0deg)); opacity: 0; } to { transform: scale(1) rotate(var(--r, 0deg)); opacity: 1; } }
   .bob { animation: bob 1.8s ease-in-out infinite; }
-  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
-  .spin { display: flex; gap: 8px; } .spin i { width: 22px; height: 22px; animation: hop 1s ease-in-out infinite; } .spin i:nth-child(2) { animation-delay: .15s } .spin i:nth-child(3) { animation-delay: .3s } .spin i:nth-child(4) { animation-delay: .45s }
-  .spin svg { width: 100%; height: 100%; }
-  @keyframes hop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+  .lights { display: flex; gap: 10px; } .lights i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); background: var(--c); animation: blink 1.2s ease-in-out infinite; }
+  .lights i:nth-child(2) { animation-delay: .15s } .lights i:nth-child(3) { animation-delay: .3s } .lights i:nth-child(4) { animation-delay: .45s }
+  @keyframes blink { 0%,100% { opacity: .3; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
 
-  /* host settings */
   .seg { display: flex; gap: 6px; }
-  .seg button { flex: 1; padding: 11px 0; border-radius: 10px; border: 3px solid #d9d0ea; background: #fff; color: var(--ink); font-family: var(--head); font-weight: 700; font-size: 18px; }
-  .seg button.sel { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .seg button { flex: 1; padding: 10px 0; border-radius: 10px; border: var(--ol); background: #fff; color: var(--ink); font-family: var(--title); font-size: 20px; }
+  .seg button.sel { background: var(--pink); color: #fff; box-shadow: 3px 3px 0 var(--ink); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chips button { padding: 8px 12px; border-radius: 999px; border: 3px solid #d9d0ea; background: #fff; color: var(--ink); font-family: var(--body); font-weight: 900; font-size: 13px; }
-  .chips button.sel { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .chips button { padding: 7px 11px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-family: var(--body); font-weight: 900; font-size: 13px; }
+  .chips button.sel { background: var(--cyan); box-shadow: 2px 2px 0 var(--ink); }
   .plist { display: flex; flex-direction: column; gap: 6px; }
-  .plist div { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 12px; background: #f6f2fc; font-weight: 900; }
+  .plist div { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 12px; background: #fff; border: 2px solid rgba(10,10,31,.15); font-weight: 900; }
   .plist .av { --s: 30px; border-width: 2px; }
   .plist span { flex: 1; }
-  .plist button { background: #fff; border: 2px solid #d9d0ea; color: var(--ink); border-radius: 8px; padding: 3px 10px; font-size: 12px; font-weight: 900; }
+  .plist button { background: var(--cream); border: 2px solid var(--ink); color: var(--ink); border-radius: 8px; padding: 3px 10px; font-size: 12px; font-weight: 900; }
 
-  /* controller */
-  .ctrl { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-  .info { text-align: center; font-family: var(--head); font-weight: 600; font-size: 19px; min-height: 26px; }
-  .pad { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; min-height: 0; }
-  .abtn { border: 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px;
-    font-family: var(--body); font-weight: 900; font-size: 16px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); line-height: 1.15;
-    background: var(--c); box-shadow: inset 0 -6px 0 var(--cd); transition: transform .06s, opacity .2s, filter .2s; }
-  .abtn .shp { width: 48%; max-width: 70px; aspect-ratio: 1; filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
-  .abtn .shp svg { width: 100%; height: 100%; display: block; }
-  .abtn .t { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-  .abtn:active:not(:disabled) { transform: scale(.95); }
-  .abtn:disabled { opacity: .25; filter: saturate(.3); }
-  .abtn.picked { opacity: 1; filter: none; box-shadow: inset 0 -6px 0 var(--cd), 0 0 0 4px #fff; transform: scale(1.02); }
-  .buzzwrap { display: grid; place-items: center; padding: 6px 0 10px; }
-  .buzzer { width: min(52vw, 30dvh); aspect-ratio: 1; border-radius: 50%; border: 0; position: relative; font-family: var(--head); font-weight: 700; font-size: 28px; color: #fff; letter-spacing: .06em;
-    background: radial-gradient(circle at 35% 28%, #ff9aa8 0%, #ff1f3d 32%, #c20022 72%, #7a0015 100%); text-shadow: 0 3px 0 rgba(0,0,0,.35);
-    box-shadow: 0 12px 0 #5c0010, 0 0 0 8px #fff, 0 16px 0 8px rgba(0,0,0,.25); transition: transform .05s, box-shadow .05s; }
-  .buzzer:active:not(:disabled), .buzzer.hit { transform: translateY(10px); box-shadow: 0 2px 0 #5c0010, 0 0 0 8px #fff, 0 6px 0 8px rgba(0,0,0,.25); }
+  /* controller: big red buzzer + four stacked Buzz! buttons */
+  .ctrl { flex: 1; display: flex; flex-direction: column; gap: 11px; min-height: 0; }
+  .info { text-align: center; font-family: var(--title); font-size: 21px; text-transform: uppercase; min-height: 26px; letter-spacing: .02em; }
+  .buzzwrap { display: grid; place-items: center; padding: 8px 0 14px; }
+  .buzzer { width: min(54vw, 28dvh); aspect-ratio: 1; border-radius: 50%; border: 5px solid var(--ink); position: relative; font-family: var(--title); font-size: 30px; color: #fff; letter-spacing: .05em;
+    background: radial-gradient(circle at 34% 26%, #fff 0 8%, #ff8c95 16%, #ff1f30 40%, #b0000f 78%, #6a0009); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+    box-shadow: 0 12px 0 var(--ink), 0 0 0 10px #d9dde8, 0 0 0 14px var(--ink), 0 18px 0 14px var(--ink); transition: transform .05s, box-shadow .05s; }
+  .buzzer:active:not(:disabled), .buzzer.hit { transform: translateY(10px); box-shadow: 0 2px 0 var(--ink), 0 0 0 10px #d9dde8, 0 0 0 14px var(--ink), 0 6px 0 14px var(--ink); }
   .buzzer:disabled { filter: grayscale(1) brightness(.55); }
-  .buzzer.live { animation: live .6s ease-in-out infinite alternate; }
-  @keyframes live { from { transform: scale(1); } to { transform: scale(1.05); } }
-  .ctrl.buzzmode .pad { flex: .9; }
-  .ctrl.buzzmode .abtn .shp { width: 34%; }
-  .bombbar { text-align: center; padding: 12px; border-radius: 14px; font-family: var(--head); font-weight: 700; font-size: 22px; background: #e21b3c; box-shadow: 0 4px 0 #8a0019; animation: live .5s infinite alternate; }
-  .offline { position: fixed; top: 0; left: 0; right: 0; background: #e21b3c; color: #fff; text-align: center; font-weight: 900; padding: 6px; font-size: 14px; z-index: 50; }
-  .sheet { position: fixed; inset: 0; background: rgba(13,4,30,.7); display: flex; align-items: flex-end; z-index: 40; }
-  .sheet .card { width: 100%; border-radius: 20px 20px 0 0; max-height: 85dvh; overflow: auto; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .buzzer.live { animation: live .55s ease-in-out infinite alternate; }
+  @keyframes live { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .pad { flex: 1; display: flex; flex-direction: column; gap: 11px; min-height: 0; }
+  .abtn { flex: 1; min-height: 58px; border: var(--ol); border-radius: 999px; display: flex; align-items: center; gap: 12px; padding: 6px 18px 6px 8px; text-align: left;
+    font-family: var(--body); font-weight: 900; font-size: 18px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.3); line-height: 1.15;
+    background: linear-gradient(180deg, var(--light) -60%, var(--c) 45%, var(--dark) 170%); box-shadow: 0 6px 0 var(--ink); transition: transform .06s, opacity .2s, filter .2s; }
+  .abtn.yellow { color: var(--ink); text-shadow: none; }
+  .abtn .dome { flex: none; width: 42px; height: 42px; border-radius: 50%; border: var(--ol); background: radial-gradient(circle at 34% 28%, #fff 0 12%, var(--light) 22%, var(--c) 55%, var(--dark) 100%); }
+  .abtn .t { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .abtn:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 var(--ink); }
+  .abtn:disabled { opacity: .28; filter: saturate(.3); }
+  .abtn.picked { opacity: 1; filter: none; transform: translateY(5px); box-shadow: 0 1px 0 var(--ink), 0 0 0 4px var(--yellow); }
+  .ctrl.buzzmode .abtn { min-height: 46px; font-size: 16px; }
+  .ctrl.buzzmode .abtn .dome { width: 34px; height: 34px; }
+  .bombbar { text-align: center; }
+  .offline { position: fixed; top: 0; left: 0; right: 0; background: var(--red); color: #fff; text-align: center; font-weight: 900; padding: 6px; font-size: 14px; z-index: 50; border-bottom: var(--ol); }
+  .sheet { position: fixed; inset: 0; background: rgba(5,7,31,.75); display: flex; align-items: flex-end; z-index: 40; }
+  .sheet .card { width: 100%; border-radius: 20px 20px 0 0; max-height: 85dvh; overflow: auto; padding-bottom: max(16px, env(safe-area-inset-bottom)); box-shadow: none; }
 </style>
 </head>
 <body>
@@ -125,7 +126,7 @@
 <script src="/sfx.js"></script>
 <script>
 (function () {
-  const { ANSWER_COLOURS, SHAPES, esc, colourHex, fmt } = QS;
+  const { ANSWER_COLOURS, esc, colourHex, fmt } = QS;
   const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
   let S = null, prev = null, key = '', endsAt = null;
   const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -186,7 +187,7 @@
   function joinScreen() {
     const full = S.players.length >= 8;
     return `<div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:18px;padding:8px 0">
-      <div><div class="logo">Quiz<br>Showdown</div><div class="tag">★ Grab your buzzer ★</div></div>
+      <div><div class="title logo">Quiz<br><span style="color:#fff">Showdown!</span></div><div class="tagwrap"><span class="sticker" style="--bg:var(--pink);--fg:#fff">Grab your buzzer!</span></div></div>
       <div class="card">${profileForm(false)}
         <div class="err" id="err">${esc(full ? 'The game is full (8 players max).' : joinErr)}</div>
         <button class="btn go" id="joinBtn" ${full ? 'disabled' : ''}>Let's go!</button></div></div>`;
@@ -198,9 +199,9 @@
   }
   function topLine() {
     if (!S.round) return '';
-    return `<div class="topline"><span class="pill">Round ${S.roundIndex + 1}/${S.roundCount}</span><span class="pill">${esc(S.round.name)}</span></div>`;
+    return `<div class="topline"><span class="sticker" style="--bg:var(--pink);--fg:#fff">Round ${S.roundIndex + 1}/${S.roundCount}</span><span class="sticker" style="--r:2deg">${esc(S.round.name)}</span></div>`;
   }
-  const waitSpin = () => `<div class="spin">${ANSWER_COLOURS.map(c => `<i>${SHAPES[c.shape].replace('#fff', c.hex)}</i>`).join('')}</div>`;
+  const waitSpin = () => `<div class="lights">${ANSWER_COLOURS.map(c => `<i style="--c:${c.hex}"></i>`).join('')}</div>`;
 
   function lobbyScreen() {
     const m = me();
@@ -208,7 +209,7 @@
     if (S.isHost) {
       const sel = new Set(hostSettings.categories);
       return `<div class="grow">
-        <div class="card"><div style="font-family:var(--head);font-weight:700;font-size:22px;margin-bottom:12px">★ You're the host</div>
+        <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host</span></div>
           <div class="lbl">Questions per round</div><div class="seg">${[3, 5, 8, 10].map(n => `<button data-qpr="${n}" class="${hostSettings.questionsPerRound === n ? 'sel' : ''}">${n}</button>`).join('')}</div>
           <div style="height:14px"></div>
           <div class="lbl">Categories ${sel.size ? '' : '(all)'}</div><div class="chips">${(S.categories || []).map(c => `<button data-cat="${esc(c.name)}" class="${sel.has(c.name) ? 'sel' : ''}">${esc(c.name)}</button>`).join('')}</div></div>
@@ -242,7 +243,7 @@
     } else if (t === 'bomb') {
       const b = S.bomb;
       if (b.holderId === S.youId) {
-        extra = `<div class="bombbar">💣 You've got the bomb!</div>`;
+        extra = `<div class="bombbar"><span class="sticker" style="--bg:var(--red);--fg:#fff;font-size:22px">💣 You've got the bomb!</span></div>`;
         canAnswer = !b.feedback;
         info = b.feedback ? (b.feedback.right ? '✔ Right! Passing it on…' : '✖ Wrong! Try again…') : 'Answer to pass it on!';
       } else { const h = P(b.holderId); info = `💣 ${esc(h ? h.name : '')} has the bomb. Heckle them!`; }
@@ -254,7 +255,7 @@
       ${buzzer ? `<div class="buzzwrap"><button class="buzzer ${canBuzz ? 'live' : ''}" id="buzzBtn" ${canBuzz ? '' : 'disabled'}>BUZZ!</button></div>` : ''}
       <div class="pad">${q.options.map((o, i) => {
         const c = ANSWER_COLOURS[i], picked = S.myAnswer === i && t !== 'bomb';
-        return `<button class="abtn ${picked ? 'picked' : ''}" data-ans="${i}" style="--c:${c.hex};--cd:${c.dark}" ${canAnswer ? '' : 'disabled'}><span class="shp">${SHAPES[c.shape]}</span><span class="t">${esc(o)}</span></button>`;
+        return `<button class="abtn ${c.id} ${picked ? 'picked' : ''}" data-ans="${i}" style="--c:${c.hex};--dark:${c.dark};--light:${c.light}" ${canAnswer ? '' : 'disabled'}><span class="dome"></span><span class="t">${esc(o)}</span></button>`;
       }).join('')}</div></div>${hostBar()}${meBar()}`;
   }
 
@@ -267,15 +268,15 @@
     else if (r.choice == null && !r.delta) { face = '⏰'; title = "Time's up!"; mood = 'bad'; }
     else { face = '😬'; title = 'Not quite!'; mood = 'bad'; }
     document.body.className = mood;
-    const pts = r.delta ? `<div class="pts pop">${r.delta > 0 ? '+' : ''}${fmt(r.delta)}</div>` : '';
-    const streak = r.correct && m.streak >= 2 ? `<div class="streak pop">🔥 Answer streak: ${m.streak}</div>` : '';
+    const pts = r.delta ? `<span class="sticker pts pop" style="--bg:${r.delta > 0 ? 'var(--yellow)' : '#fff'};--r:-4deg">${r.delta > 0 ? '+' : ''}${fmt(r.delta)}</span>` : '';
+    const streak = r.correct && m.streak >= 2 ? `<span class="sticker pop" style="--bg:#ff7a00;--fg:#fff;--r:3deg">🔥 ${m.streak} in a row!</span>` : '';
     return `<div class="centre"><div class="huge pop">${face}</div><div class="big">${title}</div>${pts}${streak}
       ${r.correct ? '' : `<div class="ans-was">The answer was <b>${esc(right)}</b></div>`}</div>${hostBar()}${meBar()}`;
   }
 
   function explodeScreen() {
     const ex = S.bomb.exploded;
-    if (ex.playerId === S.youId) { document.body.className = 'boom'; return `<div class="centre"><div class="huge pop">💥</div><div class="big">BOOM!</div><div class="pts">−500</div><div class="mid">It went off in your hands!</div></div>${hostBar()}${meBar()}`; }
+    if (ex.playerId === S.youId) { document.body.className = 'boom'; return `<div class="centre"><div class="huge pop">💥</div><div class="big">Kaboom!</div><span class="sticker pts" style="--bg:#fff">−500</span><div class="mid">It went off in your hands!</div></div>${hostBar()}${meBar()}`; }
     const p = P(ex.playerId);
     return `<div class="centre"><div class="huge pop">😅</div><div class="big">Phew!</div><div class="mid">It blew up on <b>${esc(p ? p.name : 'someone')}</b>.</div></div>${hostBar()}${meBar()}`;
   }

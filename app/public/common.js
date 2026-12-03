@@ -1,18 +1,29 @@
 // Shared helpers for TV and phone pages
 window.QS = (function () {
-  // Answer tiles: Buzz! controller colours, Kahoot-style flat tiles with a shape each
-  const SHAPES = {
-    triangle: '<svg viewBox="0 0 32 32"><path d="M16 3 30 28H2z" fill="#fff"/></svg>',
-    diamond: '<svg viewBox="0 0 32 32"><path d="M16 1 31 16 16 31 1 16z" fill="#fff"/></svg>',
-    circle: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff"/></svg>',
-    square: '<svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="3" fill="#fff"/></svg>',
-  };
+  // Answer buttons: the four Buzz! controller colours, top to bottom
   const ANSWER_COLOURS = [
-    { id: 'blue', hex: '#1368ce', dark: '#0c4a96', name: 'Blue', shape: 'triangle' },
-    { id: 'orange', hex: '#f0700f', dark: '#b04f05', name: 'Orange', shape: 'diamond' },
-    { id: 'green', hex: '#26890c', dark: '#1a6106', name: 'Green', shape: 'circle' },
-    { id: 'yellow', hex: '#d89e00', dark: '#9c7200', name: 'Yellow', shape: 'square' },
+    { id: 'blue', hex: '#1f6bff', dark: '#0c3aa8', light: '#8db4ff', name: 'Blue' },
+    { id: 'orange', hex: '#ff8a00', dark: '#b35400', light: '#ffc27a', name: 'Orange' },
+    { id: 'green', hex: '#1fc45c', dark: '#0b7a33', light: '#8cf0b0', name: 'Green' },
+    { id: 'yellow', hex: '#ffd21f', dark: '#b08a00', light: '#fff09a', name: 'Yellow' },
   ];
+
+  // Cheeky host lines (Jackbox-style commentary)
+  const QUIPS = {
+    allRight: ['Everyone got it! Too easy. I\'ll have a word with the question writer.', 'A clean sweep! Who\'s been revising?', 'All correct. Suspicious. Very suspicious.'],
+    noneRight: ['Not ONE of you. I\'m genuinely impressed.', 'Nobody? Not a single person? Wow.', 'Zero correct answers. Let\'s pretend that didn\'t happen.', 'A total wipeout. Beautiful.'],
+    oneRight: ['Only {name} got it! Take a bow.', '{name} stands alone. Smug face activated.', 'Just {name}. Everyone else, have a long hard think.'],
+    someRight: ['Some of you know things. Some of you… don\'t.', 'A split decision! Tension!', 'Half right, half wrong, fully entertaining.'],
+    nobodyAnswered: ['Hello? Is this thing on?', 'Did everyone fall asleep? It\'s the turkey, isn\'t it.'],
+    buzzWrong: ['Ooh, confident AND wrong. The best combo.', 'Buzzer first, brain second. Classic.', 'That buzz was full of hope. And nothing else.'],
+    buzzRight: ['Lightning fingers from {name}!', '{name} was on that like a shot!', 'Nobody buzzes faster than {name}. Apparently.'],
+    boom: ['KABOOM! {name} is wearing that one.', '{name} held on just a bit too long…', 'Bomb disposal is not {name}\'s calling.'],
+    lobby: ['Grab your phone, scan the code, try not to embarrass yourself.', 'Warm up those thumbs. Winner gets bragging rights until next Christmas.', 'Pick a silly buzzer. It\'s the law.'],
+  };
+  function quip(kind, name) {
+    const list = QUIPS[kind] || [''];
+    return list[Math.floor(Math.random() * list.length)].replace('{name}', name || 'someone');
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -47,5 +58,5 @@ window.QS = (function () {
 
   function fmt(n) { return (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-GB'); }
 
-  return { ANSWER_COLOURS, SHAPES, esc, colourHex, connect, fmt };
+  return { ANSWER_COLOURS, QUIPS, quip, esc, colourHex, connect, fmt };
 })();
