@@ -1,0 +1,221 @@
+'use strict';
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const { WebSocketServer } = require('ws');
+const QRCode = require('qrcode');
+const { Game } = require('./game');
+
+const PORT = Number(process.env.PORT || 8899);
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+const QUESTIONS_DIR = path.join(__dirname, 'questions');
+const CUSTOM_FILE = path.join(DATA_DIR, 'custom-questions.json');
+const PUBLIC_DIR = path.join(__dirname, 'public');
+
+fs.mkdirSync(DATA_DIR, { recursive: true });
+
+// ---------- questions ----------
+function validQ(q) {
+  return q && typeof q.q === 'string' && q.q.trim() && Array.isArray(q.options) && q.options.length === 4 &&
+    q.options.every(o => typeof o === 'string' && o.trim()) && Number.isInteger(q.answer) && q.answer >= 0 && q.answer <= 3 &&
+    new Set(q.options.map(o => o.trim().toLowerCase())).size === 4;
+}
+
+let builtIn = [];
+function loadBuiltIn() {
+  builtIn = [];
+  for (const f of fs.readdirSync(QUESTIONS_DIR).filter(f => f.endsWith('.json')).sort()) {
+    try {
+      const data = JSON.parse(fs.readFileSync(path.join(QUESTIONS_DIR, f), 'utf8'));
+      for (const q of data.questions || []) {
+        const item = { ...q, category: q.category || data.category };
+        if (validQ(item)) builtIn.push(item);
+        else console.warn(`Skipping invalid question in ${f}:`, q.q);
+      }
+    } catch (e) { console.error(`Could not read ${f}:`, e.message); }
+  }
+  console.log(`Loaded ${builtIn.length} built-in questions`);
+}
+function loadCustom() {
+  try { return JSON.parse(fs.readFileSync(CUSTOM_FILE, 'utf8')).filter(validQ); } catch { return []; }
+}
+function saveCustom(list) {
+  fs.writeFileSync(CUSTOM_FILE + '.tmp', JSON.stringify(list, null, 2));
+  fs.renameSync(CUSTOM_FILE + '.tmp', CUSTOM_FILE);
+}
+let custom = loadCustom();
+loadBuiltIn();
+const allQuestions = () => builtIn.concat(custom);
+
+// ---------- join URL ----------
+function lanAddress() {
+  const ifs = os.networkInterfaces();
+  const cands = [];
+  for (const [name, addrs] of Object.entries(ifs)) {
+    if (/^(docker|lxc|veth|br-|virbr|tun|tap|qvs|lo)/i.test(name)) continue;
+    for (const a of addrs || []) {
+      if (a.family !== 'IPv4' || a.internal) continue;
+      const ip = a.address;
+      let score = 0;
+      if (ip.startsWith('192.168.')) score = 3;
+      else if (ip.startsWith('10.') && !ip.startsWith('10.0.3.')) score = 2;
+      else if (/^172\.(1[6-9]|2\d|3[01])\./.test(ip)) score = 1;
+      cands.push({ ip, score });
+    }
+  }
+  cands.sort((a, b) => b.score - a.score);
+  return cands[0] ? cands[0].ip : 'localhost';
+}
+const JOIN_URL = (process.env.PUBLIC_URL || `http://${lanAddress()}:${PORT}`).replace(/\/+$/, '');
+let qrSvg = '';
+QRCode.toString(JOIN_URL, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#14082e', light: '#ffffff' } })
+  .then(s => { qrSvg = s; broadcast(); });
+
+// ---------- game ----------
+const clients = new Set(); // {ws, role, playerId}
+const game = new Game({ getQuestions: allQuestions, onChange: () => broadcast() });
+
+let pending = false;
+function broadcast() {
+  if (pending) return;
+  pending = true;
+  setImmediate(() => {
+    pending = false;
+    for (const c of clients) sendState(c);
+  });
+}
+function categoriesInfo() {
+  const counts = {};
+  for (const q of allQuestions()) counts[q.category] = (counts[q.category] || 0) + 1;
+  return Object.entries(counts).map(([name, count]) => ({ name, count }));
+}
+function sendState(c) {
+  if (c.ws.readyState !== 1) return;
+  const join = { joinUrl: JOIN_URL, categories: categoriesInfo() };
+  if (c.role === 'tv') join.qrSvg = qrSvg;
+  const v = game.view(c.role === 'player' ? c.playerId : null, join);
+  c.ws.send(JSON.stringify({ type: 'state', state: v }));
+}
+function send(c, msg) { if (c.ws.readyState === 1) c.ws.send(JSON.stringify(msg)); }
+
+// ---------- http ----------
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
+};
+const ROUTES = { '/': 'play.html', '/play': 'play.html', '/tv': 'tv.html', '/admin': 'admin.html' };
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let b = '';
+    req.on('data', d => { b += d; if (b.length > 1e6) { reject(new Error('too big')); req.destroy(); } });
+    req.on('end', () => resolve(b));
+  });
+}
+function json(res, code, obj) {
+  res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+  res.end(JSON.stringify(obj));
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://x');
+  const p = url.pathname;
+  try {
+    if (p === '/api/custom' && req.method === 'GET') return json(res, 200, { questions: custom, builtInCount: builtIn.length });
+    if (p === '/api/custom' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req) || '{}');
+      const items = Array.isArray(body.questions) ? body.questions : [body];
+      const clean = [];
+      for (const it of items) {
+        const q = {
+          q: String(it.q || '').trim(), options: (it.options || []).map(o => String(o || '').trim()),
+          answer: Number(it.answer), category: String(it.category || 'Family').trim().slice(0, 30) || 'Family',
+        };
+        if (!validQ(q)) return json(res, 400, { error: 'Each question needs text, 4 different answers and a correct answer.' });
+        clean.push(q);
+      }
+      custom = custom.concat(clean); saveCustom(custom); broadcast();
+      return json(res, 200, { ok: true, added: clean.length, total: custom.length });
+    }
+    if (p === '/api/custom' && req.method === 'DELETE') {
+      const i = Number(url.searchParams.get('i'));
+      if (!(i >= 0 && i < custom.length)) return json(res, 400, { error: 'Not found' });
+      custom.splice(i, 1); saveCustom(custom); broadcast();
+      return json(res, 200, { ok: true });
+    }
+    if (p === '/healthz') return json(res, 200, { ok: true, players: game.players.length, phase: game.phase });
+
+    const file = ROUTES[p] || p.replace(/^\/+/, '');
+    const full = path.normalize(path.join(PUBLIC_DIR, file));
+    if (!full.startsWith(PUBLIC_DIR)) { res.writeHead(403); return res.end(); }
+    fs.readFile(full, (err, data) => {
+      if (err) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(full)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+      res.end(data);
+    });
+  } catch (e) {
+    json(res, 500, { error: e.message });
+  }
+});
+
+// ---------- websocket ----------
+const wss = new WebSocketServer({ server, path: '/ws' });
+wss.on('connection', (ws, req) => {
+  const role = new URL(req.url, 'http://x').searchParams.get('role') === 'tv' ? 'tv' : 'player';
+  const c = { ws, role, playerId: null, alive: true };
+  clients.add(c);
+  ws.on('pong', () => { c.alive = true; });
+  sendState(c);
+
+  ws.on('message', raw => {
+    let m; try { m = JSON.parse(raw); } catch { return; }
+    const who = c.role === 'tv' ? 'tv' : c.playerId;
+    switch (m.type) {
+      case 'join': {
+        if (c.role !== 'player') return;
+        const r = game.join(m);
+        if (r.error) return send(c, { type: 'error', error: r.error });
+        // detach any older socket for this player
+        for (const o of clients) if (o !== c && o.playerId === r.player.id) { o.playerId = null; try { o.ws.close(); } catch {} }
+        c.playerId = r.player.id;
+        send(c, { type: 'joined', token: r.player.token, id: r.player.id });
+        sendState(c);
+        break;
+      }
+      case 'leave': if (c.playerId) { game.leave(c.playerId); c.playerId = null; sendState(c); } break;
+      case 'answer': if (c.playerId) game.answer(c.playerId, m.choice); break;
+      case 'buzz': if (c.playerId) game.buzzIn(c.playerId); break;
+      case 'start': if (who) game.start(who, m.settings || {}); break;
+      case 'playAgain': if (who) game.playAgain(who); break;
+      case 'endGame': if (who) game.endGame(who); break;
+      case 'kick': {
+        if (!c.playerId) return;
+        const gone = game.kick(c.playerId, m.id);
+        if (gone) for (const o of clients) if (o.playerId === gone.id) { send(o, { type: 'kicked' }); o.playerId = null; }
+        break;
+      }
+      case 'ping': send(c, { type: 'pong', t: m.t }); break;
+    }
+  });
+
+  ws.on('close', () => {
+    clients.delete(c);
+    if (c.playerId && ![...clients].some(o => o.playerId === c.playerId)) game.setConnected(c.playerId, false);
+  });
+});
+
+// heartbeat so dropped phones show as disconnected
+setInterval(() => {
+  for (const c of clients) {
+    if (!c.alive) { try { c.ws.terminate(); } catch {} continue; }
+    c.alive = false; try { c.ws.ping(); } catch {}
+  }
+}, 10000);
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Quiz Showdown running on port ${PORT}`);
+  console.log(`  Phones join at: ${JOIN_URL}`);
+  console.log(`  TV screen:      ${JOIN_URL}/tv`);
+  console.log(`  Add questions:  ${JOIN_URL}/admin`);
+});

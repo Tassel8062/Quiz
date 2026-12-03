@@ -1,0 +1,255 @@
+{
+ "category": "Food & Drink",
+ "questions": [
+  {
+   "q": "What is the main ingredient in guacamole?",
+   "options": [
+    "Avocado",
+    "Pea",
+    "Cucumber",
+    "Lime"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country does Parmesan cheese originally come from?",
+   "options": [
+    "Italy",
+    "France",
+    "Switzerland",
+    "Spain"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main ingredient of a traditional Yorkshire pudding batter (besides eggs and milk)?",
+   "options": [
+    "Flour",
+    "Potato",
+    "Oats",
+    "Cornflour"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which nut is used to make marzipan?",
+   "options": [
+    "Almond",
+    "Hazelnut",
+    "Walnut",
+    "Cashew"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What type of pastry is used to make profiteroles?",
+   "options": [
+    "Choux",
+    "Puff",
+    "Filo",
+    "Shortcrust"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is sushi traditionally wrapped in?",
+   "options": [
+    "Seaweed (nori)",
+    "Rice paper",
+    "Lettuce",
+    "Banana leaf"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which spirit is the base of a mojito?",
+   "options": [
+    "Rum",
+    "Vodka",
+    "Gin",
+    "Tequila"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Haggis is the national dish of which country?",
+   "options": [
+    "Scotland",
+    "Ireland",
+    "Wales",
+    "Iceland"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which fruit is used to make cider?",
+   "options": [
+    "Apple",
+    "Pear",
+    "Grape",
+    "Plum"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the most expensive spice in the world by weight?",
+   "options": [
+    "Saffron",
+    "Vanilla",
+    "Cardamom",
+    "Cinnamon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which British city is famous for the balti curry?",
+   "options": [
+    "Birmingham",
+    "Bradford",
+    "Leicester",
+    "Manchester"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What are the two main ingredients of a Bloody Mary?",
+   "options": [
+    "Vodka and tomato juice",
+    "Gin and tomato juice",
+    "Rum and cranberry",
+    "Vodka and orange"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which cheese is traditionally used on a classic Margherita pizza?",
+   "options": [
+    "Mozzarella",
+    "Cheddar",
+    "Parmesan",
+    "Feta"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which county is the pasty most famously from?",
+   "options": [
+    "Cornwall",
+    "Devon",
+    "Somerset",
+    "Dorset"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the Spanish dish of rice, saffron and seafood?",
+   "options": [
+    "Paella",
+    "Risotto",
+    "Tapas",
+    "Gazpacho"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which drink is made from fermented honey?",
+   "options": [
+    "Mead",
+    "Kombucha",
+    "Sake",
+    "Kefir"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What gives a Bakewell tart its distinctive flavour?",
+   "options": [
+    "Almond",
+    "Lemon",
+    "Coconut",
+    "Cherry"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country is the origin of the croissant's ancestor, the kipferl?",
+   "options": [
+    "Austria",
+    "France",
+    "Belgium",
+    "Germany"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Prosecco comes from which country?",
+   "options": [
+    "Italy",
+    "France",
+    "Spain",
+    "Portugal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What colour is the liqueur Crème de Menthe usually?",
+   "options": [
+    "Green",
+    "Blue",
+    "Red",
+    "Clear only"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main ingredient of hummus?",
+   "options": [
+    "Chickpeas",
+    "Lentils",
+    "Kidney beans",
+    "Butter beans"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which vegetable is the main ingredient of borscht?",
+   "options": [
+    "Beetroot",
+    "Cabbage",
+    "Carrot",
+    "Turnip"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which type of pasta's name means 'little tongues'?",
+   "options": [
+    "Linguine",
+    "Fusilli",
+    "Penne",
+    "Farfalle"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a 'Sunday roast' traditionally served with in Yorkshire?",
+   "options": [
+    "Yorkshire puddings",
+    "Dumplings",
+    "Bread sauce",
+    "Mushy peas"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which chocolate bar was originally called 'Marathon' in the UK?",
+   "options": [
+    "Snickers",
+    "Twix",
+    "Mars",
+    "Bounty"
+   ],
+   "answer": 0
+  }
+ ]
+}

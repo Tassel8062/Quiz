@@ -1,0 +1,550 @@
+'use strict';
+// Quiz Showdown - authoritative game state machine.
+
+const COLOURS = [
+  { id: 'red', hex: '#ff3b3b', name: 'Red' },
+  { id: 'blue', hex: '#2f7bff', name: 'Blue' },
+  { id: 'orange', hex: '#ff9a1f', name: 'Orange' },
+  { id: 'green', hex: '#2ecc71', name: 'Green' },
+  { id: 'yellow', hex: '#ffd400', name: 'Yellow' },
+  { id: 'purple', hex: '#b05cff', name: 'Purple' },
+  { id: 'pink', hex: '#ff4fb3', name: 'Pink' },
+  { id: 'cyan', hex: '#1fe0e0', name: 'Cyan' },
+];
+
+const ROUND_DEFS = {
+  points: {
+    name: 'Point Builder',
+    desc: 'Everyone answers. Get it right for 500 points.',
+  },
+  fastest: {
+    name: 'Fastest Finger',
+    desc: 'The quicker you answer correctly, the more you score. Up to 1,000 points!',
+  },
+  buzzin: {
+    name: 'Buzz In',
+    desc: 'Smash the red buzzer to answer first. Right: +750. Wrong: −250 and you\'re locked out.',
+  },
+  bomb: {
+    name: 'Pass the Bomb',
+    desc: 'Answer correctly to pass the bomb along. Holding it when it blows up costs you 500!',
+  },
+  final: {
+    name: 'The Final Countdown',
+    desc: 'Right: +1,000. Wrong or no answer: −500. Everything to play for!',
+  },
+};
+
+const DEFAULT_ROUNDS = ['points', 'fastest', 'buzzin', 'bomb', 'final'];
+const MAX_PLAYERS = 8;
+
+const T = {
+  roundIntro: 6000,
+  answer: 15000,
+  fastest: 12000,
+  final: 15000,
+  buzzOpen: 12000,
+  buzzReopen: 8000,
+  buzzAnswer: 7000,
+  reveal: 5500,
+  roundScores: 7000,
+  bombFeedback: 1300,
+  bombExplode: 6000,
+  bombFuseMin: 35000,
+  bombFuseMax: 55000,
+  questionLead: 400,
+};
+
+// TIME_SCALE=0.3 speeds everything up (handy for testing)
+const SCALE = Number(process.env.TIME_SCALE || 1);
+if (SCALE !== 1) for (const k of Object.keys(T)) T[k] = Math.round(T[k] * SCALE);
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function randId(n = 8) {
+  const c = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let s = '';
+  for (let i = 0; i < n; i++) s += c[Math.floor(Math.random() * c.length)];
+  return s;
+}
+
+class Game {
+  constructor({ getQuestions, onChange }) {
+    this.getQuestions = getQuestions; // () => [{q, options[], answer, category}]
+    this.onChange = onChange; // called whenever state changes
+    this.players = []; // ordered by join
+    this.used = new Set(); // question texts used (across games until exhausted)
+    this.settings = { questionsPerRound: 5, categories: null, rounds: DEFAULT_ROUNDS.slice() };
+    this.timer = null;
+    this.fuseTimer = null;
+    this.resetToLobby();
+  }
+
+  // ---------- helpers ----------
+  now() { return Date.now(); }
+  changed() { this.onChange(); }
+  clearTimers() {
+    clearTimeout(this.timer); this.timer = null;
+    clearTimeout(this.fuseTimer); this.fuseTimer = null;
+  }
+  schedule(ms, fn) {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => { this.timer = null; fn(); }, ms);
+  }
+  setDeadline(ms) { this.deadline = ms ? this.now() + ms : null; this.deadlineTotal = ms || null; }
+  connected() { return this.players.filter(p => p.connected); }
+  player(id) { return this.players.find(p => p.id === id); }
+  host() { return this.players.find(p => p.connected) || this.players[0] || null; }
+  isHost(id) { const h = this.host(); return !!h && h.id === id; }
+  get roundType() { return this.settings.rounds[this.roundIndex]; }
+
+  resetToLobby() {
+    this.clearTimers();
+    this.phase = 'lobby';
+    this.roundIndex = -1;
+    this.qIndex = 0;
+    this.q = null;
+    this.reveal = null;
+    this.bomb = null;
+    this.buzz = null;
+    this.setDeadline(0);
+    this.winners = null;
+  }
+
+  // ---------- players ----------
+  join({ name, colour, token }) {
+    name = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 14);
+    if (token) {
+      const existing = this.players.find(p => p.token === token);
+      if (existing) {
+        if (name) existing.name = name;
+        existing.connected = true;
+        this.changed();
+        return { player: existing };
+      }
+    }
+    if (!name) return { error: 'Please enter a name.' };
+    if (this.players.length >= MAX_PLAYERS) return { error: 'Sorry, the game is full (8 players max).' };
+    if (this.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+      return { error: 'Someone already has that name.' };
+    }
+    const taken = new Set(this.players.map(p => p.colour));
+    let col = COLOURS.find(c => c.id === colour && !taken.has(c.id)) || COLOURS.find(c => !taken.has(c.id));
+    const p = {
+      id: randId(6), token: randId(16), name, colour: col.id, score: 0, connected: true, joinedAt: this.now(),
+    };
+    this.players.push(p);
+    this.changed();
+    return { player: p };
+  }
+
+  setConnected(id, val) {
+    const p = this.player(id);
+    if (!p) return;
+    p.connected = val;
+    if (!val && this.phase === 'question') this.onPlayerGone(p);
+    this.changed();
+  }
+
+  kick(byId, targetId) {
+    if (!this.isHost(byId) || byId === targetId) return;
+    const p = this.player(targetId);
+    if (!p) return;
+    this.players = this.players.filter(x => x !== p);
+    if (this.phase === 'question') this.onPlayerGone(p);
+    this.changed();
+    return p;
+  }
+
+  leave(id) {
+    const p = this.player(id);
+    if (!p) return;
+    this.players = this.players.filter(x => x !== p);
+    if (this.phase === 'question') this.onPlayerGone(p);
+    if (!this.players.length) this.resetToLobby();
+    this.changed();
+  }
+
+  onPlayerGone(p) {
+    if (!this.q) return;
+    const t = this.roundType;
+    if (t === 'bomb' && this.bomb && this.bomb.holderId === p.id) {
+      this.passBomb();
+      this.nextBombQuestion();
+    } else if (t === 'buzzin' && this.buzz && this.buzz.currentId === p.id) {
+      this.buzzWrong(p, true);
+    } else if (['points', 'fastest', 'final'].includes(t)) {
+      this.checkAllAnswered();
+    }
+  }
+
+  // ---------- questions ----------
+  pool() {
+    const all = this.getQuestions();
+    const cats = this.settings.categories;
+    return cats && cats.length ? all.filter(q => cats.includes(q.category)) : all;
+  }
+
+  draw() {
+    let pool = this.pool();
+    if (!pool.length) pool = this.getQuestions();
+    let fresh = pool.filter(q => !this.used.has(q.q));
+    if (!fresh.length) {
+      for (const q of pool) this.used.delete(q.q);
+      fresh = pool;
+    }
+    const pick = fresh[Math.floor(Math.random() * fresh.length)];
+    this.used.add(pick.q);
+    const correctText = pick.options[pick.answer];
+    const options = shuffle(pick.options);
+    return {
+      text: pick.q,
+      options,
+      correct: options.indexOf(correctText),
+      category: pick.category,
+    };
+  }
+
+  // ---------- flow ----------
+  start(byId, settings = {}) {
+    if (byId !== 'tv' && !this.isHost(byId)) return;
+    if (this.phase !== 'lobby' && this.phase !== 'gameOver') return;
+    if (!this.connected().length) return;
+    if (settings.questionsPerRound) {
+      const n = Number(settings.questionsPerRound);
+      if ([3, 5, 8, 10].includes(n)) this.settings.questionsPerRound = n;
+    }
+    if (Array.isArray(settings.categories)) {
+      const valid = new Set(this.getQuestions().map(q => q.category));
+      const cats = settings.categories.filter(c => valid.has(c));
+      this.settings.categories = cats.length ? cats : null;
+    }
+    if (Array.isArray(settings.rounds)) {
+      const r = settings.rounds.filter(x => ROUND_DEFS[x]);
+      if (r.length) this.settings.rounds = r;
+    }
+    for (const p of this.players) p.score = 0;
+    this.resetToLobby();
+    this.nextRound();
+  }
+
+  playAgain(byId) {
+    if (byId !== 'tv' && !this.isHost(byId)) return;
+    if (this.phase !== 'gameOver') return;
+    this.start(byId);
+  }
+
+  endGame(byId) {
+    if (byId !== 'tv' && !this.isHost(byId)) return;
+    for (const p of this.players) p.score = 0;
+    this.resetToLobby();
+    this.changed();
+  }
+
+  nextRound() {
+    this.roundIndex++;
+    this.q = null; this.reveal = null; this.bomb = null; this.buzz = null;
+    if (this.roundIndex >= this.settings.rounds.length) return this.gameOver();
+    this.qIndex = 0;
+    this.phase = 'roundIntro';
+    this.setDeadline(T.roundIntro);
+    this.schedule(T.roundIntro, () => {
+      if (this.roundType === 'bomb') this.startBombRound();
+      else this.nextQuestion();
+    });
+    this.changed();
+  }
+
+  nextQuestion() {
+    if (this.qIndex >= this.settings.questionsPerRound) return this.roundScores();
+    this.qIndex++;
+    this.q = this.draw();
+    this.q.answers = new Map(); // playerId -> {choice, at}
+    this.q.deltas = new Map(); // playerId -> points
+    this.q.startedAt = this.now();
+    this.reveal = null;
+    this.phase = 'question';
+    const t = this.roundType;
+    if (t === 'buzzin') {
+      this.buzz = { open: true, currentId: null, locked: new Set(), log: [] };
+      this.setDeadline(T.buzzOpen);
+      this.schedule(T.buzzOpen, () => this.doReveal());
+    } else {
+      const ms = t === 'fastest' ? T.fastest : t === 'final' ? T.final : T.answer;
+      this.setDeadline(ms);
+      this.q.duration = ms;
+      this.schedule(ms, () => this.doReveal());
+    }
+    this.changed();
+  }
+
+  answer(id, choice) {
+    const p = this.player(id);
+    choice = Number(choice);
+    if (!p || this.phase !== 'question' || !this.q || !(choice >= 0 && choice <= 3)) return;
+    const t = this.roundType;
+    if (t === 'bomb') return this.bombAnswer(p, choice);
+    if (t === 'buzzin') return this.buzzAnswer(p, choice);
+    if (this.q.answers.has(id)) return; // no changing answers
+    this.q.answers.set(id, { choice, at: this.now() });
+    this.changed();
+    this.checkAllAnswered();
+  }
+
+  checkAllAnswered() {
+    if (this.phase !== 'question' || !this.q) return;
+    const live = this.connected();
+    if (live.length && live.every(p => this.q.answers.has(p.id))) {
+      clearTimeout(this.timer);
+      this.schedule(T.questionLead, () => this.doReveal());
+    }
+  }
+
+  doReveal() {
+    if (this.phase !== 'question' || !this.q) return;
+    const t = this.roundType;
+    const q = this.q;
+    if (['points', 'fastest', 'final'].includes(t)) {
+      for (const p of this.players) {
+        const a = q.answers.get(p.id);
+        const right = a && a.choice === q.correct;
+        let d = 0;
+        if (t === 'points') d = right ? 500 : 0;
+        else if (t === 'fastest') {
+          if (right) {
+            const frac = Math.max(0, 1 - (a.at - q.startedAt) / q.duration);
+            d = Math.round((250 + 750 * frac) / 10) * 10;
+          }
+        } else if (t === 'final') {
+          if (right) d = 1000;
+          else if (p.connected || a) d = -500;
+        }
+        if (d) { q.deltas.set(p.id, d); p.score += d; }
+      }
+    }
+    // buzz deltas are applied live
+    const results = this.players.map(p => {
+      const a = q.answers.get(p.id);
+      return {
+        id: p.id,
+        choice: a ? a.choice : null,
+        correct: a ? a.choice === q.correct : false,
+        delta: q.deltas.get(p.id) || 0,
+        ms: a ? a.at - q.startedAt : null,
+      };
+    });
+    this.reveal = { correct: q.correct, results };
+    this.buzz && (this.buzz.open = false);
+    this.phase = 'reveal';
+    this.setDeadline(T.reveal);
+    this.schedule(T.reveal, () => this.nextQuestion());
+    this.changed();
+  }
+
+  roundScores() {
+    this.phase = 'roundScores';
+    this.q = null; this.reveal = null;
+    const isLast = this.roundIndex >= this.settings.rounds.length - 1;
+    this.setDeadline(T.roundScores);
+    this.schedule(T.roundScores, () => (isLast ? this.gameOver() : this.nextRound()));
+    this.changed();
+  }
+
+  gameOver() {
+    this.clearTimers();
+    this.phase = 'gameOver';
+    this.q = null; this.reveal = null; this.bomb = null; this.buzz = null;
+    this.setDeadline(0);
+    this.changed();
+  }
+
+  // ---------- buzz in ----------
+  buzzIn(id) {
+    const p = this.player(id);
+    if (!p || this.phase !== 'question' || this.roundType !== 'buzzin') return;
+    const b = this.buzz;
+    if (!b.open || b.currentId || b.locked.has(id)) return;
+    b.open = false;
+    b.currentId = id;
+    b.buzzedAt = this.now();
+    this.setDeadline(T.buzzAnswer);
+    this.schedule(T.buzzAnswer, () => this.buzzWrong(p, true));
+    this.changed();
+  }
+
+  buzzAnswer(p, choice) {
+    const b = this.buzz;
+    if (b.currentId !== p.id) return;
+    this.q.answers.set(p.id, { choice, at: this.now() });
+    if (choice === this.q.correct) {
+      this.q.deltas.set(p.id, 750);
+      p.score += 750;
+      b.currentId = null;
+      clearTimeout(this.timer);
+      this.doReveal();
+    } else {
+      this.buzzWrong(p, false);
+    }
+  }
+
+  buzzWrong(p, timedOut) {
+    const b = this.buzz;
+    if (!b || b.currentId !== p.id) return;
+    if (timedOut && !this.q.answers.has(p.id)) this.q.answers.set(p.id, { choice: null, at: this.now() });
+    this.q.deltas.set(p.id, (this.q.deltas.get(p.id) || 0) - 250);
+    p.score -= 250;
+    b.locked.add(p.id);
+    b.currentId = null;
+    const remaining = this.connected().filter(x => !b.locked.has(x.id));
+    if (!remaining.length) {
+      clearTimeout(this.timer);
+      return this.doReveal();
+    }
+    b.open = true;
+    this.setDeadline(T.buzzReopen);
+    this.schedule(T.buzzReopen, () => this.doReveal());
+    this.changed();
+  }
+
+  // ---------- pass the bomb ----------
+  startBombRound() {
+    const n = this.connected().length;
+    this.bomb = { left: n >= 4 ? 2 : 1, number: 0, holderId: null, feedback: null, exploded: null };
+    this.startBomb();
+  }
+
+  startBomb() {
+    const live = this.connected();
+    if (!live.length) return this.roundScores();
+    const b = this.bomb;
+    b.number++;
+    b.exploded = null;
+    b.holderId = live[Math.floor(Math.random() * live.length)].id;
+    b.passes = 0;
+    const fuse = T.bombFuseMin + Math.random() * (T.bombFuseMax - T.bombFuseMin);
+    b.fuseEndsAt = this.now() + fuse;
+    b.fuseStart = this.now();
+    clearTimeout(this.fuseTimer);
+    this.fuseTimer = setTimeout(() => this.explode(), fuse);
+    this.nextBombQuestion();
+  }
+
+  passBomb() {
+    const live = this.connected();
+    if (!live.length) return;
+    const order = this.players.filter(p => p.connected);
+    const idx = order.findIndex(p => p.id === this.bomb.holderId);
+    this.bomb.holderId = order[(idx + 1) % order.length].id;
+    this.bomb.passes++;
+  }
+
+  nextBombQuestion() {
+    if (!this.bomb || this.bomb.exploded) return;
+    const holder = this.player(this.bomb.holderId);
+    if (!holder || !holder.connected) {
+      if (!this.connected().length) return;
+      this.passBomb();
+    }
+    this.q = this.draw();
+    this.q.answers = new Map();
+    this.q.deltas = new Map();
+    this.q.startedAt = this.now();
+    this.q.locked = false;
+    this.bomb.feedback = null;
+    this.phase = 'question';
+    this.setDeadline(0);
+    this.changed();
+  }
+
+  bombAnswer(p, choice) {
+    const b = this.bomb;
+    if (!b || b.exploded || b.holderId !== p.id || this.q.locked) return;
+    this.q.locked = true;
+    const right = choice === this.q.correct;
+    b.feedback = { playerId: p.id, choice, correct: this.q.correct, right };
+    this.changed();
+    this.schedule(T.bombFeedback, () => {
+      if (b.exploded) return;
+      if (right) this.passBomb();
+      this.nextBombQuestion();
+    });
+  }
+
+  explode() {
+    clearTimeout(this.timer);
+    const b = this.bomb;
+    if (!b) return;
+    const holder = this.player(b.holderId);
+    if (holder) holder.score -= 500;
+    b.exploded = { playerId: b.holderId, question: this.q ? { text: this.q.text, options: this.q.options, correct: this.q.correct } : null };
+    b.left--;
+    this.phase = 'bombExplode';
+    this.q = null;
+    this.setDeadline(T.bombExplode);
+    this.schedule(T.bombExplode, () => (b.left > 0 ? this.startBomb() : this.roundScores()));
+    this.changed();
+  }
+
+  // ---------- views ----------
+  view(forPlayerId, joinInfo) {
+    const t = this.roundType;
+    const remainingMs = this.deadline ? Math.max(0, this.deadline - this.now()) : null;
+    const v = {
+      phase: this.phase,
+      roundIndex: this.roundIndex,
+      roundCount: this.settings.rounds.length,
+      round: t ? { type: t, ...ROUND_DEFS[t] } : null,
+      qNum: this.qIndex,
+      qTotal: this.settings.questionsPerRound,
+      remainingMs,
+      totalMs: this.deadlineTotal,
+      hostId: this.host() ? this.host().id : null,
+      settings: this.settings,
+      players: this.players.map(p => ({
+        id: p.id, name: p.name, colour: p.colour, score: p.score, connected: p.connected,
+        answered: !!(this.q && this.q.answers && this.q.answers.has(p.id)),
+      })),
+      colours: COLOURS,
+      roundDefs: ROUND_DEFS,
+    };
+    if (this.q) {
+      v.question = { text: this.q.text, options: this.q.options, category: this.q.category };
+    }
+    if (this.reveal) v.reveal = this.reveal;
+    if (this.buzz && t === 'buzzin') {
+      v.buzz = { open: this.buzz.open, currentId: this.buzz.currentId, locked: [...this.buzz.locked] };
+    }
+    if (this.bomb && t === 'bomb') {
+      const b = this.bomb;
+      v.bomb = {
+        holderId: b.holderId, feedback: b.feedback, exploded: b.exploded, number: b.number,
+        total: b.number + b.left - (b.exploded ? 0 : 1) + (b.exploded ? 0 : 0),
+        // fuse progress is deliberately vague: 0..1 of elapsed, client uses it for tick speed
+        heat: b.fuseEndsAt ? Math.min(1, (this.now() - b.fuseStart) / (b.fuseEndsAt - b.fuseStart)) : 0,
+      };
+    }
+    if (this.phase === 'gameOver' || this.phase === 'roundScores') {
+      v.ranking = this.players.slice().sort((a, b) => b.score - a.score).map(p => p.id);
+    }
+    if (joinInfo) Object.assign(v, joinInfo);
+    if (forPlayerId) {
+      const me = this.player(forPlayerId);
+      v.youId = forPlayerId;
+      v.isHost = this.isHost(forPlayerId);
+      if (this.q && this.q.answers && this.q.answers.has(forPlayerId)) {
+        v.myAnswer = this.q.answers.get(forPlayerId).choice;
+      }
+      if (!me) v.kicked = true;
+    }
+    return v;
+  }
+}
+
+module.exports = { Game, COLOURS, ROUND_DEFS, DEFAULT_ROUNDS, T };

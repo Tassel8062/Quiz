@@ -1,0 +1,255 @@
+{
+ "category": "Sport",
+ "questions": [
+  {
+   "q": "How many players are on a football team on the pitch?",
+   "options": [
+    "11",
+    "10",
+    "12",
+    "9"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In darts, what is the highest score possible with three darts?",
+   "options": [
+    "180",
+    "160",
+    "150",
+    "200"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country hosted the 2012 Summer Olympics?",
+   "options": [
+    "United Kingdom",
+    "China",
+    "Brazil",
+    "Greece"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In tennis, what is a score of zero called?",
+   "options": [
+    "Love",
+    "Nil",
+    "Zero",
+    "Duck"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many points is the black ball worth in snooker?",
+   "options": [
+    "7",
+    "6",
+    "5",
+    "8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which football club is nicknamed 'The Red Devils'?",
+   "options": [
+    "Manchester United",
+    "Liverpool",
+    "Arsenal",
+    "Nottingham Forest"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Wimbledon is played on which surface?",
+   "options": [
+    "Grass",
+    "Clay",
+    "Hard court",
+    "Carpet"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many holes are played in a standard round of golf?",
+   "options": [
+    "18",
+    "9",
+    "12",
+    "21"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which sport would you perform a 'scrum'?",
+   "options": [
+    "Rugby",
+    "Cricket",
+    "Hockey",
+    "American football"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How often are the Summer Olympic Games held?",
+   "options": [
+    "Every 4 years",
+    "Every 2 years",
+    "Every 3 years",
+    "Every 5 years"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the maximum break in snooker (without free balls)?",
+   "options": [
+    "147",
+    "155",
+    "140",
+    "180"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which British driver has won seven Formula One World Championships?",
+   "options": [
+    "Lewis Hamilton",
+    "Jenson Button",
+    "Nigel Mansell",
+    "Damon Hill"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In cricket, how many balls are in a standard over?",
+   "options": [
+    "6",
+    "5",
+    "8",
+    "10"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country won the 2003 Rugby World Cup?",
+   "options": [
+    "England",
+    "Australia",
+    "New Zealand",
+    "South Africa"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How long is a marathon, to the nearest mile?",
+   "options": [
+    "26 miles",
+    "24 miles",
+    "20 miles",
+    "30 miles"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What colour jersey does the leader of the Tour de France wear?",
+   "options": [
+    "Yellow",
+    "Green",
+    "Pink",
+    "Red"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which city is the Grand National run?",
+   "options": [
+    "Liverpool (Aintree)",
+    "Cheltenham",
+    "Epsom",
+    "Ascot"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the diameter of a basketball hoop in inches?",
+   "options": [
+    "18",
+    "16",
+    "20",
+    "24"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which sport uses a shuttlecock?",
+   "options": [
+    "Badminton",
+    "Squash",
+    "Table tennis",
+    "Lacrosse"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country won the first-ever FIFA World Cup in 1930?",
+   "options": [
+    "Uruguay",
+    "Brazil",
+    "Italy",
+    "Argentina"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In ten-pin bowling, what is three strikes in a row called?",
+   "options": [
+    "A turkey",
+    "A hat-trick",
+    "A triple",
+    "A gobbler"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many rings are on the Olympic flag?",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In what year did England win the football World Cup?",
+   "options": [
+    "1966",
+    "1970",
+    "1962",
+    "1974"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which sport is played at Lord's?",
+   "options": [
+    "Cricket",
+    "Tennis",
+    "Rugby",
+    "Golf"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do you call a score of one under par on a golf hole?",
+   "options": [
+    "Birdie",
+    "Eagle",
+    "Bogey",
+    "Albatross"
+   ],
+   "answer": 0
+  }
+ ]
+}

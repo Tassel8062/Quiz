@@ -1,0 +1,255 @@
+{
+ "category": "Film & TV",
+ "questions": [
+  {
+   "q": "Which wizarding school does Harry Potter attend?",
+   "options": [
+    "Hogwarts",
+    "Durmstrang",
+    "Beauxbatons",
+    "Ilvermorny"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Only Fools and Horses', what was Del Boy's surname?",
+   "options": [
+    "Trotter",
+    "Potter",
+    "Boycott",
+    "Trigger"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the café in the sitcom 'Friends'?",
+   "options": [
+    "Central Perk",
+    "The Coffee Bean",
+    "Java Joe's",
+    "Monk's Café"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which actor played Jack in 'Titanic'?",
+   "options": [
+    "Leonardo DiCaprio",
+    "Brad Pitt",
+    "Matt Damon",
+    "Johnny Depp"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What type of creature is Shrek?",
+   "options": [
+    "Ogre",
+    "Troll",
+    "Goblin",
+    "Giant"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Lion King', what is the name of Simba's father?",
+   "options": [
+    "Mufasa",
+    "Scar",
+    "Rafiki",
+    "Zazu"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which soap is set in Albert Square?",
+   "options": [
+    "EastEnders",
+    "Coronation Street",
+    "Emmerdale",
+    "Hollyoaks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Gavin & Stacey', which Welsh town is Stacey from?",
+   "options": [
+    "Barry",
+    "Cardiff",
+    "Swansea",
+    "Newport"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film features the line 'I'll be back'?",
+   "options": [
+    "The Terminator",
+    "Die Hard",
+    "Rambo",
+    "RoboCop"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who directed 'Jaws' and 'E.T.'?",
+   "options": [
+    "Steven Spielberg",
+    "George Lucas",
+    "James Cameron",
+    "Ridley Scott"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Doctor Who', what does TARDIS stand for?",
+   "options": [
+    "Time And Relative Dimension In Space",
+    "Time And Rapid Dimensional Inter-Space",
+    "Travel Across Realms Distant In Space",
+    "Time Accelerated Relative Device In Space"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which animated family lives at 742 Evergreen Terrace?",
+   "options": [
+    "The Simpsons",
+    "The Griffins",
+    "The Belchers",
+    "The Flintstones"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the café in 'Coronation Street'?",
+   "options": [
+    "Roy's Rolls",
+    "Dev's Diner",
+    "Rovers Café",
+    "The Kabin"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which actor has played James Bond the most times in the official Eon films?",
+   "options": [
+    "Roger Moore",
+    "Sean Connery",
+    "Daniel Craig",
+    "Pierce Brosnan"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the 1939 film 'The Wizard of Oz', what colour are Dorothy's slippers?",
+   "options": [
+    "Ruby red",
+    "Silver",
+    "Gold",
+    "Emerald green"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Toy Story', what is the name of the cowboy?",
+   "options": [
+    "Woody",
+    "Buzz",
+    "Jessie",
+    "Bullseye"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which TV show features the 'Great British' tent and a 'Star Baker'?",
+   "options": [
+    "The Great British Bake Off",
+    "MasterChef",
+    "Come Dine With Me",
+    "Hell's Kitchen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played Mr. Bean?",
+   "options": [
+    "Rowan Atkinson",
+    "Hugh Laurie",
+    "Stephen Fry",
+    "John Cleese"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the snowman in 'Frozen'?",
+   "options": [
+    "Olaf",
+    "Sven",
+    "Kristoff",
+    "Hans"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Office' (UK), what is the name of the paper company?",
+   "options": [
+    "Wernham Hogg",
+    "Dunder Mifflin",
+    "Swindon Paper",
+    "Slough Supplies"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the hobbit played by Elijah Wood in 'The Lord of the Rings'?",
+   "options": [
+    "Frodo Baggins",
+    "Bilbo Baggins",
+    "Samwise Gamgee",
+    "Pippin Took"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does 'BBC' stand for?",
+   "options": [
+    "British Broadcasting Corporation",
+    "British Board of Channels",
+    "Basic British Channel",
+    "British Broadcast Centre"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which 'Star Wars' character says 'Do or do not, there is no try'?",
+   "options": [
+    "Yoda",
+    "Obi-Wan Kenobi",
+    "Darth Vader",
+    "Han Solo"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Mrs. Doubtfire', which actor dresses up as the nanny?",
+   "options": [
+    "Robin Williams",
+    "Steve Martin",
+    "Eddie Murphy",
+    "Dustin Hoffman"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which quiz show's host asks 'Is that your final answer?'",
+   "options": [
+    "Who Wants to Be a Millionaire?",
+    "The Chase",
+    "Pointless",
+    "Eggheads"
+   ],
+   "answer": 0
+  }
+ ]
+}

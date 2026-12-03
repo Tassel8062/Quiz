@@ -1,0 +1,18 @@
+# Quiz Showdown: local family game show
+# Lives at /share/Docker_Config/quiz-showdown on the QNAP. Start with: docker compose up -d
+services:
+  quiz:
+    image: node:22-alpine
+    container_name: quiz-showdown
+    user: "1000:1000"
+    working_dir: /app
+    command: ["node", "server.js"]
+    network_mode: host
+    environment:
+      - PORT=8899
+      - PUBLIC_URL=http://192.168.1.22:8899
+      - DATA_DIR=/app/data
+      - TZ=Europe/London
+    volumes:
+      - /share/Docker_Config/quiz-showdown/app:/app
+    restart: unless-stopped

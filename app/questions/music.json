@@ -1,0 +1,255 @@
+{
+ "category": "Music",
+ "questions": [
+  {
+   "q": "Which band released the album 'Definitely Maybe' in 1994?",
+   "options": [
+    "Oasis",
+    "Blur",
+    "Pulp",
+    "The Verve"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who sang 'Rolling in the Deep'?",
+   "options": [
+    "Adele",
+    "Duffy",
+    "Amy Winehouse",
+    "Leona Lewis"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which instrument has 88 keys?",
+   "options": [
+    "Piano",
+    "Organ",
+    "Accordion",
+    "Harpsichord"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Freddie Mercury was the lead singer of which band?",
+   "options": [
+    "Queen",
+    "The Who",
+    "Genesis",
+    "Led Zeppelin"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many members were in the Spice Girls?",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "3"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer is known as the 'Queen of Pop'?",
+   "options": [
+    "Madonna",
+    "Kylie Minogue",
+    "Britney Spears",
+    "Cher"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Beatle was the drummer?",
+   "options": [
+    "Ringo Starr",
+    "George Harrison",
+    "Paul McCartney",
+    "John Lennon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was Elvis Presley's home called?",
+   "options": [
+    "Graceland",
+    "Neverland",
+    "Memphis Manor",
+    "Rock Ranch"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who released the album '÷' (Divide) in 2017?",
+   "options": [
+    "Ed Sheeran",
+    "Sam Smith",
+    "Lewis Capaldi",
+    "James Bay"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country won the Eurovision Song Contest with ABBA's 'Waterloo'?",
+   "options": [
+    "Sweden",
+    "Norway",
+    "Denmark",
+    "Finland"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Take That member went on to have hits like 'Angels'?",
+   "options": [
+    "Robbie Williams",
+    "Gary Barlow",
+    "Mark Owen",
+    "Howard Donald"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What genre of music is Bob Marley most associated with?",
+   "options": [
+    "Reggae",
+    "Ska",
+    "Calypso",
+    "Soul"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many strings does a standard guitar have?",
+   "options": [
+    "6",
+    "4",
+    "5",
+    "8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band sang 'Mr. Brightside'?",
+   "options": [
+    "The Killers",
+    "Kings of Leon",
+    "The Strokes",
+    "Arctic Monkeys"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer's real name is Stefani Germanotta?",
+   "options": [
+    "Lady Gaga",
+    "Katy Perry",
+    "Pink",
+    "Gwen Stefani"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Sheffield band was fronted by Alex Turner?",
+   "options": [
+    "Arctic Monkeys",
+    "Pulp",
+    "Def Leppard",
+    "The Human League"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "'Bohemian Rhapsody' was released in which decade?",
+   "options": [
+    "1970s",
+    "1960s",
+    "1980s",
+    "1990s"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which artist had a 2021 UK hit album titled '30'?",
+   "options": [
+    "Adele",
+    "Dua Lipa",
+    "Olivia Rodrigo",
+    "Billie Eilish"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was known as the 'King of Pop'?",
+   "options": [
+    "Michael Jackson",
+    "Elvis Presley",
+    "Prince",
+    "Justin Timberlake"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band's members included Liam and Noel Gallagher?",
+   "options": [
+    "Oasis",
+    "Stone Roses",
+    "Happy Mondays",
+    "Kasabian"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which instrument did jazz legend Louis Armstrong famously play?",
+   "options": [
+    "Trumpet",
+    "Saxophone",
+    "Clarinet",
+    "Trombone"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What type of music group is a quartet?",
+   "options": [
+    "4 people",
+    "3 people",
+    "5 people",
+    "8 people"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which group had a Christmas number one with 'Mull of Kintyre'?",
+   "options": [
+    "Wings",
+    "The Beatles",
+    "Slade",
+    "Wizzard"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer had a hit with 'Shape of You'?",
+   "options": [
+    "Ed Sheeran",
+    "Harry Styles",
+    "Justin Bieber",
+    "Shawn Mendes"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who is the lead singer of Coldplay?",
+   "options": [
+    "Chris Martin",
+    "Thom Yorke",
+    "Brandon Flowers",
+    "Matt Bellamy"
+   ],
+   "answer": 0
+  }
+ ]
+}

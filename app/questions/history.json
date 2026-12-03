@@ -1,0 +1,255 @@
+{
+ "category": "History",
+ "questions": [
+  {
+   "q": "In which year did the Titanic sink?",
+   "options": [
+    "1912",
+    "1905",
+    "1921",
+    "1898"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the first person to walk on the Moon?",
+   "options": [
+    "Neil Armstrong",
+    "Buzz Aldrin",
+    "Yuri Gagarin",
+    "Michael Collins"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which king had six wives?",
+   "options": [
+    "Henry VIII",
+    "Henry VII",
+    "Edward VI",
+    "Richard III"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year did the Second World War end?",
+   "options": [
+    "1945",
+    "1944",
+    "1946",
+    "1939"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the British Prime Minister for most of the Second World War?",
+   "options": [
+    "Winston Churchill",
+    "Neville Chamberlain",
+    "Clement Attlee",
+    "Anthony Eden"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "The Battle of Hastings took place in which year?",
+   "options": [
+    "1066",
+    "1166",
+    "1215",
+    "966"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which ancient civilisation built the pyramids of Giza?",
+   "options": [
+    "Egyptians",
+    "Romans",
+    "Greeks",
+    "Aztecs"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the first female Prime Minister of the UK?",
+   "options": [
+    "Margaret Thatcher",
+    "Theresa May",
+    "Barbara Castle",
+    "Liz Truss"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year did the Berlin Wall fall?",
+   "options": [
+    "1989",
+    "1991",
+    "1985",
+    "1979"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which document was sealed by King John in 1215?",
+   "options": [
+    "Magna Carta",
+    "Bill of Rights",
+    "Domesday Book",
+    "Act of Union"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who painted the Mona Lisa?",
+   "options": [
+    "Leonardo da Vinci",
+    "Michelangelo",
+    "Raphael",
+    "Botticelli"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the name of the ship the Pilgrims sailed to America on in 1620?",
+   "options": [
+    "Mayflower",
+    "Endeavour",
+    "Santa Maria",
+    "Golden Hind"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Roman emperor ordered a wall to be built across northern Britain in AD 122?",
+   "options": [
+    "Hadrian",
+    "Nero",
+    "Julius Caesar",
+    "Augustus"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the longest-reigning British monarch?",
+   "options": [
+    "Elizabeth II",
+    "Victoria",
+    "George III",
+    "Henry III"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "The Great Fire of London happened in which year?",
+   "options": [
+    "1666",
+    "1566",
+    "1766",
+    "1606"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country gifted the Statue of Liberty to the USA?",
+   "options": [
+    "France",
+    "United Kingdom",
+    "Spain",
+    "Italy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who discovered penicillin in 1928?",
+   "options": [
+    "Alexander Fleming",
+    "Louis Pasteur",
+    "Marie Curie",
+    "Joseph Lister"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the name of the first artificial satellite, launched in 1957?",
+   "options": [
+    "Sputnik 1",
+    "Apollo 1",
+    "Vostok 1",
+    "Explorer 1"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous nurse was known as 'The Lady with the Lamp'?",
+   "options": [
+    "Florence Nightingale",
+    "Mary Seacole",
+    "Edith Cavell",
+    "Clara Barton"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which city was President John F. Kennedy assassinated?",
+   "options": [
+    "Dallas",
+    "Washington DC",
+    "New York",
+    "Houston"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did Guy Fawkes attempt to blow up in 1605?",
+   "options": [
+    "The Houses of Parliament",
+    "The Tower of London",
+    "St Paul's Cathedral",
+    "Buckingham Palace"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Tudor queen was known as 'Bloody Mary'?",
+   "options": [
+    "Mary I",
+    "Mary, Queen of Scots",
+    "Mary II",
+    "Mary of Teck"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year did the UK decimalise its currency?",
+   "options": [
+    "1971",
+    "1966",
+    "1975",
+    "1960"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the first man to fly in space?",
+   "options": [
+    "Yuri Gagarin",
+    "Neil Armstrong",
+    "John Glenn",
+    "Alan Shepard"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which empire was ruled by Genghis Khan?",
+   "options": [
+    "Mongol Empire",
+    "Ottoman Empire",
+    "Persian Empire",
+    "Mughal Empire"
+   ],
+   "answer": 0
+  }
+ ]
+}

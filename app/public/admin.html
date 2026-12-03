@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Showdown: your own questions</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, Roboto, "Segoe UI", Arial, sans-serif; background: #12082b; color: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { margin: 0 0 4px; color: #ffcf3f; }
+  p.sub { margin: 0 0 24px; color: rgba(255,255,255,.7); line-height: 1.5; }
+  .card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 18px; margin-bottom: 20px; }
+  label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.7); margin: 12px 0 6px; }
+  input[type=text], textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.3); color: #fff; font-size: 16px; font-family: inherit; }
+  textarea { min-height: 70px; resize: vertical; }
+  .opt { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .opt input[type=radio] { width: 22px; height: 22px; accent-color: #22c55e; flex: none; }
+  .opt i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  button { border: 0; border-radius: 10px; padding: 12px 18px; font-weight: 800; font-size: 16px; cursor: pointer; }
+  .go { background: #ffcf3f; color: #2a1600; }
+  .del { background: rgba(255,255,255,.1); color: #fff; padding: 6px 10px; font-size: 13px; }
+  .msg { margin-left: 12px; font-weight: 700; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.1); }
+  li .q { flex: 1; }
+  li small { color: rgba(255,255,255,.6); display: block; margin-top: 4px; }
+  li b.ok { color: #4ade80; }
+  .hint { font-size: 14px; color: rgba(255,255,255,.65); }
+  code { background: rgba(0,0,0,.35); padding: 2px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your own questions</h1>
+  <p class="sub">Add family in-jokes, questions about each other, anything you like. They're saved on your NAS and show up straight away as a category the host can pick (or mixed in with everything else).</p>
+
+  <form class="card" id="f">
+    <label for="q">Question</label>
+    <textarea id="q" required maxlength="200" placeholder="Who burnt the turkey in 2019?"></textarea>
+    <label>Answers (tick the right one)</label>
+    <div id="opts"></div>
+    <label for="cat">Category</label>
+    <input type="text" id="cat" value="Family" maxlength="30">
+    <div style="margin-top:16px;display:flex;align-items:center"><button class="go" type="submit">Add question</button><span class="msg" id="msg"></span></div>
+  </form>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">Saved questions</h2><span class="hint" id="count"></span></div>
+    <ul id="list"></ul>
+  </div>
+
+  <div class="card hint">
+    <b>Adding loads at once?</b> Put a JSON file in the <code>questions</code> folder (copy the layout of any file there) and restart the container.
+  </div>
+</main>
+<script>
+const COLS = ['#2f7bff', '#ff8a00', '#22c55e', '#facc15'];
+const opts = document.getElementById('opts');
+opts.innerHTML = COLS.map((c, i) => `<div class="opt"><input type="radio" name="ans" value="${i}" ${i === 0 ? 'checked' : ''} aria-label="Correct answer ${i + 1}"><i style="background:${c}"></i><input type="text" class="o" required maxlength="60" placeholder="Answer ${i + 1}"></div>`).join('');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+async function load() {
+  const r = await fetch('/api/custom'); const d = await r.json();
+  document.getElementById('count').textContent = `${d.questions.length} yours · ${d.builtInCount} built-in`;
+  document.getElementById('list').innerHTML = d.questions.map((q, i) => `<li><div class="q"><b>${esc(q.q)}</b>
+    <small>${q.options.map((o, j) => j === q.answer ? `<b class="ok">✓ ${esc(o)}</b>` : esc(o)).join(' · ')} — <i>${esc(q.category)}</i></small></div>
+    <button class="del" data-i="${i}">Delete</button></li>`).reverse().join('') || '<li class="hint">None yet. Add your first one above!</li>';
+}
+document.getElementById('list').addEventListener('click', async e => {
+  const i = e.target.dataset.i; if (i == null || !confirm('Delete this question?')) return;
+  await fetch('/api/custom?i=' + i, { method: 'DELETE' }); load();
+});
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = {
+    q: document.getElementById('q').value,
+    options: [...document.querySelectorAll('.o')].map(i => i.value),
+    answer: Number(document.querySelector('input[name=ans]:checked').value),
+    category: document.getElementById('cat').value,
+  };
+  const r = await fetch('/api/custom', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const d = await r.json();
+  const m = document.getElementById('msg');
+  if (d.ok) {
+    m.style.color = '#4ade80'; m.textContent = 'Added!';
+    document.getElementById('q').value = ''; document.querySelectorAll('.o').forEach(i => i.value = '');
+    document.getElementById('q').focus(); load();
+  } else { m.style.color = '#f87171'; m.textContent = d.error; }
+  setTimeout(() => m.textContent = '', 3000);
+});
+load();
+</script>
+</body>
+</html>

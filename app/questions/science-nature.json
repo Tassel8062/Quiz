@@ -1,0 +1,255 @@
+{
+ "category": "Science & Nature",
+ "questions": [
+  {
+   "q": "What gas do plants absorb from the air?",
+   "options": [
+    "Carbon dioxide",
+    "Oxygen",
+    "Nitrogen",
+    "Hydrogen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the boiling point of water at sea level in Celsius?",
+   "options": [
+    "100°C",
+    "90°C",
+    "110°C",
+    "120°C"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many legs does a spider have?",
+   "options": [
+    "8",
+    "6",
+    "10",
+    "12"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the largest planet in our solar system?",
+   "options": [
+    "Jupiter",
+    "Saturn",
+    "Neptune",
+    "Earth"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is H2O more commonly known as?",
+   "options": [
+    "Water",
+    "Hydrogen peroxide",
+    "Salt",
+    "Ammonia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which is the fastest land animal?",
+   "options": [
+    "Cheetah",
+    "Lion",
+    "Pronghorn",
+    "Greyhound"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What part of the cell contains DNA?",
+   "options": [
+    "Nucleus",
+    "Ribosome",
+    "Membrane",
+    "Cytoplasm"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the closest star to Earth?",
+   "options": [
+    "The Sun",
+    "Proxima Centauri",
+    "Sirius",
+    "Polaris"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many bones are in the adult human body?",
+   "options": [
+    "206",
+    "186",
+    "226",
+    "256"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the largest mammal in the world?",
+   "options": [
+    "Blue whale",
+    "African elephant",
+    "Sperm whale",
+    "Giraffe"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the most abundant gas in Earth's atmosphere?",
+   "options": [
+    "Nitrogen",
+    "Oxygen",
+    "Carbon dioxide",
+    "Argon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What force keeps us on the ground?",
+   "options": [
+    "Gravity",
+    "Magnetism",
+    "Friction",
+    "Inertia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which planet has the most famous rings?",
+   "options": [
+    "Saturn",
+    "Jupiter",
+    "Uranus",
+    "Neptune"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do worker bees use to make honey?",
+   "options": [
+    "Nectar",
+    "Pollen",
+    "Sap",
+    "Water"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the freezing point of water in Fahrenheit?",
+   "options": [
+    "32°F",
+    "0°F",
+    "10°F",
+    "40°F"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which organ pumps blood around the body?",
+   "options": [
+    "Heart",
+    "Lungs",
+    "Liver",
+    "Kidneys"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What type of animal is a Komodo dragon?",
+   "options": [
+    "Lizard",
+    "Snake",
+    "Crocodile",
+    "Dinosaur"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How long does light from the Sun take to reach Earth, roughly?",
+   "options": [
+    "8 minutes",
+    "8 seconds",
+    "1 hour",
+    "1 day"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which metal is liquid at room temperature?",
+   "options": [
+    "Mercury",
+    "Lead",
+    "Tin",
+    "Aluminium"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a group of lions called?",
+   "options": [
+    "A pride",
+    "A pack",
+    "A herd",
+    "A troop"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the study of earthquakes called?",
+   "options": [
+    "Seismology",
+    "Geology",
+    "Meteorology",
+    "Volcanology"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which bird is famous for being unable to fly and living in Antarctica?",
+   "options": [
+    "Emperor penguin",
+    "Puffin",
+    "Albatross",
+    "Ostrich"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which vitamin does your body make from sunlight?",
+   "options": [
+    "Vitamin D",
+    "Vitamin C",
+    "Vitamin A",
+    "Vitamin B12"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which blood type is known as the universal donor?",
+   "options": [
+    "O negative",
+    "AB positive",
+    "A positive",
+    "B negative"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the galaxy we live in?",
+   "options": [
+    "The Milky Way",
+    "Andromeda",
+    "Triangulum",
+    "Whirlpool"
+   ],
+   "answer": 0
+  }
+ ]
+}

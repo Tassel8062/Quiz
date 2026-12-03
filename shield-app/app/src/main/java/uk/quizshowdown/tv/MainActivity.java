@@ -1,0 +1,284 @@
+package uk.quizshowdown.tv;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.net.URL;
+import java.util.Collections;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/**
+ * Quiz Showdown launcher for Android TV / Nvidia Shield.
+ * Opens the game's TV screen full-screen from the server on your NAS.
+ */
+public class MainActivity extends Activity {
+    private static final String PREFS = "quiz";
+    private static final String KEY_SERVER = "server";
+    private static final int DEFAULT_PORT = 8899;
+
+    private WebView web;
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private ExecutorService scanPool;
+    private TextView setupStatus;
+    private EditText setupInput;
+    private boolean loadFailed = false;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        String server = prefs().getString(KEY_SERVER, "");
+        if (server.isEmpty()) showSetup(null);
+        else showGame(server);
+    }
+
+    private SharedPreferences prefs() { return getSharedPreferences(PREFS, MODE_PRIVATE); }
+
+    private void immersive() {
+        getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) immersive();
+    }
+
+    // ------------------------------------------------------------------ game
+    private void showGame(String server) {
+        stopScan();
+        loadFailed = false;
+        web = new WebView(this);
+        web.setBackgroundColor(Color.parseColor("#090418"));
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false); // allow game sounds without a tap
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        web.setWebChromeClient(new WebChromeClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
+                if (req.isForMainFrame()) failed(server);
+            }
+        });
+        setContentView(web);
+        web.setFocusable(true);
+        web.requestFocus();
+        web.loadUrl("http://" + server + "/tv");
+        immersive();
+    }
+
+    private void failed(String server) {
+        if (loadFailed) return;
+        loadFailed = true;
+        showSetup("Couldn't reach the game at " + server + ". Is the container running?");
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent e) {
+        int k = e.getKeyCode();
+        if (web != null && (k == KeyEvent.KEYCODE_BACK || k == KeyEvent.KEYCODE_MENU)) {
+            if (e.getAction() == KeyEvent.ACTION_UP) showMenu();
+            return true; // swallow so Back doesn't quit mid-game
+        }
+        return super.dispatchKeyEvent(e);
+    }
+
+    private void showMenu() {
+        String[] items = {"Back to the game", "Reload", "Change server address", "Exit"};
+        new AlertDialog.Builder(this)
+                .setTitle("Quiz Showdown")
+                .setItems(items, (d, which) -> {
+                    if (which == 1) web.reload();
+                    else if (which == 2) { web.destroy(); web = null; showSetup(null); }
+                    else if (which == 3) finish();
+                })
+                .show();
+    }
+
+    // ----------------------------------------------------------------- setup
+    private void showSetup(String message) {
+        if (web != null) { web.destroy(); web = null; }
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setGravity(Gravity.CENTER);
+        root.setBackgroundColor(Color.parseColor("#1a0b3d"));
+        int pad = dp(48);
+        root.setPadding(pad, pad, pad, pad);
+
+        TextView title = new TextView(this);
+        title.setText("QUIZ SHOWDOWN");
+        title.setTextColor(Color.parseColor("#ffcf3f"));
+        title.setTextSize(48);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setGravity(Gravity.CENTER);
+        root.addView(title);
+
+        TextView sub = new TextView(this);
+        sub.setText(message != null ? message : "Enter your NAS address and port, e.g. 192.168.1.50:" + DEFAULT_PORT);
+        sub.setTextColor(message != null ? Color.parseColor("#ffb4b4") : Color.WHITE);
+        sub.setTextSize(20);
+        sub.setGravity(Gravity.CENTER);
+        sub.setPadding(0, dp(16), 0, dp(24));
+        root.addView(sub);
+
+        setupInput = new EditText(this);
+        setupInput.setSingleLine(true);
+        setupInput.setTextSize(28);
+        setupInput.setTextColor(Color.WHITE);
+        setupInput.setHintTextColor(Color.parseColor("#88ffffff"));
+        setupInput.setHint("192.168.1.50:" + DEFAULT_PORT);
+        setupInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        setupInput.setImeOptions(EditorInfo.IME_ACTION_GO);
+        setupInput.setText(prefs().getString(KEY_SERVER, ""));
+        setupInput.setGravity(Gravity.CENTER);
+        setupInput.setOnEditorActionListener((v, actionId, ev) -> { connect(); return true; });
+        root.addView(setupInput, new LinearLayout.LayoutParams(dp(520), LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        Button go = new Button(this);
+        go.setText("Connect");
+        go.setTextSize(22);
+        go.setOnClickListener(v -> connect());
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(dp(320), LinearLayout.LayoutParams.WRAP_CONTENT);
+        gp.topMargin = dp(16);
+        root.addView(go, gp);
+
+        Button scan = new Button(this);
+        scan.setText("Search my network");
+        scan.setTextSize(18);
+        scan.setOnClickListener(v -> startScan());
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(dp(320), LinearLayout.LayoutParams.WRAP_CONTENT);
+        sp.topMargin = dp(8);
+        root.addView(scan, sp);
+
+        setupStatus = new TextView(this);
+        setupStatus.setTextColor(Color.parseColor("#3fe6ff"));
+        setupStatus.setTextSize(18);
+        setupStatus.setGravity(Gravity.CENTER);
+        setupStatus.setPadding(0, dp(16), 0, 0);
+        root.addView(setupStatus);
+
+        setContentView(root);
+        immersive();
+        if (setupInput.getText().length() == 0) { startScan(); go.requestFocus(); }
+        else go.requestFocus();
+    }
+
+    private void connect() {
+        String v = setupInput.getText().toString().trim()
+                .replaceFirst("^https?://", "").replaceAll("/.*$", "");
+        if (v.isEmpty()) { setupStatus.setText("Type the address first"); return; }
+        if (!v.contains(":")) v = v + ":" + DEFAULT_PORT;
+        prefs().edit().putString(KEY_SERVER, v).apply();
+        showGame(v);
+    }
+
+    private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+    // ------------------------------------------------------- network search
+    private void startScan() {
+        stopScan();
+        String base = localSubnet();
+        if (base == null) { setupStatus.setText("Couldn't work out the network. Type the address instead."); return; }
+        setupStatus.setText("Searching " + base + "x for the game…");
+        scanPool = Executors.newFixedThreadPool(32);
+        AtomicBoolean found = new AtomicBoolean(false);
+        final ExecutorService pool = scanPool;
+        for (int i = 1; i < 255; i++) {
+            final String host = base + i + ":" + DEFAULT_PORT;
+            pool.execute(() -> {
+                if (found.get()) return;
+                if (probe(host) && found.compareAndSet(false, true)) {
+                    ui.post(() -> {
+                        if (setupInput == null) return;
+                        setupInput.setText(host);
+                        setupStatus.setText("Found it at " + host + ". Press Connect!");
+                    });
+                }
+            });
+        }
+        pool.shutdown();
+        new Thread(() -> {
+            try { pool.awaitTermination(60, TimeUnit.SECONDS); } catch (InterruptedException ignored) {}
+            if (!found.get()) ui.post(() -> { if (setupStatus != null && pool == scanPool) setupStatus.setText("Not found. Check the container is running, or type the address."); });
+        }).start();
+    }
+
+    private void stopScan() { if (scanPool != null) { scanPool.shutdownNow(); scanPool = null; } }
+
+    private static boolean probe(String host) {
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL("http://" + host + "/healthz").openConnection();
+            c.setConnectTimeout(600);
+            c.setReadTimeout(800);
+            if (c.getResponseCode() != 200) return false;
+            BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream()));
+            String line = r.readLine();
+            return line != null && line.contains("\"phase\"");
+        } catch (Exception e) {
+            return false;
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
+
+    private static String localSubnet() {
+        try {
+            for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                if (!ni.isUp() || ni.isLoopback()) continue;
+                for (InetAddress a : Collections.list(ni.getInetAddresses())) {
+                    if (a instanceof Inet4Address && a.isSiteLocalAddress()) {
+                        String ip = a.getHostAddress();
+                        return ip.substring(0, ip.lastIndexOf('.') + 1);
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+        return null;
+    }
+
+    @Override
+    protected void onDestroy() {
+        stopScan();
+        if (web != null) web.destroy();
+        super.onDestroy();
+    }
+}
