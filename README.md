@@ -80,6 +80,8 @@ That link always points to the newest build. GitHub rebuilds it automatically wh
 
 ## Updating to a new version
 
+**Private repo?** Create a GitHub *fine-grained* access token with read-only **Contents** access to just this repo. Save it on the NAS in `/share/Docker_Config/quiz-showdown/.github-token` and `update.sh` will use it. Each update also saves the latest Shield app to `http://192.168.1.22:8899/shield.apk`, so the Shield's Downloader app can install from your NAS instead of GitHub.
+
 On the NAS, run:
 ```sh
 sh /share/Docker_Config/quiz-showdown/update.sh

@@ -5,3 +5,5 @@ local.properties
 .idea/
 app/data/*
 !app/data/.keep
+app/public/shield.apk
+.github-token
