@@ -10,6 +10,7 @@ Two local party games on one server. The TV opens on a **games menu**: use ◀ �
   4. **Banishment:** the banished player's role is revealed.
   5. **Night:** the traitors pick a victim, or recruit if one of them was banished.
   6. **Endgame:** at 4 players left, the game ends only if everyone votes to end it, and any traitor still in steals the pot.
+- **Traitor chat 🗡️:** every living player has a 💬 button, so nobody can tell who's using it. Only traitors see messages there. Name a faithful, or tap one of the 🎯 buttons, to set the target, and any computer traitors reply and follow your lead at night and at the round table.
 - **Computer players 🤖:** in Quiz Showdown and The Traitors, the host can tap **Add a computer player** in the lobby, so two of you can still play a full game. Each bot has its own skill level for quiz questions, and Traitors bots vote, accuse people at the round table and murder at night.
 - **Who's Faking?:** a find-the-faker game for 3 to 8 players, like Jackbox's Fakin' It. Everyone gets a secret instruction on their phone, such as "raise your hand if…", except the faker, who has to blend in. Then everyone votes on who was faking.
 

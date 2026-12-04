@@ -50,6 +50,7 @@ class TraitorsGame {
     this.ready = new Set(); this.pot = 0; this.shield = null;
     this.mission = null; this.votes = new Map(); this.slates = []; this.slateIndex = 0;
     this.banished = null; this.murdered = null; this.night = null; this.recruitNight = false; this.recruited = null;
+    this.traitorChat = []; this.plan = null; // secret traitor messages + the agreed target
     this.botChat = []; this.endVotes = new Map(); this.revoteAmong = null; this.result = null; this.endgame = false;
     this.voteHistory = []; // [{day, votes:[{from,to}], banished, role}]
     this.suspicion = new Map(); // bot id -> {playerId: score}
@@ -188,6 +189,7 @@ class TraitorsGame {
   // ----- round table -----
   roundTable() {
     this.clearBots();
+    this.botChatter('vote');
     this.revoteAmong = null;
     this.phase = 'discuss';
     this.botChat = this.makeBotChat();
@@ -288,10 +290,12 @@ class TraitorsGame {
   // ----- night -----
   startNight() {
     this.clearBots();
+    if (this.plan && this.plan.day < this.day) this.plan = null;
     this.recruitNight = this.banished && this.banished.role === 'traitor' && this.traitorsAlive().length >= 1 && this.faithfulAlive().length >= 3 && !this.recruitedOnce;
     this.night = { picks: new Map(), decoys: new Map() };
     this.phase = 'night';
     this.setDeadline(T.night);
+    this.botChatter('night');
     this.schedule(T.night, () => this.resolveNight());
     for (const b of this.aliveBots()) {
       this.later(Bots.rand(3000, 10000), () => {
@@ -327,6 +331,7 @@ class TraitorsGame {
     this.murdered = null; this.recruited = null; this.saved = null;
     if (target && this.recruitNight) {
       this.roles.set(target, 'traitor'); this.recruited = target; this.recruitedOnce = true;
+      this.postChat(null, `🗡️ ${(this.player(target) || {}).name} has joined the traitors.`, true);
       const s = this.suspicion.get(target); if (s) for (const k of Object.keys(s)) s[k] *= .5;
     } else if (target && this.shield === target) {
       this.saved = target;
@@ -369,6 +374,58 @@ class TraitorsGame {
     if (this.phase === 'night' && this.night && live.every(p => (this.role(p.id) === 'traitor' ? this.night.picks : this.night.decoys).has(p.id))) this.schedule(T.lead * 2, () => this.resolveNight());
   }
 
+  // ----- secret traitor chat -----
+  postChat(id, text, sys) {
+    const msg = { id: Math.random().toString(36).slice(2, 9), from: id, text: String(text).slice(0, 200), at: this.now(), sys: !!sys };
+    this.traitorChat.push(msg);
+    if (this.traitorChat.length > 60) this.traitorChat.shift();
+    this.changed();
+    return msg;
+  }
+  chat(id, text) {
+    if (['lobby', 'gameOver'].includes(this.phase) || this.role(id) !== 'traitor' || !this.isAlive(id)) return;
+    text = String(text || '').trim().replace(/\s+/g, ' ');
+    if (!text) return;
+    this.postChat(id, text);
+    // did they name a faithful? then that's the plan, and the bots go along with it
+    const lower = text.toLowerCase();
+    const named = this.faithfulAlive().filter(p => lower.includes(p.name.toLowerCase())).sort((a, b) => b.name.length - a.name.length)[0];
+    if (named) this.plan = { target: named.id, by: id, day: this.day };
+    const bots = this.traitorsAlive().filter(p => p.bot);
+    bots.forEach((b, i) => this.later(Bots.rand(1500, 3500) + i * 1200, () => {
+      if (!this.isAlive(b.id) || this.role(b.id) !== 'traitor') return;
+      const planned = this.player(this.planTarget());
+      const replies = named
+        ? [`👍 Agreed. ${named.name} it is.`, `Good shout. I'll go for ${named.name} too.`, `${named.name}? Ruthless. I'm in 🗡️`, `Done. ${named.name} won't see it coming.`]
+        : planned ? [`Got it. Still going for ${planned.name} 🗡️`, `👍 Sticking with ${planned.name}.`, 'Act natural. Nobody suspects a thing.', '😂 They have no idea.']
+        : ['Keep your head down at the round table 🤫', 'Act natural. Nobody suspects a thing.', "Who's our target? Just name them and I'll follow.", "Don't defend me too hard if they turn on me 😬", '😂 They have no idea.'];
+      this.postChat(b.id, Bots.pick(replies));
+    }));
+  }
+  botChatter(when) {
+    // a bot traitor nudges the plan along when there's no human traitor making the calls
+    const bots = this.traitorsAlive().filter(p => p.bot);
+    if (!bots.length) return;
+    const b = Bots.pick(bots);
+    let target = this.plan && this.isAlive(this.plan.target) && this.role(this.plan.target) === 'faithful' ? this.player(this.plan.target) : null;
+    if (!target) {
+      const id = when === 'night' ? this.botNightPick(b) : this.botVote(b);
+      target = this.player(id);
+      if (target && this.role(target.id) === 'faithful') this.plan = { target: target.id, by: b.id, day: this.day };
+    }
+    if (!target) return;
+    const humans = this.traitorsAlive().some(p => !p.bot);
+    if (!humans) return; // nobody to talk to
+    const lines = when === 'night'
+      ? [`I fancy getting rid of ${target.name} tonight. Thoughts?`, `${target.name} is getting too close. Murder them?`, `My vote's for ${target.name} tonight 🌙`]
+      : [`Round table: let's all pile on ${target.name}.`, `Vote ${target.name}. Stick together.`, `If anyone asks, I've always thought ${target.name} was dodgy.`];
+    this.later(Bots.rand(2500, 6000), () => { if (this.isAlive(b.id) && this.role(b.id) === 'traitor') this.postChat(b.id, Bots.pick(lines)); });
+  }
+  planTarget() {
+    const t = this.plan && this.plan.target;
+    return t && this.isAlive(t) && this.role(t) === 'faithful' ? t : null;
+  }
+
   // ----- bot brains -----
   sus(botId) { return this.suspicion.get(botId) || {}; }
   learnFromBanish(id, role) {
@@ -387,6 +444,8 @@ class TraitorsGame {
     if (!opts.length) return null;
     if (this.role(b.id) === 'traitor') {
       const faithful = opts.filter(id => this.role(id) === 'faithful');
+      const planned = this.planTarget();
+      if (planned && opts.includes(planned) && Math.random() < .9) return planned;
       // jump on the bandwagon against a faithful; occasionally throw a fellow traitor under the bus if they're doomed
       const tally = {}; for (const t of this.votes.values()) tally[t] = (tally[t] || 0) + 1;
       const doomedMate = opts.find(id => this.role(id) === 'traitor' && (tally[id] || 0) > this.voters().length / 2);
@@ -401,6 +460,8 @@ class TraitorsGame {
   }
   botNightPick(b) {
     const targets = this.faithfulAlive().map(p => p.id); if (!targets.length) return null;
+    const planned = this.planTarget();
+    if (planned && targets.includes(planned)) return planned;
     // murder whoever has been pointing at traitors most
     const score = {};
     for (const id of targets) score[id] = Math.random() * .5;
@@ -484,6 +545,7 @@ class TraitorsGame {
         if (role === 'traitor') v.traitorPicks = Object.fromEntries(this.night.picks);
       }
       if (this.endVotes.has(forId)) v.myEndVote = this.endVotes.get(forId);
+      if (role === 'traitor') { v.traitorChat = this.traitorChat; v.plan = this.planTarget(); }
       if (this.phase === 'breakfast' && this.recruited === forId) v.wasRecruited = true;
     }
     return v;

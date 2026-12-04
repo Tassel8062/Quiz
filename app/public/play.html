@@ -144,6 +144,27 @@
   .faithfulcard { background: linear-gradient(#f9e6b0, #e8b04a); color: var(--ink); text-align: center; width: 100%; }
   .peek { margin-top: 10px; } .peek summary { text-align: center; font-weight: 900; color: rgba(255,255,255,.8); padding: 8px; cursor: pointer; }
   .botbtn { margin-top: 10px; background: #fff !important; color: var(--ink) !important; border-color: var(--ink) !important; }
+  #chatfab button { position: fixed; right: 14px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 66px); z-index: 30; width: 56px; height: 56px; border-radius: 50%;
+    border: var(--ol); background: var(--cream); box-shadow: 3px 3px 0 var(--ink); font-size: 26px; line-height: 1; }
+  #chatfab .badge { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--red); color: #fff; font-size: 13px; font-weight: 900;
+    display: grid; place-items: center; border: 2px solid var(--ink); padding: 0 5px; }
+  .chat { position: fixed; inset: 0; z-index: 45; background: rgba(5,2,4,.8); display: flex; align-items: flex-end; }
+  .chat .panel { width: 100%; height: 82dvh; background: #1c0409; border-top: 3px solid #ff2433; border-radius: 20px 20px 0 0; display: flex; flex-direction: column; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
+  .chat .hdr2 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .chat .hdr2 b { font-family: var(--title); font-size: 22px; color: #ff6b78; text-transform: uppercase; letter-spacing: .03em; }
+  .chat .x { background: none; border: 0; color: #fff; font-size: 26px; padding: 4px 8px; }
+  .chat .msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; }
+  .chat .m { max-width: 82%; padding: 8px 12px; border-radius: 14px; background: #3a0a14; font-weight: 800; font-size: 15px; line-height: 1.3; align-self: flex-start; }
+  .chat .m small { display: block; font-size: 11px; opacity: .7; margin-bottom: 2px; }
+  .chat .m.mine { align-self: flex-end; background: #a3001b; }
+  .chat .m.sys { align-self: center; background: none; opacity: .75; font-size: 13px; text-align: center; }
+  .chat .plan { font-size: 13px; text-align: center; color: #ffcf7a; margin: 6px 0; }
+  .chat .chips { display: flex; gap: 6px; overflow-x: auto; padding: 6px 0; flex-wrap: nowrap; }
+  .chat .chips button { flex: none; border: 2px solid #ff6b78; background: transparent; color: #fff; border-radius: 999px; padding: 6px 10px; font-weight: 900; font-size: 13px; font-family: var(--body); }
+  .chat .send { display: flex; gap: 8px; }
+  .chat .send input { flex: 1; font-size: 17px; font-weight: 800; padding: 10px 12px; border-radius: 12px; border: 2px solid #ff6b78; background: #2a0610; color: #fff; -webkit-user-select: text; user-select: text; outline: none; }
+  .chat .send button { border: 2px solid var(--ink); background: #ff2433; color: #fff; border-radius: 12px; padding: 0 16px; font-family: var(--title); font-size: 18px; }
+  .chat .decoy { flex: 1; display: grid; place-items: center; text-align: center; color: #e8d6b0; font-size: 17px; line-height: 1.5; padding: 20px; }
   .offline { position: fixed; top: 0; left: 0; right: 0; background: var(--red); color: #fff; text-align: center; font-weight: 900; padding: 6px; font-size: 14px; z-index: 50; border-bottom: var(--ol); }
   .sheet { position: fixed; inset: 0; background: rgba(5,7,31,.75); display: flex; align-items: flex-end; z-index: 40; }
   .sheet .card { width: 100%; border-radius: 20px 20px 0 0; max-height: 85dvh; overflow: auto; padding-bottom: max(16px, env(safe-area-inset-bottom)); box-shadow: none; }
@@ -152,6 +173,8 @@
 <body>
 <div id="app"></div>
 <div id="sheet"></div>
+<div id="chatfab"></div>
+<div id="chatsheet"></div>
 <div class="offline" id="offline" hidden>Reconnecting…</div>
 <script src="/common.js"></script>
 <script src="/sfx.js"></script>
@@ -180,7 +203,7 @@
     else if (m.type === 'state') {
       prev = S; S = m.state;
       endsAt = S.remainingMs != null ? performance.now() + S.remainingMs : null;
-      feedback(); render();
+      feedback(); render(); updateChat();
     }
   }
 
@@ -587,6 +610,53 @@
     $sheet.innerHTML = `<div class="sheet" id="sheetBg"><div class="card">${profileForm(true)}<div style="height:16px"></div><button class="btn go" id="saveProf">Done</button></div></div>`;
   }
   function closeSheet() { editing = false; $sheet.innerHTML = ''; }
+
+  // ---------- secret traitor chat ----------
+  // Everyone alive gets the same 💬 button so using it doesn't give anyone away. Only traitors see messages.
+  let chatOpen = false, chatSeen = 0, chatKey = '';
+  const $fab = document.getElementById('chatfab'), $chat = document.getElementById('chatsheet');
+  function updateChat() {
+    const show = S && S.game === 'traitors' && S.myRole && S.myAlive && !['lobby', 'gameOver', 'finale', 'roles'].includes(S.phase);
+    if (!show) { $fab.innerHTML = ''; if (chatOpen) { chatOpen = false; $chat.innerHTML = ''; } return; }
+    const msgs = S.myRole === 'traitor' ? (S.traitorChat || []) : [];
+    if (chatOpen) chatSeen = msgs.length;
+    const unread = msgs.slice(chatSeen).filter(m => m.from !== S.youId).length;
+    $fab.innerHTML = `<button id="chatBtn" aria-label="Messages">💬${unread ? `<span class="badge">${unread}</span>` : ''}</button>`;
+    if (!chatOpen) return;
+    const k = S.myRole + msgs.length + (S.plan || '') + S.players.map(p => p.alive).join('');
+    if (k === chatKey && document.getElementById('chatMsgs')) return;
+    chatKey = k;
+    const inp = document.getElementById('chatIn'), val = inp ? inp.value : '', foc = inp && document.activeElement === inp;
+    if (S.myRole !== 'traitor') {
+      $chat.innerHTML = `<div class="chat" id="chatBg"><div class="panel"><div class="hdr2"><b style="color:#e8b04a">📜 Castle notes</b><button class="x" id="chatX">✕</button></div>
+        <div class="decoy" id="chatMsgs">🕯️<br>Only traitors receive secret messages here.<br>Nothing for you… which is a good thing.<br><br><small>(Everyone has this button, so nobody can tell who's chatting.)</small></div></div></div>`;
+      return;
+    }
+    const faithful = S.players.filter(p => p.alive && p.id !== S.youId && !(S.fellowTraitors || []).includes(p.id));
+    const plan = S.plan && P(S.plan);
+    $chat.innerHTML = `<div class="chat" id="chatBg"><div class="panel">
+      <div class="hdr2"><b>🗡️ Traitors only</b><button class="x" id="chatX">✕</button></div>
+      <div class="msgs" id="chatMsgs">${msgs.length ? msgs.map(m => {
+        if (m.sys) return `<div class="m sys">${esc(m.text)}</div>`;
+        const f = P(m.from), mine = m.from === S.youId;
+        return `<div class="m ${mine ? 'mine' : ''}">${mine ? '' : `<small>${esc(f ? f.avatar + ' ' + f.name : '?')}${f && f.bot ? ' 🤖' : ''}</small>`}${esc(m.text)}</div>`;
+      }).join('') : '<div class="m sys">No messages yet. Name a faithful to set the target, and the computer traitors will follow your lead.</div>'}</div>
+      ${plan ? `<div class="plan">🎯 Current target: <b>${esc(plan.name)}</b></div>` : ''}
+      <div class="chips">${faithful.map(p => `<button data-target="${p.id}">🎯 ${esc(p.name)}</button>`).join('')}</div>
+      <div class="send"><input id="chatIn" type="text" maxlength="200" autocomplete="off" placeholder="Message your fellow traitors…"><button id="chatSend">Send</button></div>
+    </div></div>`;
+    const ni = document.getElementById('chatIn'); if (val) ni.value = val; if (foc) ni.focus();
+    const box = document.getElementById('chatMsgs'); box.scrollTop = box.scrollHeight;
+  }
+  function sendChat(text) { if (text && text.trim()) conn.send({ type: 'tChat', text: text.trim() }); }
+  $fab.addEventListener('click', e => { if (e.target.closest('#chatBtn')) { chatOpen = true; chatKey = ''; updateChat(); } });
+  $chat.addEventListener('click', e => {
+    if (e.target.id === 'chatBg' || e.target.id === 'chatX') { chatOpen = false; $chat.innerHTML = ''; updateChat(); return; }
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.target) { const p = P(t.dataset.target); if (p) sendChat(`Let's go for ${p.name}`); }
+    if (t.id === 'chatSend') { const i = document.getElementById('chatIn'); sendChat(i.value); i.value = ''; i.focus(); }
+  });
+  $chat.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'chatIn') { sendChat(e.target.value); e.target.value = ''; } });
 
   // ---------- input ----------
   // pointerdown = fastest response for answers + buzzer

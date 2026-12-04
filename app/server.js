@@ -226,6 +226,7 @@ wss.on('connection', (ws, req) => {
         if (c.playerId && hub.mode === 'traitors') hub.traitors.vote(c.playerId, m.target);
         break;
       case 'ready': if (c.playerId && hub.mode === 'traitors') hub.traitors.markReady(c.playerId); break;
+      case 'tChat': if (c.playerId && hub.mode === 'traitors') hub.traitors.chat(c.playerId, m.text); break;
       case 'nightPick': if (c.playerId && hub.mode === 'traitors') hub.traitors.nightPick(c.playerId, m.target); break;
       case 'endVote': if (c.playerId && hub.mode === 'traitors') hub.traitors.endVote(c.playerId, m.choice); break;
       case 'addBot': if (who) hub.addBot(who); break;
