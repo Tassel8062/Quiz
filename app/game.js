@@ -1,4 +1,5 @@
 'use strict';
+const Bots = require('./bots');
 // Quiz Showdown - authoritative game state machine.
 
 const COLOURS = [
@@ -96,7 +97,62 @@ class Game {
   // ---------- helpers ----------
   now() { return Date.now(); }
   changed() { this.onChange(); }
+  // ---------- computer players ----------
+  bots() { return this.players.filter(p => p.bot && p.connected); }
+  later(ms, fn) { this.botTimers = this.botTimers || []; this.botTimers.push(setTimeout(fn, ms)); }
+  clearBots() { (this.botTimers || []).forEach(clearTimeout); this.botTimers = []; }
+  botsPlayQuestion() {
+    this.clearBots();
+    const t = this.roundType, q = this.q;
+    if (!q) return;
+    if (t === 'buzzin') return this.botsMaybeBuzz(T.buzzOpen);
+    const window = t === 'fastest' ? T.fastest : t === 'final' ? T.final : T.answer;
+    for (const b of this.bots()) {
+      // sharper bots answer faster
+      const ms = Bots.rand(.18, .75 - (b.skill - .4) * .5) * window;
+      this.later(ms, () => { if (this.q === q && this.phase === 'question') this.answer(b.id, Bots.answer(b, q.correct)); });
+    }
+  }
+  botsMaybeBuzz(window) {
+    const q = this.q;
+    for (const b of this.bots()) {
+      if (this.buzz && this.buzz.locked.has(b.id)) continue;
+      // a bot only buzzes if it "knows" it (or fancies a gamble)
+      const knows = Math.random() < b.skill;
+      if (!knows && Math.random() > .25) continue;
+      const ms = Bots.rand(.15, .8) * window;
+      this.later(ms, () => {
+        if (this.q !== q || this.phase !== 'question' || !this.buzz || !this.buzz.open) return;
+        this.buzzIn(b.id);
+        if (this.buzz.currentId === b.id) {
+          this.later(Bots.rand(900, 2600), () => {
+            if (this.q === q && this.buzz && this.buzz.currentId === b.id) this.answer(b.id, knows ? q.correct : Bots.answer({ skill: 0 }, q.correct));
+          });
+        }
+      });
+    }
+  }
+  botBombTurn() {
+    if (!this.bomb || !this.q) return;
+    const b = this.player(this.bomb.holderId);
+    if (!b || !b.bot) return;
+    const q = this.q;
+    this.later(Bots.rand(1800, 4500) * (1.3 - b.skill * .5), () => {
+      if (this.q === q && this.bomb && this.bomb.holderId === b.id && !this.bomb.exploded) this.answer(b.id, Bots.answer(b, q.correct));
+    });
+  }
+  addBot(byId) {
+    if (byId !== 'tv' && !this.isHost(byId)) return;
+    if (this.phase !== 'lobby' || this.players.length >= MAX_PLAYERS) return;
+    const b = Bots.makeBot(this.players, COLOURS, SOUNDS); if (!b) return;
+    const takenAv = new Set(this.players.map(p => p.avatar));
+    if (takenAv.has(b.avatar)) b.avatar = AVATARS.find(a => !takenAv.has(a)) || b.avatar;
+    this.players.push(b);
+    this.changed();
+  }
+
   clearTimers() {
+    this.clearBots();
     clearTimeout(this.timer); this.timer = null;
     clearTimeout(this.fuseTimer); this.fuseTimer = null;
     clearInterval(this.heatTimer); this.heatTimer = null;
@@ -108,7 +164,7 @@ class Game {
   setDeadline(ms) { this.deadline = ms ? this.now() + ms : null; this.deadlineTotal = ms || null; }
   connected() { return this.players.filter(p => p.connected); }
   player(id) { return this.players.find(p => p.id === id); }
-  host() { return this.players.find(p => p.connected) || this.players[0] || null; }
+  host() { return this.players.find(p => p.connected && !p.bot) || this.players.find(p => !p.bot) || null; }
   isHost(id) { const h = this.host(); return !!h && h.id === id; }
   get roundType() { return this.settings.rounds[this.roundIndex]; }
 
@@ -296,11 +352,13 @@ class Game {
       this.buzz = { open: true, currentId: null, locked: new Set(), log: [] };
       this.setDeadline(T.buzzOpen);
       this.schedule(T.buzzOpen, () => this.doReveal());
+      this.botsPlayQuestion();
     } else {
       const ms = t === 'fastest' ? T.fastest : t === 'final' ? T.final : T.answer;
       this.setDeadline(ms);
       this.q.duration = ms;
       this.schedule(ms, () => this.doReveal());
+      this.botsPlayQuestion();
     }
     this.changed();
   }
@@ -434,6 +492,7 @@ class Game {
     b.open = true;
     this.setDeadline(T.buzzReopen);
     this.schedule(T.buzzReopen, () => this.doReveal());
+    this.botsMaybeBuzz(T.buzzReopen);
     this.changed();
   }
 
@@ -488,6 +547,7 @@ class Game {
     this.phase = 'question';
     this.setDeadline(0);
     this.changed();
+    this.botBombTurn();
   }
 
   bombAnswer(p, choice) {
@@ -538,7 +598,7 @@ class Game {
       settings: this.settings,
       players: this.players.map(p => ({
         id: p.id, name: p.name, colour: p.colour, score: p.score, connected: p.connected,
-        avatar: p.avatar, sound: p.sound, streak: p.streak || 0,
+        avatar: p.avatar, sound: p.sound, streak: p.streak || 0, bot: !!p.bot,
         roundGain: this.roundStart && this.roundStart.has(p.id) ? p.score - this.roundStart.get(p.id) : 0,
         answered: !!(this.q && this.q.answers && this.q.answers.has(p.id)),
       })),

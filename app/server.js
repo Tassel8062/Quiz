@@ -215,12 +215,22 @@ wss.on('connection', (ws, req) => {
         break;
       }
       case 'leave': if (c.playerId) { hub.leave(c.playerId); c.playerId = null; sendState(c); } break;
-      case 'answer': if (c.playerId && hub.mode === 'quiz') hub.quiz.answer(c.playerId, m.choice); break;
+      case 'answer':
+        if (c.playerId && hub.mode === 'quiz') hub.quiz.answer(c.playerId, m.choice);
+        if (c.playerId && hub.mode === 'traitors') hub.traitors.missionAnswer(c.playerId, m.choice);
+        break;
       case 'buzz': if (c.playerId && hub.mode === 'quiz') hub.quiz.buzzIn(c.playerId); break;
       case 'profile': if (c.playerId) hub.updateProfile(c.playerId, m); break;
-      case 'vote': if (c.playerId && hub.mode === 'faker') hub.faker.vote(c.playerId, m.target); break;
+      case 'vote':
+        if (c.playerId && hub.mode === 'faker') hub.faker.vote(c.playerId, m.target);
+        if (c.playerId && hub.mode === 'traitors') hub.traitors.vote(c.playerId, m.target);
+        break;
+      case 'ready': if (c.playerId && hub.mode === 'traitors') hub.traitors.markReady(c.playerId); break;
+      case 'nightPick': if (c.playerId && hub.mode === 'traitors') hub.traitors.nightPick(c.playerId, m.target); break;
+      case 'endVote': if (c.playerId && hub.mode === 'traitors') hub.traitors.endVote(c.playerId, m.choice); break;
+      case 'addBot': if (who) hub.addBot(who); break;
       case 'fakerInput': if (c.playerId && hub.mode === 'faker') hub.faker.input(c.playerId, m.value); break;
-      case 'skipDiscuss': if (who && hub.mode === 'faker') hub.faker.skipDiscuss(who); break;
+      case 'skipDiscuss': if (who && hub.active && hub.active.skipDiscuss) hub.active.skipDiscuss(who); break;
       case 'pickGame': if (who) hub.pickGame(who, m.game); break;
       case 'toMenu': if (who) hub.toMenu(who); break;
       case 'menuMove': if (who) hub.menuMove(who, m.dir); break;

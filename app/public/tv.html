@@ -107,17 +107,18 @@
   .menutop { display: flex; align-items: center; justify-content: space-between; }
   .minijoin { display: flex; align-items: center; gap: calc(var(--u)*1.4); }
   .minijoin .qr { width: calc(var(--u)*11); padding: calc(var(--u)*.6); transform: rotate(3deg); }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u)*3); align-items: center; padding: 0 calc(var(--u)*4); }
-  .gcard { position: relative; height: calc(var(--u)*24); border: calc(var(--u)*.45) solid var(--ink); border-radius: calc(var(--u)*2); box-shadow: calc(var(--u)*.9) calc(var(--u)*.9) 0 var(--ink);
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u)*2.2); align-items: center; padding: 0 calc(var(--u)*1); }
+  .gcard { position: relative; height: calc(var(--u)*23); border: calc(var(--u)*.45) solid var(--ink); border-radius: calc(var(--u)*2); box-shadow: calc(var(--u)*.9) calc(var(--u)*.9) 0 var(--ink);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u)*.8); text-align: center; padding: calc(var(--u)*1.5);
     transition: transform .3s cubic-bezier(.2,1.5,.4,1), filter .3s, opacity .3s; filter: saturate(.55) brightness(.75); transform: scale(.94) rotate(var(--r)); }
   .gcard.quiz { background: radial-gradient(circle at 50% 0%, #3d55ff, #1a2694 70%); --r: -2deg; }
+  .gcard.traitors { background: radial-gradient(circle at 50% 0%, #b3182e, #3a0710 70%); --r: 1deg; }
   .gcard.faker { background: radial-gradient(circle at 50% 0%, #22a39a, #0d3f3c 70%); --r: 2deg; }
   .gcard.sel { filter: none; transform: scale(1.04) rotate(var(--r)); box-shadow: calc(var(--u)*.9) calc(var(--u)*.9) 0 var(--ink), 0 0 0 calc(var(--u)*.6) var(--yellow), 0 0 calc(var(--u)*5) rgba(255,225,77,.6); }
-  .gcard .ge { font-size: calc(var(--u)*7); line-height: 1; filter: drop-shadow(calc(var(--u)*.4) calc(var(--u)*.4) 0 var(--ink)); }
+  .gcard .ge { font-size: calc(var(--u)*6); line-height: 1; filter: drop-shadow(calc(var(--u)*.4) calc(var(--u)*.4) 0 var(--ink)); }
   .gcard.sel .ge { animation: wob 1.6s ease-in-out infinite; }
-  .gcard .gt { font-size: calc(var(--u)*4.6); }
-  .gcard .gl { font-weight: 900; font-size: calc(var(--u)*1.7); max-width: 90%; }
+  .gcard .gt { font-size: calc(var(--u)*3.5); }
+  .gcard .gl { font-weight: 900; font-size: calc(var(--u)*1.45); max-width: 90%; }
   .gcard .gp { --bg: #fff; --r: -3deg; font-size: calc(var(--u)*1.3); }
   .gcard .warn { position: absolute; bottom: calc(var(--u)*-1.6); --bg: var(--red); --fg: #fff; font-size: calc(var(--u)*1.3); }
   .menu .podiums { height: calc(var(--u)*11); margin-top: 0; }
@@ -152,6 +153,40 @@
   .pod.faker .head { box-shadow: 0 0 0 calc(var(--u)*.5) var(--red), 0 0 calc(var(--u)*3) var(--red); animation: squash .6s ease-out 2.2s both; }
   .outcome { animation: stamp .45s cubic-bezier(.2,1.8,.4,1) 2.2s both; font-size: calc(var(--u)*3.4); }
   .later { animation: pop .4s cubic-bezier(.2,1.6,.4,1) 2.6s both; }
+
+  /* ---- The Traitors (castle) ---- */
+  #stage.castle { background: radial-gradient(ellipse 70% 60% at 50% 0%, #7a1020 0%, #3a0710 45%, #120205 85%); }
+  #stage.castle .b1 { background: linear-gradient(#ffb347, transparent 75%); }
+  #stage.castle .b2 { background: linear-gradient(#ffd27a, transparent 70%); }
+  #stage.castle .b3 { background: linear-gradient(#ff7a2f, transparent 75%); }
+  #stage.castle .floor { background: radial-gradient(ellipse at 50% 30%, #5a0d18 0%, #2a050b 55%, transparent 70%); border-top-color: rgba(232,176,74,.55); box-shadow: 0 calc(var(--u)*-.4) calc(var(--u)*2) rgba(232,176,74,.3); }
+  #stage.castle .sparkle { background: #ffcf7a; }
+  #stage.castle.nightfall { background: radial-gradient(ellipse 70% 60% at 50% 0%, #1b2140 0%, #0a0c1c 55%, #030308 90%); }
+  .gold { color: #e8b04a !important; }
+  .castle .title.y { color: #e8b04a; }
+  .moon { font-size: calc(var(--u)*13); line-height: 1; filter: drop-shadow(0 0 calc(var(--u)*3) rgba(255,240,200,.6)); animation: wob 4s ease-in-out infinite; }
+  .candles { font-size: calc(var(--u)*5); letter-spacing: calc(var(--u)*2); animation: flicker .25s steps(2) infinite; }
+  .potsticker { --bg: #e8b04a; --fg: var(--ink); font-size: calc(var(--u)*2.2); }
+  .slates { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u)*1.4); max-width: calc(var(--u)*92); }
+  .slate { width: calc(var(--u)*16); background: #1d1f1c; border: calc(var(--u)*.5) solid #7a5a2e; border-radius: calc(var(--u)*.8); box-shadow: var(--sh); padding: calc(var(--u)*.8);
+    display: flex; flex-direction: column; align-items: center; gap: calc(var(--u)*.3); animation: slam .45s cubic-bezier(.2,1.5,.4,1) both; transform: rotate(var(--r)); }
+  .slate .who { font-size: calc(var(--u)*1.3); font-weight: 900; opacity: .8; }
+  .slate .chalk { font-family: var(--title); font-size: calc(var(--u)*2.8); color: #f4f1e6; text-transform: uppercase; letter-spacing: .03em; text-shadow: 0 0 calc(var(--u)*.3) rgba(255,255,255,.4); }
+  .slate .head { width: calc(var(--u)*3.6); height: calc(var(--u)*3.6); border-radius: 50%; background: var(--pc); border: var(--ol); display: grid; place-items: center; font-size: calc(var(--u)*2); }
+  .rolecard { font-family: var(--title); font-size: calc(var(--u)*7); padding: calc(var(--u)*1) calc(var(--u)*4); border: calc(var(--u)*.5) solid var(--ink); border-radius: calc(var(--u)*1.5);
+    box-shadow: calc(var(--u)*.9) calc(var(--u)*.9) 0 var(--ink); text-transform: uppercase; animation: stamp .5s cubic-bezier(.2,1.6,.4,1) 3.6s both; }
+  .rolecard.faithful { background: linear-gradient(#f3d58a, #e8b04a); color: var(--ink); --r: -3deg; }
+  .rolecard.traitor { background: linear-gradient(#ff3a4f, #a3001b); color: #fff; -webkit-text-stroke: calc(var(--u)*.25) var(--ink); paint-order: stroke fill; --r: 3deg; }
+  .bighead { width: calc(var(--u)*14); height: calc(var(--u)*14); border-radius: 50%; background: var(--pc); border: calc(var(--u)*.5) solid var(--ink); box-shadow: var(--sh); display: grid; place-items: center; font-size: calc(var(--u)*8); }
+  .bighead.ghost { filter: grayscale(1) brightness(.7); }
+  .finalrow { display: flex; gap: calc(var(--u)*2); justify-content: center; flex-wrap: wrap; }
+  .finalrow .fp { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u)*.5); animation: rise .6s both; }
+  .finalrow .fp .head { width: calc(var(--u)*8); height: calc(var(--u)*8); border-radius: 50%; background: var(--pc); border: var(--ol); display: grid; place-items: center; font-size: calc(var(--u)*4.6); }
+  .finalrow .fp .nm { font-family: var(--title); font-size: calc(var(--u)*2); text-transform: uppercase; }
+  .pod.dead { opacity: .4; filter: grayscale(.8); }
+  .pod .fate { position: absolute; top: calc(var(--u)*-1.6); left: calc(var(--u)*.2); font-size: calc(var(--u)*2.4); z-index: 5; }
+  .pod .rolebadge { position: absolute; bottom: calc(var(--u)*-1.4); z-index: 6; font-size: calc(var(--u)*1.1); --r: -4deg; }
+  .pod .tally { position: absolute; top: calc(var(--u)*-1.6); right: calc(var(--u)*-.6); z-index: 6; --bg: #fff; font-size: calc(var(--u)*1.8); --r: 6deg; animation: pop .3s both; }
 
   /* ---- podiums ---- */
   .podiums { display: flex; justify-content: center; align-items: flex-end; gap: calc(var(--u)*1.2); height: calc(var(--u)*11.4); flex: none; margin-top: auto; }
@@ -295,7 +330,7 @@
     if (ok) {
       if (S.phase === 'lobby') conn.send({ type: 'start' });
       else if (S.phase === 'gameOver') conn.send({ type: 'playAgain' });
-      else if (S.game === 'faker' && S.phase === 'discuss') conn.send({ type: 'skipDiscuss' });
+      else if ((S.game === 'faker' || S.game === 'traitors') && S.phase === 'discuss') conn.send({ type: 'skipDiscuss' });
     }
   });
   document.addEventListener('click', soundHint);
@@ -356,7 +391,7 @@
   // ---------- screens ----------
   function lobby() {
     const host = P(S.hostId);
-    let pods = S.players.map(p => `<div class="pod joined lit" style="--pc:${pc(p)}"><span class="light"></span>${head(p)}<div class="desk"><div class="plate">${esc(p.name)}</div><div class="sc" style="font-size:calc(var(--u)*1.2)">${p.id === S.hostId ? '★ HOST' : 'READY'}</div></div></div>`).join('');
+    let pods = S.players.map(p => `<div class="pod joined lit" style="--pc:${pc(p)}"><span class="light"></span>${head(p)}<div class="desk"><div class="plate">${esc(p.name)}</div><div class="sc" style="font-size:calc(var(--u)*1.2)">${p.id === S.hostId ? '★ HOST' : p.bot ? 'COMPUTER' : 'READY'}</div></div></div>`).join('');
     for (let i = S.players.length; i < 8; i++) pods += `<div class="pod empty" style="--pc:#1b2470"><span class="light"></span><div class="head">?</div><div class="desk"><div class="plate">Player ${i + 1}</div></div></div>`;
     return `<div class="lobby">
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
@@ -436,8 +471,8 @@
   // ---------- games menu ----------
   function menuScreen() {
     const n = S.players.filter(p => p.connected).length;
-    const cards = S.games.map((g, i) => `<div class="gcard ${g.id} ${i === S.menuIndex ? 'sel' : ''}"><div class="ge">${g.emoji}</div><div class="title ${g.id === 'faker' ? 'y' : ''} gt">${esc(g.name)}</div>
-      <div class="gl">${esc(g.tagline)}</div><span class="sticker gp">${esc(g.players)}</span>${g.id === 'faker' && n < S.minPlayers ? `<span class="sticker warn">Needs ${S.minPlayers}+ players</span>` : ''}</div>`).join('');
+    const cards = S.games.map((g, i) => `<div class="gcard ${g.id} ${i === S.menuIndex ? 'sel' : ''}"><div class="ge">${g.emoji}</div><div class="title ${g.id !== 'quiz' ? 'y' : ''} gt">${esc(g.name)}</div>
+      <div class="gl">${esc(g.tagline)}</div><span class="sticker gp">${esc(g.players)}</span>${g.id === 'faker' && n < S.minPlayers ? `<span class="sticker warn">Needs ${S.minPlayers}+ people</span>` : ''}${g.id === 'traitors' && n < 5 ? `<span class="sticker warn" style="--bg:var(--cyan);--fg:var(--ink)">+ computer players 🤖</span>` : ''}</div>`).join('');
     let pods = S.players.map(p => `<div class="pod lit" style="--pc:${pc(p)}"><span class="light"></span>${head(p)}<div class="desk"><div class="plate">${esc(p.name)}</div><div class="sc" style="font-size:calc(var(--u)*1.2)">${p.id === S.hostId ? '★ HOST' : 'READY'}</div></div></div>`).join('');
     const host = P(S.hostId);
     return `<div class="menu"><div class="menutop"><div class="title y" style="font-size:calc(var(--u)*5.2)">Pick a game!</div>
@@ -542,6 +577,118 @@
       <div class="title y" style="font-size:calc(var(--u)*5.5)">Detective rankings</div><div class="race">${lanes}</div></div>`;
   }
 
+  // ---------- The Traitors ----------
+  const money = n => '£' + Number(n || 0).toLocaleString('en-GB');
+  function tPods(opts = {}) {
+    const tally = {};
+    if (opts.slates) for (const sl of opts.slates) tally[sl.to] = (tally[sl.to] || 0) + 1;
+    return `<div class="podiums" id="podiums">${S.players.filter(p => !opts.aliveOnly || p.alive).map(p => {
+      const cls = ['pod'];
+      if (!p.alive) cls.push('dead');
+      if (!p.connected && !p.bot) cls.push('off');
+      if ((S.phase === 'roles' && p.ready) || (S.phase === 'mission' && p.answered) || (S.phase === 'vote' && p.voted) || (S.phase === 'endVote' && p.endVoted) || (S.phase === 'night' && p.nightDone)) cls.push('lit');
+      const fate = p.fate === 'murdered' ? '<span class="fate">🗡️</span>' : p.fate === 'banished' ? '<span class="fate">🔥</span>' : '';
+      const rb = p.revealedRole ? `<span class="sticker rolebadge" style="--bg:${p.revealedRole === 'traitor' ? '#a3001b' : '#e8b04a'};--fg:${p.revealedRole === 'traitor' ? '#fff' : 'var(--ink)'}">${p.revealedRole}</span>` : '';
+      const t = tally[p.id] ? `<span class="sticker tally">${tally[p.id]}</span>` : '';
+      return `<div class="${cls.join(' ')}" data-id="${p.id}" style="--pc:${pc(p)}">${fate}${t}<span class="light"></span>${head(p)}
+        <div class="desk"><div class="plate">${esc(p.name)}</div><div class="sc" style="font-size:calc(var(--u)*1.2)">${p.bot ? '🤖' : ''}${p.alive ? '' : ' OUT'}</div></div>${rb}</div>`;
+    }).join('')}</div>`;
+  }
+  function tLobby() {
+    const host = P(S.hostId), n = S.players.filter(p => p.connected).length;
+    let pods = S.players.map(p => `<div class="pod joined lit" style="--pc:${pc(p)}"><span class="light"></span>${head(p)}<div class="desk"><div class="plate">${esc(p.name)}</div><div class="sc" style="font-size:calc(var(--u)*1.2)">${p.id === S.hostId ? '★ HOST' : p.bot ? 'COMPUTER' : 'READY'}</div></div></div>`).join('');
+    for (let i = S.players.length; i < Math.max(S.minPlayers, Math.min(8, S.players.length + 1)); i++) pods += `<div class="pod empty" style="--pc:#3a0710"><span class="light"></span><div class="head">?</div><div class="desk"><div class="plate">Player ${i + 1}</div></div></div>`;
+    return `<div class="lobby">
+      <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
+      <div class="lright"><div class="title y" style="font-size:calc(var(--u)*8)">The<br><span style="color:#fff">Traitors 🗡️</span></div>
+        <div><span class="bubble" style="display:inline-block;font-size:calc(var(--u)*1.7)">${S.traitorCount} traitor${S.traitorCount > 1 ? 's' : ''} will hide among you. Faithfuls: find them. Traitors: survive and steal the prize pot.</span></div>
+        <div class="podiums">${pods}</div>
+        <div class="hint">${n < S.minPlayers ? `<b>Need ${S.minPlayers}+ players:</b> the host can add computer players 🤖` : host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : ''} · ◀ for games menu</div></div></div>`;
+  }
+  function tRoles() {
+    const n = S.players.filter(p => p.ready).length;
+    return `<div class="centre"><div class="remoji">🎭</div><div class="title y" style="font-size:calc(var(--u)*6.5)">Check your phone…</div>
+      <div class="bubble">Your role is on your phone. Keep a straight face. Traitors, you'll see who your fellow traitors are.</div>
+      <span class="sticker" style="--bg:#fff" id="readycount">${n} of ${S.players.filter(p => p.alive).length} ready</span></div>${tPods()}`;
+  }
+  function tDayIntro() {
+    return `<div class="centre"><div class="burst" style="--b1:rgba(232,176,74,.18)"></div><div class="candles">🕯️🕯️🕯️</div>
+      <div class="title y" style="font-size:calc(var(--u)*13)">Day ${S.day}</div><span class="sticker potsticker">Prize pot: ${money(S.pot)}</span></div>${tPods()}`;
+  }
+  function tBreakfast() {
+    const b = S.breakfast || {}, v = b.murdered && P(b.murdered);
+    let body;
+    if (v) body = `<div class="bighead ghost" style="--pc:${pc(v)}">${esc(v.avatar)}</div><div class="title p" style="font-size:calc(var(--u)*5.5)">${esc(v.name)} was murdered</div>`;
+    else if (b.saved) body = `<div class="remoji">🛡️</div><div class="title y" style="font-size:calc(var(--u)*5)">The traitors struck… but a shield saved them!</div>`;
+    else if (b.recruited) body = `<div class="remoji">😱</div><div class="title y" style="font-size:calc(var(--u)*5)">Everyone made it to breakfast…</div><div class="bubble">Which can only mean one thing. The traitors have <b>recruited</b>.</div>`;
+    else body = `<div class="remoji">☕</div><div class="title y" style="font-size:calc(var(--u)*5)">A quiet night…</div>`;
+    return `<div class="centre"><span class="sticker rnum" style="--bg:#e8b04a;--fg:var(--ink)">Breakfast</span>${body}</div>${tPods()}`;
+  }
+  function tMission() {
+    const m = S.mission, q = m.q, rev = S.phase === 'missionReveal';
+    const who = [[], [], [], []];
+    if (rev && m.picks) for (const [id, c] of Object.entries(m.picks)) who[c].push(id);
+    const n = S.players.filter(p => p.answered).length;
+    return `<div class="top"><span class="sticker" style="--bg:#a3001b;--fg:#fff">⚔️ Day ${S.day} mission: question ${m.n} of ${m.total}</span><span class="sticker potsticker" style="--r:2deg">Pot: ${money(S.pot)}</span></div>
+      ${qcard(q, !rev)}<div class="status">${rev ? `<span class="sticker" style="--bg:#2bd9a5">${m.last.right} right: +${money(m.last.earned)} to the pot!</span>` : `<span class="sticker" style="--bg:#fff" id="answered">${n} of ${S.players.filter(p => p.alive).length} answered</span>`}</div>
+      ${answersHTML(q, rev ? { correct: m.correct, who } : {})}${tPods()}`;
+  }
+  function tMissionEnd() {
+    const m = S.mission;
+    return `<div class="centre"><div class="burst" style="--b1:rgba(232,176,74,.2)"></div><span class="sticker rnum" style="--bg:#e8b04a;--fg:var(--ink)">Mission complete</span>
+      <div class="title y" style="font-size:calc(var(--u)*7)">+${money(m.earned)}</div><span class="sticker potsticker">Prize pot: ${money(S.pot)}</span>
+      ${m.shieldWon ? '<div class="bubble">🛡️ A shield has been won… by someone. They are safe from murder tonight.</div>' : ''}</div>${tPods()}`;
+  }
+  function tDiscuss(voting) {
+    const tied = S.revoteAmong ? S.revoteAmong.map(P).filter(Boolean) : null;
+    const n = S.players.filter(p => p.voted).length, voters = S.players.filter(p => p.alive && !(S.revoteAmong || []).includes(p.id)).length;
+    return `<div class="top"><span class="sticker" style="--bg:#a3001b;--fg:#fff">🕯️ Day ${S.day}: the round table${S.endgame ? ' · ENDGAME' : ''}</span><span class="sticker potsticker" style="--r:2deg">Pot: ${money(S.pot)}</span></div>
+      <div class="centre" style="gap:calc(var(--u)*1.2)">
+        <div class="title y" style="font-size:calc(var(--u)*6)">${voting ? (tied ? 'Tie! Vote again' : 'Write a name…') : 'Who is a traitor?'}</div>
+        ${tied ? `<div class="bubble">Choose between ${tied.map(p => esc(p.avatar + ' ' + p.name)).join(' and ')}. They don't get a vote.</div>` : ''}
+        ${S.endResult && !voting ? '<div class="bubble">Not everyone wanted to end it… so somebody else must go!</div>' : ''}
+        ${!voting && S.botChat && S.botChat.length ? `<div class="botchat">${S.botChat.map((c, i) => { const b = P(c.id); return `<div class="bubble" style="font-size:calc(var(--u)*1.5);animation-delay:${.6 + i * 1.4}s">${esc(b ? b.avatar + ' ' + b.name : '')}: “${esc(c.text)}”</div>`; }).join('')}</div>` : ''}
+        ${voting ? `<span class="sticker live" style="--bg:#e8b04a;--fg:var(--ink)">🗳️ Vote on your phone! <span id="votedcount">${n} of ${voters}</span></span>` : '<span class="sticker" style="--bg:#fff;font-size:calc(var(--u)*1.3)">Host: start the vote early from your phone, or press OK</span>'}
+        ${ring()}</div>${tPods()}`;
+  }
+  function tSlates() {
+    const sl = S.slates || [];
+    const cards = sl.map((x, i) => { const f = P(x.from), t = P(x.to); return `<div class="slate" style="--r:${i % 2 ? 2 : -2}deg"><div class="who">${esc(f ? f.name : '?')} votes…</div>${head(t)}<div class="chalk">${esc(t ? t.name : '?')}</div></div>`; }).join('');
+    return `<div class="top"><span class="sticker" style="--bg:#a3001b;--fg:#fff">🕯️ The votes</span><span class="sticker" style="--bg:#fff;--r:2deg">${sl.length} of ${S.slateTotal}</span></div>
+      <div class="centre"><div class="slates">${cards || '<div class="title y" style="font-size:calc(var(--u)*6)">The votes are in…</div>'}</div></div>${tPods({ slates: sl })}`;
+  }
+  function tTie() {
+    const tied = (S.revoteAmong || []).map(P).filter(Boolean);
+    return `<div class="centre"><div class="title y" style="font-size:calc(var(--u)*9)">It's a tie!</div><div class="finalrow">${tied.map(p => `<div class="fp" style="--pc:${pc(p)}">${head(p)}<div class="nm">${esc(p.name)}</div></div>`).join('')}</div>
+      <div class="bubble">Everyone else votes again: one of these two must go.</div></div>${tPods()}`;
+  }
+  function tBanish() {
+    const b = S.banished, p = P(b.id);
+    return `<div class="centre"><div class="bighead" style="--pc:${pc(p)}">${esc(p ? p.avatar : '?')}</div>
+      <div class="title y" style="font-size:calc(var(--u)*4.6)">${esc(p ? p.name : '')}, you have been banished.</div>
+      <div class="bubble" style="animation-delay:1.2s">Please reveal who you really are…</div>
+      <div class="rolecard ${b.role}">I am ${b.role === 'traitor' ? 'a Traitor!' : 'Faithful'}</div></div>${tPods({ slates: S.slates })}`;
+  }
+  function tNight() {
+    const n = S.players.filter(p => p.nightDone).length;
+    return `<div class="centre"><div class="moon">🌙</div><div class="title y" style="font-size:calc(var(--u)*7)">Night falls…</div>
+      <div class="bubble">Everyone, look at your phone and make your choice. The traitors are deciding who to murder…</div>
+      <span class="sticker" style="--bg:#fff" id="nightcount">${n} of ${S.players.filter(p => p.alive).length} done</span>${ring()}</div>${tPods()}`;
+  }
+  function tEndVote() {
+    return `<div class="centre"><div class="candles">🕯️🔥🕯️</div><div class="title y" style="font-size:calc(var(--u)*7)">The endgame</div>
+      <div class="bubble" style="font-size:calc(var(--u)*2)">End the game now, or banish again? It must be unanimous to end. If a traitor is left when it ends… they take the lot.</div>
+      <span class="sticker potsticker">Prize pot: ${money(S.pot)}</span><span class="sticker" style="--bg:#fff" id="endcount">${S.endVoteCount || 0} of ${S.players.filter(p => p.alive).length} voted</span>${ring()}</div>${tPods({ aliveOnly: true })}`;
+  }
+  function tFinale() {
+    const r = S.result, win = r.winners.map(P).filter(Boolean);
+    const alive = S.players.filter(p => p.alive);
+    return `<div class="centre" style="gap:calc(var(--u)*1.4)"><div class="burst" style="--b1:${r.side === 'traitor' ? 'rgba(255,36,51,.25)' : 'rgba(232,176,74,.22)'}"></div>
+      <div class="title ${r.side === 'traitor' ? 'p' : 'y'}" style="font-size:calc(var(--u)*8)">${r.side === 'traitor' ? 'The Traitors win!' : 'The Faithful win!'}</div>
+      <div class="finalrow">${alive.map((p, i) => `<div class="fp" style="--pc:${pc(p)};animation-delay:${i * .4}s">${head(p)}<div class="nm">${esc(p.name)}</div><span class="sticker" style="--bg:${p.revealedRole === 'traitor' ? '#a3001b' : '#e8b04a'};--fg:${p.revealedRole === 'traitor' ? '#fff' : 'var(--ink)'}">${p.revealedRole || ''}</span></div>`).join('')}</div>
+      <span class="sticker potsticker">${win.length ? `${win.map(p => esc(p.name)).join(', ')} take ${money(r.share)} each` : 'Nobody takes the pot'}</span></div>`;
+  }
+
   // ---------- commentary ----------
   function pickLine() {
     const s = S;
@@ -583,6 +730,7 @@
     if (s.game === 'menu') k += s.menuIndex + JSON.stringify(s.players.map(p => [p.name, p.avatar, p.connected])) + s.hostId + (s.qrSvg ? 1 : 0);
     if (s.game === 'faker' && s.phase === 'lobby') k += JSON.stringify(s.players.map(p => [p.name, p.avatar, p.connected])) + s.hostId + (s.qrSvg ? 1 : 0);
     if (s.game === 'faker' && s.inputs) k += JSON.stringify(s.inputs);
+    if (s.game === 'traitors') k += ':' + s.day + ':' + (s.mission ? s.mission.n : '') + ':' + (s.slates ? s.slates.length : '') + (s.phase === 'lobby' ? JSON.stringify(s.players.map(p => [p.name, p.avatar, p.connected])) + s.hostId + (s.qrSvg ? 1 : 0) : '') + (s.revoteAmong ? 'r' : '');
     if (s.question) k += ':' + s.question.text;
     if (s.phase === 'lobby') k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected])) + s.hostId + (s.qrSvg ? 1 : 0);
     if (s.buzz) k += ':' + s.buzz.currentId + ':' + s.buzz.open;
@@ -598,8 +746,12 @@
       const lp = S.game + ':' + S.phase + ':' + S.roundIndex + ':' + S.qNum + ':' + (S.bomb ? S.bomb.number : '') + ':' + (S.caseNum || '') + ':' + (S.taskNum || '');
       if (lp !== linePhase) { linePhase = lp; line = pickLine(); }
       document.getElementById('stage').classList.toggle('noir', S.game === 'faker');
+      document.getElementById('stage').classList.toggle('castle', S.game === 'traitors');
+      document.getElementById('stage').classList.toggle('nightfall', S.game === 'traitors' && S.phase === 'night');
       let fn;
       if (S.game === 'menu') fn = menuScreen;
+      else if (S.game === 'traitors') fn = { lobby: tLobby, roles: tRoles, dayIntro: tDayIntro, breakfast: tBreakfast, mission: tMission, missionReveal: tMission, missionEnd: tMissionEnd,
+        discuss: () => tDiscuss(false), vote: () => tDiscuss(true), slates: tSlates, tie: tTie, banish: tBanish, night: tNight, endVote: tEndVote, finale: tFinale, gameOver: gameOverScreen }[S.phase];
       else if (S.game === 'faker') fn = { lobby: fLobby, caseIntro: fCaseIntro, read: fRead, countdown: fCountdown, act: fAct, input: fInput, discuss: () => fDiscuss(false), vote: () => fDiscuss(true), reveal: fReveal, scores: fScores, gameOver: gameOverScreen }[S.phase];
       else fn = { lobby, roundIntro, question: questionScreen, reveal: revealScreen, bombExplode: explodeScreen, roundScores: scoresScreen, gameOver: gameOverScreen }[S.phase];
       $screen.innerHTML = fn ? fn() : '';
@@ -608,7 +760,17 @@
       }));
       if (S.phase === 'gameOver') confetti(); else $fx.innerHTML = '';
     } else {
-      const pods = document.getElementById('podiums'); if (pods) pods.outerHTML = S.game === 'faker' ? fPods() : podiumsHTML();
+      const pods = document.getElementById('podiums');
+      if (pods) pods.outerHTML = S.game === 'faker' ? fPods() : S.game === 'traitors' ? tPods({ aliveOnly: S.phase === 'endVote', slates: S.phase === 'banish' ? S.slates : S.phase === 'slates' ? S.slates : null }) : podiumsHTML();
+      if (S.game === 'traitors') {
+        const al = S.players.filter(p => p.alive).length;
+        const set = (id, txt) => { const e = document.getElementById(id); if (e) e.textContent = txt; };
+        set('readycount', `${S.players.filter(p => p.ready).length} of ${al} ready`);
+        set('nightcount', `${S.players.filter(p => p.nightDone).length} of ${al} done`);
+        set('endcount', `${S.endVoteCount || 0} of ${al} voted`);
+        if (S.phase === 'mission') set('answered', `${S.players.filter(p => p.answered).length} of ${al} answered`);
+        if (S.phase === 'vote') set('votedcount', `${S.players.filter(p => p.voted).length} of ${S.players.filter(p => p.alive && !(S.revoteAmong || []).includes(p.id)).length}`);
+      }
       const live = S.players.filter(p => p.connected).length;
       const vc = document.getElementById('votedcount'); if (vc) vc.textContent = `${S.players.filter(p => p.voted).length} of ${live}`;
       const tc = document.getElementById('typedcount'); if (tc) tc.textContent = `${S.players.filter(p => p.typed).length} of ${live} answered`;
@@ -700,8 +862,37 @@
     }
   }
 
+  function traitorSounds() {
+    const s = S, p = prev;
+    if (s.phase === p.phase && s.day === p.day) {
+      if (s.phase === 'slates' && (s.slates || []).length > (p.slates || []).length) SFX.play('countBeep');
+      if (['vote', 'mission', 'night', 'roles', 'endVote'].includes(s.phase)) {
+        const k = x => x.voted || x.answered || x.nightDone || x.ready || x.endVoted;
+        if (s.players.filter(k).length > p.players.filter(k).length) SFX.play('join');
+      }
+      if (s.phase === 'mission' && s.mission && p.mission && s.mission.n !== p.mission.n) SFX.play('whoosh');
+      return;
+    }
+    switch (s.phase) {
+      case 'roles': SFX.play('sting'); break;
+      case 'dayIntro': SFX.play('slam'); break;
+      case 'breakfast': if (s.breakfast && s.breakfast.murdered) { SFX.play('boom'); setTimeout(() => SFX.play('ooh'), 900); } else SFX.play('ooh'); break;
+      case 'mission': SFX.play('whoosh'); break;
+      case 'missionReveal': SFX.play(s.mission.last && s.mission.last.right ? 'correct' : 'wrong'); break;
+      case 'missionEnd': SFX.play('score'); break;
+      case 'discuss': SFX.play('slam'); break;
+      case 'vote': SFX.play('timeup'); break;
+      case 'tie': SFX.play('ooh'); break;
+      case 'banish': SFX.play('drumroll'); setTimeout(() => { if (s.banished.role === 'traitor') { SFX.play('fanfare'); } else { SFX.play('wrong'); SFX.play('ooh'); } }, 3600); break;
+      case 'night': SFX.play('whoosh'); break;
+      case 'endVote': SFX.play('sting'); break;
+      case 'finale': SFX.play('drumroll'); setTimeout(() => SFX.play('fanfare'), 1500); break;
+    }
+  }
+
   function sounds() {
     if (!prev) return;
+    if (S.game === 'traitors' && prev.game === 'traitors') return traitorSounds();
     if (S.game !== 'quiz' && SFX.tension.running) SFX.tension.stop();
     if (S.game === 'faker' && prev.game === 'faker') return fakerSounds();
     if (S.game !== 'quiz' || prev.game !== 'quiz') {
@@ -777,7 +968,7 @@
       const sec = Math.ceil(rem / 1000);
       num.textContent = sec;
       box.classList.toggle('urgent', sec <= 5);
-      if (sec !== lastSec && (S.phase === 'question' || (S.game === 'faker' && ['discuss', 'vote', 'input'].includes(S.phase))) && sec > 0) SFX.play(sec <= 5 ? 'tick' : (S.game === 'faker' ? 'tickSoft' : 'tock'));
+      if (sec !== lastSec && (S.phase === 'question' || (S.game === 'faker' && ['discuss', 'vote', 'input'].includes(S.phase)) || (S.game === 'traitors' && ['mission', 'vote', 'night', 'endVote'].includes(S.phase))) && sec > 0) SFX.play(sec <= 5 ? 'tick' : (S.game === 'faker' ? 'tickSoft' : 'tock'));
       lastSec = sec;
     }
     const big = document.getElementById('bignum');

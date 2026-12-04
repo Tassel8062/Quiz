@@ -1,8 +1,16 @@
-# Quiz Showdown 🎤 + Who's Faking? 🕵️
+# Quiz Showdown 🎤 + The Traitors 🗡️ + Who's Faking? 🕵️
 
 Two local party games on one server. The TV opens on a **games menu**: use ◀ ▶ and **OK** on the remote, or the host picks on their phone. Press ◀ in a game's lobby (or use the host's phone) to get back to the menu.
 
 - **Quiz Showdown:** a Buzz!-style quiz for 1 to 8 players.
+- **The Traitors:** for 5 to 8 players in one sitting (about 20–40 minutes). 1 traitor for 5–6 players, 2 for 7–8. Each day:
+  1. **Breakfast:** who was murdered overnight is revealed.
+  2. **Mission:** quiz questions add money to the prize pot, and the best player wins a shield.
+  3. **Round table:** everyone votes on their phone, then the votes are revealed one by one.
+  4. **Banishment:** the banished player's role is revealed.
+  5. **Night:** the traitors pick a victim, or recruit if one of them was banished.
+  6. **Endgame:** at 4 players left, the game ends only if everyone votes to end it, and any traitor still in steals the pot.
+- **Computer players 🤖:** in Quiz Showdown and The Traitors, the host can tap **Add a computer player** in the lobby, so two of you can still play a full game. Each bot has its own skill level for quiz questions, and Traitors bots vote, accuse people at the round table and murder at night.
 - **Who's Faking?:** a find-the-faker game for 3 to 8 players, like Jackbox's Fakin' It. Everyone gets a secret instruction on their phone, such as "raise your hand if…", except the faker, who has to blend in. Then everyone votes on who was faking.
 
 ### Who's Faking? categories
