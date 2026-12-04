@@ -5,7 +5,8 @@ const path = require('path');
 const os = require('os');
 const { WebSocketServer } = require('ws');
 const QRCode = require('qrcode');
-const { Game } = require('./game');
+const { Hub } = require('./hub');
+const fakerPrompts = require('./faker-prompts');
 const { parseBank, categoryFromFilename } = require('./questions-format');
 
 const PORT = Number(process.env.PORT || 8899);
@@ -73,7 +74,7 @@ QRCode.toString(JOIN_URL, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', c
 
 // ---------- game ----------
 const clients = new Set(); // {ws, role, playerId}
-const game = new Game({ getQuestions: allQuestions, onChange: () => broadcast() });
+const hub = new Hub({ getQuestions: allQuestions, prompts: fakerPrompts, onChange: () => broadcast() });
 
 let pending = false;
 function broadcast() {
@@ -93,7 +94,7 @@ function sendState(c) {
   if (c.ws.readyState !== 1) return;
   const join = { joinUrl: JOIN_URL, categories: categoriesInfo() };
   if (c.role === 'tv') join.qrSvg = qrSvg;
-  const v = game.view(c.role === 'player' ? c.playerId : null, join);
+  const v = hub.view(c.role === 'player' ? c.playerId : null, join);
   c.ws.send(JSON.stringify({ type: 'state', state: v }));
 }
 function send(c, msg) { if (c.ws.readyState === 1) c.ws.send(JSON.stringify(msg)); }
@@ -174,7 +175,7 @@ const server = http.createServer(async (req, res) => {
       custom.splice(i, 1); saveCustom(custom); broadcast();
       return json(res, 200, { ok: true });
     }
-    if (p === '/healthz') return json(res, 200, { ok: true, players: game.players.length, phase: game.phase });
+    if (p === '/healthz') return json(res, 200, { ok: true, players: hub.players.length, phase: hub.active ? hub.active.phase : 'menu', mode: hub.mode });
 
     const file = ROUTES[p] || p.replace(/^\/+/, '');
     const full = path.normalize(path.join(PUBLIC_DIR, file));
@@ -204,7 +205,7 @@ wss.on('connection', (ws, req) => {
     switch (m.type) {
       case 'join': {
         if (c.role !== 'player') return;
-        const r = game.join(m);
+        const r = hub.join(m);
         if (r.error) return send(c, { type: 'error', error: r.error });
         // detach any older socket for this player
         for (const o of clients) if (o !== c && o.playerId === r.player.id) { o.playerId = null; try { o.ws.close(); } catch {} }
@@ -213,16 +214,22 @@ wss.on('connection', (ws, req) => {
         sendState(c);
         break;
       }
-      case 'leave': if (c.playerId) { game.leave(c.playerId); c.playerId = null; sendState(c); } break;
-      case 'answer': if (c.playerId) game.answer(c.playerId, m.choice); break;
-      case 'profile': if (c.playerId) game.updateProfile(c.playerId, m); break;
-      case 'buzz': if (c.playerId) game.buzzIn(c.playerId); break;
-      case 'start': if (who) game.start(who, m.settings || {}); break;
-      case 'playAgain': if (who) game.playAgain(who); break;
-      case 'endGame': if (who) game.endGame(who); break;
+      case 'leave': if (c.playerId) { hub.leave(c.playerId); c.playerId = null; sendState(c); } break;
+      case 'answer': if (c.playerId && hub.mode === 'quiz') hub.quiz.answer(c.playerId, m.choice); break;
+      case 'buzz': if (c.playerId && hub.mode === 'quiz') hub.quiz.buzzIn(c.playerId); break;
+      case 'profile': if (c.playerId) hub.updateProfile(c.playerId, m); break;
+      case 'vote': if (c.playerId && hub.mode === 'faker') hub.faker.vote(c.playerId, m.target); break;
+      case 'fakerInput': if (c.playerId && hub.mode === 'faker') hub.faker.input(c.playerId, m.value); break;
+      case 'skipDiscuss': if (who && hub.mode === 'faker') hub.faker.skipDiscuss(who); break;
+      case 'pickGame': if (who) hub.pickGame(who, m.game); break;
+      case 'toMenu': if (who) hub.toMenu(who); break;
+      case 'menuMove': if (who) hub.menuMove(who, m.dir); break;
+      case 'start': if (who) hub.start(who, m.settings || {}); break;
+      case 'playAgain': if (who && hub.active) hub.active.playAgain(who); break;
+      case 'endGame': if (who && hub.active) hub.active.endGame(who); break;
       case 'kick': {
         if (!c.playerId) return;
-        const gone = game.kick(c.playerId, m.id);
+        const gone = hub.kick(c.playerId, m.id);
         if (gone) for (const o of clients) if (o.playerId === gone.id) { send(o, { type: 'kicked' }); o.playerId = null; }
         break;
       }
@@ -232,7 +239,7 @@ wss.on('connection', (ws, req) => {
 
   ws.on('close', () => {
     clients.delete(c);
-    if (c.playerId && ![...clients].some(o => o.playerId === c.playerId)) game.setConnected(c.playerId, false);
+    if (c.playerId && ![...clients].some(o => o.playerId === c.playerId)) hub.setConnected(c.playerId, false);
   });
 });
 

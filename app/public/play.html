@@ -115,6 +115,28 @@
   .ctrl.buzzmode .abtn { min-height: 46px; font-size: 16px; }
   .ctrl.buzzmode .abtn .dome { width: 34px; height: 34px; }
   .bombbar { text-align: center; }
+  body.noir { background: radial-gradient(ellipse 90% 50% at 50% 0%, #1e8a83, #0f3e3c 55%, #061716); }
+  .gamebtn { display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; border: var(--ol); border-radius: 18px; padding: 16px; color: #fff; box-shadow: 5px 5px 0 var(--ink); font-family: var(--body); }
+  .gamebtn.quiz { background: radial-gradient(circle at 20% 0%, #3d55ff, #1a2694 80%); transform: rotate(-1deg); }
+  .gamebtn.faker { background: radial-gradient(circle at 20% 0%, #22a39a, #0d3f3c 80%); transform: rotate(1deg); }
+  .gamebtn .ge { font-size: 46px; line-height: 1; }
+  .gamebtn b { display: block; font-family: var(--title); font-size: 26px; font-weight: 400; text-transform: uppercase; color: var(--yellow); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
+  .gamebtn small { display: block; font-size: 14px; font-weight: 800; margin-top: 2px; }
+  .gamebtn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .gamebtn:disabled { opacity: .45; }
+  .promptcard { text-align: center; width: 100%; }
+  .promptcard .ptext { font-size: 24px; font-weight: 900; line-height: 1.25; }
+  .promptcard .phint { margin-top: 10px; font-size: 15px; }
+  .card.faker { background: #2a0610; color: #fff; border-color: var(--red); box-shadow: 6px 6px 0 var(--ink); text-align: center; width: 100%; }
+  .numrow { display: flex; gap: 10px; width: 100%; }
+  .numrow input { flex: 1; font-size: 30px; font-weight: 900; text-align: center; padding: 10px; border-radius: 14px; border: var(--ol); -webkit-user-select: text; user-select: text; }
+  .numrow .btn { width: auto; padding: 10px 18px; font-size: 22px; }
+  .votelist { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .votebtn { display: flex; align-items: center; gap: 14px; border: var(--ol); border-radius: 16px; padding: 10px 14px; background: #fff; color: var(--ink); font-family: var(--body); font-weight: 900; font-size: 22px; box-shadow: 4px 4px 0 var(--ink); text-align: left; }
+  .votebtn .av { --s: 48px; }
+  .votebtn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .votebtn.picked { background: var(--yellow); }
+  .votebtn:disabled:not(.picked) { opacity: .4; }
   .offline { position: fixed; top: 0; left: 0; right: 0; background: var(--red); color: #fff; text-align: center; font-weight: 900; padding: 6px; font-size: 14px; z-index: 50; border-bottom: var(--ol); }
   .sheet { position: fixed; inset: 0; background: rgba(5,7,31,.75); display: flex; align-items: flex-end; z-index: 40; }
   .sheet .card { width: 100%; border-radius: 20px 20px 0 0; max-height: 85dvh; overflow: auto; padding-bottom: max(16px, env(safe-area-inset-bottom)); box-shadow: none; }
@@ -135,6 +157,7 @@
   let token = LS.get('qs_token');
   let prof = { name: LS.get('qs_name') || '', colour: LS.get('qs_colour') || '', avatar: LS.get('qs_avatar') || '', sound: LS.get('qs_sound') || '' };
   let joinErr = '', editing = false;
+  let fakerCases = Number(LS.get('qs_cases')) || 4;
   let hostSettings = JSON.parse(LS.get('qs_settings') || 'null') || { questionsPerRound: 5, categories: [] };
 
   SFX.preloadBuzzers();
@@ -173,6 +196,14 @@
   function feedback() {
     bombTension();
     if (!prev || !S.youId) return;
+    if (S.game !== 'quiz') {
+      if (S.game === 'faker' && S.phase !== prev.phase) {
+        if (S.phase === 'read' || S.phase === 'input') vib(S.isFaker ? [80, 60, 80, 60, 200] : 60);
+        if (S.phase === 'act') vib(150);
+        if (S.phase === 'reveal' && S.result) setTimeout(() => { const d = (S.result.points || {})[S.youId]; if (d) { vib(80); SFX.play('correct'); } else if (S.result.fakerId === S.youId && S.result.outcome === 'caught') SFX.play('wrong'); }, 2200);
+      }
+      return;
+    }
     if (S.phase === 'question' && S.buzz && S.buzz.currentId === S.youId && (!prev.buzz || prev.buzz.currentId !== S.youId)) vib([60, 40, 60]);
     if (S.bomb && S.bomb.holderId === S.youId && (!prev.bomb || prev.bomb.holderId !== S.youId) && S.phase === 'question') { vib(200); SFX.play('pop'); }
     if (S.phase === 'bombExplode' && prev.phase !== 'bombExplode' && S.bomb.exploded.playerId === S.youId) { vib([300, 100, 500]); SFX.play('boom'); }
@@ -230,6 +261,7 @@
         <div class="card"><div class="lbl">Players (${S.players.length}/8)</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
         <div style="height:12px"></div><button class="btn go" id="startBtn">Start the show!</button>
+        <div style="height:10px"></div><button class="btn alt" id="menuBtn">◀ Back to games menu</button>
         <button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
     }
     const host = P(S.hostId);
@@ -299,10 +331,103 @@
     const rank = S.ranking.indexOf(S.youId) + 1, n = S.ranking.length;
     const ord = r => r + (r === 1 ? 'st' : r === 2 ? 'nd' : r === 3 ? 'rd' : 'th');
     const face = over ? (['🏆', '🥈', '🥉'][rank - 1] || '👏') : (rank === 1 ? '👑' : '📊');
-    const host = over && S.isHost ? `<button class="btn go" id="againBtn">Play again</button><div style="height:10px"></div><button class="btn alt" id="lobbyBtn">Back to lobby</button>` : '';
+    const host = over && S.isHost ? `<button class="btn go" id="againBtn">Play again</button><div style="height:10px"></div><button class="btn alt" id="menuBtn">◀ Games menu</button>` : '';
     const ahead = !over && rank > 1 ? (() => { const a = P(S.ranking[rank - 2]), m = me(); return `<div class="ans-was">${fmt(a.score - m.score)} points behind ${esc(a.name)}</div>`; })() : '';
     return `<div class="centre"><div class="huge pop">${face}</div><div class="big">${over ? (rank === 1 ? 'You win!' : `You came ${ord(rank)}`) : `You're ${ord(rank)} of ${n}`}</div>
       ${ahead}<div class="mid">${over ? 'Thanks for playing!' : 'Check the scoreboard on the TV'}</div></div>${host}${over ? '' : hostBar()}${meBar()}`;
+  }
+
+  // ---------- games menu ----------
+  function menuPhone() {
+    const m = me(), n = S.players.filter(p => p.connected).length;
+    const changeBtn = `<button class="btn alt" id="editBtn">✏️ Change face, colour or buzzer</button>`;
+    if (S.isHost) {
+      return `<div class="grow" style="display:flex;flex-direction:column;gap:14px">
+        <div style="text-align:center"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host: pick a game</span></div>
+        ${S.games.map(g => { const off = g.id === 'faker' && n < S.minPlayers; return `<button class="gamebtn ${g.id}" data-game="${g.id}" ${off ? 'disabled' : ''}><span class="ge">${g.emoji}</span><span><b>${esc(g.name)}</b><small>${esc(off ? `Needs ${S.minPlayers}+ players (${n} here)` : g.tagline)}</small></span></button>`; }).join('')}
+        <div class="card"><div class="lbl">Players (${S.players.length}/8)</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
+        ${changeBtn}</div><button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+    }
+    const host = P(S.hostId);
+    return `<div class="centre"><div class="huge bob">${esc(m.avatar)}</div><div class="big">You're in!</div>
+      <div class="mid"><b>${esc(host ? host.name : 'The host')}</b> is picking a game on the TV…</div>${waitSpin()}</div>
+      ${changeBtn}<button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+  }
+
+  // ---------- Who's Faking? ----------
+  const FAKER_TIPS = {
+    hands: 'Watch the others and decide fast: hand up or hand down?',
+    fingers: 'Peek at everyone else\'s fingers and pick a number that blends in.',
+    point: 'Look where everyone else is pointing and follow the crowd!',
+    face: 'Copy the faces around you. Quickly, but not TOO quickly.',
+    type: 'Guess what kind of number makes sense. Don\'t be the odd one out!',
+  };
+  function fakerCard() {
+    return `<div class="card faker"><div style="font-size:54px;line-height:1">🤫</div><div class="big" style="font-size:34px">You're the faker!</div>
+      <div style="font-weight:900;margin-top:8px">Category: ${esc(S.category.emoji + ' ' + S.category.name)}</div>
+      <div style="margin-top:8px">${esc(FAKER_TIPS[S.category.id] || 'Blend in!')}</div></div>`;
+  }
+  function promptCard(hint) {
+    return `<div class="card promptcard"><div class="lbl">${esc(S.category.emoji + ' ' + S.category.name)} · secret!</div><div class="ptext">${esc(S.prompt || '')}</div>${hint ? `<div class="phint">${hint}</div>` : ''}</div>`;
+  }
+  function fTopLine() {
+    return S.category ? `<div class="topline"><span class="sticker" style="--bg:var(--yellow)">Case ${S.caseNum}/${S.caseCount}</span><span class="sticker" style="--bg:#fff;--r:2deg">Task ${S.taskNum || 1} of 2</span></div>` : '';
+  }
+  function fLobbyPhone() {
+    const m = me(), n = S.players.filter(p => p.connected).length;
+    const changeBtn = `<button class="btn alt" id="editBtn">✏️ Change face, colour or buzzer</button>`;
+    if (S.isHost) {
+      return `<div class="grow">
+        <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--yellow);font-size:18px">🕵️ Who's Faking?</span></div>
+          <div class="lbl">How many cases?</div><div class="seg">${[3, 4, 6, 8].map(c => `<button data-cases="${c}" class="${fakerCases === c ? 'sel' : ''}">${c}</button>`).join('')}</div>
+          <div style="margin-top:12px;font-size:14px;line-height:1.4">Each case: one secret faker, up to two tasks. Catch them on the first task for ${S.points.catch1} points. Fakers who escape get ${S.points.escape}.</div></div>
+        <div class="card"><div class="lbl">Suspects (${S.players.length}/8)</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
+        <div style="height:12px"></div>${changeBtn}</div>
+        <div style="height:12px"></div><button class="btn go" id="fStart" ${n < S.minPlayers ? 'disabled' : ''}>${n < S.minPlayers ? `Need ${S.minPlayers}+ players` : 'Start the game!'}</button>
+        <div style="height:10px"></div><button class="btn alt" id="menuBtn">◀ Back to games menu</button>${meBar()}`;
+    }
+    const host = P(S.hostId);
+    return `<div class="centre"><div class="huge bob">🕵️</div><div class="big">Who's Faking?</div>
+      <div class="mid">Waiting for <b>${esc(host ? host.name : 'the host')}</b> to start. ${n < S.minPlayers ? `Need ${S.minPlayers}+ players.` : ''}</div>${waitSpin()}</div>
+      ${changeBtn}${meBar()}`;
+  }
+  function fakerPhone() {
+    const m = me();
+    switch (S.phase) {
+      case 'lobby': return fLobbyPhone();
+      case 'caseIntro': return `${fTopLine()}<div class="centre"><div class="huge pop">${S.category.emoji}</div><div class="big">${esc(S.category.name)}</div><div class="mid">${esc(S.category.howto)}</div><div class="mid"><b>Get ready…</b> one of you is about to become the faker.</div></div>${hostBar()}${meBar()}`;
+      case 'read': return `${fTopLine()}<div class="centre">${S.isFaker ? fakerCard() : promptCard('Don\'t show anyone! Do it when the TV says <b>GO</b>.')}</div>${hostBar()}${meBar()}`;
+      case 'countdown': return `${fTopLine()}<div class="centre"><div class="big" style="font-size:64px">Get ready…</div>${S.isFaker ? fakerCard() : promptCard()}</div>${meBar()}`;
+      case 'act': return `${fTopLine()}<div class="centre"><div class="big pop" style="font-size:72px">GO!</div>${S.isFaker ? '<div class="mid"><b>Blend in!</b> Watch everyone and copy them.</div>' : promptCard('Hold it! Look around the room 👀')}</div>${meBar()}`;
+      case 'input': {
+        const done = S.myInput != null;
+        return `${fTopLine()}<div class="centre" style="gap:16px">${S.isFaker ? fakerCard() : promptCard()}
+          ${done ? `<div class="big">Locked in: ${esc(S.myInput)}</div><div class="mid">Waiting for everyone else…</div>`
+                 : `<div class="numrow"><input id="numIn" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="Number"><button class="btn go" id="fSubmit">Send</button></div>`}</div>${hostBar()}${meBar()}`;
+      }
+      case 'discuss': return `${fTopLine()}<div class="centre"><div class="huge">🕵️</div><div class="big">Who's faking?</div>
+        <div class="mid">${S.isFaker ? '<b>Act natural.</b> Point the finger at someone else!' : 'Talk it out. Look at the TV and argue your case!'}</div>
+        ${S.isHost ? '<button class="btn" id="skipBtn">Start the vote now</button>' : ''}</div>${hostBar()}${meBar()}`;
+      case 'vote': {
+        if (S.myVote) { const t = P(S.myVote); return `${fTopLine()}<div class="centre"><div class="huge pop">🗳️</div><div class="big">Vote locked in</div><div class="mid">You accused <b>${esc(t ? t.name : '?')}</b>. Watch the TV…</div></div>${meBar()}`; }
+        return `${fTopLine()}<div class="info" style="margin-bottom:10px">${S.isFaker ? 'Vote for someone else to cover your tracks!' : 'Who is the faker?'}</div>
+          <div class="votelist">${S.players.filter(p => p.id !== S.youId).map(p => `<button class="votebtn" data-vote="${p.id}" style="--pc:${colourHex(S, p.colour)}">${av(p)}<span>${esc(p.name)}</span></button>`).join('')}</div>${meBar()}`;
+      }
+      case 'reveal': {
+        const r = S.result || {}, d = (r.points || {})[S.youId];
+        let face = '🤔', title = 'Hmm…', mood = '';
+        const iAmFaker = r.fakerId === S.youId || (S.isFaker && (r.outcome === 'wrongPerson' || r.outcome === 'undecided'));
+        if (r.outcome === 'caught') { if (r.fakerId === S.youId) { face = '🚨'; title = 'Busted!'; mood = 'bad'; } else if (d) { face = '🕵️'; title = 'You spotted them!'; mood = 'good'; } else { face = '😬'; title = 'They got caught, but not by you'; } }
+        else if (r.outcome === 'escaped') { if (r.fakerId === S.youId) { face = '😎'; title = 'You got away with it!'; mood = 'good'; } else { face = '😱'; title = 'The faker escaped!'; mood = d ? '' : 'bad'; } }
+        else if (iAmFaker) { face = '😏'; title = 'Still undercover…'; }
+        else { face = '🔎'; title = 'Not caught yet!'; }
+        document.body.classList.remove('good', 'bad'); if (mood) document.body.classList.add(mood);
+        return `<div class="centre"><div class="huge pop">${face}</div><div class="big">${title}</div>${d ? `<span class="sticker pts pop" style="--bg:var(--yellow);--r:-4deg">+${fmt(d)}</span>` : ''}</div>${hostBar()}${meBar()}`;
+      }
+      case 'scores': return scoresScreen(false);
+      case 'gameOver': return scoresScreen(true);
+    }
+    return '';
   }
 
   function hostBar() {
@@ -313,7 +438,10 @@
   function keyFor() {
     if (!S || !S.youId || !me()) return 'join:' + (S ? JSON.stringify(S.players.map(p => [p.colour, p.avatar])) : '') + joinErr + JSON.stringify(prof);
     const m = me();
-    let k = [S.phase, S.roundIndex, S.qNum, m.score, m.name, m.avatar, m.colour, S.isHost].join('|');
+    let k = [S.game, S.phase, S.roundIndex, S.qNum, m.score, m.name, m.avatar, m.colour, S.isHost, S.caseNum, S.taskNum, S.isFaker, S.prompt, S.myVote, S.myInput].join('|');
+    if (S.game === 'menu') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar])) + (S.isHost ? S.minPlayers : '');
+    if (S.game === 'faker' && (S.phase === 'lobby')) k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar])) + fakerCases;
+    if (S.result) k += JSON.stringify(S.result.outcome);
     if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + JSON.stringify(S.categories) + JSON.stringify(hostSettings);
     if (S.question) k += S.question.text + S.myAnswer + m.answered;
     if (S.buzz) k += JSON.stringify(S.buzz);
@@ -335,9 +463,15 @@
       if (focused) { const n = document.getElementById('nm'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
       return;
     }
-    const fn = { lobby: lobbyScreen, roundIntro: introScreen, question: controller, reveal: revealScreen, bombExplode: explodeScreen, roundScores: () => scoresScreen(false), gameOver: () => scoresScreen(true) }[S.phase];
+    document.body.classList.toggle('noir', S.game === 'faker');
+    const numEl = document.getElementById('numIn'), numVal = numEl ? numEl.value : '', numFocus = numEl && document.activeElement === numEl;
+    let fn;
+    if (S.game === 'menu') fn = menuPhone;
+    else if (S.game === 'faker') fn = fakerPhone;
+    else fn = { lobby: lobbyScreen, roundIntro: introScreen, question: controller, reveal: revealScreen, bombExplode: explodeScreen, roundScores: () => scoresScreen(false), gameOver: () => scoresScreen(true) }[S.phase];
     $app.innerHTML = fn ? fn() : '';
-    if (editing && S.phase !== 'lobby') closeSheet();
+    const n2 = document.getElementById('numIn'); if (n2 && numVal) { n2.value = numVal; } if (n2 && numFocus) n2.focus();
+    if (editing && S.phase !== 'lobby' && S.phase !== 'menu') closeSheet();
   }
 
   function openSheet() {
@@ -412,9 +546,19 @@
     if (t.id === 'leaveBtn') { if (confirm('Leave the game?')) { conn.send({ type: 'leave' }); token = null; LS.del('qs_token'); key = ''; } return; }
     if (t.id === 'againBtn') { conn.send({ type: 'playAgain' }); return; }
     if (t.id === 'lobbyBtn') { conn.send({ type: 'endGame' }); return; }
+    if (t.dataset.game) { conn.send({ type: 'pickGame', game: t.dataset.game }); return; }
+    if (t.id === 'menuBtn') { conn.send({ type: 'toMenu' }); return; }
+    if (t.dataset.cases) { fakerCases = Number(t.dataset.cases); LS.set('qs_cases', String(fakerCases)); key = ''; render(); return; }
+    if (t.id === 'fStart') { SFX.unlock(); conn.send({ type: 'start', settings: { cases: fakerCases } }); return; }
+    if (t.id === 'skipBtn') { conn.send({ type: 'skipDiscuss' }); return; }
+    if (t.dataset.vote) { conn.send({ type: 'vote', target: t.dataset.vote }); vib(40); SFX.play('pop'); document.querySelectorAll('.votebtn').forEach(b => { b.disabled = true; }); t.classList.add('picked'); return; }
+    if (t.id === 'fSubmit') { const v = (document.getElementById('numIn').value || '').trim(); if (v) { conn.send({ type: 'fakerInput', value: v }); vib(30); } return; }
     if (t.id === 'endBtn') { if (confirm('End the game for everyone?')) conn.send({ type: 'endGame' }); return; }
   });
-  $app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nm') document.getElementById('joinBtn').click(); });
+  $app.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.id === 'nm') document.getElementById('joinBtn').click();
+    if (e.key === 'Enter' && e.target.id === 'numIn') document.getElementById('fSubmit').click();
+  });
   function saveSettings() { LS.set('qs_settings', JSON.stringify(hostSettings)); key = ''; render(); }
 
   setInterval(() => {

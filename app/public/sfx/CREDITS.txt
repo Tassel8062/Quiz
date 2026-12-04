@@ -6,3 +6,5 @@ Quiz Showdown sound effects. All CC0 1.0 (public domain), no attribution require
 - Voiceover Pack by Kenney (kenney.nl): announcer voice
 
 Converted to mono MP3 and loudness-normalised for the game.
+- "80 CC0 creature SFX", "40 CC0 water / splash / slime SFX", "75 CC0 breaking / falling / hit SFX" by rubberduck
+  and "Fantasy sound effects (tinysized)" (opengameart.org, CC0): woof, burp, roar, splash, glass smash, cork pop, ooh, snore

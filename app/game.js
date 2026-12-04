@@ -13,7 +13,7 @@ const COLOURS = [
 ];
 
 const AVATARS = ['🎅', '🦌', '⛄', '🐧', '🦊', '🐸', '🐼', '🐵', '🦄', '🐙', '🦖', '👽', '🤖', '👻', '🐱', '🐶'];
-const SOUNDS = ['boing', 'bell', 'gong', 'doorbell', 'popper', 'cannon', 'honk', 'airhorn', 'quack', 'moo', 'slide', 'raspberry'];
+const SOUNDS = ['boing', 'bell', 'gong', 'doorbell', 'popper', 'cannon', 'woof', 'burp', 'roar', 'splash', 'smash', 'cork'];
 
 const ROUND_DEFS = {
   points: {
@@ -79,16 +79,19 @@ function randId(n = 8) {
 }
 
 class Game {
-  constructor({ getQuestions, onChange }) {
+  constructor({ getQuestions, onChange, registry }) {
     this.getQuestions = getQuestions; // () => [{q, options[], answer, category}]
     this.onChange = onChange; // called whenever state changes
-    this.players = []; // ordered by join
+    this.registry = registry || { list: [] }; // players, shared with the other game
     this.used = new Set(); // question texts used (across games until exhausted)
     this.settings = { questionsPerRound: 5, categories: null, rounds: DEFAULT_ROUNDS.slice() };
     this.timer = null;
     this.fuseTimer = null;
     this.resetToLobby();
   }
+
+  get players() { return this.registry.list; }
+  set players(v) { this.registry.list = v; }
 
   // ---------- helpers ----------
   now() { return Date.now(); }
@@ -577,4 +580,4 @@ class Game {
   }
 }
 
-module.exports = { Game, COLOURS, AVATARS, SOUNDS, ROUND_DEFS, DEFAULT_ROUNDS, T };
+module.exports = { Game, COLOURS, AVATARS, SOUNDS, ROUND_DEFS, DEFAULT_ROUNDS, T, shuffle, randId };

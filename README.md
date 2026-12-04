@@ -1,4 +1,19 @@
-# Quiz Showdown 🎤
+# Quiz Showdown 🎤 + Who's Faking? 🕵️
+
+Two local party games on one server. The TV opens on a **games menu**: use ◀ ▶ and **OK** on the remote, or the host picks on their phone. Press ◀ in a game's lobby (or use the host's phone) to get back to the menu.
+
+- **Quiz Showdown:** a Buzz!-style quiz for 1 to 8 players.
+- **Who's Faking?:** a find-the-faker game for 3 to 8 players, like Jackbox's Fakin' It. Everyone gets a secret instruction on their phone, such as "raise your hand if…", except the faker, who has to blend in. Then everyone votes on who was faking.
+
+### Who's Faking? categories
+- ✋ **Hands of Truth**: hands up or down.
+- ☝️ **Number Pressure**: hold up a number on your fingers.
+- 👉 **You Gotta Point**: point at someone.
+- 😜 **Face Value**: pull a face.
+- 📱 **Number Crunch**: type a number, and the answers go on the TV.
+
+Each case has one faker and up to two tasks. Catching them on the first task scores 500 for everyone who voted for them, and 300 on the second. A faker who escapes both tasks scores 1,000. To add your own instructions, edit `app/faker-prompts.js` and run the update.
+
 
 A Buzz!-style quiz show for up to 8 players. The TV shows the game and everyone plays on their own phone. It all runs on your home network, so no internet or accounts are needed.
 
