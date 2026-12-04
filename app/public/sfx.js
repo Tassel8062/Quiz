@@ -172,6 +172,7 @@ window.SFX = (function () {
 
   const api = {
     BUZZERS, play, buzzer, say, sample, tension,
+    chime(i) { if (ready()) sample('buzz-bell', { vol: .75, rate: [1, 1.12, 1.26, 1.335, 1.5, 1.68, 1.888, 2][i % 8] }); },
     preload(names) { if (ac) preload(names); else pendingList = pendingList.concat(names); },
     preloadAll() {
       api.preload(['slam', 'drum-hit', 'whoosh', 'pop', 'bubble', 'tick', 'correct', 'wrong', 'timeup', 'applause-small', 'applause-big', 'fireworks', 'fanfare', 'countup', 'sparkle',

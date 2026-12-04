@@ -144,6 +144,48 @@
   .faithfulcard { background: linear-gradient(#f9e6b0, #e8b04a); color: var(--ink); text-align: center; width: 100%; }
   .peek { margin-top: 10px; } .peek summary { text-align: center; font-weight: 900; color: rgba(255,255,255,.8); padding: 8px; cursor: pointer; }
   .botbtn { margin-top: 10px; background: #fff !important; color: var(--ink) !important; border-color: var(--ink) !important; }
+  /* ---- The Traitors: castle look ---- */
+  body.castle { background: radial-gradient(ellipse 100% 55% at 50% 0%, #4a2a14, #1c1009 55%, #080403); }
+  body.castle.nightfall { background: radial-gradient(ellipse 90% 50% at 70% 0%, #26305a, #0c1024 55%, #03040a); }
+  body.castle .big { font-family: 'Cinzel', Georgia, serif; font-weight: 900; color: #f0d488; -webkit-text-stroke: 0; text-shadow: 0 0 14px rgba(232,176,74,.45), 0 2px 2px #000; text-transform: uppercase; letter-spacing: .03em; line-height: 1.1; }
+  body.castle .sticker { font-family: 'Cinzel', serif; font-weight: 700; transform: none; background: linear-gradient(#3b2715, #1f140a); color: #f0d488; border: 2px solid #c9a24a; box-shadow: 0 3px 8px rgba(0,0,0,.6); border-radius: 4px; }
+  body.castle .sticker.pot { background: linear-gradient(#f0d488, #b48a34); color: #2a1a08; }
+  body.castle .card:not(.traitorcard):not(.faithfulcard) { background: linear-gradient(#f5e8c8, #e2cb98); border: 2px solid #8a6a3a; box-shadow: 0 6px 16px rgba(0,0,0,.6); border-radius: 8px; color: #2a1a0c; }
+  body.castle .card .lbl { font-family: 'Cinzel', serif; font-weight: 900; color: #6a1018; }
+  body.castle .btn.go { background: linear-gradient(#f0d488, #b48a34); color: #2a1a08; font-family: 'Cinzel', serif; font-weight: 900; border: 2px solid #6b4a14; box-shadow: 0 5px 0 #3a2608; }
+  body.castle .info { font-family: 'Cinzel', serif; font-weight: 900; color: #f0d488; }
+  body.castle .votebtn { background: linear-gradient(#f5e8c8, #e2cb98); border: 2px solid #8a6a3a; box-shadow: 0 4px 0 #5a4020; }
+  body.castle .votebtn.picked { background: linear-gradient(#f0d488, #c99a3a); box-shadow: 0 0 0 3px #fff; }
+  .traitorcard { background: linear-gradient(#5a0a14, #2a0408) !important; border: 2px solid #c0182c !important; }
+  .faithfulcard { background: linear-gradient(#f5e8c8, #e2c27a) !important; border: 2px solid #8a6a3a !important; }
+  body.castle #app > .btn.go { width: calc(100% - 66px); }
+  body.castle .btn:not(.go):not(.alt):not(.botbtn) { background: linear-gradient(#f5e8c8, #e2cb98); color: #2a1a0c; font-family: 'Cinzel', serif; font-weight: 900; border: 2px solid #8a6a3a; box-shadow: 0 5px 0 #5a4020; }
+  .numrow input[type=number] { flex: 1; min-width: 0; width: 100%; font-family: var(--body); font-size: 28px; font-weight: 900; text-align: center; padding: 10px; border-radius: 12px; border: 2px solid #8a6a3a; background: #fff8e6; color: #2a1a0c; outline: none; -webkit-user-select: text; user-select: text; }
+  .scrollc .job { font-size: 17px; line-height: 1.4; font-weight: 800; }
+  .scrollc .howto { padding-left: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 8px; }
+  .scrollc .howto li { counter-increment: s; display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.35; font-weight: 800; }
+  .scrollc .howto li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 35%, #d23a3a, #7a0a14); color: #fff; font-family: 'Cinzel', serif; font-weight: 900; font-size: 14px; }
+  .clue { font-size: 19px; font-weight: 900; line-height: 1.3; padding: 6px 0; border-top: 1px dashed rgba(90,60,20,.4); } .clue:first-of-type { border-top: 0; }
+  .codebox { display: flex; gap: 8px; justify-content: center; margin: 10px 0 6px; } .codebox b { width: 52px; height: 62px; background: #111; color: #ffd76a; border: 2px solid #c9a24a; border-radius: 8px; display: grid; place-items: center; font-family: 'Cinzel', serif; font-size: 34px; }
+  .tries { display: flex; flex-direction: column; gap: 4px; align-items: center; margin-bottom: 8px; } .try { font-family: 'Cinzel', serif; font-weight: 900; color: #f0d488; font-size: 20px; } .try small { font-family: var(--body); color: #e8d6ad; font-size: 13px; }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .keypad button { padding: 14px 0; font-size: 26px; font-weight: 900; border-radius: 12px; border: 2px solid #8a6a3a; background: linear-gradient(#f5e8c8, #e2cb98); color: #2a1a0c; box-shadow: 0 4px 0 #5a4020; }
+  .keypad button:active { transform: translateY(3px); box-shadow: 0 1px 0 #5a4020; } .keypad .kok { background: linear-gradient(#f0d488, #b48a34); }
+  .pullbtn { width: 230px; height: 230px; border-radius: 50%; border: 6px solid #2a170a; font-family: 'Cinzel', serif; font-weight: 900; font-size: 40px; color: #fff; text-shadow: 0 3px 4px #000;
+    background: radial-gradient(circle at 35% 30%, #ff8a5a, #c0182c 55%, #5a0a14); box-shadow: 0 10px 0 #2a0408, 0 0 0 8px #c9a24a; touch-action: manipulation; }
+  .pullbtn:disabled { filter: grayscale(.8) brightness(.6); } .pullbtn.live { animation: live .5s ease-in-out infinite alternate; } .pullbtn.hit { transform: translateY(8px); box-shadow: 0 2px 0 #2a0408, 0 0 0 8px #c9a24a; }
+  .chimebtn { width: 240px; height: 240px; border-radius: 50%; border: 6px solid #2a170a; font-size: 80px; line-height: 1; background: radial-gradient(circle at 35% 30%, #fff8, var(--cc) 45%, #0008 120%); box-shadow: 0 10px 0 #000, 0 0 0 8px var(--cc); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .chimebtn small { font-family: 'Cinzel', serif; font-weight: 900; font-size: 24px; color: #fff; text-shadow: 0 2px 3px #000; } .chimebtn:active:not(:disabled) { transform: translateY(8px); box-shadow: 0 2px 0 #000, 0 0 0 8px var(--cc); } .chimebtn:disabled { filter: brightness(.45) saturate(.6); }
+  .chestgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: 1; align-content: start; }
+  .chestbtn { padding: 14px 4px; border-radius: 14px 14px 8px 8px; border: 3px solid #2a170a; background: linear-gradient(#8a5530, #4a2810); color: #f0d488; box-shadow: inset 0 0 0 3px #c9a24a, 0 5px 0 #1a0c04; display: flex; flex-direction: column; align-items: center; }
+  .chestbtn b { font-family: 'Cinzel', serif; font-size: 30px; } .chestbtn small { font-size: 12px; color: #fff; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chestbtn:disabled { opacity: .45; } .chestbtn.mine { opacity: 1; box-shadow: inset 0 0 0 3px #c9a24a, 0 0 0 4px #fff; }
+  .arrows { display: grid; grid-template-columns: repeat(3, 88px); grid-template-rows: repeat(3, 88px); gap: 8px; }
+  .arrows button { border-radius: 16px; border: 3px solid #2a170a; background: linear-gradient(#f0d488, #b48a34); font-size: 38px; color: #2a1a08; box-shadow: 0 5px 0 #3a2608; } .arrows button:active { transform: translateY(4px); box-shadow: 0 1px 0 #3a2608; }
+  .arrows .lamp { display: grid; place-items: center; font-size: 44px; }
+  .wirelist { display: flex; flex-direction: column; gap: 10px; flex: 1; margin: 10px 0; }
+  .wirebtn { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 2px solid #8a6a3a; background: linear-gradient(#f5e8c8, #e2cb98); color: #2a1a0c; font-weight: 900; font-size: 17px; }
+  .wirebtn i { flex: 1; height: 18px; border-radius: 9px; border: 2px solid #000; } .wirebtn .wn { font-family: 'Cinzel', serif; font-size: 22px; width: 24px; } .wirebtn .wc { width: 56px; text-align: right; text-transform: capitalize; }
+  .wirebtn.sel { box-shadow: 0 0 0 4px #ff3a3a; } .wirebtn.cut { opacity: .35; text-decoration: line-through; }
   #chatfab button { position: fixed; right: 14px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 66px); z-index: 30; width: 56px; height: 56px; border-radius: 50%;
     border: var(--ol); background: var(--cream); box-shadow: 3px 3px 0 var(--ink); font-size: 26px; line-height: 1; }
   #chatfab .badge { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--red); color: #fff; font-size: 13px; font-weight: 900;
@@ -182,6 +224,7 @@
 (function () {
   const { ANSWER_COLOURS, esc, colourHex, fmt } = QS;
   const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
+  window.__S = () => S;
   let S = null, prev = null, key = '', endsAt = null;
   const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
   let token = LS.get('qs_token');
@@ -511,20 +554,9 @@
       case 'breakfast':
         if (S.wasRecruited) return `<div class="centre"><div class="huge pop">🗡️</div><div class="big">You've been recruited!</div><div class="mid">You're a <b>Traitor</b> now. Act normal at breakfast…</div>${roleCard(false)}</div>${meBar()}`;
         return `<div class="centre"><div class="huge">☕</div><div class="big">Breakfast</div><div class="mid">Who made it through the night? Look at the TV.</div></div>${peek()}${meBar()}`;
-      case 'mission': case 'missionReveal': {
-        const m = S.mission, q = m.q;
-        if (S.phase === 'missionReveal') {
-          const mine = m.picks ? m.picks[S.youId] : undefined, right = mine === m.correct;
-          return `<div class="centre"><div class="huge pop">${mine == null ? '⏰' : right ? '💰' : '😬'}</div><div class="big">${mine == null ? 'Too slow!' : right ? '+' + money(m.perAnswer) + ' to the pot' : 'Not quite!'}</div>
-            <div class="ans-was">Answer: <b>${esc(q.options[m.correct])}</b></div></div>${meBar()}`;
-        }
-        return `<div class="topline"><span class="sticker" style="--bg:#a3001b;--fg:#fff">Mission ${m.n}/${m.total}</span><span class="sticker" style="--bg:#e8b04a;--r:2deg">${money(S.pot)}</span></div>
-          <div class="ctrl"><div class="info">${S.myAnswer != null ? 'Locked in! Every right answer adds to the pot' : 'Answer for the prize pot! <span id="cnt"></span>'}</div>
-          <div class="pad">${q.options.map((o, i) => { const c = ANSWER_COLOURS[i]; return `<button class="abtn ${c.id} ${S.myAnswer === i ? 'picked' : ''}" data-ans="${i}" style="--c:${c.hex};--dark:${c.dark};--light:${c.light}" ${S.myAnswer != null ? 'disabled' : ''}><span class="dome"></span><span class="t">${esc(o)}</span></button>`; }).join('')}</div></div>${meBar()}`;
-      }
-      case 'missionEnd':
-        if (S.hasShield) return `<div class="centre"><div class="huge pop">🛡️</div><div class="big">You won the shield!</div><div class="mid">You can't be murdered tonight. Tell people, or keep it to yourself…</div></div>${meBar()}`;
-        return `<div class="centre"><div class="huge">⚔️</div><div class="big">Mission complete</div><div class="mid">Pot is now <b>${money(S.pot)}</b>.</div></div>${peek()}${meBar()}`;
+      case 'missionIntro': return missionIntroPhone();
+      case 'missionPlay': return missionPlayPhone();
+      case 'missionEnd': return missionEndPhone();
       case 'discuss':
         return `<div class="centre"><div class="huge">🕯️</div><div class="big">The round table</div><div class="mid">${S.myRole === 'traitor' ? 'Act faithful. Point the finger at someone else.' : 'Who do you suspect? Argue your case!'}</div>
           ${S.isHost ? '<button class="btn" id="skipBtn">Start the vote now</button>' : ''}</div>${peek()}${hostBar()}${meBar()}`;
@@ -551,6 +583,130 @@
     return '';
   }
 
+  // ----- missions on the phone -----
+  let mLocal = { code: '', wire: null, guess: '' }, mLocalFor = '';
+  const COLW = { red: '#e02a2a', blue: '#2a6ae0', yellow: '#f2d02a', white: '#f4f4f4', black: '#222' };
+  function myJob(m, me2) {
+    const r = me2.role, x = m.pub;
+    switch (m.id) {
+      case 'vault': return me2.keyholder ? '🔑 You are the <b>Keyholder</b>. Listen to everyone\'s clues, work out the code and type it in. You get 3 tries.' : '📜 You have a <b>secret clue</b>. Read it out loud so the keyholder can crack the code.';
+      case 'tug': return `🪢 You're on <b>${esc(r || '')}</b>. When the TV says PULL, tap the big button as fast as you can!`;
+      case 'chimes': return `🔔 Your colour is <b style="color:${me2.colour ? me2.colour.hex : '#fff'}">${me2.colour ? me2.colour.name : '?'}</b>. Watch the TV, then tap your button whenever your colour comes up in the sequence.`;
+      case 'chests': return '💰 Pick one chest on your phone. Talk first: if anyone opens the curse, half the gold goes!';
+      case 'map': return me2.steerer ? '🧭 You are the <b>Steerer</b>. Move the lantern with the arrows. Listen to the others: they know where the trapdoors are.' : '🗺️ You have part of the <b>map</b>: which squares are trapdoors. Shout them out to the steerer!';
+      case 'jar': return me2.captain ? `🫙 You're the <b>captain</b> of ${esc((r || '').replace(' (captain)', ''))}. Look at the jar, listen to your team, then type ONE guess.` : `🫙 You're on <b>${esc(r || '')}</b>. Count the coins, then tell your captain your guess.`;
+      case 'cannon': return me2.defuser ? '✂️ You are the <b>Defuser</b>. Only you can see the wires. Describe them, listen to the rules, then cut ONE wire. Two chances.' : '📖 You have a page of the <b>rulebook</b>. Ask the defuser about the wires and read your rules out loud.';
+    }
+    return '';
+  }
+  function mTop(m) { return `<div class="topline"><span class="sticker">${m.emoji} ${esc(m.name)}</span><span class="sticker pot">${money(S.pot)}</span></div>`; }
+  function missionIntroPhone() {
+    const m = S.mission, me2 = S.missionMe || {};
+    return `${mTop(m)}<div class="grow" style="display:flex;flex-direction:column;gap:12px">
+      <div class="card scrollc"><div class="lbl">Your job</div><div class="job">${myJob(m, me2)}</div></div>
+      <div class="card scrollc"><div class="lbl">How to play</div><ol class="howto">${m.howTo.map(h => `<li>${esc(h)}</li>`).join('')}</ol></div></div>
+      <div style="height:12px"></div>${me2.ready ? '<div class="info">✔ Ready! Waiting for the others…</div>' : '<button class="btn go" id="mReady">Got it!</button>'}${meBar()}`;
+  }
+  function clueCard(title, list, cls = '') { return `<div class="card scrollc ${cls}"><div class="lbl">${title}</div>${list.map(c => `<div class="clue">${esc(c)}</div>`).join('')}</div>`; }
+  function missionPlayPhone() {
+    const m = S.mission, me2 = S.missionMe || {}, x = m.pub;
+    const k = m.id + S.day; if (mLocalFor !== k) { mLocalFor = k; mLocal = { code: '', wire: null, guess: '' }; }
+    switch (m.id) {
+      case 'vault': {
+        const clues = me2.clues && me2.clues.length ? clueCard('📜 Your clue: read it out loud!', me2.clues) : '';
+        if (!me2.keyholder) return `${mTop(m)}<div class="centre">${clues || '<div class="mid">Listen to the clues and help the keyholder!</div>'}<div class="mid">🔑 Keyholder: <b>${esc((P(x.keyholder) || {}).name || '')}</b></div></div>${meBar()}`;
+        const tries = x.tries.map(t => `<div class="try">${esc(t.code)} <small>${t.right} in the right place</small></div>`).join('');
+        return `${mTop(m)}${clues}<div class="codebox" id="codebox">${(mLocal.code + '____').slice(0, 4).split('').map(c => `<b>${c === '_' ? '' : c}</b>`).join('')}</div>
+          <div class="tries">${tries}<div class="mid" style="text-align:center">${me2.triesLeft} ${me2.triesLeft === 1 ? 'try' : 'tries'} left</div></div>
+          <div class="keypad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 'del', 0, 'ok'].map(n => `<button data-key="${n}" class="${n === 'ok' ? 'kok' : ''}">${n === 'del' ? '⌫' : n === 'ok' ? '🔓' : n}</button>`).join('')}</div>${meBar()}`;
+      }
+      case 'tug':
+        return `${mTop(m)}<div class="centre"><div class="big" style="font-size:28px">${esc(me2.team ? (m.teams.find(t => t.id === me2.team) || {}).name : '')}</div>
+          <button class="pullbtn ${x.pulling && !x.winner ? 'live' : ''}" id="pullBtn" ${x.pulling && !x.winner ? '' : 'disabled'}>${x.winner ? (x.winner === me2.team ? 'WON! 🎉' : 'Lost 😩') : x.pulling ? 'PULL!' : 'Ready…'}</button>
+          <div class="mid">${x.pulling ? 'Tap tap tap!' : 'Wait for PULL on the TV'}</div></div>${meBar()}`;
+      case 'chimes': {
+        const c = me2.colour;
+        return `${mTop(m)}<div class="centre"><div class="info">${x.outcome ? (x.outcome === 'complete' ? 'Perfect! 🎉' : 'The chimes went wrong!') : x.phase === 'show' ? '👀 Watch the TV…' : x.phase === 'input' ? 'Tap when it\'s your colour!' : 'Get ready…'}</div>
+          <button class="chimebtn" id="chimeBtn" style="--cc:${c ? c.hex : '#888'}" ${me2.canTap ? '' : 'disabled'}>🔔<small>${c ? c.name : ''}</small></button>
+          <div class="mid">Round ${x.round || 1} of 7</div></div>${meBar()}`;
+      }
+      case 'chests':
+        return `${mTop(m)}<div class="info" style="margin-bottom:10px">${me2.mine ? `You picked chest ${me2.mine}. Watch the TV…` : 'Pick a chest!'}</div>
+          <div class="chestgrid">${x.chests.map(c => { const o = P(c.takenBy); return `<button class="chestbtn ${c.n === me2.mine ? 'mine' : ''}" data-chest="${c.n}" ${c.takenBy || me2.mine || x.phase !== 'pick' ? 'disabled' : ''}><b>${c.n}</b><small>${c.open ? (c.type === 'curse' ? '💀' : c.type === 'shield' ? '🛡️' : money(c.amount)) : o ? esc(o.name) : 'free'}</small></button>`; }).join('')}</div>${meBar()}`;
+      case 'map':
+        if (!me2.steerer) return `${mTop(m)}<div class="centre">${clueCard('🗺️ Your map rows: shout them out!', me2.clues.length ? me2.clues : ['You have no rows. Help the steerer think!'])}
+          <div class="mid">Columns are A to F, left to right. Row 1 is the bottom.</div><div class="mid">🧭 Steerer: <b>${esc((P(x.steerer) || {}).name || '')}</b> · ${'❤️'.repeat(Math.max(0, me2.lives))}</div></div>${meBar()}`;
+        return `${mTop(m)}<div class="centre"><div class="info">${'❤️'.repeat(Math.max(0, x.lives))} You're on ${'ABCDEF'[x.pos[0]]}${x.pos[1] + 1}</div>
+          <div class="arrows"><span></span><button data-dir="up">▲</button><span></span><button data-dir="left">◀</button><span class="lamp">🏮</span><button data-dir="right">▶</button><span></span><button data-dir="down">▼</button><span></span></div>
+          <div class="mid">▲ goes towards the exit ⭐ on the top row</div></div>${meBar()}`;
+      case 'jar': {
+        const team = me2.team ? (m.teams.find(t => t.id === me2.team) || {}).name : '';
+        if (x.phase === 'look') return `${mTop(m)}<div class="centre"><div class="huge">👀</div><div class="big" style="font-size:30px">Count the coins!</div><div class="mid">Look at the jar on the TV. You're on <b>${esc(team)}</b>.</div></div>${meBar()}`;
+        if (!me2.captain || me2.submitted || x.phase !== 'guess') return `${mTop(m)}<div class="centre"><div class="huge">🫙</div><div class="big" style="font-size:28px">${me2.submitted ? 'Guess locked in!' : 'Tell your captain!'}</div>
+          <div class="mid">${me2.captain ? 'Watch the TV for the answer…' : `Captain: <b>${esc((P(x.captains[me2.team]) || {}).name || '')}</b>. Shout your guess!`}</div></div>${meBar()}`;
+        return `${mTop(m)}<div class="centre"><div class="big" style="font-size:28px">How many coins?</div><div class="mid">You're the captain of <b>${esc(team)}</b>. One guess for the team.</div>
+          <div class="numrow"><input id="numIn" type="number" inputmode="numeric" placeholder="e.g. 150"><button class="btn go" id="jarBtn">Lock in</button></div></div>${meBar()}`;
+      }
+      case 'cannon': {
+        if (!me2.defuser) return `${mTop(m)}<div class="centre">${clueCard('📖 Your rulebook page: read it out loud!', me2.rules.length ? me2.rules : ['No page for you: help the defuser think!'])}
+          <div class="mid">Rules are checked in order. The first rule that fits decides!</div><div class="mid">✂️ Defuser: <b>${esc((P(x.defuser) || {}).name || '')}</b></div></div>${meBar()}`;
+        const sel = mLocal.wire;
+        return `${mTop(m)}<div class="info">${me2.cuts.length ? '⚠️ Wrong wire! Last chance…' : 'Describe the wires out loud!'}</div>
+          <div class="wirelist">${me2.wires.map((w, i) => `<button class="wirebtn ${sel === i ? 'sel' : ''} ${me2.cuts.includes(i) ? 'cut' : ''}" data-wire="${i}" ${me2.cuts.includes(i) || x.outcome ? 'disabled' : ''}><span class="wn">${i + 1}</span><i style="background:${COLW[w]}"></i><span class="wc">${w}</span></button>`).join('')}</div>
+          <button class="btn go" id="cutBtn" ${sel == null || x.outcome ? 'disabled' : ''}>✂️ ${sel == null ? 'Tap a wire first' : `Cut wire ${sel + 1}`}</button>${meBar()}`;
+      }
+    }
+    return '';
+  }
+  function missionEndPhone() {
+    const m = S.mission, r = m.result || {};
+    if (S.hasShield) return `<div class="centre"><div class="huge pop">🛡️</div><div class="big">You won the shield!</div><div class="mid">You can't be murdered tonight. Tell people, or keep it to yourself…</div></div>${meBar()}`;
+    return `<div class="centre"><div class="huge">${m.emoji}</div><div class="big">${r.earned ? 'Mission complete' : 'Mission failed'}</div><div class="mid">${esc(r.summary || '')}</div>
+      <div class="mid">+${money(r.earned)} · pot is now <b>${money(S.pot)}</b></div></div>${peek()}${meBar()}`;
+  }
+  function mKey() {
+    if (!S.mission || !['missionIntro', 'missionPlay', 'missionEnd'].includes(S.phase)) return '';
+    const x = S.mission.pub || {}, mm = S.missionMe || {};
+    let part;
+    switch (S.mission.id) {
+      case 'vault': part = [x.tries]; break;
+      case 'tug': part = [x.pulling, x.winner]; break;
+      case 'chimes': part = [x.phase, x.round, x.outcome]; break;
+      case 'chests': part = [x.phase, x.chests]; break;
+      case 'map': part = [x.pos, x.lives, x.outcome]; break;
+      case 'jar': part = [x.phase, x.guessed]; break;
+      case 'cannon': part = [x.outcome]; break;
+    }
+    return S.mission.id + JSON.stringify(mm) + JSON.stringify(part) + (S.mission.result ? 1 : 0) + JSON.stringify(mLocal);
+  }
+  // tug taps are batched so the network isn't flooded
+  let tugTaps = 0, tugTimer = null;
+  function tugTap() {
+    tugTaps++;
+    if (!tugTimer) tugTimer = setTimeout(() => { tugTimer = null; if (tugTaps) conn.send({ type: 'mInput', data: { tap: tugTaps } }); tugTaps = 0; }, 180);
+  }
+  function missionPointer(t) {
+    if (t.id === 'pullBtn') { tugTap(); vib(15); t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); return true; }
+    if (t.id === 'chimeBtn') { const x = S.mission.pub; conn.send({ type: 'mInput', data: { tap: true, step: x.step, round: x.round } }); SFX.chime((S.mission.pub.own || []).findIndex(c => c.owner === S.youId)); vib(30); return true; }
+    if (t.dataset.dir) { conn.send({ type: 'mInput', data: { dir: t.dataset.dir } }); vib(20); return true; }
+    return false;
+  }
+  function missionClick(t) {
+    if (t.id === 'mReady') { conn.send({ type: 'mReady' }); vib(30); return true; }
+    if (t.dataset.key != null) {
+      const k = t.dataset.key;
+      if (k === 'del') mLocal.code = mLocal.code.slice(0, -1);
+      else if (k === 'ok') { if (mLocal.code.length === 4) { conn.send({ type: 'mInput', data: { code: mLocal.code } }); mLocal.code = ''; vib(40); } }
+      else if (mLocal.code.length < 4) mLocal.code += k;
+      SFX.play('tock'); render(); return true;
+    }
+    if (t.dataset.chest) { conn.send({ type: 'mInput', data: { chest: Number(t.dataset.chest) } }); vib(30); SFX.play('pop'); return true; }
+    if (t.dataset.wire != null) { mLocal.wire = Number(t.dataset.wire); render(); return true; }
+    if (t.id === 'cutBtn' && mLocal.wire != null) { conn.send({ type: 'mInput', data: { cut: mLocal.wire } }); mLocal.wire = null; vib(80); return true; }
+    if (t.id === 'jarBtn') { const v = Number((document.getElementById('numIn') || {}).value); if (v > 0) { conn.send({ type: 'mInput', data: { guess: v } }); vib(30); } return true; }
+    return false;
+  }
+
   function hostBar() {
     return S.isHost && S.phase !== 'lobby' && S.phase !== 'gameOver' ? `<button class="link" id="endBtn">Host: end game</button>` : '';
   }
@@ -561,7 +717,7 @@
     const m = me();
     if (S.game === 'traitors') {
       let tk = ['T', S.phase, S.day, m.score, m.name, m.avatar, S.isHost, S.myRole, S.myAlive, S.ready, S.myAnswer, S.myVote, S.myNight, S.myEndVote, S.hasShield, S.wasRecruited, S.canVote,
-        S.mission && S.mission.n, JSON.stringify(S.traitorPicks || {}), S.result ? 1 : 0].join('|');
+        JSON.stringify(S.traitorPicks || {}), S.result ? 1 : 0].join('|') + mKey();
       if (S.phase === 'lobby') tk += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar])) + S.traitorCount;
       return tk;
     }
@@ -663,6 +819,7 @@
   $app.addEventListener('pointerdown', e => {
     const t = e.target.closest('button');
     if (!t || t.disabled) return;
+    if (S && S.game === 'traitors' && S.phase === 'missionPlay' && missionPointer(t)) { e.preventDefault(); return; }
     if (t.dataset.ans != null) {
       e.preventDefault(); SFX.unlock();
       conn.send({ type: 'answer', choice: Number(t.dataset.ans) });
@@ -726,6 +883,7 @@
     if (t.id === 'lobbyBtn') { conn.send({ type: 'endGame' }); return; }
     if (t.id === 'addBot') { conn.send({ type: 'addBot' }); SFX.play('pop'); return; }
     if (t.id === 'tStart') { SFX.unlock(); conn.send({ type: 'start' }); return; }
+    if (S.game === 'traitors' && missionClick(t)) return;
     if (t.id === 'tReady') { conn.send({ type: 'ready' }); vib(30); return; }
     if (t.dataset.tvote) { conn.send({ type: 'vote', target: t.dataset.tvote }); vib(40); SFX.play('pop'); document.querySelectorAll('.votebtn').forEach(b => { b.disabled = true; }); t.classList.add('picked'); return; }
     if (t.dataset.night) { conn.send({ type: 'nightPick', target: t.dataset.night }); vib(40); document.querySelectorAll('.votebtn').forEach(b => { b.disabled = true; }); t.classList.add('picked'); return; }

@@ -2,9 +2,10 @@
 // "The Traitors" for the living room: one sitting, faithfuls vs secret traitors, with computer players.
 const { COLOURS, AVATARS, SOUNDS, shuffle } = require('./game');
 const Bots = require('./bots');
+const { MISSIONS, TEAMS } = require('./traitors-missions');
 
 const T = {
-  roles: 18000, dayIntro: 5000, breakfast: 9000, mQuestion: 15000, mReveal: 5000, missionEnd: 7000,
+  roles: 18000, dayIntro: 5000, breakfast: 9000, mIntro: 30000, missionEnd: 9000,
   discuss: 60000, vote: 30000, slate: 2600, banish: 11000, night: 25000, endVote: 20000, finale: 14000, lead: 600,
 };
 const SCALE = Number(process.env.TIME_SCALE || 1);
@@ -134,52 +135,60 @@ class TraitorsGame {
     const right = q.options[q.answer], options = shuffle(q.options);
     return { text: q.q, options, correct: options.indexOf(right), category: q.category };
   }
+  // ----- missions -----
   startMission() {
-    this.mission = { n: 0, earned: 0, tally: new Map(), shieldTo: null };
-    this.nextMissionQ();
-  }
-  nextMissionQ() {
-    const m = this.mission;
-    if (m.n >= MISSION_QS) return this.endMission();
-    m.n++;
-    m.q = this.drawQ(); m.answers = new Map(); m.startedAt = this.now(); m.revealed = false;
-    this.phase = 'mission';
-    this.setDeadline(T.mQuestion);
-    this.schedule(T.mQuestion, () => this.missionReveal());
-    for (const b of this.aliveBots()) {
-      const q = m.q;
-      this.later(Bots.rand(.2, .75 - (b.skill - .4) * .5) * T.mQuestion, () => this.missionAnswer(b.id, Bots.answer(b, q.correct)));
-    }
+    if (!this.missionOrder || !this.missionOrder.length) this.missionOrder = process.env.MISSION_ORDER ? process.env.MISSION_ORDER.split(',') : shuffle(Object.keys(MISSIONS));
+    const id = this.missionOrder.shift();
+    const def = MISSIONS[id];
+    const ctx = this.missionCtx();
+    this.mission = { id, def, st: def.setup(ctx), ready: new Set(), result: null };
+    this.phase = 'missionIntro';
+    this.setDeadline(T.mIntro);
+    this.schedule(T.mIntro, () => this.playMission());
+    for (const b of this.aliveBots()) this.later(Bots.rand(1500, 4000), () => this.missionReady(b.id));
     this.changed();
   }
-  missionAnswer(id, choice) {
-    const m = this.mission;
-    if (this.phase !== 'mission' || !m || !this.isAlive(id) || m.answers.has(id)) return;
-    choice = Number(choice); if (!(choice >= 0 && choice <= 3)) return;
-    m.answers.set(id, { choice, at: this.now() - m.startedAt });
-    this.changed(); this.checkEarly();
+  missionCtx() {
+    const players = this.alive();
+    let soon = null;
+    return {
+      players, humans: players.filter(p => !p.bot && p.connected), bots: players.filter(p => p.bot),
+      later: (ms, fn) => this.later(Math.round(ms * SCALE), fn),
+      changed: () => this.changed(),
+      changedSoon: () => { if (!soon) soon = setTimeout(() => { soon = null; this.changed(); }, 120); },
+      done: () => { if (this.phase === 'missionPlay') this.schedule(1500, () => this.finishMission()); },
+      rand: Bots.rand, rint: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: Bots.pick, shuffle,
+    };
   }
-  missionReveal() {
-    const m = this.mission; if (this.phase !== 'mission') return;
-    let right = 0;
-    for (const [id, a] of m.answers) if (a.choice === m.q.correct) {
-      right++;
-      const t = m.tally.get(id) || { right: 0, time: 0 }; t.right++; t.time += a.at; m.tally.set(id, t);
-    }
-    const earned = right * POT_PER_ANSWER;
-    m.earned += earned; this.pot += earned;
-    m.last = { right, earned };
-    this.phase = 'missionReveal';
-    this.setDeadline(T.mReveal);
-    this.schedule(T.mReveal, () => this.nextMissionQ());
+  missionReady(id) {
+    if (this.phase !== 'missionIntro' || !this.isAlive(id)) return;
+    this.mission.ready.add(id); this.changed(); this.checkEarly();
+  }
+  playMission() {
+    if (this.phase !== 'missionIntro') return;
+    const m = this.mission;
+    m.ctx = this.missionCtx();
+    this.phase = 'missionPlay';
+    const dur = Math.round(m.def.duration * SCALE);
+    this.setDeadline(dur);
+    this.schedule(dur, () => this.finishMission());
+    m.def.start(m.st, m.ctx);
     this.changed();
   }
-  endMission() {
+  missionInput(id, data) {
+    if (this.phase !== 'missionPlay' || !this.mission || !this.isAlive(id)) return;
+    this.mission.def.input(this.mission.st, this.mission.ctx, id, data || {});
+  }
+  finishMission() {
+    if (this.phase !== 'missionPlay') return;
+    this.clearBots();
     const m = this.mission;
-    // shield to the best performer (most right, then fastest), only while it still matters
-    const best = [...m.tally.entries()].filter(([id]) => this.isAlive(id)).sort((a, b) => b[1].right - a[1].right || a[1].time - b[1].time)[0];
+    const r = m.def.resolve(m.st, m.ctx);
+    m.result = r;
+    this.pot += r.earned || 0;
     this.shield = null;
-    if (best && this.alive().length > 4) { this.shield = best[0]; m.shieldTo = best[0]; }
+    if (r.shieldTo && this.isAlive(r.shieldTo) && this.alive().length > 4) this.shield = r.shieldTo;
+    m.shieldWon = !!this.shield;
     this.phase = 'missionEnd';
     this.setDeadline(T.missionEnd);
     this.schedule(T.missionEnd, () => this.roundTable());
@@ -368,7 +377,7 @@ class TraitorsGame {
   checkEarly() {
     const live = this.alive().filter(p => p.connected);
     if (this.phase === 'roles' && this.players.filter(p => this.roles.has(p.id) && p.connected).every(p => this.ready.has(p.id))) this.schedule(T.lead * 2, () => this.startDay());
-    if (this.phase === 'mission' && this.mission && live.every(p => this.mission.answers.has(p.id))) this.schedule(T.lead, () => this.missionReveal());
+    if (this.phase === 'missionIntro' && this.mission && live.every(p => this.mission.ready.has(p.id))) this.schedule(T.lead * 2, () => this.playMission());
     if (this.phase === 'vote' && this.voters().filter(p => p.connected).every(p => this.votes.has(p.id))) this.schedule(T.lead, () => this.startSlates());
     if (this.phase === 'endVote' && live.every(p => this.endVotes.has(p.id))) this.schedule(T.lead, () => this.resolveEndVote());
     if (this.phase === 'night' && this.night && live.every(p => (this.role(p.id) === 'traitor' ? this.night.picks : this.night.decoys).has(p.id))) this.schedule(T.lead * 2, () => this.resolveNight());
@@ -499,7 +508,7 @@ class TraitorsGame {
       revealedRole: this.dead.get(p.id) === 'banished' || this.phase === 'finale' || this.phase === 'gameOver' ? this.role(p.id) || null : null,
       ready: this.ready.has(p.id),
       voted: this.phase === 'vote' && this.votes.has(p.id),
-      answered: this.phase === 'mission' && this.mission && this.mission.answers.has(p.id),
+      answered: this.phase === 'missionIntro' && this.mission && this.mission.ready.has(p.id),
       endVoted: this.phase === 'endVote' && this.endVotes.has(p.id),
       nightDone: this.phase === 'night' && this.night && (this.night.picks.has(p.id) || this.night.decoys.has(p.id)),
     });
@@ -510,11 +519,10 @@ class TraitorsGame {
       traitorCount: [...this.roles.values()].filter(r => r === 'traitor').length || (this.players.filter(p => p.connected).length >= 7 ? 2 : 1),
       endgame: this.endgame,
     };
-    if (this.mission && ['mission', 'missionReveal', 'missionEnd'].includes(this.phase)) {
-      const m = this.mission;
-      v.mission = { n: m.n, total: MISSION_QS, earned: m.earned, perAnswer: POT_PER_ANSWER, shieldWon: !!m.shieldTo && this.phase === 'missionEnd' };
-      if (m.q) v.mission.q = { text: m.q.text, options: m.q.options, category: m.q.category };
-      if (this.phase === 'missionReveal') { v.mission.correct = m.q.correct; v.mission.last = m.last; v.mission.picks = Object.fromEntries([...m.answers].map(([id, a]) => [id, a.choice])); }
+    if (this.mission && ['missionIntro', 'missionPlay', 'missionEnd'].includes(this.phase)) {
+      const m = this.mission, def = m.def;
+      v.mission = { id: m.id, name: def.name, emoji: def.emoji, team: def.team, howTo: def.howTo, roles: def.roles(m.st), teams: def.team ? TEAMS : null,
+        ready: [...m.ready], pub: def.pub(m.st, m.ctx || this.missionCtx()), result: m.result, shieldWon: m.shieldWon };
     }
     if (['discuss', 'vote'].includes(this.phase)) v.botChat = this.botChat;
     if (this.revoteAmong) v.revoteAmong = this.revoteAmong;
@@ -533,7 +541,11 @@ class TraitorsGame {
       if (role === 'traitor') v.fellowTraitors = this.players.filter(p => p.id !== forId && this.role(p.id) === 'traitor').map(p => p.id);
       v.hasShield = this.shield === forId;
       v.ready = this.ready.has(forId);
-      if (this.mission && this.mission.answers.has(forId)) v.myAnswer = this.mission.answers.get(forId).choice;
+      if (this.mission && ['missionIntro', 'missionPlay', 'missionEnd'].includes(this.phase) && this.isAlive(forId)) {
+        v.missionMe = this.mission.def.me(this.mission.st, this.mission.ctx || this.missionCtx(), forId);
+        v.missionMe.role = this.mission.def.roles(this.mission.st)[forId] || null;
+        v.missionMe.ready = this.mission.ready.has(forId);
+      }
       if (this.votes.has(forId)) v.myVote = this.votes.get(forId);
       v.canVote = this.phase === 'vote' && this.voters().some(p => p.id === forId);
       v.candidates = this.candidates();

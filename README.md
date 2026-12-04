@@ -5,7 +5,14 @@ Two local party games on one server. The TV opens on a **games menu**: use ◀ �
 - **Quiz Showdown:** a Buzz!-style quiz for 1 to 8 players.
 - **The Traitors:** for 5 to 8 players in one sitting (about 20–40 minutes). 1 traitor for 5–6 players, 2 for 7–8. Each day:
   1. **Breakfast:** who was murdered overnight is revealed.
-  2. **Mission:** quiz questions add money to the prize pot, and the best player wins a shield.
+  2. **Mission:** a team game that adds money to the prize pot and can win someone a shield. Every mission shows how to play on the TV and gives each player their own job on their phone:
+     - 🔐 **The Vault:** everyone has a clue to a 4-digit code; the keyholder gets 3 tries.
+     - 🪢 **Tug of War:** two teams tap as fast as they can.
+     - 🔔 **Castle Chimes:** each player owns a colour; repeat the bell sequence together.
+     - 💰 **The Chest Room:** everyone picks a chest: gold, a shield, or a curse that halves the gold.
+     - 🗺️ **Map Pieces:** one steerer crosses a trapdoor cellar while the others call out their map rows.
+     - 🫙 **Guess the Jar:** team captains guess the number of coins.
+     - 💣 **Defuse the Cannon:** only the defuser sees the wires, and everyone else has a page of the rulebook.
   3. **Round table:** everyone votes on their phone, then the votes are revealed one by one.
   4. **Banishment:** the banished player's role is revealed.
   5. **Night:** the traitors pick a victim, or recruit if one of them was banished.

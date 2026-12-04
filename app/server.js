@@ -217,7 +217,6 @@ wss.on('connection', (ws, req) => {
       case 'leave': if (c.playerId) { hub.leave(c.playerId); c.playerId = null; sendState(c); } break;
       case 'answer':
         if (c.playerId && hub.mode === 'quiz') hub.quiz.answer(c.playerId, m.choice);
-        if (c.playerId && hub.mode === 'traitors') hub.traitors.missionAnswer(c.playerId, m.choice);
         break;
       case 'buzz': if (c.playerId && hub.mode === 'quiz') hub.quiz.buzzIn(c.playerId); break;
       case 'profile': if (c.playerId) hub.updateProfile(c.playerId, m); break;
@@ -226,6 +225,8 @@ wss.on('connection', (ws, req) => {
         if (c.playerId && hub.mode === 'traitors') hub.traitors.vote(c.playerId, m.target);
         break;
       case 'ready': if (c.playerId && hub.mode === 'traitors') hub.traitors.markReady(c.playerId); break;
+      case 'mInput': if (c.playerId && hub.mode === 'traitors') hub.traitors.missionInput(c.playerId, m.data); break;
+      case 'mReady': if (c.playerId && hub.mode === 'traitors') hub.traitors.missionReady(c.playerId); break;
       case 'tChat': if (c.playerId && hub.mode === 'traitors') hub.traitors.chat(c.playerId, m.text); break;
       case 'nightPick': if (c.playerId && hub.mode === 'traitors') hub.traitors.nightPick(c.playerId, m.target); break;
       case 'endVote': if (c.playerId && hub.mode === 'traitors') hub.traitors.endVote(c.playerId, m.choice); break;
