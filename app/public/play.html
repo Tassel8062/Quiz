@@ -115,7 +115,11 @@
   .ctrl.buzzmode .abtn { min-height: 46px; font-size: 16px; }
   .ctrl.buzzmode .abtn .dome { width: 34px; height: 34px; }
   .bombbar { text-align: center; }
-  body.noir { background: radial-gradient(ellipse 90% 50% at 50% 0%, #1e8a83, #0f3e3c 55%, #061716); }
+  body.noir { background: radial-gradient(ellipse 90% 50% at 50% 0%, #3b3424, #171a22 55%, #07080c); }
+  body.noir::before { content: ''; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(-24deg, rgba(255,226,160,.06) 0 22px, transparent 22px 44px); }
+  body.noir .card { background: linear-gradient(#efe0b8, #e0c994); color: #1a1408; border: 1px solid #a8884a; border-radius: 4px; font-family: 'Special Elite', 'Courier New', monospace; box-shadow: 0 6px 14px rgba(0,0,0,.6); }
+  body.noir .sticker { background: #ffd400 !important; color: #111 !important; border: none; border-radius: 0; box-shadow: inset 0 3px 0 #111, inset 0 -3px 0 #111; transform: none; text-transform: uppercase; letter-spacing: .05em; }
+  body.noir .mid, body.noir .info { font-family: 'Special Elite', 'Courier New', monospace; }
   .gamebtn { display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; border: var(--ol); border-radius: 18px; padding: 16px; color: #fff; box-shadow: 5px 5px 0 var(--ink); font-family: var(--body); }
   .gamebtn.quiz { background: radial-gradient(circle at 20% 0%, #3d55ff, #1a2694 80%); transform: rotate(-1deg); }
   .gamebtn.faker { background: radial-gradient(circle at 20% 0%, #22a39a, #0d3f3c 80%); transform: rotate(1deg); }

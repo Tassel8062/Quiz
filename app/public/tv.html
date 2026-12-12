@@ -48,9 +48,9 @@
 
   /* ---- question ---- */
   .top { display: flex; align-items: center; justify-content: space-between; height: calc(var(--u)*3.4); flex: none; }
-  .qwrap { position: relative; margin: calc(var(--u)*1.2) calc(var(--u)*5) 0; flex: none; }
+  .qwrap { position: relative; margin: calc(var(--u)*.7) calc(var(--u)*5) 0; flex: none; }
   .qcard { background: var(--cream); color: var(--ink); border: var(--ol); box-shadow: calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--ink); border-radius: calc(var(--u)*1.4);
-    padding: calc(var(--u)*1.9) calc(var(--u)*8) calc(var(--u)*1.5) calc(var(--u)*3); font-weight: 900; line-height: 1.16; transform: rotate(-.6deg);
+    padding: calc(var(--u)*1.4) calc(var(--u)*8) calc(var(--u)*1.1) calc(var(--u)*3); font-weight: 900; line-height: 1.16; transform: rotate(-.6deg);
     animation: slam .45s cubic-bezier(.2,1.5,.4,1) both; }
   .qwrap .cat { position: absolute; left: calc(var(--u)*2); top: calc(var(--u)*-1.6); --bg: var(--cyan); --r: -4deg; font-size: calc(var(--u)*1.4); z-index: 2; }
   .clock { position: absolute; right: calc(var(--u)*-2); top: 50%; width: calc(var(--u)*9); height: calc(var(--u)*9); margin-top: calc(var(--u)*-4.5); border-radius: 50%;
@@ -58,9 +58,9 @@
   .clock svg { position: absolute; inset: calc(var(--u)*.6); width: calc(100% - var(--u)*1.2); height: calc(100% - var(--u)*1.2); transform: rotate(-90deg); }
   .clock b { position: relative; font-family: var(--title); font-weight: 400; font-size: calc(var(--u)*4.2); color: var(--ink); }
   .clock.urgent { background: var(--red); animation: shakeS .3s linear infinite; } .clock.urgent b { color: #fff; }
-  .status { height: calc(var(--u)*4.8); display: flex; align-items: center; justify-content: center; flex: none; }
+  .status { height: calc(var(--u)*3.8); display: flex; align-items: center; justify-content: center; flex: none; }
 
-  .answers { display: flex; flex-direction: column; gap: calc(var(--u)*.85); width: calc(var(--u)*78); margin: 0 auto; flex: none; }
+  .answers { display: flex; flex-direction: column; gap: calc(var(--u)*.7); width: calc(var(--u)*78); margin: 0 auto; flex: none; }
   .ans { position: relative; display: flex; align-items: center; gap: calc(var(--u)*1.4); height: calc(var(--u)*4.8); padding: 0 calc(var(--u)*1.6) 0 calc(var(--u)*.7);
     background: linear-gradient(180deg, var(--light) -60%, var(--c) 45%, var(--dark) 160%); border: var(--ol); box-shadow: var(--sh); border-radius: 999px;
     color: #fff; font-weight: 900; text-shadow: 0 calc(var(--u)*.2) 0 rgba(0,0,0,.35); animation: slideIn .45s cubic-bezier(.2,1.4,.4,1) both; transition: opacity .35s, transform .35s, filter .35s; }
@@ -567,6 +567,91 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes fade { from { opacity: .9 } to { opacity: 0 } }
   @keyframes fall { to { transform: translateY(calc(var(--u)*70)) rotate(720deg); } }
+
+  /* ---- bigger, clearer podiums: readable from the sofa ---- */
+  .podiums { --pw: min(calc(var(--u)*11), calc((var(--u)*94 - (var(--n, 6) - 1) * var(--u)*1.2) / var(--n, 6))); height: auto; min-height: calc(var(--pw)*1.05); }
+  .pod { width: var(--pw); }
+  .pod .head { width: calc(var(--pw)*.46); height: calc(var(--pw)*.46); font-size: calc(var(--pw)*.28); }
+  .pod .desk { height: calc(var(--pw)*.56); }
+  .pod .plate { font-size: min(calc(var(--u)*1.55), calc(var(--pw)*.15)); max-width: 94%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pod .sc { font-size: min(calc(var(--u)*2.2), calc(var(--pw)*.21)); }
+  .pod .light { width: calc(var(--pw)*.24); height: calc(var(--pw)*.24); }
+  .menu .podiums { height: auto; } .menu .pod .sc { font-size: calc(var(--u)*1.3) !important; }
+  /* quiz: chunkier question and answers */
+  .answers { width: calc(var(--u)*84); }
+  /* a proper cartoon bomb with a fizzing fuse */
+  .bomb { font-size: 0; filter: drop-shadow(calc(var(--u)*.6) calc(var(--u)*.6) 0 #0a0a1f); }
+  .bombsvg { width: calc(var(--u)*17); height: calc(var(--u)*17); overflow: visible; }
+  .bombsvg .spark { transform-origin: 122px 16px; animation: fizz .14s steps(2) infinite; }
+  @keyframes fizz { 0% { transform: scale(.75) rotate(0deg); } 100% { transform: scale(1.2) rotate(25deg); } }
+
+  /* ---- Who's Faking?: proper detective noir ---- */
+  #stage.noir { background: radial-gradient(ellipse 55% 60% at 50% 0%, #3b3424 0%, #171a22 45%, #07080c 100%); }
+  #stage.noir::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background: repeating-linear-gradient(-24deg, rgba(255,226,160,.075) 0 calc(var(--u)*2.6), transparent calc(var(--u)*2.6) calc(var(--u)*5.2));
+    -webkit-mask-image: radial-gradient(ellipse 60% 75% at 72% 40%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 60% 75% at 72% 40%, #000 0%, transparent 75%); }
+  #stage.noir .beam { display: none; }
+  #stage.noir .b2 { display: block; left: 50%; width: calc(var(--u)*60); margin-left: calc(var(--u)*-30); opacity: .16; background: linear-gradient(#ffe2a0, transparent 80%) !important; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+  #stage.noir .floor { background: linear-gradient(#3a2618, #1a0f08); border-top: calc(var(--u)*.4) solid #5a3a22; box-shadow: 0 calc(var(--u)*-1) calc(var(--u)*3) rgba(0,0,0,.6); }
+  #stage.noir .sparkle { display: none; }
+  .noir .title { color: #f4efe0; } .noir .title.y { color: #ffd400; }
+  .noir .sticker { background: #ffd400 !important; color: #111 !important; font-family: var(--title); letter-spacing: .06em; text-transform: uppercase; border: none; border-radius: 0;
+    box-shadow: inset 0 calc(var(--u)*.35) 0 #111, inset 0 calc(var(--u)*-.35) 0 #111, 0 calc(var(--u)*.4) calc(var(--u)*1) rgba(0,0,0,.6); padding: calc(var(--u)*.55) calc(var(--u)*1.2); }
+  .noir .bubble { background: linear-gradient(#efe0b8, #e0c994); color: #2a2010; font-family: 'Special Elite', 'Courier New', monospace; font-weight: 400; border: calc(var(--u)*.12) solid #a8884a;
+    border-radius: calc(var(--u)*.3); box-shadow: 0 calc(var(--u)*.6) calc(var(--u)*1.6) rgba(0,0,0,.7); position: relative; }
+  .noir .bubble::after { display: none; }
+  .noir .bubble::before { content: '📎'; position: absolute; top: calc(var(--u)*-1.5); left: calc(var(--u)*1); font-size: calc(var(--u)*2.4); transform: rotate(-20deg); }
+  .noir .qcard { background: linear-gradient(#efe0b8, #e0c994); font-family: 'Special Elite', 'Courier New', monospace; font-weight: 400; color: #1a1408; border: calc(var(--u)*.15) solid #a8884a;
+    box-shadow: 0 calc(var(--u)*.8) calc(var(--u)*2) rgba(0,0,0,.7); border-radius: calc(var(--u)*.3) calc(var(--u)*1.4) calc(var(--u)*.3) calc(var(--u)*.3); }
+  .noir .qcard::after { content: 'CONFIDENTIAL'; position: absolute; right: calc(var(--u)*11); bottom: calc(var(--u)*-1.4); font-family: var(--title); color: rgba(190,20,30,.75);
+    border: calc(var(--u)*.25) solid rgba(190,20,30,.75); padding: 0 calc(var(--u)*.6); font-size: calc(var(--u)*1.4); transform: rotate(-8deg); letter-spacing: .12em; }
+  .noir .clock, .noir .ringtimer { background: #f4efe0; }
+  /* suspects pinned up as polaroids */
+  .noir .podiums { gap: calc(var(--u)*1.6); }
+  .lobby .podiums { --pw: calc(var(--u)*8.6); flex-wrap: wrap; justify-content: flex-start; gap: calc(var(--u)*2.2) calc(var(--u)*1); max-width: calc(var(--u)*62); }
+  .noir .burst { opacity: .22; filter: sepia(1) brightness(.8); }
+  .noir .pod { box-sizing: border-box; background: #f6f2e6; padding: calc(var(--pw)*.07) calc(var(--pw)*.07) 0; box-shadow: 0 calc(var(--u)*.6) calc(var(--u)*1.4) rgba(0,0,0,.7); transform: rotate(-2.5deg); }
+  .noir .pod:nth-child(even) { transform: rotate(2deg); } .noir .pod:nth-child(3n) { transform: rotate(-1deg); }
+  .noir .pod .head { width: 100%; height: auto; aspect-ratio: 1; border-radius: 0; border: none; margin: 0; font-size: calc(var(--pw)*.48);
+    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--pc) 60%, #fff), var(--pc) 45%, color-mix(in srgb, var(--pc) 40%, #000)); filter: sepia(.2) contrast(1.05); box-shadow: inset 0 0 calc(var(--u)*1.2) rgba(0,0,0,.5); }
+  .noir .pod .desk { background: none; border: none; clip-path: none; height: auto; padding: calc(var(--u)*.4) 0 calc(var(--u)*.6); }
+  .noir .pod .desk::before { display: none; }
+  .noir .pod .plate { background: none; color: #1a1a1a; font-family: 'Special Elite', 'Courier New', monospace; font-weight: 400; font-size: calc(var(--u)*1.6); }
+  .noir .pod .sc { color: #b3122a; -webkit-text-stroke: 0; font-family: 'Special Elite', monospace; font-size: calc(var(--u)*1.7); }
+  .noir .pod .light { top: calc(var(--u)*-1.2); left: 50%; right: auto; margin-left: calc(var(--u)*-1.2); width: calc(var(--u)*2.4); height: calc(var(--u)*2.4); border: none;
+    background: radial-gradient(circle at 35% 30%, #fff 0 8%, #8a8f99 30%, #3a3d44); box-shadow: 0 calc(var(--u)*.3) calc(var(--u)*.4) rgba(0,0,0,.6); filter: none; }
+  .noir .pod.lit .light { background: radial-gradient(circle at 35% 30%, #fff 0 8%, #ff5a5a 30%, #a30010); box-shadow: 0 0 calc(var(--u)*1.5) #f33; }
+  .noir .pod.faker::after { content: 'FAKER'; position: absolute; top: 30%; left: 50%; transform: translateX(-50%) rotate(-14deg); font-family: var(--title); color: #d0101e; font-size: calc(var(--pw)*.22);
+    border: calc(var(--u)*.35) solid #d0101e; padding: 0 calc(var(--u)*.5); background: rgba(255,255,255,.75); animation: stamp .4s cubic-bezier(.2,1.6,.4,1) 2.4s both; z-index: 6; }
+  .noir .pod.accused { box-shadow: 0 0 0 calc(var(--u)*.4) #ffd400, 0 calc(var(--u)*.6) calc(var(--u)*1.4) rgba(0,0,0,.7); }
+  .noir .pod .head.pod-x {}
+  .noir .acard { background: #f6f2e6; border: none; border-radius: calc(var(--u)*.2); box-shadow: 0 calc(var(--u)*.6) calc(var(--u)*1.4) rgba(0,0,0,.7); font-family: 'Special Elite', monospace; position: relative; }
+  .noir .acard::before { content: ''; position: absolute; top: calc(var(--u)*-.8); left: 50%; width: calc(var(--u)*5); height: calc(var(--u)*1.6); margin-left: calc(var(--u)*-2.5); background: rgba(255,240,180,.55); transform: rotate(-4deg); }
+  .noir .acard .nm { font-weight: 400; } .noir .acard .val { font-family: 'Special Elite', monospace; color: #1a1a1a; }
+  .noir .phoneemoji { filter: drop-shadow(0 0 calc(var(--u)*3) rgba(255,226,160,.45)); }
+  .noir .hint { color: #d8cfb8; }
+
+  /* ---- castle results screen for The Traitors ---- */
+  .castle .burst { opacity: .25; filter: sepia(1) saturate(1.5); }
+  .castle .step .head { border-radius: 50% 50% calc(var(--u)*.6) calc(var(--u)*.6) / 36% 36% calc(var(--u)*.6) calc(var(--u)*.6); border: calc(var(--u)*.5) solid #c9a24a; box-shadow: 0 0 calc(var(--u)*2) rgba(255,190,80,.4); }
+  .castle .step .nm { font-family: 'Cinzel', serif; color: #f3e3b3; } .castle .step .pts { font-family: 'Cinzel', serif; color: #f0d488; }
+  .castle .step .blk { background: repeating-linear-gradient(0deg, #5a524a 0 calc(var(--u)*2.4), #3a342e calc(var(--u)*2.4) calc(var(--u)*2.6)) !important; color: #f0d488; font-family: 'Cinzel', serif; font-weight: 900; border-color: #1a1612; }
+  .castle .confetti, .castle .conf { filter: sepia(1) saturate(2) hue-rotate(-10deg); }
+
+  /* ---- games menu: each card dressed as its game ---- */
+  .gcard .gl { font-size: calc(var(--u)*1.7); }
+  .gcard.traitors { background: radial-gradient(ellipse at 50% 0%, #4a2a14, #170c06 75%); border-color: #c9a24a; box-shadow: calc(var(--u)*.9) calc(var(--u)*.9) 0 #000, inset 0 0 0 calc(var(--u)*.4) #1a0c06, inset 0 0 0 calc(var(--u)*.55) #c9a24a; }
+  .gcard.traitors .gt { font-family: 'Cinzel', serif; font-weight: 900; color: #ecc766; -webkit-text-stroke: 0; text-shadow: 0 0 calc(var(--u)*1.5) rgba(232,176,74,.5), 0 3px 2px #000; letter-spacing: .04em; }
+  .gcard.traitors .gl { color: #e8d6ad; } .gcard.traitors .gp { --bg: #c9a24a !important; }
+  .gcard.faker { background: radial-gradient(ellipse at 70% 10%, #3b3424, #10121a 70%); position: relative; overflow: hidden; }
+  .gcard.faker::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-24deg, rgba(255,226,160,.08) 0 calc(var(--u)*1.4), transparent calc(var(--u)*1.4) calc(var(--u)*2.8)); pointer-events: none; }
+  .gcard.faker .gl { font-family: 'Special Elite', monospace; font-weight: 400; color: #e8dcc0; } .gcard.faker .gp { --bg: #ffd400 !important; }
+  .gcard.faker > * { position: relative; }
+  .endcards { display: flex; gap: calc(var(--u)*1.4); flex-wrap: wrap; justify-content: center; max-width: calc(var(--u)*92); }
+  .endcard { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u)*.4); animation: rise .6s both; opacity: .75; }
+  .endcard.won { opacity: 1; } .endcard.won .portrait { transform: scale(1.08); }
+  .endcard .portrait .rolebadge { bottom: calc(var(--u)*2); }
+  .endnote { font-family: 'Cinzel', serif; font-weight: 900; color: #e8d6ad; font-size: calc(var(--u)*1.35); } .endcard.won .endnote { color: #ffd76a; }
 </style>
 </head>
 <body>
@@ -647,7 +732,7 @@
   }
   function podiumsHTML() {
     const t = S.round && S.round.type;
-    return `<div class="podiums" id="podiums">${S.players.map(p => {
+    return `<div class="podiums" id="podiums" style="--n:${S.players.length}">${S.players.map(p => {
       const cls = ['pod']; let tag = '', delta = '';
       if (!p.connected) cls.push('off');
       if (S.phase === 'question') {
@@ -679,7 +764,7 @@
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
       <div class="lright"><div class="title y" style="font-size:calc(var(--u)*8.4)">Quiz<br><span style="color:#fff">Showdown!</span></div>
         <div><span class="bubble" style="display:inline-block">${esc(line)}</span></div>
-        <div class="podiums">${pods}</div>
+        <div class="podiums" style="--n:${Math.max(S.players.length + 1, S.minPlayers)}">${pods}</div>
         <div class="hint">${host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : 'Scan the code with your phone camera to join. Up to 8 players!'} · ◀ for games menu</div></div></div>`;
   }
 
@@ -699,7 +784,13 @@
       const h = P(S.bomb.holderId);
       return `${top(`<span class="sticker" style="--r:2deg">Bomb ${S.bomb.number} of ${S.bomb.total}</span>`)}${qcard(q, false)}
         <div class="status"><span class="sticker" style="--bg:${pc(h)};--fg:#fff;font-size:calc(var(--u)*2.2)">${esc(h ? h.avatar + ' ' + h.name : '')} has the bomb!</span></div>
-        <div class="bombrow">${answersHTML(q)}<div class="bombside"><div class="bombscale" id="bombscale"><div class="bombglow" id="bombglow"></div><div class="bomb" id="bomb">💣</div></div><div><span class="sticker heatmsg" id="heatmsg" hidden></span></div></div></div>${podiumsHTML()}`;
+        <div class="bombrow">${answersHTML(q)}<div class="bombside"><div class="bombscale" id="bombscale"><div class="bombglow" id="bombglow"></div><div class="bomb" id="bomb"><svg viewBox="0 0 140 140" class="bombsvg"><defs><radialGradient id="bg1" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#6a6f80"/><stop offset=".35" stop-color="#2a2d38"/><stop offset="1" stop-color="#07080c"/></radialGradient>
+          <radialGradient id="sp1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe14d"/><stop offset=".7" stop-color="#ff7a00"/><stop offset="1" stop-color="rgba(255,60,0,0)"/></radialGradient></defs>
+          <path d="M92 34 q14 -22 30 -18" stroke="#c8a46a" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/>
+          <rect x="78" y="26" width="22" height="16" rx="3" transform="rotate(40 89 34)" fill="#3a3d48" stroke="#0a0a1f" stroke-width="4"/>
+          <circle cx="62" cy="80" r="46" fill="url(#bg1)" stroke="#0a0a1f" stroke-width="5"/>
+          <ellipse cx="45" cy="60" rx="13" ry="8" fill="rgba(255,255,255,.35)" transform="rotate(-35 45 60)"/>
+          <g class="spark"><circle cx="122" cy="16" r="13" fill="url(#sp1)"/><path d="M122 0 v32 M106 16 h32 M111 5 l22 22 M133 5 l-22 22" stroke="#fff6b0" stroke-width="2.5" stroke-linecap="round"/></g></svg></div></div><div><span class="sticker heatmsg" id="heatmsg" hidden></span></div></div></div>${podiumsHTML()}`;
     } else {
       const n = S.players.filter(p => p.connected && p.answered).length, live = S.players.filter(p => p.connected).length;
       status = `<span class="sticker" style="--bg:#fff;--r:-1deg" id="answered">${n} of ${live} locked in</span>`;
@@ -760,7 +851,7 @@
     return `<div class="menu"><div class="menutop"><div class="title y" style="font-size:calc(var(--u)*5.2)">Pick a game!</div>
         <div class="minijoin"><div class="code"><small>Join at</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div><div class="qr">${S.qrSvg || ''}</div></div></div>
       <div class="cards">${cards}</div>
-      <div><div class="podiums">${pods || '<div class="hint">Scan the code to join!</div>'}</div>
+      <div><div class="podiums" style="--n:${S.players.length}">${pods || '<div class="hint">Scan the code to join!</div>'}</div>
       <div class="hint" style="text-align:center;margin-top:calc(var(--u)*.6)">◀ ▶ to choose, <b>OK</b> to play${host ? ` · or <b>${esc(host.name)}</b> picks on their phone` : ''}</div></div></div>`;
   }
 
@@ -778,7 +869,7 @@
     const r = S.result, show = S.phase === 'reveal' && r;
     const votersFor = {};
     if (show) for (const v of r.votes) (votersFor[v.to] = votersFor[v.to] || []).push(v.from);
-    return `<div class="podiums" id="podiums">${S.players.map(p => {
+    return `<div class="podiums" id="podiums" style="--n:${S.players.length}">${S.players.map(p => {
       const cls = ['pod']; let extra = '';
       if (!p.connected) cls.push('off');
       if ((S.phase === 'vote' && p.voted) || (S.phase === 'input' && p.typed)) cls.push('lit');
@@ -802,7 +893,7 @@
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
       <div class="lright"><div class="title y" style="font-size:calc(var(--u)*7.6)">Who's<br><span style="color:#fff">Faking? 🕵️</span></div>
         <div><span class="bubble" style="display:inline-block;font-size:calc(var(--u)*1.7)">Everyone gets a secret instruction on their phone… except the faker. Spot them, or if it's you, blend in!</span></div>
-        <div class="podiums">${pods}</div>
+        <div class="podiums" style="--n:${Math.max(S.players.length + 1, S.minPlayers)}">${pods}</div>
         <div class="hint">${n < S.minPlayers ? `<b>Need ${S.minPlayers}+ players</b> to play` : host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : ''} · ◀ for games menu</div></div></div>`;
   }
   function fCaseIntro() {
@@ -948,6 +1039,20 @@
     return `<div class="centre">${plaque('☕ Breakfast · Day ' + S.day)}<div class="bubble" style="font-size:calc(var(--u)*1.7)">One by one, they come down to breakfast…</div>
       <div class="later2" style="animation-delay:${d}s;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.2)">${body}</div></div>
       <div class="portraits" id="podiums">${arrivals.map((p, i) => portrait(p, { style: `animation:rise .6s ${(i * .55).toFixed(2)}s both` })).join('')}</div>`;
+  }
+
+  // the final reckoning: everyone's true colours, and who walks away with the gold
+  function tGameOver() {
+    const r = S.result || { side: 'faithful', winners: [], share: 0 };
+    const win = new Set(r.winners);
+    const order = S.players.slice().sort((a, b) => (win.has(b.id) - win.has(a.id)) || ((b.revealedRole === 'traitor') - (a.revealedRole === 'traitor')));
+    const cards = order.map((p, i) => `<div class="endcard ${win.has(p.id) ? 'won' : ''}" style="animation-delay:${(.4 + i * .25).toFixed(2)}s">${portrait(p, { role: p.revealedRole, lit: win.has(p.id) })}
+      <div class="endnote">${win.has(p.id) ? `💰 ${money(r.share)}` : p.fate === 'murdered' ? 'Murdered 🗡️' : p.fate === 'banished' ? 'Banished 🔥' : 'Empty-handed'}</div></div>`).join('');
+    return `<div class="centre" style="gap:calc(var(--u)*1.4)"><div class="crest">${r.side === 'traitor' ? '🗡️ 🗡️ 🗡️' : '🛡️ 🏰 🛡️'}</div>
+      <div class="title ${r.side === 'traitor' ? 'p' : 'y'}" style="font-size:calc(var(--u)*7)">${r.side === 'traitor' ? 'The Traitors win!' : 'The Faithful win!'}</div>
+      ${plaque(r.winners.length ? `${money(r.pot + (r.side === 'traitor' ? r.stash || 0 : 0))} shared between ${r.winners.length}` : 'Nobody takes the pot', 'pot')}
+      <div class="endcards">${cards}</div>
+      <div class="hint">Host: <b>Play again</b> on your phone, or <b>OK</b> on the remote · ◀ for games menu</div></div>`;
   }
 
   // ----- missions -----
@@ -1154,7 +1259,7 @@
       let fn;
       if (S.game === 'menu') fn = menuScreen;
       else if (S.game === 'traitors') fn = { lobby: tLobby, roles: tRoles, dayIntro: tDayIntro, breakfast: tBreakfast, missionIntro: tMissionIntro, missionPlay: tMissionPlay, missionEnd: tMissionEnd,
-        discuss: () => tDiscuss(false), vote: () => tDiscuss(true), slates: tSlates, tie: tTie, banish: tBanish, night: tNight, endVote: tEndVote, finale: tFinale, gameOver: gameOverScreen }[S.phase];
+        discuss: () => tDiscuss(false), vote: () => tDiscuss(true), slates: tSlates, tie: tTie, banish: tBanish, night: tNight, endVote: tEndVote, finale: tFinale, gameOver: tGameOver }[S.phase];
       else if (S.game === 'faker') fn = { lobby: fLobby, caseIntro: fCaseIntro, read: fRead, countdown: fCountdown, act: fAct, input: fInput, discuss: () => fDiscuss(false), vote: () => fDiscuss(true), reveal: fReveal, scores: fScores, gameOver: gameOverScreen }[S.phase];
       else fn = { lobby, roundIntro, question: questionScreen, reveal: revealScreen, bombExplode: explodeScreen, roundScores: scoresScreen, gameOver: gameOverScreen }[S.phase];
       $screen.innerHTML = fn ? fn() : '';
