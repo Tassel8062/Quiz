@@ -2,10 +2,10 @@
 // "The Traitors" for the living room: one sitting, faithfuls vs secret traitors, with computer players.
 const { COLOURS, AVATARS, SOUNDS, shuffle } = require('./game');
 const Bots = require('./bots');
-const { MISSIONS, TEAMS } = require('./traitors-missions');
+const { MISSIONS, TEAMS, TASKS } = require('./traitors-missions');
 
 const T = {
-  roles: 18000, dayIntro: 5000, breakfast: 9000, mIntro: 30000, missionEnd: 9000,
+  roles: 18000, dayIntro: 5000, breakfast: 9000, mIntro: 75000, mIntroMin: 20000, missionEnd: 18000,
   discuss: 60000, vote: 30000, slate: 2600, banish: 11000, night: 25000, endVote: 20000, finale: 14000, lead: 600,
 };
 const SCALE = Number(process.env.TIME_SCALE || 1);
@@ -53,6 +53,7 @@ class TraitorsGame {
     this.banished = null; this.murdered = null; this.night = null; this.recruitNight = false; this.recruited = null;
     this.traitorChat = []; this.plan = null; // secret traitor messages + the agreed target
     this.botChat = []; this.endVotes = new Map(); this.revoteAmong = null; this.result = null; this.endgame = false;
+    this.stash = 0; this.tasks = new Map(); this.taskResults = new Map(); this.evidence = null;
     this.voteHistory = []; // [{day, votes:[{from,to}], banished, role}]
     this.suspicion = new Map(); // bot id -> {playerId: score}
     this.setDeadline(0);
@@ -114,6 +115,7 @@ class TraitorsGame {
   startDay() {
     this.clearBots();
     this.day++;
+    this.assignTasks();
     this.phase = 'dayIntro';
     this.setDeadline(T.dayIntro);
     this.schedule(T.dayIntro, () => (this.day > 1 ? this.breakfast() : this.startMission()));
@@ -141,7 +143,8 @@ class TraitorsGame {
     const id = this.missionOrder.shift();
     const def = MISSIONS[id];
     const ctx = this.missionCtx();
-    this.mission = { id, def, st: def.setup(ctx), ready: new Set(), result: null };
+    this.mission = { id, def, st: def.setup(ctx), ready: new Set(), result: null, introAt: this.now() };
+    this.evidence = null;
     this.phase = 'missionIntro';
     this.setDeadline(T.mIntro);
     this.schedule(T.mIntro, () => this.playMission());
@@ -157,6 +160,7 @@ class TraitorsGame {
       changed: () => this.changed(),
       changedSoon: () => { if (!soon) soon = setTimeout(() => { soon = null; this.changed(); }, 120); },
       done: () => { if (this.phase === 'missionPlay') this.schedule(1500, () => this.finishMission()); },
+      role: id => this.role(id),
       rand: Bots.rand, rint: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: Bots.pick, shuffle,
     };
   }
@@ -186,6 +190,8 @@ class TraitorsGame {
     const r = m.def.resolve(m.st, m.ctx);
     m.result = r;
     this.pot += r.earned || 0;
+    this.stash += r.stash || 0;
+    this.evidence = { mission: m.def.name, emoji: m.def.emoji, lines: r.evidence || [] };
     this.shield = null;
     if (r.shieldTo && this.isAlive(r.shieldTo) && this.alive().length > 4) this.shield = r.shieldTo;
     m.shieldWon = !!this.shield;
@@ -262,6 +268,7 @@ class TraitorsGame {
     this.banished = { id, role };
     this.voteHistory.push({ day: this.day, votes: this.slates.slice(), banished: id, role });
     this.learnFromBanish(id, role);
+    this.checkTasks(id);
     this.phase = 'banish';
     this.setDeadline(T.banish);
     this.schedule(T.banish, () => this.afterBanish());
@@ -351,6 +358,38 @@ class TraitorsGame {
     this.startDay();
   }
 
+  // ----- secret tasks -----
+  assignTasks() {
+    this.tasks = new Map(); this.taskResults = new Map();
+    for (const p of this.alive().filter(x => !x.bot)) {
+      const role = this.role(p.id), list = TASKS[role] || [];
+      const others = this.alive().filter(x => x.id !== p.id);
+      const pool = list.filter(t => t.needs !== 'faithful' || others.some(x => this.role(x.id) === 'faithful'));
+      const t = Bots.pick(pool); if (!t) continue;
+      let target = null;
+      if (t.needs === 'any') target = Bots.pick(others);
+      if (t.needs === 'faithful') target = Bots.pick(others.filter(x => this.role(x.id) === 'faithful'));
+      this.tasks.set(p.id, { id: t.id, text: t.text(target ? target.name : ''), target: target ? target.id : null, reward: t.reward, role });
+    }
+  }
+  checkTasks(banishedId) {
+    const tally = {}, myVote = {};
+    for (const s of this.slates) { tally[s.to] = (tally[s.to] || 0) + 1; myVote[s.from] = s.to; }
+    for (const [id, t] of this.tasks) {
+      let done = false;
+      switch (t.id) {
+        case 'voteOut': done = myVote[id] === banishedId; break;
+        case 'noVotes': done = !tally[id]; break;
+        case 'oneVote': done = (tally[t.target] || 0) >= 1; break;
+        case 'twoVotes': done = (tally[t.target] || 0) >= 2; break;
+        case 'sameAs': done = !!myVote[id] && myVote[id] === myVote[t.target]; break;
+        case 'faithfulOut': done = this.role(banishedId) === 'faithful'; break;
+      }
+      if (done) { if (t.role === 'traitor') this.stash += t.reward; else this.pot += t.reward; }
+      this.taskResults.set(id, { done, reward: t.reward, text: t.text, role: t.role });
+    }
+  }
+
   // ----- win checks -----
   checkWin() {
     const t = this.traitorsAlive().length, f = this.faithfulAlive().length;
@@ -365,9 +404,10 @@ class TraitorsGame {
   finish(side) {
     this.clearBots();
     const winners = side === 'traitor' ? this.traitorsAlive() : this.faithfulAlive();
-    const share = winners.length ? Math.floor(this.pot / winners.length) : 0;
+    const total = this.pot + (side === 'traitor' ? this.stash : 0);
+    const share = winners.length ? Math.floor(total / winners.length) : 0;
     for (const p of winners) p.score = share;
-    this.result = { side, winners: winners.map(p => p.id), share, pot: this.pot };
+    this.result = { side, winners: winners.map(p => p.id), share, pot: this.pot, stash: this.stash };
     this.phase = 'finale';
     this.setDeadline(T.finale);
     this.schedule(T.finale, () => { this.phase = 'gameOver'; this.setDeadline(0); this.changed(); });
@@ -377,7 +417,12 @@ class TraitorsGame {
   checkEarly() {
     const live = this.alive().filter(p => p.connected);
     if (this.phase === 'roles' && this.players.filter(p => this.roles.has(p.id) && p.connected).every(p => this.ready.has(p.id))) this.schedule(T.lead * 2, () => this.startDay());
-    if (this.phase === 'missionIntro' && this.mission && live.every(p => this.mission.ready.has(p.id))) this.schedule(T.lead * 2, () => this.playMission());
+    if (this.phase === 'missionIntro' && this.mission && !this.mission.early && live.every(p => this.mission.ready.has(p.id))) {
+      // everyone's read it, but leave the instructions up long enough for the slowest reader on the sofa
+      this.mission.early = true;
+      const wait = Math.max(T.lead * 2, this.mission.introAt + T.mIntroMin - this.now());
+      this.setDeadline(wait); this.schedule(wait, () => this.playMission());
+    }
     if (this.phase === 'vote' && this.voters().filter(p => p.connected).every(p => this.votes.has(p.id))) this.schedule(T.lead, () => this.startSlates());
     if (this.phase === 'endVote' && live.every(p => this.endVotes.has(p.id))) this.schedule(T.lead, () => this.resolveEndVote());
     if (this.phase === 'night' && this.night && live.every(p => (this.role(p.id) === 'traitor' ? this.night.picks : this.night.decoys).has(p.id))) this.schedule(T.lead * 2, () => this.resolveNight());
@@ -521,10 +566,11 @@ class TraitorsGame {
     };
     if (this.mission && ['missionIntro', 'missionPlay', 'missionEnd'].includes(this.phase)) {
       const m = this.mission, def = m.def;
-      v.mission = { id: m.id, name: def.name, emoji: def.emoji, team: def.team, howTo: def.howTo, roles: def.roles(m.st), teams: def.team ? TEAMS : null,
+      v.mission = { id: m.id, name: def.name, emoji: def.emoji, team: def.team, pairs: !!def.pairs, intro: def.intro, steps: def.steps, twist: def.twist, roles: def.roles(m.st, m.ctx || this.missionCtx()), teams: TEAMS,
         ready: [...m.ready], pub: def.pub(m.st, m.ctx || this.missionCtx()), result: m.result, shieldWon: m.shieldWon };
     }
     if (['discuss', 'vote'].includes(this.phase)) v.botChat = this.botChat;
+    if (['missionEnd', 'discuss', 'vote'].includes(this.phase) && this.evidence) v.evidence = this.evidence;
     if (this.revoteAmong) v.revoteAmong = this.revoteAmong;
     if (this.phase === 'slates') v.slates = this.slates.slice(0, this.slateIndex), v.slateTotal = this.slates.length;
     if (['banish'].includes(this.phase)) v.banished = this.banished, v.slates = this.slates;
@@ -543,7 +589,7 @@ class TraitorsGame {
       v.ready = this.ready.has(forId);
       if (this.mission && ['missionIntro', 'missionPlay', 'missionEnd'].includes(this.phase) && this.isAlive(forId)) {
         v.missionMe = this.mission.def.me(this.mission.st, this.mission.ctx || this.missionCtx(), forId);
-        v.missionMe.role = this.mission.def.roles(this.mission.st)[forId] || null;
+        v.missionMe.role = this.mission.def.roles(this.mission.st, this.mission.ctx || this.missionCtx())[forId] || null;
         v.missionMe.ready = this.mission.ready.has(forId);
       }
       if (this.votes.has(forId)) v.myVote = this.votes.get(forId);
@@ -557,6 +603,9 @@ class TraitorsGame {
         if (role === 'traitor') v.traitorPicks = Object.fromEntries(this.night.picks);
       }
       if (this.endVotes.has(forId)) v.myEndVote = this.endVotes.get(forId);
+      if (this.tasks.has(forId) && this.isAlive(forId)) v.myTask = this.tasks.get(forId);
+      if (this.taskResults.has(forId)) v.myTaskResult = this.taskResults.get(forId);
+      if (role === 'traitor') v.stash = this.stash;
       if (role === 'traitor') { v.traitorChat = this.traitorChat; v.plan = this.planTarget(); }
       if (this.phase === 'breakfast' && this.recruited === forId) v.wasRecruited = true;
     }

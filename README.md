@@ -5,14 +5,12 @@ Two local party games on one server. The TV opens on a **games menu**: use ◀ �
 - **Quiz Showdown:** a Buzz!-style quiz for 1 to 8 players.
 - **The Traitors:** for 5 to 8 players in one sitting (about 20–40 minutes). 1 traitor for 5–6 players, 2 for 7–8. Each day:
   1. **Breakfast:** who was murdered overnight is revealed.
-  2. **Mission:** a team game that adds money to the prize pot and can win someone a shield. Every mission shows how to play on the TV and gives each player their own job on their phone:
-     - 🔐 **The Vault:** everyone has a clue to a 4-digit code; the keyholder gets 3 tries.
-     - 🪢 **Tug of War:** two teams tap as fast as they can.
-     - 🔔 **Castle Chimes:** each player owns a colour; repeat the bell sequence together.
-     - 💰 **The Chest Room:** everyone picks a chest: gold, a shield, or a curse that halves the gold.
-     - 🗺️ **Map Pieces:** one steerer crosses a trapdoor cellar while the others call out their map rows.
-     - 🫙 **Guess the Jar:** team captains guess the number of coins.
-     - 💣 **Defuse the Cannon:** only the defuser sees the wires, and everyone else has a page of the rulebook.
+  2. **Mission:** a team game that adds gold to the prize pot, but the traitors can secretly sabotage it. The TV only ever shows which team or pair was affected, never one name, and faithfuls can cause the same results by accident, so missions start arguments rather than prove anything. Each one explains itself step by step on the TV and on every phone:
+     - 🃏 **The Pledge:** from the card game. Each player puts one card face down in their team's chest: gold, a shield claim, or (traitors only) poison.
+     - 🤝 **Split the Gold:** pairs secretly choose share or steal. A faithful who steals might win the shield; a traitor who steals fills the traitors' secret stash.
+     - 🚪 **Seal the Gates:** teams push their gate shut three times. Hands can slip, and traitors have a secret jam button.
+     - 💂 **Guard Duty:** each team guards the other team's rooms, and traitors may raid an unguarded one.
+   - **Secret tasks:** every player gets a secret task each day, like the board game's assignment cards. Faithful tasks add gold to the pot; traitor tasks fill the secret stash, which the traitors take if they win.
   3. **Round table:** everyone votes on their phone, then the votes are revealed one by one.
   4. **Banishment:** the banished player's role is revealed.
   5. **Night:** the traitors pick a victim, or recruit if one of them was banished.

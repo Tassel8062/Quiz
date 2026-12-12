@@ -1,364 +1,291 @@
 'use strict';
-// Team missions for The Traitors. Each mission fills the prize pot and can win someone a shield.
-// A mission gets a ctx: { players (alive), humans, bots, later(ms, fn), changed(), changedSoon(), done(), rand, rint, pick, shuffle }
+// Team missions for The Traitors. They fill the prize pot, but traitors can secretly sabotage them.
+// Rules that keep it fair: faithfuls can cause the same evidence (fumbles, shield claims, stealing),
+// sabotage is optional, and the TV only ever shows a team or a pair, never one name.
+// ctx: { players (alive), humans, bots, role(id), later(ms, fn), changed(), changedSoon(), done(), rand, rint, pick, shuffle }
 
-const COLOURS8 = [
-  { id: 'blue', hex: '#1f6bff', name: 'Blue' }, { id: 'orange', hex: '#ff8a00', name: 'Orange' }, { id: 'green', hex: '#1fc45c', name: 'Green' },
-  { id: 'yellow', hex: '#ffd21f', name: 'Yellow' }, { id: 'red', hex: '#ff2433', name: 'Red' }, { id: 'purple', hex: '#b05cff', name: 'Purple' },
-  { id: 'pink', hex: '#ff4fb3', name: 'Pink' }, { id: 'cyan', hex: '#1fe0e0', name: 'Cyan' },
-];
 const TEAMS = [{ id: 'stag', name: 'Team Stag', emoji: '🦌', hex: '#c9a24a' }, { id: 'raven', name: 'Team Raven', emoji: '🐦‍⬛', hex: '#7d8fb3' }];
-const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
-const COLS = 'ABCDEF';
+const teamInfo = id => TEAMS.find(t => t.id === id);
 
-// split players into two teams, spreading the humans out first
+// two teams, humans spread out first, so the two of you are on different sides
 function makeTeams(ctx) {
-  const humans = ctx.shuffle(ctx.humans), bots = ctx.shuffle(ctx.bots), teams = { stag: [], raven: [] };
-  let t = 0;
-  for (const p of humans.concat(bots)) { teams[TEAMS[t % 2].id].push(p.id); t++; }
+  const humans = ctx.shuffle(ctx.players.filter(p => !p.bot)), bots = ctx.shuffle(ctx.players.filter(p => p.bot)), teams = { stag: [], raven: [] };
+  humans.concat(bots).forEach((p, i) => teams[TEAMS[i % 2].id].push(p.id));
   return teams;
 }
 const teamOf = (st, id) => (st.teams.stag.includes(id) ? 'stag' : st.teams.raven.includes(id) ? 'raven' : null);
-const someHuman = (ctx, ids) => { const h = ids ? ctx.humans.filter(p => ids.includes(p.id)) : ctx.humans; return h.length ? ctx.pick(h).id : null; };
+const teamRoles = st => { const r = {}; for (const t of TEAMS) for (const id of st.teams[t.id]) r[id] = t.name; return r; };
+const isTraitor = (ctx, id) => ctx.role(id) === 'traitor';
+const money = n => '£' + Number(n || 0).toLocaleString('en-GB');
+const nameOf = (ctx, id) => (ctx.players.find(p => p.id === id) || {}).name || '?';
 
 const MISSIONS = {
-  // ---------------------------------------------------------------- The Vault
-  vault: {
-    name: 'The Vault', emoji: '🔐', duration: 120000, team: false,
-    howTo: ['Everyone gets a secret clue about a 4-digit code on their phone.', 'Read your clue OUT LOUD. Computer players\' clues appear on the TV.',
-      'The keyholder types the code. 3 tries, and each try shows how many digits are in the right place.'],
+  // ---------------------------------------------------------------- The Pledge (from the card game)
+  pledge: {
+    name: 'The Pledge', emoji: '🃏', team: true, duration: 110000,
+    intro: 'Each team fills a treasure chest with cards. Gold cards fill the prize pot.',
+    steps: [
+      { icon: '🃏', big: 'You get 3 cards', small: 'They are on your phone. Nobody else can see them.' },
+      { icon: '👆', big: 'Pick ONE card', small: 'It goes face down into your team\'s chest.' },
+      { icon: '💰', big: 'Gold fills the pot', small: 'A Shield card adds no gold, but you might win the shield.' },
+    ],
+    twist: { icon: '☠️', text: 'Traitors also hold a POISON card. It steals the biggest coin from the chest.' },
     setup(ctx) {
-      const d = [ctx.rint(1, 9), ctx.rint(0, 9), ctx.rint(0, 9), ctx.rint(0, 9)];
-      const rel = (i, j) => { const diff = d[i] - d[j]; return `The ${ORD[i]} digit is ${diff === 0 ? `the same as the ${ORD[j]}` : `${Math.abs(diff)} ${diff > 0 ? 'more' : 'less'} than the ${ORD[j]}`}.`; };
-      const clues = ctx.shuffle([`The ${ORD[0]} digit is ${d[0]}.`, rel(1, 0), rel(2, 1), rel(3, 0)]);
-      const extras = ctx.shuffle([`All four digits add up to ${d.reduce((a, b) => a + b, 0)}.`, `The ${ORD[2]} digit is ${d[2] % 2 ? 'odd' : 'even'}.`,
-        `The biggest digit in the code is ${Math.max(...d)}.`, `The ${ORD[3]} digit is ${d[3] % 2 ? 'odd' : 'even'}.`]);
-      while (clues.length < ctx.players.length && extras.length) clues.push(extras.shift());
-      const owners = ctx.shuffle(ctx.players.map(p => p.id)), byPlayer = {};
-      clues.forEach((c, i) => { const id = owners[i % owners.length]; (byPlayer[id] = byPlayer[id] || []).push(c); });
-      return { code: d.join(''), byPlayer, keyholder: someHuman(ctx) || ctx.pick(ctx.players).id, tries: [], outcome: null };
-    },
-    roles(st) { return { [st.keyholder]: 'Keyholder' }; },
-    start(st, ctx) {
-      const kh = ctx.players.find(p => p.id === st.keyholder);
-      if (kh && kh.bot) { // no humans left to type: the bot works it out (usually)
-        ctx.later(ctx.rand(15000, 30000), () => this.input(st, ctx, kh.id, { code: Math.random() < kh.skill ? st.code : String(ctx.rint(1000, 9999)) }));
+      const teams = makeTeams(ctx), hands = {};
+      for (const p of ctx.players) {
+        const g = () => ({ type: 'gold', amount: ctx.pick([250, 500, 500, 750, 1000]) });
+        hands[p.id] = isTraitor(ctx, p.id) ? ctx.shuffle([{ type: 'poison' }, g(), { type: 'shield' }]) : ctx.shuffle([g(), g(), { type: 'shield' }]);
       }
+      return { teams, hands, plays: {}, phase: 'pick', flipped: { stag: [], raven: [] }, order: null };
+    },
+    roles: teamRoles,
+    start(st, ctx) {
+      for (const b of ctx.bots) ctx.later(ctx.rand(4000, 15000), () => {
+        const h = st.hands[b.id], idx = t => h.findIndex(c => c.type === t);
+        let i;
+        if (isTraitor(ctx, b.id)) { const r = Math.random(); i = r < .4 ? idx('poison') : r < .55 ? idx('shield') : idx('gold'); }
+        else i = Math.random() < .15 ? idx('shield') : h.reduce((best, c, j) => (c.type === 'gold' && (best < 0 || c.amount > h[best].amount) ? j : best), -1);
+        this.input(st, ctx, b.id, { card: i });
+      });
+      ctx.later(55000, () => this.reveal(st, ctx));
     },
     input(st, ctx, id, m) {
-      if (st.outcome || id !== st.keyholder || !/^\d{4}$/.test(String(m.code || ''))) return;
-      const code = String(m.code), right = [...code].filter((c, i) => c === st.code[i]).length;
-      st.tries.push({ code, right });
-      if (code === st.code) { st.outcome = 'open'; ctx.done(); }
-      else if (st.tries.length >= 3) { st.outcome = 'locked'; ctx.done(); }
-      ctx.changed();
+      if (st.phase !== 'pick' || st.plays[id] != null) return;
+      const i = Number(m.card); if (!(i >= 0 && i < 3)) return;
+      st.plays[id] = i; ctx.changed();
+      if (ctx.players.every(p => st.plays[p.id] != null)) ctx.later(1500, () => this.reveal(st, ctx));
     },
-    resolve(st) {
-      const ok = st.outcome === 'open';
-      return { success: ok, earned: ok ? [3000, 2000, 1000][st.tries.length - 1] : 0, shieldTo: ok ? st.keyholder : null,
-        summary: ok ? `The vault is open! Code ${st.code}, cracked in ${st.tries.length} ${st.tries.length > 1 ? 'tries' : 'try'}.` : `The vault stayed shut. The code was ${st.code}.` };
-    },
-    pub(st, ctx) {
-      return { keyholder: st.keyholder, tries: st.tries, botClues: ctx.bots.filter(b => st.byPlayer[b.id]).map(b => ({ id: b.id, clues: st.byPlayer[b.id] })), code: st.outcome ? st.code : null };
-    },
-    me(st, ctx, id) { return { clues: st.byPlayer[id] || [], keyholder: id === st.keyholder, triesLeft: 3 - st.tries.length }; },
-  },
-
-  // ---------------------------------------------------------------- Tug of War
-  tug: {
-    name: 'Tug of War', emoji: '🪢', duration: 25000, team: true,
-    howTo: ['Two teams, one rope. Your team is on your phone.', 'When the TV says PULL, hammer the button on your phone as fast as you can!',
-      'Drag the flag over your line to win. The winning team adds gold to the pot.'],
-    setup(ctx) { const teams = makeTeams(ctx); return { teams, pos: 0, taps: {}, winner: null, pulling: false }; },
-    roles(st) { const r = {}; for (const t of TEAMS) for (const id of st.teams[t.id]) r[id] = t.name; return r; },
-    start(st, ctx) {
-      ctx.later(3000, () => { st.pulling = true; ctx.changed(); });
-      const tick = () => {
-        if (st.winner) return;
-        if (st.pulling) for (const b of ctx.bots) this.input(st, ctx, b.id, { tap: Math.round((4 + b.skill * 5 + ctx.rand(-1.5, 1.5)) * .25) });
-        ctx.later(250, tick);
+    reveal(st, ctx) {
+      if (st.phase !== 'pick') return;
+      for (const p of ctx.players) if (st.plays[p.id] == null) st.plays[p.id] = st.hands[p.id].findIndex(c => c.type === 'gold');
+      st.phase = 'reveal';
+      st.order = {};
+      for (const t of TEAMS) st.order[t.id] = ctx.shuffle(st.teams[t.id].map(id => st.hands[id][st.plays[id]]));
+      const seq = []; for (const t of TEAMS) st.order[t.id].forEach((c, i) => seq.push([t.id, i]));
+      let k = 0;
+      const step = () => {
+        if (k >= seq.length) { st.phase = 'done'; ctx.changed(); return ctx.later(3000, () => ctx.done()); }
+        const [t, i] = seq[k++]; st.flipped[t].push(i); ctx.changed(); ctx.later(2400, step);
       };
-      ctx.later(3000, tick);
+      ctx.changed(); ctx.later(2500, step);
     },
-    input(st, ctx, id, m) {
-      if (!st.pulling || st.winner) return;
-      const n = Math.max(0, Math.min(15, Number(m.tap) || 0)); if (!n) return;
-      const t = teamOf(st, id); if (!t) return;
-      st.taps[id] = (st.taps[id] || 0) + n;
-      st.pos += (t === 'stag' ? -1 : 1) * n * (5 / Math.max(1, st.teams[t].length));
-      if (Math.abs(st.pos) >= 100) { st.pos = Math.sign(st.pos) * 100; st.winner = st.pos < 0 ? 'stag' : 'raven'; ctx.done(); }
-      ctx.changedSoon();
-    },
-    resolve(st) {
-      const w = st.winner || (st.pos < 0 ? 'stag' : st.pos > 0 ? 'raven' : null);
-      if (!w) return { success: false, earned: 0, shieldTo: null, summary: 'A dead heat! Nobody wins the gold.' };
-      const top = st.teams[w].slice().sort((a, b) => (st.taps[b] || 0) - (st.taps[a] || 0))[0];
-      const t = TEAMS.find(x => x.id === w);
-      return { success: true, winnerTeam: w, earned: st.winner ? 2500 : 1500, shieldTo: top, summary: `${t.emoji} ${t.name} win${st.winner ? ' by a mile' : ' on the buzzer'}!` };
-    },
-    pub(st) { return { teams: st.teams, pos: st.pos, pulling: st.pulling, winner: st.winner, taps: st.taps }; },
-    me(st, ctx, id) { return { team: teamOf(st, id), pulling: st.pulling }; },
-  },
-
-  // ---------------------------------------------------------------- Castle Chimes
-  chimes: {
-    name: 'Castle Chimes', emoji: '🔔', duration: 150000, team: false,
-    howTo: ['Everyone owns one colour: it\'s on your phone.', 'Watch the TV: the chimes flash a sequence of colours. It gets longer every round.',
-      'Then repeat it together: tap your button exactly when your colour comes up. One mistake ends it!'],
-    setup(ctx) {
-      const owners = ctx.shuffle(ctx.players.map(p => p.id)), palette = COLOURS8.slice(0, Math.min(8, owners.length));
-      const own = palette.map((c, i) => ({ ...c, owner: owners[i] }));
-      return { own, round: 0, seq: [], step: 0, phase: 'ready', outcome: null, stepTimer: 0, lastTap: null, failBy: null };
-    },
-    roles(st) { const r = {}; for (const c of st.own) r[c.owner] = c.name; return r; },
-    start(st, ctx) { ctx.later(2500, () => this.nextRound(st, ctx)); },
-    nextRound(st, ctx) {
-      if (st.outcome) return;
-      st.round++;
-      if (st.round > 7) { st.outcome = 'complete'; ctx.done(); return ctx.changed(); }
-      if (!st.seq.length) for (let i = 0; i < 2; i++) st.seq.push(ctx.rint(0, st.own.length - 1));
-      st.seq.push(ctx.rint(0, st.own.length - 1));
-      st.step = 0; st.phase = 'show'; st.showAt = Date.now();
-      ctx.changed();
-      ctx.later(st.seq.length * 800 + 700, () => { st.phase = 'input'; st.lastTap = null; ctx.changed(); this.armStep(st, ctx); });
-    },
-    armStep(st, ctx) {
-      const step = st.step, round = st.round;
-      ctx.later(7000, () => { if (!st.outcome && st.phase === 'input' && st.step === step && st.round === round) { st.outcome = 'timeout'; st.failBy = st.own[st.seq[step]].owner; ctx.done(); ctx.changed(); } });
-      const owner = ctx.players.find(p => p.id === st.own[st.seq[step]].owner);
-      if (owner && owner.bot) {
-        const ok = Math.random() < .93 + owner.skill * .06;
-        if (ok) ctx.later(ctx.rand(600, 1400), () => this.input(st, ctx, owner.id, { tap: true, step, round }));
-      }
-    },
-    input(st, ctx, id, m) {
-      if (st.outcome || st.phase !== 'input' || !m.tap) return;
-      if (m.round != null && (m.round !== st.round || m.step !== st.step)) return;
-      const mine = st.own.findIndex(c => c.owner === id); if (mine < 0) return;
-      st.lastTap = { colour: mine, at: Date.now() };
-      if (st.seq[st.step] !== mine) { st.outcome = 'wrong'; st.failBy = id; ctx.done(); return ctx.changed(); }
-      st.step++;
-      if (st.step >= st.seq.length) { st.phase = 'cleared'; ctx.changed(); ctx.later(1400, () => this.nextRound(st, ctx)); }
-      else { ctx.changed(); this.armStep(st, ctx); }
+    chestResult(st, t) {
+      const cards = (st.order || {})[t] || [];
+      const golds = cards.filter(c => c.type === 'gold').map(c => c.amount).sort((a, b) => b - a);
+      const poisons = cards.filter(c => c.type === 'poison').length, shields = cards.filter(c => c.type === 'shield').length;
+      const stolen = golds.slice(0, poisons).reduce((a, b) => a + b, 0), kept = golds.slice(poisons).reduce((a, b) => a + b, 0);
+      return { golds: golds.length, poisons, shields, stolen, kept };
     },
     resolve(st, ctx) {
-      const done = st.outcome === 'complete' ? 7 : Math.max(0, st.round - 1);
-      const fb = ctx.players.find(p => p.id === st.failBy);
-      return { success: done > 0, earned: done * 500, shieldTo: null, rounds: done,
-        summary: `${done} round${done === 1 ? '' : 's'} completed.${st.outcome === 'wrong' && fb ? ` ${fb.name} chimed at the wrong moment!` : st.outcome === 'timeout' && fb ? ` ${fb.name} missed their chime!` : ''}` };
-    },
-    pub(st) { return { own: st.own, round: st.round, phase: st.phase, seq: st.phase === 'show' ? st.seq : null, seqLen: st.seq.length, step: st.step, lastTap: st.lastTap, outcome: st.outcome, failBy: st.failBy }; },
-    me(st, ctx, id) { const c = st.own.find(x => x.owner === id); return { colour: c || null, canTap: st.phase === 'input' && !st.outcome }; },
-  },
-
-  // ---------------------------------------------------------------- The Chest Room
-  chests: {
-    name: 'The Chest Room', emoji: '💰', duration: 80000, team: false,
-    howTo: ['A room full of chests. Each of you secretly picks ONE on your phone.', 'Most hold gold. One holds the SHIELD… and one holds a CURSE.',
-      'If anyone opens the curse, half of this room\'s gold vanishes. Talk it over, then choose!'],
-    setup(ctx) {
-      const n = Math.min(10, ctx.players.length + 2);
-      const contents = [{ type: 'curse' }, { type: 'shield' }];
-      while (contents.length < n) contents.push({ type: 'gold', amount: ctx.pick([500, 750, 1000, 1000, 1500]) });
-      return { chests: ctx.shuffle(contents).map((c, i) => ({ n: i + 1, ...c, takenBy: null, open: false })), phase: 'pick', order: [], revealed: 0 };
-    },
-    roles() { return {}; },
-    start(st, ctx) {
-      for (const b of ctx.bots) ctx.later(ctx.rand(4000, 20000), () => { const free = st.chests.filter(c => !c.takenBy); if (free.length) this.input(st, ctx, b.id, { chest: ctx.pick(free).n }); });
-      ctx.later(35000, () => this.beginReveal(st, ctx));
-    },
-    input(st, ctx, id, m) {
-      if (st.phase !== 'pick' || st.chests.some(c => c.takenBy === id)) return;
-      const c = st.chests.find(x => x.n === Number(m.chest)); if (!c || c.takenBy) return;
-      c.takenBy = id; ctx.changed();
-      if (ctx.players.every(p => st.chests.some(x => x.takenBy === p.id))) ctx.later(1200, () => this.beginReveal(st, ctx));
-    },
-    beginReveal(st, ctx) {
-      if (st.phase !== 'pick') return;
-      for (const p of ctx.players) if (!st.chests.some(x => x.takenBy === p.id)) { const free = st.chests.filter(c => !c.takenBy); if (free.length) ctx.pick(free).takenBy = p.id; }
-      st.phase = 'reveal'; st.order = ctx.shuffle(st.chests.filter(c => c.takenBy).map(c => c.n));
-      // save the curse for last-ish to build tension
-      ctx.changed();
-      const step = () => {
-        if (st.revealed >= st.order.length) { st.phase = 'done'; ctx.changed(); return ctx.later(2500, () => ctx.done()); }
-        st.chests.find(c => c.n === st.order[st.revealed]).open = true; st.revealed++; ctx.changed(); ctx.later(2600, step);
-      };
-      ctx.later(1500, step);
-    },
-    resolve(st) {
-      const open = st.chests.filter(c => c.open), gold = open.filter(c => c.type === 'gold').reduce((a, c) => a + c.amount, 0);
-      const cursed = open.some(c => c.type === 'curse'), sh = open.find(c => c.type === 'shield');
-      return { success: gold > 0, earned: cursed ? Math.floor(gold / 2) : gold, shieldTo: sh ? sh.takenBy : null, cursed,
-        summary: cursed ? `The curse was opened! Half the gold vanished, leaving £${Math.floor(gold / 2).toLocaleString('en-GB')}.` : `No curse! £${gold.toLocaleString('en-GB')} in gold.` };
-    },
-    pub(st) { return { phase: st.phase, chests: st.chests.map(c => ({ n: c.n, takenBy: c.takenBy, open: c.open, type: c.open ? c.type : null, amount: c.open ? c.amount : null })) }; },
-    me(st, ctx, id) { const c = st.chests.find(x => x.takenBy === id); return { mine: c ? c.n : null, phase: st.phase }; },
-  },
-
-  // ---------------------------------------------------------------- Map Pieces
-  map: {
-    name: 'Map Pieces', emoji: '🗺️', duration: 120000, team: false,
-    howTo: ['The castle cellar is full of trapdoors. The steerer moves the lantern on the TV with their phone.', 'Everyone else has part of the map: which squares in their rows are trapdoors. Shout them out!',
-      'Reach the exit (⭐) before time runs out. Every trapdoor you fall into costs a life and some gold.'],
-    setup(ctx) {
-      const W = 6, H = 6, start = ctx.rint(0, W - 1), path = new Set([`${start},0`]);
-      let x = start;
-      for (let y = 0; y < H; y++) {
-        const target = ctx.rint(0, W - 1); // wander sideways in this row, then go up
-        while (x !== target) { x += Math.sign(target - x); path.add(`${x},${y}`); }
-        if (y < H - 1) path.add(`${x},${y + 1}`);
+      let earned = 0, stash = 0;
+      const lines = [];
+      for (const t of TEAMS) {
+        const r = this.chestResult(st, t.id); earned += r.kept; stash += r.stolen;
+        const bits = [`${r.golds} gold`]; if (r.shields) bits.push(`${r.shields} shield claim${r.shields > 1 ? 's' : ''}`); if (r.poisons) bits.push(`${r.poisons} POISON ☠️`);
+        lines.push(`${t.emoji} ${t.name}'s chest: ${bits.join(', ')}.`);
       }
-      const exit = x, traps = new Set();
-      for (let yy = 1; yy < H; yy++) for (let xx = 0; xx < W; xx++) if (!path.has(`${xx},${yy}`) && Math.random() < .5) traps.add(`${xx},${yy}`);
-      const steerer = someHuman(ctx) || ctx.pick(ctx.players).id;
-      const others = ctx.shuffle(ctx.players.filter(p => p.id !== steerer).map(p => p.id)), rows = {};
-      for (let yy = 1; yy < H; yy++) { const id = others[(yy - 1) % Math.max(1, others.length)]; if (id) (rows[id] = rows[id] || []).push(yy); }
-      return { W, H, start, exit, traps: [...traps], pos: [start, 0], visited: [`${start},0`], fell: [], lives: 3, steerer, rows, outcome: null };
+      const claimers = ctx.players.filter(p => st.hands[p.id][st.plays[p.id]].type === 'shield').map(p => p.id);
+      return { earned, stash, shieldTo: claimers.length ? ctx.pick(claimers) : null, evidence: lines,
+        summary: stash ? `Poison! ${money(stash)} was stolen from the chests.` : 'No poison in either chest!' };
     },
-    roles(st) { return { [st.steerer]: 'Steerer' }; },
-    rowClue(st, y) {
-      const t = []; for (let x = 0; x < st.W; x++) if (st.traps.includes(`${x},${y}`)) t.push(COLS[x]);
-      return `Row ${y + 1}: ${t.length ? `trapdoors at ${t.join(', ')}` : 'no trapdoors'}`;
+    pub(st) {
+      const chests = {};
+      for (const t of TEAMS) chests[t.id] = { size: st.teams[t.id].length, cards: st.order ? st.order[t.id].map((c, i) => (st.flipped[t.id].includes(i) ? c : null)) : null };
+      return { teams: st.teams, phase: st.phase, played: Object.keys(st.plays), chests };
     },
-    start(st, ctx) {
-      const s = ctx.players.find(p => p.id === st.steerer);
-      if (s && s.bot) { // fallback: bot steerer walks carefully
-        const walk = () => {
-          if (st.outcome) return;
-          const [x, y] = st.pos;
-          const opts = [[0, 1], [-1, 0], [1, 0]].map(([dx, dy]) => [x + dx, y + dy]).filter(([a, b]) => a >= 0 && a < st.W && b < st.H && !st.visited.includes(`${a},${b}`));
-          const safe = opts.filter(([a, b]) => !st.traps.includes(`${a},${b}`) || Math.random() > s.skill);
-          const mv = (safe.find(([, b]) => b > y) || safe[0] || opts[0]);
-          if (mv) this.input(st, ctx, s.id, { dir: mv[1] > y ? 'up' : mv[0] < x ? 'left' : 'right' });
-          ctx.later(1500, walk);
-        };
-        ctx.later(5000, walk);
-      }
-    },
-    input(st, ctx, id, m) {
-      if (st.outcome || id !== st.steerer) return;
-      const d = { up: [0, 1], down: [0, -1], left: [-1, 0], right: [1, 0] }[m.dir]; if (!d) return;
-      const nx = st.pos[0] + d[0], ny = st.pos[1] + d[1];
-      if (nx < 0 || nx >= st.W || ny < 0 || ny >= st.H) return;
-      const key = `${nx},${ny}`;
-      if (st.traps.includes(key)) {
-        if (!st.fell.includes(key)) st.fell.push(key);
-        st.lives--; st.lastFall = Date.now();
-        if (st.lives <= 0) { st.outcome = 'lost'; ctx.done(); }
-      } else {
-        st.pos = [nx, ny]; if (!st.visited.includes(key)) st.visited.push(key);
-        if (ny === st.H - 1 && nx === st.exit) { st.outcome = 'escaped'; ctx.done(); }
-      }
-      ctx.changed();
-    },
-    resolve(st) {
-      const ok = st.outcome === 'escaped', lost = 3 - st.lives;
-      return { success: ok, earned: ok ? Math.max(750, 3000 - lost * 750) : 0, shieldTo: ok ? st.steerer : null,
-        summary: ok ? `Out of the cellar${lost ? ` after ${lost} trapdoor${lost > 1 ? 's' : ''}` : ' without a scratch'}!` : st.outcome === 'lost' ? 'Out of lives! Lost in the cellar.' : 'Time ran out in the cellar.' };
-    },
-    pub(st, ctx) {
-      return { W: st.W, H: st.H, pos: st.pos, exit: st.exit, start: st.start, visited: st.visited, fell: st.fell, lives: st.lives, steerer: st.steerer, lastFall: st.lastFall,
-        botRows: ctx.bots.filter(b => st.rows[b.id]).map(b => ({ id: b.id, clues: st.rows[b.id].map(y => this.rowClue(st, y)) })), traps: st.outcome ? st.traps : null };
-    },
-    me(st, ctx, id) { return { steerer: id === st.steerer, clues: (st.rows[id] || []).map(y => this.rowClue(st, y)), lives: st.lives }; },
+    me(st, ctx, id) { return { team: teamOf(st, id), hand: st.hands[id], played: st.plays[id] != null ? st.plays[id] : null, phase: st.phase, traitor: isTraitor(ctx, id) }; },
   },
 
-  // ---------------------------------------------------------------- Guess the Jar
-  jar: {
-    name: 'Guess the Jar', emoji: '🫙', duration: 50000, team: true,
-    howTo: ['Two teams. A jar of gold coins appears on the TV for a few seconds. Look closely!', 'Talk with your team. Computer teammates shout out their guesses on the TV.',
-      'Each team\'s captain types ONE guess. The closest team wins: the closer you are, the more gold.'],
-    setup(ctx) {
-      const teams = makeTeams(ctx), n = ctx.rint(90, 260);
-      const captains = { stag: someHuman(ctx, teams.stag) || teams.stag[0], raven: someHuman(ctx, teams.raven) || teams.raven[0] };
-      return { teams, n, captains, guesses: {}, phase: 'look', suggestions: [] };
-    },
-    roles(st) { const r = {}; for (const t of TEAMS) for (const id of st.teams[t.id]) r[id] = t.name + (st.captains[t.id] === id ? ' (captain)' : ''); return r; },
-    start(st, ctx) {
-      ctx.later(14000, () => {
-        st.phase = 'guess'; ctx.changed();
-        for (const b of ctx.bots) {
-          const err = (1 - b.skill) * .6, g = Math.max(10, Math.round(st.n * (1 + ctx.rand(-err, err))));
-          ctx.later(ctx.rand(1500, 8000), () => { st.suggestions.push({ id: b.id, team: teamOf(st, b.id), guess: g }); ctx.changed();
-            const cap = ctx.players.find(p => p.id === st.captains[teamOf(st, b.id)]);
-            if (cap && cap.bot && cap.id === b.id) ctx.later(4000, () => this.input(st, ctx, b.id, { guess: g }));
-          });
-        }
-      });
-    },
-    input(st, ctx, id, m) {
-      if (st.phase !== 'guess') return;
-      const t = teamOf(st, id); if (!t || st.captains[t] !== id || st.guesses[t] != null) return;
-      const g = Math.round(Number(m.guess)); if (!(g > 0 && g < 100000)) return;
-      st.guesses[t] = g; ctx.changed();
-      if (st.guesses.stag != null && st.guesses.raven != null) { st.phase = 'reveal'; ctx.changed(); ctx.later(5000, () => ctx.done()); }
-    },
-    resolve(st) {
-      const err = t => (st.guesses[t] == null ? Infinity : Math.abs(st.guesses[t] - st.n));
-      const es = err('stag'), er = err('raven');
-      if (es === Infinity && er === Infinity) return { success: false, earned: 0, shieldTo: null, summary: `Nobody guessed! There were ${st.n} coins.` };
-      const w = es === er ? null : es < er ? 'stag' : 'raven';
-      if (!w) return { success: true, earned: 1000, shieldTo: null, summary: `A tie! Both teams were equally close. There were ${st.n} coins.` };
-      const t = TEAMS.find(x => x.id === w), e = Math.min(es, er);
-      return { success: true, winnerTeam: w, earned: Math.round(Math.max(500, 3000 * (1 - e / st.n)) / 50) * 50, shieldTo: st.captains[w],
-        summary: `${t.emoji} ${t.name} win, ${e === 0 ? 'with the EXACT number' : `just ${e} coin${e === 1 ? '' : 's'} out`}! There were ${st.n}.` };
-    },
-    pub(st) { return { teams: st.teams, captains: st.captains, phase: st.phase, n: st.phase === 'look' || st.phase === 'reveal' ? st.n : null, guessed: Object.keys(st.guesses), guesses: st.phase === 'reveal' ? st.guesses : null, suggestions: st.suggestions }; },
-    me(st, ctx, id) { const t = teamOf(st, id); return { team: t, captain: t && st.captains[t] === id, phase: st.phase, submitted: t ? st.guesses[t] != null : false }; },
-  },
-
-  // ---------------------------------------------------------------- Defuse the Cannon
-  cannon: {
-    name: 'Defuse the Cannon', emoji: '💣', duration: 100000, team: false,
-    howTo: ['The defuser sees the cannon\'s wires on their phone. Only they can cut one, and only they can see them.', 'Everyone else has a page of the rulebook. Rules are checked in order, and the first rule that fits decides.',
-      'Defuser: describe the wires. Everyone: read your rules. Cut the right wire. Two chances!'],
-    rules: [
-      { text: 'If there are NO red wires, cut the 2nd wire.', test: w => !w.includes('red') && 1 },
-      { text: 'Otherwise, if the LAST wire is white, cut the last wire.', test: w => w[w.length - 1] === 'white' && w.length - 1 },
-      { text: 'Otherwise, if there is MORE THAN ONE blue wire, cut the last blue wire.', test: w => w.filter(c => c === 'blue').length > 1 && w.lastIndexOf('blue') },
-      { text: 'Otherwise, if there are 2 or more yellow wires, cut the 1st wire.', test: w => w.filter(c => c === 'yellow').length >= 2 && 0 },
-      { text: 'Otherwise, if there are 5 or more wires, cut the 4th wire.', test: w => w.length >= 5 && 3 },
-      { text: 'Otherwise, cut the 3rd wire.', test: () => 2 },
+  // ---------------------------------------------------------------- Split the Gold (the traitors' dilemma)
+  split: {
+    name: 'Split the Gold', emoji: '🤝', team: false, pairs: true, duration: 90000,
+    intro: 'You are put into pairs. Each pair is offered a bag of gold.',
+    steps: [
+      { icon: '👫', big: 'You are in a pair', small: 'Your partner is shown on the TV and on your phone.' },
+      { icon: '🤫', big: 'Choose SHARE or STEAL', small: 'In secret, on your phone.' },
+      { icon: '💰', big: 'Both share: gold to the pot', small: 'One steals: no gold for the pot. A Faithful who steals might win the shield!' },
     ],
+    twist: { icon: '🗡️', text: 'A Traitor who steals puts the gold in the traitors\' secret stash.' },
     setup(ctx) {
-      const wires = Array.from({ length: ctx.rint(4, 6) }, () => ctx.pick(['red', 'blue', 'yellow', 'white', 'black']));
-      let answer = 2;
-      for (const r of this.rules) { const v = r.test(wires); if (v !== false && v !== undefined) { answer = v; break; } }
-      const defuser = someHuman(ctx) || ctx.pick(ctx.players).id;
-      const others = ctx.shuffle(ctx.players.filter(p => p.id !== defuser).map(p => p.id)), pages = {};
-      // split the six rules into consecutive pages, one per player
-      const n = Math.max(1, Math.min(others.length, 6)), per = Math.ceil(6 / n);
-      for (let i = 0; i < 6; i++) { const id = others[Math.floor(i / per)] || others[0]; if (id) (pages[id] = pages[id] || []).push(i); }
-      return { wires, answer, defuser, pages, cuts: [], outcome: null };
+      const humans = ctx.shuffle(ctx.players.filter(p => !p.bot).map(p => p.id)), bots = ctx.shuffle(ctx.players.filter(p => p.bot).map(p => p.id));
+      const list = [];
+      while (humans.length || bots.length) { if (humans.length) list.push(humans.shift()); if (bots.length) list.push(bots.shift()); }
+      const pairs = [];
+      for (let i = 0; i < list.length; i += 2) pairs.push(list.slice(i, i + 2));
+      if (pairs.length > 1 && pairs[pairs.length - 1].length === 1) pairs[pairs.length - 2].push(pairs.pop()[0]);
+      return { pairs: pairs.map(ids => ({ ids, amount: ids.length * 500, result: null })), choices: {}, phase: 'choose', shown: 0 };
     },
-    roles(st) { return { [st.defuser]: 'Defuser' }; },
+    roles(st, ctx) { const r = {}; st.pairs.forEach(pr => pr.ids.forEach(id => { r[id] = 'Partner: ' + pr.ids.filter(x => x !== id).map(x => nameOf(ctx, x)).join(' & '); })); return r; },
     start(st, ctx) {
-      const d = ctx.players.find(p => p.id === st.defuser);
-      if (d && d.bot) ctx.later(ctx.rand(15000, 30000), () => this.input(st, ctx, d.id, { cut: Math.random() < d.skill ? st.answer : ctx.rint(0, st.wires.length - 1) }));
+      for (const b of ctx.bots) ctx.later(ctx.rand(4000, 14000), () => this.input(st, ctx, b.id, { choice: Math.random() < (isTraitor(ctx, b.id) ? .55 : .12) ? 'steal' : 'share' }));
+      ctx.later(45000, () => this.reveal(st, ctx));
     },
     input(st, ctx, id, m) {
-      if (st.outcome || id !== st.defuser) return;
-      const i = Number(m.cut); if (!(i >= 0 && i < st.wires.length) || st.cuts.includes(i)) return;
-      st.cuts.push(i);
-      if (i === st.answer) { st.outcome = 'defused'; ctx.done(); }
-      else if (st.cuts.length >= 2) { st.outcome = 'boom'; ctx.done(); }
-      else st.misfire = Date.now();
-      ctx.changed();
+      if (st.phase !== 'choose' || st.choices[id] || !['share', 'steal'].includes(m.choice)) return;
+      st.choices[id] = m.choice; ctx.changed();
+      if (ctx.players.every(p => st.choices[p.id])) ctx.later(1500, () => this.reveal(st, ctx));
+    },
+    reveal(st, ctx) {
+      if (st.phase !== 'choose') return;
+      for (const p of ctx.players) if (!st.choices[p.id]) st.choices[p.id] = 'share';
+      for (const pr of st.pairs) pr.result = pr.ids.some(id => st.choices[id] === 'steal') ? 'stolen' : 'shared';
+      st.phase = 'reveal'; ctx.changed();
+      const step = () => {
+        if (st.shown >= st.pairs.length) { st.phase = 'done'; ctx.changed(); return ctx.later(3000, () => ctx.done()); }
+        st.shown++; ctx.changed(); ctx.later(3200, step);
+      };
+      ctx.later(2000, step);
+    },
+    resolve(st, ctx) {
+      let earned = 0, stash = 0; const shieldCands = [], lines = [];
+      for (const pr of st.pairs) {
+        const stealers = pr.ids.filter(id => st.choices[id] === 'steal');
+        if (!stealers.length) earned += pr.amount;
+        else if (stealers.length === 1) { if (isTraitor(ctx, stealers[0])) stash += pr.amount; else shieldCands.push(stealers[0]); }
+        if (stealers.length) lines.push(`Someone in the pair ${pr.ids.map(id => nameOf(ctx, id)).join(' & ')} stole.`);
+      }
+      if (!lines.length) lines.push('Every pair shared. Nobody stole!');
+      const n = st.pairs.filter(p => p.result === 'stolen').length;
+      return { earned, stash, shieldTo: shieldCands.length ? ctx.pick(shieldCands) : null, evidence: lines,
+        summary: n ? `${n} pair${n > 1 ? 's' : ''} lost their gold to a thief.` : 'Everyone shared!' };
+    },
+    pub(st) { return { phase: st.phase, pairs: st.pairs.map((p, i) => ({ ids: p.ids, amount: p.amount, result: i < st.shown ? p.result : null })), chosen: Object.keys(st.choices) }; },
+    me(st, ctx, id) { const pr = st.pairs.find(p => p.ids.includes(id)); return { partners: pr ? pr.ids.filter(x => x !== id) : [], amount: pr ? pr.amount : 0, choice: st.choices[id] || null, phase: st.phase, traitor: isTraitor(ctx, id) }; },
+  },
+
+  // ---------------------------------------------------------------- Seal the Gates
+  gates: {
+    name: 'Seal the Gates', emoji: '🚪', team: true, duration: 120000,
+    intro: 'Each team must push its castle gate shut, three times.',
+    steps: [
+      { icon: '⏳', big: 'Wait for PUSH', small: 'The TV will say PUSH! in big letters.' },
+      { icon: '👆', big: 'Tap the big button', small: 'Everyone on your team taps once, within 10 seconds.' },
+      { icon: '💰', big: 'Gate holds: gold!', small: 'Careful: anyone\'s hand can slip, and that jams the gate.' },
+    ],
+    twist: { icon: '🔒', text: 'Traitors have a secret JAM button. Nobody can tell a jam from a slip.' },
+    setup(ctx) { return { teams: makeTeams(ctx), round: 0, phase: 'ready', pushes: {}, results: [], slipped: {} }; },
+    roles: teamRoles,
+    start(st, ctx) { ctx.later(4000, () => this.nextRound(st, ctx)); },
+    nextRound(st, ctx) {
+      st.round++;
+      if (st.round > 3) { st.phase = 'done'; ctx.changed(); return ctx.later(2500, () => ctx.done()); }
+      st.phase = 'push'; st.pushes = {}; ctx.changed();
+      for (const b of ctx.bots) ctx.later(ctx.rand(1200, 6000), () => this.input(st, ctx, b.id, { push: isTraitor(ctx, b.id) && Math.random() < .3 ? 'jam' : 'push' }));
+      const r = st.round;
+      ctx.later(10000, () => { if (st.round === r && st.phase === 'push') this.endRound(st, ctx); });
+    },
+    input(st, ctx, id, m) {
+      if (st.phase !== 'push' || st.pushes[id] || !teamOf(st, id)) return;
+      let kind = m.push === 'jam' && isTraitor(ctx, id) ? 'jam' : 'push';
+      if (kind === 'push' && !isTraitor(ctx, id) && Math.random() < .12) { kind = 'slip'; st.slipped[id] = st.round; }
+      st.pushes[id] = kind; ctx.changed();
+      if (ctx.players.every(p => st.pushes[p.id])) ctx.later(1200, () => this.endRound(st, ctx));
+    },
+    endRound(st, ctx) {
+      if (st.phase !== 'push') return;
+      const res = {};
+      for (const t of TEAMS) res[t.id] = st.teams[t.id].every(id => st.pushes[id] === 'push') ? 'held' : 'jammed';
+      st.results.push({ res, jams: Object.entries(st.pushes).filter(([, k]) => k === 'jam').map(([id]) => id) });
+      st.phase = 'result'; ctx.changed();
+      ctx.later(4500, () => this.nextRound(st, ctx));
     },
     resolve(st) {
-      const ok = st.outcome === 'defused';
-      return { success: ok, earned: ok ? (st.cuts.length === 1 ? 3000 : 1500) : 0, shieldTo: ok ? st.defuser : null,
-        summary: ok ? `Defused${st.cuts.length > 1 ? ' at the second attempt' : ' first time'}! It was the ${ORD[st.answer]} wire.` : `BOOM! The right wire was the ${ORD[st.answer]} one.` };
+      let earned = 0, stash = 0; const lines = [];
+      for (const t of TEAMS) {
+        const held = st.results.filter(r => r.res[t.id] === 'held').length, jam = st.results.length - held;
+        earned += held * 500;
+        lines.push(`${t.emoji} ${t.name}'s gate ${jam ? `jammed ${jam} time${jam > 1 ? 's' : ''} out of ${st.results.length}` : 'held every time'}.`);
+      }
+      for (const r of st.results) stash += r.jams.length * 250;
+      return { earned, stash, shieldTo: null, evidence: lines, summary: (h => `The gates held ${h} time${h === 1 ? '' : 's'} out of ${st.results.length * 2}.`)(st.results.reduce((a, r) => a + TEAMS.filter(t => r.res[t.id] === 'held').length, 0)) };
+    },
+    pub(st) {
+      const pushedCount = {}; for (const t of TEAMS) pushedCount[t.id] = st.teams[t.id].filter(id => st.pushes[id]).length;
+      return { teams: st.teams, round: st.round, phase: st.phase, pushed: Object.keys(st.pushes), pushedCount, results: st.results.map(r => r.res) };
+    },
+    me(st, ctx, id) { return { team: teamOf(st, id), round: st.round, phase: st.phase, pushed: st.pushes[id] || null, slipped: st.slipped[id] === st.round, traitor: isTraitor(ctx, id) }; },
+  },
+
+  // ---------------------------------------------------------------- Guard Duty
+  guard: {
+    name: 'Guard Duty', emoji: '💂', team: true, duration: 100000,
+    intro: 'Tonight the castle needs guards. Each team guards the other team\'s rooms.',
+    steps: [
+      { icon: '👆', big: 'Pick ONE person to guard', small: 'Choose someone from the OTHER team, on your phone.' },
+      { icon: '💰', big: 'Guarded rooms earn gold', small: `Every person with at least one guard adds ${money(250)} to the pot.` },
+      { icon: '📜', big: 'The guard report', small: 'The TV shows how many guards each person had.' },
+    ],
+    twist: { icon: '🗡️', text: 'Traitors may also RAID one room. If nobody guards it, gold goes to their secret stash.' },
+    setup(ctx) { return { teams: makeTeams(ctx), guards: {}, raids: {}, phase: 'pick' }; },
+    roles: teamRoles,
+    others(st, id) { const t = teamOf(st, id); return t ? st.teams[t === 'stag' ? 'raven' : 'stag'] : []; },
+    start(st, ctx) {
+      for (const b of ctx.bots) ctx.later(ctx.rand(4000, 15000), () => {
+        const opts = this.others(st, b.id); if (!opts.length) return;
+        if (isTraitor(ctx, b.id)) this.input(st, ctx, b.id, { raid: Math.random() < .6 ? ctx.pick(opts) : 'none' });
+        this.input(st, ctx, b.id, { guard: ctx.pick(opts) });
+      });
+      ctx.later(50000, () => this.reveal(st, ctx));
+    },
+    complete(st, ctx, id) { return !!(st.guards[id] && (!isTraitor(ctx, id) || st.raids[id])); },
+    input(st, ctx, id, m) {
+      if (st.phase !== 'pick') return;
+      const opts = this.others(st, id);
+      if (m.guard && opts.includes(m.guard) && !st.guards[id]) st.guards[id] = m.guard;
+      if (m.raid && isTraitor(ctx, id) && !st.raids[id] && (m.raid === 'none' || opts.includes(m.raid))) st.raids[id] = m.raid;
+      ctx.changed();
+      if (ctx.players.every(p => this.complete(st, ctx, p.id))) ctx.later(1500, () => this.reveal(st, ctx));
+    },
+    reveal(st, ctx) {
+      if (st.phase !== 'pick') return;
+      for (const p of ctx.players) if (!st.guards[p.id]) { const o = this.others(st, p.id); if (o.length) st.guards[p.id] = ctx.pick(o); }
+      st.phase = 'reveal'; ctx.changed();
+      ctx.later(9000, () => { st.phase = 'raids'; ctx.changed(); ctx.later(7000, () => ctx.done()); });
+    },
+    counts(st, ctx) { const c = {}; for (const p of ctx.players) c[p.id] = 0; for (const t of Object.values(st.guards)) c[t] = (c[t] || 0) + 1; return c; },
+    raidList(st, ctx) {
+      const c = this.counts(st, ctx);
+      return Object.entries(st.raids).filter(([, t]) => t !== 'none').map(([by, t]) => ({ target: t, stopped: c[t] > 0, fromTeam: teamOf(st, by) }));
+    },
+    resolve(st, ctx) {
+      const c = this.counts(st, ctx);
+      const guarded = Object.values(c).filter(n => n > 0).length;
+      let stash = 0; const lines = [];
+      const unguarded = ctx.players.filter(p => !c[p.id]).map(p => p.name);
+      const most = ctx.players.filter(p => c[p.id] >= 2).map(p => `${p.name} (${c[p.id]})`);
+      if (most.length) lines.push(`Guarded the most: ${most.join(', ')}.`);
+      lines.push(unguarded.length ? `Nobody guarded: ${unguarded.join(', ')}.` : 'Everyone had at least one guard.');
+      for (const r of this.raidList(st, ctx)) {
+        const ti = teamInfo(r.fromTeam);
+        if (r.stopped) lines.push(`A raid on ${nameOf(ctx, r.target)}'s room was STOPPED. The raider was on ${ti.emoji} ${ti.name}.`);
+        else { stash += 1000; lines.push(`${nameOf(ctx, r.target)}'s room was RAIDED! The raider was on ${ti.emoji} ${ti.name}.`); }
+      }
+      return { earned: guarded * 250, stash, shieldTo: null, evidence: lines, summary: `${guarded} ${guarded === 1 ? 'person was' : 'people were'} guarded.` };
     },
     pub(st, ctx) {
-      return { defuser: st.defuser, cuts: st.cuts, misfire: st.misfire, wireCount: st.wires.length, outcome: st.outcome, wires: st.outcome ? st.wires : null, answer: st.outcome ? st.answer : null,
-        botPages: ctx.bots.filter(b => st.pages[b.id]).map(b => ({ id: b.id, rules: st.pages[b.id].map(i => `Rule ${i + 1}: ${this.rules[i].text}`) })) };
+      const out = { teams: st.teams, phase: st.phase, picked: ctx.players.filter(p => this.complete(st, ctx, p.id)).map(p => p.id) };
+      if (st.phase !== 'pick') out.counts = this.counts(st, ctx);
+      if (st.phase === 'raids') out.raids = this.raidList(st, ctx);
+      return out;
     },
-    me(st, ctx, id) {
-      return { defuser: id === st.defuser, wires: id === st.defuser ? st.wires : null, cuts: st.cuts,
-        rules: (st.pages[id] || []).map(i => `Rule ${i + 1}: ${this.rules[i].text}`) };
-    },
+    me(st, ctx, id) { return { team: teamOf(st, id), options: this.others(st, id), guard: st.guards[id] || null, raid: st.raids[id] || null, phase: st.phase, traitor: isTraitor(ctx, id) }; },
   },
 };
 
-module.exports = { MISSIONS, TEAMS, COLOURS8 };
+// ---------------------------------------------------------------- secret tasks, like the board game's assignment cards
+// everyone gets one each day, so reading your phone gives nothing away
+const TASKS = {
+  faithful: [
+    { id: 'voteOut', text: () => 'Vote for whoever ends up banished today.', reward: 500 },
+    { id: 'noVotes', text: () => 'Get through the Round Table with NO votes against you.', reward: 500 },
+    { id: 'oneVote', text: n => `Make sure ${n} gets at least one vote.`, reward: 500, needs: 'any' },
+  ],
+  traitor: [
+    { id: 'twoVotes', text: n => `Get ${n} at least 2 votes at the Round Table.`, reward: 1000, needs: 'faithful' },
+    { id: 'sameAs', text: n => `Vote for the same person as ${n}.`, reward: 1000, needs: 'any' },
+    { id: 'faithfulOut', text: () => 'Get a Faithful banished today.', reward: 1500 },
+    { id: 'noVotes', text: () => 'Get through the Round Table with NO votes against you.', reward: 1000 },
+  ],
+};
+
+module.exports = { MISSIONS, TEAMS, TASKS };

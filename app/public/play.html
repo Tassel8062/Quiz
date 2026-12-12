@@ -161,6 +161,19 @@
   body.castle #app > .btn.go { width: calc(100% - 66px); }
   body.castle .btn:not(.go):not(.alt):not(.botbtn) { background: linear-gradient(#f5e8c8, #e2cb98); color: #2a1a0c; font-family: 'Cinzel', serif; font-weight: 900; border: 2px solid #8a6a3a; box-shadow: 0 5px 0 #5a4020; }
   .numrow input[type=number] { flex: 1; min-width: 0; width: 100%; font-family: var(--body); font-size: 28px; font-weight: 900; text-align: center; padding: 10px; border-radius: 12px; border: 2px solid #8a6a3a; background: #fff8e6; color: #2a1a0c; outline: none; -webkit-user-select: text; user-select: text; }
+  .twistc small { display: block; margin-top: 4px; opacity: .8; font-size: 13px; } .twistc b { display: block; margin-bottom: 4px; } .twistc div { font-size: 16px; line-height: 1.35; font-weight: 800; }
+  .scrollc .howto li .hi { font-size: 30px; line-height: 1; flex: none; } .scrollc .howto li::before { display: none; } .scrollc .howto li { font-size: 16px; align-items: center; }
+  .cardlist { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .pcardbtn { display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto; align-items: center; text-align: left; padding: 14px 16px; border-radius: 16px; border: 3px solid #000; box-shadow: 0 5px 0 rgba(0,0,0,.6); column-gap: 10px; }
+  .pcardbtn .ci { grid-row: 1 / 3; font-size: 44px; } .pcardbtn b { font-family: 'Cinzel', serif; font-size: 26px; } .pcardbtn small { font-size: 14px; font-weight: 800; }
+  .pcardbtn.gold { background: linear-gradient(#fff2c0, #e8b84a); color: #3a2608; } .pcardbtn.shield { background: linear-gradient(#e6f2ff, #8ab8e8); color: #102a4a; } .pcardbtn.poison { background: linear-gradient(#5a0a14, #1a0206); color: #ffb0b0; border-color: #c0182c; }
+  .pcardbtn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.6); }
+  .bigchoice { width: 100%; padding: 18px 14px; border-radius: 18px; border: 3px solid #000; display: flex; flex-direction: column; align-items: center; font-size: 46px; line-height: 1.1; box-shadow: 0 6px 0 rgba(0,0,0,.6); }
+  .bigchoice b { font-family: 'Cinzel', serif; font-size: 32px; } .bigchoice small { font-size: 14px; font-weight: 800; margin-top: 4px; }
+  .bigchoice.share { background: linear-gradient(#d8f5d0, #6ac05a); color: #0e3a08; } .bigchoice.steal { background: linear-gradient(#ffd0d0, #d05050); color: #4a0008; }
+  .bigchoice:active { transform: translateY(5px); box-shadow: 0 1px 0 rgba(0,0,0,.6); }
+  body.castle .btn.jambtn { background: linear-gradient(#5a0a14, #2a0408); color: #ffb0b0; border: 2px solid #c0182c; box-shadow: 0 4px 0 #000; font-size: 16px; width: auto; padding: 10px 18px; }
+  .taskc { margin-top: 12px; } .taskc small { display: block; margin-top: 6px; font-size: 13px; font-weight: 800; opacity: .8; } .tres { margin-top: 6px; font-weight: 900; font-size: 17px; color: #6a1018; } .tres.ok { color: #1a6a10; }
   .scrollc .job { font-size: 17px; line-height: 1.4; font-weight: 800; }
   .scrollc .howto { padding-left: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 8px; }
   .scrollc .howto li { counter-increment: s; display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.35; font-weight: 800; }
@@ -559,13 +572,13 @@
       case 'missionEnd': return missionEndPhone();
       case 'discuss':
         return `<div class="centre"><div class="huge">🕯️</div><div class="big">The round table</div><div class="mid">${S.myRole === 'traitor' ? 'Act faithful. Point the finger at someone else.' : 'Who do you suspect? Argue your case!'}</div>
-          ${S.isHost ? '<button class="btn" id="skipBtn">Start the vote now</button>' : ''}</div>${peek()}${hostBar()}${meBar()}`;
+          ${S.isHost ? '<button class="btn" id="skipBtn">Start the vote now</button>' : ''}</div>${taskCard()}${peek()}${hostBar()}${meBar()}`;
       case 'vote':
         if (!S.canVote) return `<div class="centre"><div class="huge">😰</div><div class="big">You're in the tie</div><div class="mid">Everyone else is voting between you…</div></div>${meBar()}`;
         if (S.myVote) { const t = P(S.myVote); return `<div class="centre"><div class="huge pop">✍️</div><div class="big">You wrote: ${esc(t ? t.name : '?')}</div><div class="mid">Watch the TV…</div></div>${meBar()}`; }
-        return `${tPick(S.candidates.filter(id => id !== S.youId), 'tvote', 'Write a name: who should be banished?')}${meBar()}`;
+        return `${tPick(S.candidates.filter(id => id !== S.youId), 'tvote', 'Write a name: who should be banished?')}${taskCard()}${meBar()}`;
       case 'slates': case 'tie': case 'banish':
-        return `<div class="centre"><div class="huge">📺</div><div class="big">Watch the TV…</div></div>${peek()}${meBar()}`;
+        return `<div class="centre"><div class="huge">📺</div><div class="big">Watch the TV…</div></div>${S.phase === 'banish' ? taskCard() : ''}${peek()}${meBar()}`;
       case 'night': {
         if (S.myNight) { const t = P(S.myNight); return `<div class="centre"><div class="huge pop">🌙</div><div class="big">Done</div><div class="mid">${S.myRole === 'traitor' ? `You chose <b>${esc(t ? t.name : '?')}</b>.` : 'Sleep tight…'}</div></div>${meBar()}`; }
         if (S.myRole === 'traitor') {
@@ -573,7 +586,7 @@
           return `<div class="card traitorcard" style="margin-bottom:12px"><b>🗡️ ${S.recruitNight ? 'A traitor fell. Recruit a new one!' : 'Choose who to murder'}</b>${picks ? `<div style="margin-top:6px;font-size:14px">${picks}</div>` : ''}</div>
             ${tPick(S.nightTargets, 'night', S.recruitNight ? 'Who joins the traitors?' : 'Who dies tonight?')}${meBar()}`;
         }
-        return `${tPick(S.nightTargets, 'night', '🌙 While you sleep… who do you trust most?')}<div class="mid" style="text-align:center;margin-top:8px">(Everyone taps something so nobody can tell who the traitors are.)</div>${meBar()}`;
+        return `${tPick(S.nightTargets, 'night', '🌙 While you sleep… who do you trust most?')}<div class="mid" style="text-align:center;margin-top:8px">(Everyone taps something so nobody can tell who the traitors are.)</div>${taskCard()}${meBar()}`;
       }
       case 'endVote':
         if (S.myEndVote) return `<div class="centre"><div class="huge pop">${S.myEndVote === 'end' ? '🏁' : '🔥'}</div><div class="big">${S.myEndVote === 'end' ? 'You voted to end it' : 'You voted to banish again'}</div></div>${meBar()}`;
@@ -584,76 +597,63 @@
   }
 
   // ----- missions on the phone -----
-  let mLocal = { code: '', wire: null, guess: '' }, mLocalFor = '';
-  const COLW = { red: '#e02a2a', blue: '#2a6ae0', yellow: '#f2d02a', white: '#f4f4f4', black: '#222' };
   function myJob(m, me2) {
-    const r = me2.role, x = m.pub;
+    const team = me2.team ? (m.teams.find(t => t.id === me2.team) || {}) : null;
+    const tn = team ? `<b style="color:${team.hex}">${team.emoji} ${team.name}</b>` : '';
     switch (m.id) {
-      case 'vault': return me2.keyholder ? '🔑 You are the <b>Keyholder</b>. Listen to everyone\'s clues, work out the code and type it in. You get 3 tries.' : '📜 You have a <b>secret clue</b>. Read it out loud so the keyholder can crack the code.';
-      case 'tug': return `🪢 You're on <b>${esc(r || '')}</b>. When the TV says PULL, tap the big button as fast as you can!`;
-      case 'chimes': return `🔔 Your colour is <b style="color:${me2.colour ? me2.colour.hex : '#fff'}">${me2.colour ? me2.colour.name : '?'}</b>. Watch the TV, then tap your button whenever your colour comes up in the sequence.`;
-      case 'chests': return '💰 Pick one chest on your phone. Talk first: if anyone opens the curse, half the gold goes!';
-      case 'map': return me2.steerer ? '🧭 You are the <b>Steerer</b>. Move the lantern with the arrows. Listen to the others: they know where the trapdoors are.' : '🗺️ You have part of the <b>map</b>: which squares are trapdoors. Shout them out to the steerer!';
-      case 'jar': return me2.captain ? `🫙 You're the <b>captain</b> of ${esc((r || '').replace(' (captain)', ''))}. Look at the jar, listen to your team, then type ONE guess.` : `🫙 You're on <b>${esc(r || '')}</b>. Count the coins, then tell your captain your guess.`;
-      case 'cannon': return me2.defuser ? '✂️ You are the <b>Defuser</b>. Only you can see the wires. Describe them, listen to the rules, then cut ONE wire. Two chances.' : '📖 You have a page of the <b>rulebook</b>. Ask the defuser about the wires and read your rules out loud.';
+      case 'pledge': return `You are on ${tn}. You will be shown 3 cards. Pick ONE to put in your team's chest.`;
+      case 'split': return `Your partner is <b>${(me2.partners || []).map(id => esc((P(id) || {}).name || '?')).join(' &amp; ')}</b>. You will each choose SHARE or STEAL in secret.`;
+      case 'gates': return `You are on ${tn}. When the TV says PUSH, tap the big button once.`;
+      case 'guard': return `You are on ${tn}. Pick ONE person from the other team to guard.`;
     }
     return '';
   }
   function mTop(m) { return `<div class="topline"><span class="sticker">${m.emoji} ${esc(m.name)}</span><span class="sticker pot">${money(S.pot)}</span></div>`; }
+  function twistCard(m, me2) {
+    return me2.traitor ? `<div class="card traitorcard twistc"><b>🗡️ Your secret (traitors only)</b><div>${esc(m.twist.text)}</div><small>It's up to you. You don't have to.</small></div>`
+      : `<div class="card scrollc twistc"><div class="lbl">⚠️ Watch out</div><div class="job">${esc(m.twist.text)}</div></div>`;
+  }
   function missionIntroPhone() {
     const m = S.mission, me2 = S.missionMe || {};
     return `${mTop(m)}<div class="grow" style="display:flex;flex-direction:column;gap:12px">
       <div class="card scrollc"><div class="lbl">Your job</div><div class="job">${myJob(m, me2)}</div></div>
-      <div class="card scrollc"><div class="lbl">How to play</div><ol class="howto">${m.howTo.map(h => `<li>${esc(h)}</li>`).join('')}</ol></div></div>
+      <div class="card scrollc"><div class="lbl">How to play</div><ol class="howto">${m.steps.map(s => `<li><span class="hi">${s.icon}</span><div><b>${esc(s.big)}</b><br>${esc(s.small)}</div></li>`).join('')}</ol></div>
+      ${twistCard(m, me2)}</div>
       <div style="height:12px"></div>${me2.ready ? '<div class="info">✔ Ready! Waiting for the others…</div>' : '<button class="btn go" id="mReady">Got it!</button>'}${meBar()}`;
   }
-  function clueCard(title, list, cls = '') { return `<div class="card scrollc ${cls}"><div class="lbl">${title}</div>${list.map(c => `<div class="clue">${esc(c)}</div>`).join('')}</div>`; }
+  const waitTV = (icon, big, small) => `<div class="centre"><div class="huge pop">${icon}</div><div class="big" style="font-size:28px">${big}</div>${small ? `<div class="mid">${small}</div>` : ''}</div>`;
+  function cardBtn(c, i, me2) {
+    const label = c.type === 'gold' ? `<span class="ci">💰</span><b>${money(c.amount)}</b><small>Gold for the pot</small>`
+      : c.type === 'shield' ? '<span class="ci">🛡️</span><b>Shield</b><small>No gold, but you might win the shield</small>'
+      : '<span class="ci">☠️</span><b>Poison</b><small>Steals the biggest coin into the traitors\' stash</small>';
+    return `<button class="pcardbtn ${c.type}" data-card="${i}">${label}</button>`;
+  }
   function missionPlayPhone() {
     const m = S.mission, me2 = S.missionMe || {}, x = m.pub;
-    const k = m.id + S.day; if (mLocalFor !== k) { mLocalFor = k; mLocal = { code: '', wire: null, guess: '' }; }
     switch (m.id) {
-      case 'vault': {
-        const clues = me2.clues && me2.clues.length ? clueCard('📜 Your clue: read it out loud!', me2.clues) : '';
-        if (!me2.keyholder) return `${mTop(m)}<div class="centre">${clues || '<div class="mid">Listen to the clues and help the keyholder!</div>'}<div class="mid">🔑 Keyholder: <b>${esc((P(x.keyholder) || {}).name || '')}</b></div></div>${meBar()}`;
-        const tries = x.tries.map(t => `<div class="try">${esc(t.code)} <small>${t.right} in the right place</small></div>`).join('');
-        return `${mTop(m)}${clues}<div class="codebox" id="codebox">${(mLocal.code + '____').slice(0, 4).split('').map(c => `<b>${c === '_' ? '' : c}</b>`).join('')}</div>
-          <div class="tries">${tries}<div class="mid" style="text-align:center">${me2.triesLeft} ${me2.triesLeft === 1 ? 'try' : 'tries'} left</div></div>
-          <div class="keypad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 'del', 0, 'ok'].map(n => `<button data-key="${n}" class="${n === 'ok' ? 'kok' : ''}">${n === 'del' ? '⌫' : n === 'ok' ? '🔓' : n}</button>`).join('')}</div>${meBar()}`;
+      case 'pledge':
+        if (me2.played != null) { const c = me2.hand[me2.played]; return `${mTop(m)}${waitTV(c.type === 'gold' ? '💰' : c.type === 'shield' ? '🛡️' : '☠️', 'Card played!', 'It is face down in your chest. Watch the TV.')}${meBar()}`; }
+        if (x.phase !== 'pick') return `${mTop(m)}${waitTV('📺', 'Watch the TV…')}${meBar()}`;
+        return `${mTop(m)}<div class="info" style="margin-bottom:10px">Tap ONE card to play it</div><div class="cardlist">${me2.hand.map((c, i) => cardBtn(c, i, me2)).join('')}</div>${meBar()}`;
+      case 'split': {
+        const partner = (me2.partners || []).map(id => esc((P(id) || {}).name || '?')).join(' &amp; ');
+        if (me2.choice) return `${mTop(m)}${waitTV(me2.choice === 'share' ? '🤝' : '💰', `You chose ${me2.choice.toUpperCase()}`, 'Keep a straight face! Watch the TV.')}${meBar()}`;
+        if (x.phase !== 'choose') return `${mTop(m)}${waitTV('📺', 'Watch the TV…')}${meBar()}`;
+        return `${mTop(m)}<div class="centre" style="gap:14px"><div class="mid">Partner: <b>${partner}</b> · Bag of <b>${money(me2.amount)}</b></div>
+          <button class="bigchoice share" data-choice="share">🤝<b>SHARE</b><small>Gold goes to the pot, if your partner shares too</small></button>
+          <button class="bigchoice steal" data-choice="steal">💰<b>STEAL</b><small>${me2.traitor ? 'Gold goes to the traitors\' secret stash' : 'No gold for the pot, but you might win the shield'}</small></button></div>${meBar()}`;
       }
-      case 'tug':
-        return `${mTop(m)}<div class="centre"><div class="big" style="font-size:28px">${esc(me2.team ? (m.teams.find(t => t.id === me2.team) || {}).name : '')}</div>
-          <button class="pullbtn ${x.pulling && !x.winner ? 'live' : ''}" id="pullBtn" ${x.pulling && !x.winner ? '' : 'disabled'}>${x.winner ? (x.winner === me2.team ? 'WON! 🎉' : 'Lost 😩') : x.pulling ? 'PULL!' : 'Ready…'}</button>
-          <div class="mid">${x.pulling ? 'Tap tap tap!' : 'Wait for PULL on the TV'}</div></div>${meBar()}`;
-      case 'chimes': {
-        const c = me2.colour;
-        return `${mTop(m)}<div class="centre"><div class="info">${x.outcome ? (x.outcome === 'complete' ? 'Perfect! 🎉' : 'The chimes went wrong!') : x.phase === 'show' ? '👀 Watch the TV…' : x.phase === 'input' ? 'Tap when it\'s your colour!' : 'Get ready…'}</div>
-          <button class="chimebtn" id="chimeBtn" style="--cc:${c ? c.hex : '#888'}" ${me2.canTap ? '' : 'disabled'}>🔔<small>${c ? c.name : ''}</small></button>
-          <div class="mid">Round ${x.round || 1} of 7</div></div>${meBar()}`;
-      }
-      case 'chests':
-        return `${mTop(m)}<div class="info" style="margin-bottom:10px">${me2.mine ? `You picked chest ${me2.mine}. Watch the TV…` : 'Pick a chest!'}</div>
-          <div class="chestgrid">${x.chests.map(c => { const o = P(c.takenBy); return `<button class="chestbtn ${c.n === me2.mine ? 'mine' : ''}" data-chest="${c.n}" ${c.takenBy || me2.mine || x.phase !== 'pick' ? 'disabled' : ''}><b>${c.n}</b><small>${c.open ? (c.type === 'curse' ? '💀' : c.type === 'shield' ? '🛡️' : money(c.amount)) : o ? esc(o.name) : 'free'}</small></button>`; }).join('')}</div>${meBar()}`;
-      case 'map':
-        if (!me2.steerer) return `${mTop(m)}<div class="centre">${clueCard('🗺️ Your map rows: shout them out!', me2.clues.length ? me2.clues : ['You have no rows. Help the steerer think!'])}
-          <div class="mid">Columns are A to F, left to right. Row 1 is the bottom.</div><div class="mid">🧭 Steerer: <b>${esc((P(x.steerer) || {}).name || '')}</b> · ${'❤️'.repeat(Math.max(0, me2.lives))}</div></div>${meBar()}`;
-        return `${mTop(m)}<div class="centre"><div class="info">${'❤️'.repeat(Math.max(0, x.lives))} You're on ${'ABCDEF'[x.pos[0]]}${x.pos[1] + 1}</div>
-          <div class="arrows"><span></span><button data-dir="up">▲</button><span></span><button data-dir="left">◀</button><span class="lamp">🏮</span><button data-dir="right">▶</button><span></span><button data-dir="down">▼</button><span></span></div>
-          <div class="mid">▲ goes towards the exit ⭐ on the top row</div></div>${meBar()}`;
-      case 'jar': {
-        const team = me2.team ? (m.teams.find(t => t.id === me2.team) || {}).name : '';
-        if (x.phase === 'look') return `${mTop(m)}<div class="centre"><div class="huge">👀</div><div class="big" style="font-size:30px">Count the coins!</div><div class="mid">Look at the jar on the TV. You're on <b>${esc(team)}</b>.</div></div>${meBar()}`;
-        if (!me2.captain || me2.submitted || x.phase !== 'guess') return `${mTop(m)}<div class="centre"><div class="huge">🫙</div><div class="big" style="font-size:28px">${me2.submitted ? 'Guess locked in!' : 'Tell your captain!'}</div>
-          <div class="mid">${me2.captain ? 'Watch the TV for the answer…' : `Captain: <b>${esc((P(x.captains[me2.team]) || {}).name || '')}</b>. Shout your guess!`}</div></div>${meBar()}`;
-        return `${mTop(m)}<div class="centre"><div class="big" style="font-size:28px">How many coins?</div><div class="mid">You're the captain of <b>${esc(team)}</b>. One guess for the team.</div>
-          <div class="numrow"><input id="numIn" type="number" inputmode="numeric" placeholder="e.g. 150"><button class="btn go" id="jarBtn">Lock in</button></div></div>${meBar()}`;
-      }
-      case 'cannon': {
-        if (!me2.defuser) return `${mTop(m)}<div class="centre">${clueCard('📖 Your rulebook page: read it out loud!', me2.rules.length ? me2.rules : ['No page for you: help the defuser think!'])}
-          <div class="mid">Rules are checked in order. The first rule that fits decides!</div><div class="mid">✂️ Defuser: <b>${esc((P(x.defuser) || {}).name || '')}</b></div></div>${meBar()}`;
-        const sel = mLocal.wire;
-        return `${mTop(m)}<div class="info">${me2.cuts.length ? '⚠️ Wrong wire! Last chance…' : 'Describe the wires out loud!'}</div>
-          <div class="wirelist">${me2.wires.map((w, i) => `<button class="wirebtn ${sel === i ? 'sel' : ''} ${me2.cuts.includes(i) ? 'cut' : ''}" data-wire="${i}" ${me2.cuts.includes(i) || x.outcome ? 'disabled' : ''}><span class="wn">${i + 1}</span><i style="background:${COLW[w]}"></i><span class="wc">${w}</span></button>`).join('')}</div>
-          <button class="btn go" id="cutBtn" ${sel == null || x.outcome ? 'disabled' : ''}>✂️ ${sel == null ? 'Tap a wire first' : `Cut wire ${sel + 1}`}</button>${meBar()}`;
+      case 'gates':
+        if (me2.phase === 'push' && !me2.pushed) return `${mTop(m)}<div class="centre" style="gap:16px"><div class="info">Round ${me2.round} of 3</div>
+          <button class="pullbtn live" id="pushBtn">PUSH!</button>${me2.traitor ? '<button class="btn jambtn" id="jamBtn">🔒 Jam the gate (secret)</button>' : ''}</div>${meBar()}`;
+        if (me2.pushed) return `${mTop(m)}${me2.slipped ? waitTV('😬', 'Oops! Your hand slipped', 'The gate may jam. Accidents happen!') : waitTV(me2.pushed === 'jam' ? '🔒' : '💪', me2.pushed === 'jam' ? 'You jammed it…' : 'Pushed!', 'Watch the TV.')}${meBar()}`;
+        return `${mTop(m)}${waitTV('⏳', 'Wait for PUSH', 'Watch the TV. When it says PUSH, a big button will appear here.')}${meBar()}`;
+      case 'guard': {
+        if (me2.phase !== 'pick') return `${mTop(m)}${waitTV('📜', 'Watch the TV…', 'The guard report is coming.')}${meBar()}`;
+        if (!me2.guard) return `${mTop(m)}${tPick(me2.options, 'guard', '💂 Who will you guard tonight?')}${meBar()}`;
+        if (me2.traitor && !me2.raid) return `${mTop(m)}<div class="card traitorcard" style="margin-bottom:10px"><b>🗡️ Secret: raid a room?</b><div style="font-size:14px">If nobody guards them, ${money(1000)} goes to your stash.</div></div>
+          ${tPick(me2.options, 'raid', 'Whose room will you raid?')}<button class="btn" data-raid="none" style="margin-top:8px">No raid tonight</button>${meBar()}`;
+        return `${mTop(m)}${waitTV('💂', `You're guarding ${esc((P(me2.guard) || {}).name || '?')}`, 'Waiting for the others…')}${meBar()}`;
       }
     }
     return '';
@@ -661,49 +661,42 @@
   function missionEndPhone() {
     const m = S.mission, r = m.result || {};
     if (S.hasShield) return `<div class="centre"><div class="huge pop">🛡️</div><div class="big">You won the shield!</div><div class="mid">You can't be murdered tonight. Tell people, or keep it to yourself…</div></div>${meBar()}`;
-    return `<div class="centre"><div class="huge">${m.emoji}</div><div class="big">${r.earned ? 'Mission complete' : 'Mission failed'}</div><div class="mid">${esc(r.summary || '')}</div>
-      <div class="mid">+${money(r.earned)} · pot is now <b>${money(S.pot)}</b></div></div>${peek()}${meBar()}`;
+    return `<div class="centre"><div class="huge">${m.emoji}</div><div class="big" style="font-size:26px">${esc(r.summary || '')}</div>
+      <div class="mid">+${money(r.earned)} · pot is now <b>${money(S.pot)}</b></div>${S.myRole === 'traitor' && S.stash ? `<div class="mid">🗡️ Traitors' secret stash: <b>${money(S.stash)}</b></div>` : ''}<div class="mid">Read the clues on the TV…</div></div>${peek()}${meBar()}`;
+  }
+  // everyone gets a secret task each day, so nobody can tell who's reading what
+  function taskCard() {
+    if (S.myTaskResult && ['banish', 'night'].includes(S.phase)) {
+      const r = S.myTaskResult;
+      return `<div class="card scrollc taskc"><div class="lbl">🕯️ Your secret task</div><div class="job">${esc(r.text)}</div><div class="tres ${r.done ? 'ok' : ''}">${r.done ? `✔ Done! +${money(r.reward)} ${r.role === 'traitor' ? 'to the traitors\' stash' : 'to the pot'}` : '✖ Not this time'}</div></div>`;
+    }
+    if (!S.myTask) return '';
+    return `<div class="card scrollc taskc"><div class="lbl">🕯️ Your secret task</div><div class="job">${esc(S.myTask.text)}</div><small>Reward: ${money(S.myTask.reward)} ${S.myTask.role === 'traitor' ? 'to the traitors\' secret stash' : 'to the prize pot'}. Keep it to yourself!</small></div>`;
   }
   function mKey() {
-    if (!S.mission || !['missionIntro', 'missionPlay', 'missionEnd'].includes(S.phase)) return '';
-    const x = S.mission.pub || {}, mm = S.missionMe || {};
+    const t = JSON.stringify([S.myTask, S.myTaskResult && ['banish', 'night'].includes(S.phase) ? S.myTaskResult : null]);
+    if (!S.mission || !['missionIntro', 'missionPlay', 'missionEnd'].includes(S.phase)) return t;
+    const x = S.mission.pub || {};
     let part;
     switch (S.mission.id) {
-      case 'vault': part = [x.tries]; break;
-      case 'tug': part = [x.pulling, x.winner]; break;
-      case 'chimes': part = [x.phase, x.round, x.outcome]; break;
-      case 'chests': part = [x.phase, x.chests]; break;
-      case 'map': part = [x.pos, x.lives, x.outcome]; break;
-      case 'jar': part = [x.phase, x.guessed]; break;
-      case 'cannon': part = [x.outcome]; break;
+      case 'pledge': part = [x.phase]; break;
+      case 'split': part = [x.phase]; break;
+      case 'gates': part = [x.phase, x.round]; break;
+      case 'guard': part = [x.phase]; break;
     }
-    return S.mission.id + JSON.stringify(mm) + JSON.stringify(part) + (S.mission.result ? 1 : 0) + JSON.stringify(mLocal);
-  }
-  // tug taps are batched so the network isn't flooded
-  let tugTaps = 0, tugTimer = null;
-  function tugTap() {
-    tugTaps++;
-    if (!tugTimer) tugTimer = setTimeout(() => { tugTimer = null; if (tugTaps) conn.send({ type: 'mInput', data: { tap: tugTaps } }); tugTaps = 0; }, 180);
+    return t + S.mission.id + JSON.stringify(S.missionMe) + JSON.stringify(part) + (S.mission.result ? 1 : 0) + (S.hasShield ? 1 : 0);
   }
   function missionPointer(t) {
-    if (t.id === 'pullBtn') { tugTap(); vib(15); t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); return true; }
-    if (t.id === 'chimeBtn') { const x = S.mission.pub; conn.send({ type: 'mInput', data: { tap: true, step: x.step, round: x.round } }); SFX.chime((S.mission.pub.own || []).findIndex(c => c.owner === S.youId)); vib(30); return true; }
-    if (t.dataset.dir) { conn.send({ type: 'mInput', data: { dir: t.dataset.dir } }); vib(20); return true; }
+    if (t.id === 'pushBtn') { conn.send({ type: 'mInput', data: { push: 'push' } }); vib(40); return true; }
     return false;
   }
   function missionClick(t) {
     if (t.id === 'mReady') { conn.send({ type: 'mReady' }); vib(30); return true; }
-    if (t.dataset.key != null) {
-      const k = t.dataset.key;
-      if (k === 'del') mLocal.code = mLocal.code.slice(0, -1);
-      else if (k === 'ok') { if (mLocal.code.length === 4) { conn.send({ type: 'mInput', data: { code: mLocal.code } }); mLocal.code = ''; vib(40); } }
-      else if (mLocal.code.length < 4) mLocal.code += k;
-      SFX.play('tock'); render(); return true;
-    }
-    if (t.dataset.chest) { conn.send({ type: 'mInput', data: { chest: Number(t.dataset.chest) } }); vib(30); SFX.play('pop'); return true; }
-    if (t.dataset.wire != null) { mLocal.wire = Number(t.dataset.wire); render(); return true; }
-    if (t.id === 'cutBtn' && mLocal.wire != null) { conn.send({ type: 'mInput', data: { cut: mLocal.wire } }); mLocal.wire = null; vib(80); return true; }
-    if (t.id === 'jarBtn') { const v = Number((document.getElementById('numIn') || {}).value); if (v > 0) { conn.send({ type: 'mInput', data: { guess: v } }); vib(30); } return true; }
+    if (t.dataset.card != null) { conn.send({ type: 'mInput', data: { card: Number(t.dataset.card) } }); vib(30); SFX.play('pop'); return true; }
+    if (t.dataset.choice) { conn.send({ type: 'mInput', data: { choice: t.dataset.choice } }); vib(40); return true; }
+    if (t.id === 'jamBtn') { conn.send({ type: 'mInput', data: { push: 'jam' } }); vib(40); return true; }
+    if (t.dataset.guard) { conn.send({ type: 'mInput', data: { guard: t.dataset.guard } }); vib(30); return true; }
+    if (t.dataset.raid) { conn.send({ type: 'mInput', data: { raid: t.dataset.raid } }); vib(30); return true; }
     return false;
   }
 

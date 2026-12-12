@@ -406,6 +406,69 @@
   .w.red { background: #e02a2a; } .w.blue { background: #2a6ae0; } .w.yellow { background: #f2d02a; } .w.white { background: #f4f4f4; } .w.black { background: #222; border-color: #666; }
   .w.ans { box-shadow: 0 0 0 calc(var(--u)*.3) #3ad17a; } .w.cut { background-image: linear-gradient(90deg, transparent 46%, #000 46% 54%, transparent 54%); }
 
+
+  /* missions, take two: big friendly instructions */
+  .mintro { flex: 1; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u)*1); padding-top: calc(var(--u)*.4); }
+  .mintrotext { color: #f3e3b3; font-size: calc(var(--u)*2.1); font-weight: 900; text-shadow: 0 2px 4px #000; text-align: center; }
+  .steps { display: flex; align-items: center; gap: calc(var(--u)*.8); }
+  .stepcard { position: relative; width: calc(var(--u)*25); min-height: calc(var(--u)*17); padding: calc(var(--u)*1.2) calc(var(--u)*1.4); border-radius: calc(var(--u)*.8); text-align: center;
+    background: linear-gradient(#f5e8c8, #e2cb98); color: #2a1a0c; border: calc(var(--u)*.2) solid #8a6a3a; box-shadow: 0 calc(var(--u)*.6) calc(var(--u)*1.6) rgba(0,0,0,.7);
+    display: flex; flex-direction: column; align-items: center; gap: calc(var(--u)*.4); animation: rise .7s both; }
+  .stepcard .seal { position: absolute; top: calc(var(--u)*-1.3); left: calc(var(--u)*-1.3); width: calc(var(--u)*3.4); height: calc(var(--u)*3.4); border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 40% 35%, #d23a3a, #7a0a14); color: #fff; font-family: 'Cinzel', serif; font-weight: 900; font-size: calc(var(--u)*1.8); box-shadow: 0 2px 5px rgba(0,0,0,.6); }
+  .stepcard .sicon { font-size: calc(var(--u)*6); line-height: 1.1; }
+  .stepcard b { font-family: 'Cinzel', serif; font-weight: 900; font-size: calc(var(--u)*2.1); color: #5a0d18; line-height: 1.1; }
+  .stepcard small { font-size: calc(var(--u)*1.55); font-weight: 800; line-height: 1.25; }
+  .sarrow { color: #c9a24a; font-size: calc(var(--u)*3); }
+  .twist { display: flex; align-items: center; gap: calc(var(--u)*1.2); background: linear-gradient(#6a0a16, #3a050c); border: calc(var(--u)*.2) solid #c0182c; color: #ffe7c0;
+    border-radius: calc(var(--u)*.6); padding: calc(var(--u)*.7) calc(var(--u)*1.6); font-size: calc(var(--u)*1.8); font-weight: 800; max-width: calc(var(--u)*82); animation: rise .7s both; box-shadow: 0 6px 16px #000; }
+  .twist span { font-size: calc(var(--u)*3.4); } .twist b { font-family: 'Cinzel', serif; color: #ffd76a; }
+  .who { display: inline-block; margin: 0 calc(var(--u)*.4); opacity: .55; transition: opacity .3s; } .who.rdy { opacity: 1; } .who.rdy::after { content: ' ✔'; color: #3ad17a; }
+  .teams2 .teambox { min-width: calc(var(--u)*34); padding: calc(var(--u)*.6) calc(var(--u)*1.2); } .teams2 .teambox b { font-size: calc(var(--u)*2); } .teams2 .teambox div { font-size: calc(var(--u)*1.8); color: #f3e3b3; }
+  .pairs { display: flex; flex-wrap: wrap; gap: calc(var(--u)*.8); justify-content: center; }
+  .pairbox { border: calc(var(--u)*.18) solid #c9a24a; border-radius: calc(var(--u)*.5); padding: calc(var(--u)*.5) calc(var(--u)*1.2); color: #f3e3b3; font-weight: 800; font-size: calc(var(--u)*1.9); background: rgba(0,0,0,.35); }
+  .pairbox i { color: #c9a24a; font-style: normal; }
+  .donow { font-family: 'Cinzel', serif; font-weight: 900; font-size: calc(var(--u)*3); color: #f0d488; text-align: center; text-shadow: 0 0 calc(var(--u)*1.5) rgba(255,180,60,.4), 0 3px 3px #000; margin: calc(var(--u)*.6) 0 calc(var(--u)*1.2); }
+  .donow.huge { font-size: calc(var(--u)*7); color: #ff5a3a; animation: pulse .35s ease-in-out infinite alternate; margin: 0; }
+  .mteams { display: flex; gap: calc(var(--u)*3); justify-content: center; align-items: flex-start; min-height: 0; }
+  .mteam { width: calc(var(--u)*40); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u)*.8); padding: calc(var(--u)*1) calc(var(--u)*1.2); border-radius: calc(var(--u)*.8);
+    border: calc(var(--u)*.25) solid var(--tc); background: color-mix(in srgb, var(--tc) 12%, rgba(0,0,0,.45)); box-shadow: 0 8px 20px rgba(0,0,0,.6); }
+  .mteam .tname { font-family: 'Cinzel', serif; font-size: calc(var(--u)*2.4); color: var(--tc); }
+  .bigchest { font-size: calc(var(--u)*7); line-height: 1; filter: drop-shadow(0 0 calc(var(--u)*1.5) rgba(255,190,80,.4)); }
+  .cardrow { display: flex; flex-wrap: wrap; gap: calc(var(--u)*.7); justify-content: center; }
+  .pcard { width: calc(var(--u)*7.4); height: calc(var(--u)*10); border-radius: calc(var(--u)*.6); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: calc(var(--u)*3.4);
+    border: calc(var(--u)*.2) solid #000; box-shadow: 0 6px 12px rgba(0,0,0,.6); }
+  .pcard b { font-family: 'Cinzel', serif; font-size: calc(var(--u)*1.35); margin-top: calc(var(--u)*.3); }
+  .pcard.back { background: repeating-linear-gradient(45deg, #7a1426 0 calc(var(--u)*.8), #4a0a16 calc(var(--u)*.8) calc(var(--u)*1.6)); box-shadow: inset 0 0 0 calc(var(--u)*.4) #c9a24a, 0 6px 12px rgba(0,0,0,.6); font-size: calc(var(--u)*2.6); }
+  .pcard.gold { background: linear-gradient(#fff2c0, #e8b84a); color: #3a2608; } .pcard.gold b { color: #3a2608; } .pcard.shield b { color: #102a4a; } .pcard.shield { background: linear-gradient(#e6f2ff, #8ab8e8); color: #102a4a; }
+  .pcard.poison { background: linear-gradient(#3a0a12, #120206); color: #ff5a5a; box-shadow: 0 0 calc(var(--u)*2.5) #f00; }
+  .pcard.flip { animation: cardflip .6s both; } @keyframes cardflip { 0% { transform: rotateY(90deg) scale(1.2); } 100% { transform: none; } }
+  .count, .gres { color: #f3e3b3; font-weight: 900; font-size: calc(var(--u)*1.8); } .dim { color: #9a8a6a; font-size: calc(var(--u)*1.5); }
+  .pairgrid { flex: 1; display: grid; grid-template-columns: repeat(2, calc(var(--u)*40)); gap: calc(var(--u)*1.4); justify-content: center; align-content: center; }
+  .pairres { border-radius: calc(var(--u)*.8); padding: calc(var(--u)*1.2) calc(var(--u)*1.6); background: linear-gradient(#f5e8c8, #e2cb98); color: #2a1a0c; border: calc(var(--u)*.2) solid #8a6a3a;
+    display: flex; flex-direction: column; align-items: center; gap: calc(var(--u)*.4); box-shadow: 0 6px 14px rgba(0,0,0,.6); }
+  .pairres .pn { font-size: calc(var(--u)*1.9); font-weight: 900; } .pairres .bag { font-size: calc(var(--u)*1.6); font-weight: 800; }
+  .pairres .pv { font-family: 'Cinzel', serif; font-weight: 900; font-size: calc(var(--u)*2.4); color: #6a5a3a; }
+  .pairres.shared { background: linear-gradient(#d8f5d0, #8ad07a); } .pairres.fresh { animation: pop .5s both; } .pairres.shared .pv { color: #1a5a10; }
+  .pairres.stolen { background: linear-gradient(#ffd0d0, #e07070); } .pairres.stolen .pv { color: #6a0010; }
+  .gate { width: calc(var(--u)*16); height: calc(var(--u)*14); border-radius: calc(var(--u)*8) calc(var(--u)*8) calc(var(--u)*.4) calc(var(--u)*.4); display: grid; place-items: center;
+    background: repeating-linear-gradient(0deg, #5a524a 0 calc(var(--u)*2.2), #3a342e calc(var(--u)*2.2) calc(var(--u)*2.4)); border: calc(var(--u)*.4) solid #2a241f; box-shadow: 0 8px 18px #000; }
+  .gate .arch { font-size: calc(var(--u)*8); transition: transform .3s; } .gate.pushing .arch { animation: wob .5s infinite; }
+  .gate.held { box-shadow: 0 0 calc(var(--u)*3) #3ad17a; } .gate.jammed { box-shadow: 0 0 calc(var(--u)*3) #f33; } .gate.jammed .arch { transform: rotate(8deg); }
+  .gres.held { color: #3ad17a; } .gres.jammed { color: #ff5a5a; }
+  .rounds { display: flex; gap: calc(var(--u)*.8); } .rounds i { width: calc(var(--u)*3); height: calc(var(--u)*3); border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 900;
+    border: calc(var(--u)*.2) solid #c9a24a; color: #c9a24a; font-size: calc(var(--u)*1.5); } .rounds i.held { background: #1f7a3a; color: #fff; } .rounds i.jammed { background: #8a1424; color: #fff; }
+  .guardlist { display: flex; flex-direction: column; gap: calc(var(--u)*.5); width: 100%; }
+  .grow2 { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,.35); border-radius: calc(var(--u)*.4); padding: calc(var(--u)*.4) calc(var(--u)*1); color: #f3e3b3; font-weight: 900; font-size: calc(var(--u)*1.8); }
+  .gcount { font-size: calc(var(--u)*2); } .gcount em { color: #ff8a8a; font-size: calc(var(--u)*1.5); } .gtick { color: #3ad17a; }
+  .raids { display: flex; flex-direction: column; gap: calc(var(--u)*.6); align-items: center; margin-top: calc(var(--u)*1); }
+  .raid { font-size: calc(var(--u)*1.9); font-weight: 900; padding: calc(var(--u)*.5) calc(var(--u)*1.4); border-radius: calc(var(--u)*.5); animation: pop .5s both; }
+  .raid.ok { background: linear-gradient(#f5e8c8, #e2cb98); color: #2a1a0c; } .raid.bad { background: linear-gradient(#8a1424, #4a0812); color: #ffe7c0; box-shadow: 0 0 calc(var(--u)*2) #f00; }
+  .evidence { background: linear-gradient(#f5e8c8, #e2cb98); color: #2a1a0c; border: calc(var(--u)*.18) solid #8a6a3a; border-radius: calc(var(--u)*.5); padding: calc(var(--u)*.5) calc(var(--u)*1.1);
+    font-size: calc(var(--u)*1.25); font-weight: 800; text-align: left; box-shadow: 0 6px 14px rgba(0,0,0,.6); max-width: 100%; }
+  .evidence .eh { font-family: 'Cinzel', serif; font-weight: 900; color: #6a1018; font-size: calc(var(--u)*1.35); }
+  .evidence.big { font-size: calc(var(--u)*2); padding: calc(var(--u)*1) calc(var(--u)*2); max-width: calc(var(--u)*80); } .evidence.big .eh { font-size: calc(var(--u)*2.2); }
+
   /* ---- podiums ---- */
   .podiums { display: flex; justify-content: center; align-items: flex-end; gap: calc(var(--u)*1.2); height: calc(var(--u)*11.4); flex: none; margin-top: auto; }
   .pod { position: relative; width: calc(var(--u)*10.2); display: flex; flex-direction: column; align-items: center; transition: transform .3s, opacity .3s; }
@@ -890,121 +953,99 @@
   // ----- missions -----
   const TEAMHEX = { stag: '#c9a24a', raven: '#7d8fb3' };
   const teamName = (m, t) => { const x = (m.teams || []).find(y => y.id === t); return x ? `${x.emoji} ${x.name}` : t; };
-  const names = ids => ids.map(P).filter(Boolean).map(p => esc(p.avatar + ' ' + p.name)).join(', ');
-  function missionRoles(m) {
-    const pub = m.pub || {};
-    if (m.teams && pub.teams) return `<div class="teams2">${m.teams.map(t => `<div class="teambox" style="--tc:${t.hex}"><b>${t.emoji} ${t.name}</b><span>${names(pub.teams[t.id])}</span>${pub.captains ? `<small>Captain: ${names([pub.captains[t.id]])}</small>` : ''}</div>`).join('')}</div>`;
-    if (m.id === 'chimes') return `<div class="chips">${pub.own.map(c => `<span class="chip" style="--cc:${c.hex}">${esc((P(c.owner) || {}).name || '')}</span>`).join('')}</div>`;
-    const r = Object.entries(m.roles || {});
-    return r.length ? `<div class="chips">${r.map(([id, role]) => `<span class="chip gold">${esc(role)}: ${names([id])}</span>`).join('')}</div>` : '';
+  const pname = id => { const p = P(id); return p ? esc(p.avatar + ' ' + p.name) : '?'; };
+  const names = ids => ids.map(pname).join(', ');
+  // who's on which side, with a tick when they've read their phone
+  function missionSides(m, tickFn) {
+    const x = m.pub || {}, tick = id => `<span class="who ${tickFn(id) ? 'rdy' : ''}" data-rid="${id}">${pname(id)}</span>`;
+    if (m.pairs) return `<div class="pairs">${x.pairs.map(pr => `<div class="pairbox">${pr.ids.map(tick).join('<i>&amp;</i>')}</div>`).join('')}</div>`;
+    if (x.teams) return `<div class="teams2">${m.teams.map(t => `<div class="teambox" style="--tc:${t.hex}"><b>${t.emoji} ${t.name}</b><div>${x.teams[t.id].map(tick).join('')}</div></div>`).join('')}</div>`;
+    return '';
   }
   function tMissionIntro() {
     const m = S.mission, n = S.players.filter(p => p.answered).length, al = S.players.filter(p => p.alive).length;
-    return `${tTop(`⚔️ Day ${S.day}: today's mission`, `<div style="display:flex;gap:calc(var(--u)*1);align-items:center">${plaque(`📱 Read your phone, tap <b>Got it</b> · <span id="readycount">${n} of ${al} ready</span>`)}${ring().replace('ringtimer', 'ringtimer small')}</div>`)}
-      <div class="centre" style="gap:calc(var(--u)*1)">
-        <div class="scroll"><div class="mhead"><span class="memoji">${m.emoji}</span><div class="title y" style="font-size:calc(var(--u)*4.6)">${esc(m.name)}</div>${m.team ? '<span class="sticker red">Team v team</span>' : '<span class="sticker">Everyone together</span>'}</div>
-          <ol class="howto">${m.howTo.map(h => `<li>${esc(h)}</li>`).join('')}</ol>${missionRoles(m)}</div>
-      </div>${tPods({ aliveOnly: true })}`;
+    const steps = m.steps.map((s, i) => `<div class="stepcard" style="animation-delay:${(0.8 + i * 2.6).toFixed(1)}s"><span class="seal">${i + 1}</span><div class="sicon">${s.icon}</div><b>${esc(s.big)}</b><small>${esc(s.small)}</small></div>`).join('<div class="sarrow">➜</div>');
+    return `${tTop(`⚔️ Day ${S.day}: today's mission`, `<div style="display:flex;gap:calc(var(--u)*1);align-items:center">${plaque(`📱 Tap <b>Got it</b> on your phone · <span id="readycount">${n} of ${al} ready</span>`)}${ring().replace('ringtimer', 'ringtimer small')}</div>`)}
+      <div class="mintro">
+        <div class="mhead"><span class="memoji">${m.emoji}</span><div class="title y" style="font-size:calc(var(--u)*5)">${esc(m.name)}</div>${m.pairs ? '<span class="sticker">In pairs</span>' : m.team ? '<span class="sticker red">Two teams</span>' : ''}</div>
+        <div class="mintrotext">${esc(m.intro)}</div>
+        <div class="steps">${steps}</div>
+        <div class="twist" style="animation-delay:${(0.8 + m.steps.length * 2.6).toFixed(1)}s"><span>${m.twist.icon}</span><div><b>The traitors' secret:</b> ${esc(m.twist.text)}</div></div>
+        ${missionSides(m, id => (m.ready || []).includes(id) || S.players.some(p => p.id === id && p.answered))}
+      </div>`;
   }
   function tMissionPlay() {
     const m = S.mission;
     return `${tTop(`${m.emoji} ${esc(m.name)}`, `<div style="display:flex;gap:calc(var(--u)*1);align-items:center">${plaque('Pot: ' + money(S.pot), 'pot')}${ring().replace('ringtimer', 'ringtimer small')}</div>`)}
-      <div class="mbody" id="mbody">${missionBody()}</div>${tPods({ aliveOnly: true })}`;
+      <div class="mbody" id="mbody">${missionBody()}</div>`;
   }
-  function noteList(list, key) {
-    if (!list || !list.length) return '';
-    return `<div class="notes"><div class="nh">🤖 The computer players say:</div>${list.map(b => { const p = P(b.id); return `<div class="note"><b>${esc(p ? p.avatar + ' ' + p.name : '')}</b>${b[key].map(c => `<div>“${esc(c)}”</div>`).join('')}</div>`; }).join('')}</div>`;
+  const doNow = (txt, cls = '') => `<div class="donow ${cls}">${txt}</div>`;
+  function cardFace(c, fresh) {
+    const f = fresh ? 'flip' : '';
+    if (!c) return '<div class="pcard back">🃏</div>';
+    if (c.type === 'gold') return `<div class="pcard gold ${f}">💰<b>${money(c.amount)}</b></div>`;
+    if (c.type === 'shield') return `<div class="pcard shield ${f}">🛡️<b>Shield</b></div>`;
+    return `<div class="pcard poison ${f}">☠️<b>POISON</b></div>`;
   }
   function missionBody() {
     const m = S.mission, x = m.pub;
     switch (m.id) {
-      case 'vault': {
-        const rows = [0, 1, 2].map(i => { const t = x.tries[i]; return `<div class="vrow ${t ? (t.right === 4 ? 'ok' : '') : 'empty'}">${(t ? t.code : '____').split('').map(c => `<b>${c === '_' ? '' : c}</b>`).join('')}<span>${t ? `${t.right} in the right place` : `Try ${i + 1}`}</span></div>`; }).join('');
-        return `<div class="msplit"><div class="vault"><div class="vdoor ${x.code ? 'open' : ''}"><div class="dial"></div></div><div class="vtries">${rows}</div>
-          ${x.code ? `<div class="title y" style="font-size:calc(var(--u)*4)">Code: ${esc(x.code)}</div>` : `<div class="mnote">🔑 <b>${names([x.keyholder])}</b> types the code on their phone</div>`}</div>
-          ${noteList(x.botClues, 'clues') || '<div class="notes"><div class="nh">🗣️ Read your clues out loud!</div></div>'}</div>`;
+      case 'pledge': {
+        const chest = t => {
+          const c = x.chests[t], played = x.teams[t].filter(id => x.played.includes(id)).length;
+          const lastI = c.cards ? c.cards.reduce((a, v, i) => (v ? i : a), -1) : -1;
+          const cards = c.cards ? c.cards.map((v, i) => cardFace(v, i === lastI)).join('') : Array.from({ length: played }, () => cardFace(null)).join('');
+          return `<div class="mteam" style="--tc:${TEAMHEX[t]}"><b class="tname">${teamName(m, t)}</b><div class="bigchest">🧰</div>
+            <div class="cardrow">${cards || '<span class="dim">No cards yet</span>'}</div>${!c.cards ? `<div class="count">${played} of ${c.size} cards in</div>` : ''}</div>`;
+        };
+        return `${doNow(x.phase === 'pick' ? '📱 Pick ONE card on your phone' : x.phase === 'reveal' ? 'Turning the cards over…' : 'All the cards are out!')}<div class="mteams">${chest('stag')}${chest('raven')}</div>`;
       }
-      case 'tug': {
-        const left = Math.max(4, Math.min(96, 50 + x.pos * .4));
-        const tb = t => `<div class="tteam" style="--tc:${TEAMHEX[t]}"><b>${teamName(m, t)}</b>${(x.teams[t] || []).map(id => { const p = P(id); return p ? `<span>${esc(p.avatar + ' ' + p.name)} <i>${x.taps[id] || 0}</i></span>` : ''; }).join('')}</div>`;
-        return `<div class="tug"><div class="tcall ${x.pulling ? 'pull' : ''}">${x.winner ? teamName(m, x.winner) + ' win!' : x.pulling ? 'PULL!' : 'Get ready…'}</div>
-          <div class="rope"><i class="line l"></i><i class="line r"></i><div class="cord"></div><div class="flag" style="left:${left}%">🚩</div></div>
-          <div class="tteams">${tb('stag')}${tb('raven')}</div></div>`;
+      case 'split':
+        return `${doNow(x.phase === 'choose' ? '🤫 Choose SHARE or STEAL on your phone' : 'What did each pair do…?')}
+          <div class="pairgrid">${x.pairs.map((pr, i) => `<div class="pairres ${pr.result || ''} ${pr.result && !(x.pairs[i + 1] || {}).result ? 'fresh' : ''}"><div class="pn">${names(pr.ids)}</div><div class="bag">💰 ${money(pr.amount)}</div>
+            <div class="pv">${pr.result === 'shared' ? '🤝 SHARED' : pr.result === 'stolen' ? '💔 SOMEONE STOLE' : x.phase === 'choose' ? (pr.ids.every(id => x.chosen.includes(id)) ? '✔ Both chosen' : '…choosing') : '❓'}</div></div>`).join('')}</div>`;
+      case 'gates': {
+        const last = x.results[x.results.length - 1];
+        const gate = t => {
+          const r = x.phase === 'result' && last ? last[t] : null;
+          return `<div class="mteam" style="--tc:${TEAMHEX[t]}"><b class="tname">${teamName(m, t)}</b><div class="gate ${r || ''} ${x.phase === 'push' ? 'pushing' : ''}"><div class="arch">🚪</div></div>
+            <div class="gres ${r || ''}">${r === 'held' ? '✔ HELD! +£500' : r === 'jammed' ? '🔒 JAMMED!' : x.phase === 'push' ? `${x.pushedCount[t]} of ${x.teams[t].length} pushed` : ''}</div>
+            <div class="rounds">${[0, 1, 2].map(i => `<i class="${x.results[i] ? x.results[i][t] : ''}">${x.results[i] ? (x.results[i][t] === 'held' ? '✔' : '✖') : i + 1}</i>`).join('')}</div></div>`;
+        };
+        const call = x.phase === 'push' ? doNow('PUSH!', 'huge') : x.phase === 'result' ? doNow('Did the gates hold…?') : x.phase === 'done' ? doNow('All three rounds done!') : doNow(`Get ready… round ${Math.max(1, x.round)} of 3. Wait for PUSH!`);
+        return `${call}<div class="mteams">${gate('stag')}${gate('raven')}</div>`;
       }
-      case 'chimes': {
-        const st = x.outcome ? (x.outcome === 'complete' ? 'All seven rounds! Perfect!' : x.outcome === 'wrong' ? `Wrong chime from ${names([x.failBy])}!` : `${names([x.failBy])} missed their chime!`)
-          : x.phase === 'show' ? 'Watch the bells…' : x.phase === 'input' ? `Your turn! Chime ${x.step + 1} of ${x.seqLen}` : x.phase === 'cleared' ? 'Round cleared! 🎉' : 'Get ready to watch…';
-        return `<div class="chimes"><div class="title y" style="font-size:calc(var(--u)*4)">${x.round ? `Round ${x.round} of 7` : 'Castle Chimes'}</div>
-          <div class="bells">${x.own.map((c, i) => `<div class="bell" id="bell${i}" style="--cc:${c.hex}"><div class="bcup">🔔</div><span>${esc((P(c.owner) || {}).name || '')}</span></div>`).join('')}</div>
-          <div class="mnote big ${x.outcome && x.outcome !== 'complete' ? 'bad' : ''}">${st}</div>
-          <div class="dots">${Array.from({ length: x.seqLen || 0 }, (_, i) => `<i class="${x.phase === 'input' && i < x.step || x.phase === 'cleared' ? 'on' : ''}"></i>`).join('')}</div></div>`;
-      }
-      case 'chests': {
-        const label = c => !c.open ? `<div class="cnum">${c.n}</div>` : c.type === 'curse' ? '<div class="cin">💀<small>CURSE</small></div>' : c.type === 'shield' ? '<div class="cin">🛡️<small>SHIELD</small></div>' : `<div class="cin">💰<small>${money(c.amount)}</small></div>`;
-        return `<div class="chestroom"><div class="mnote big">${x.phase === 'pick' ? 'Pick a chest on your phone. Everyone needs a different one!' : x.phase === 'reveal' ? 'Opening the chests…' : 'All chests opened!'}</div>
-          <div class="chests">${x.chests.map(c => { const p = P(c.takenBy); return `<div class="chest ${c.open ? 'open ' + c.type : ''} ${p ? 'taken' : ''}"><div class="lid"></div><div class="box">${label(c)}</div>${p ? `<div class="owner" style="--pc:${pc(p)}">${esc(p.avatar)} ${esc(p.name)}</div>` : ''}</div>`; }).join('')}</div></div>`;
-      }
-      case 'map': {
-        let grid = '';
-        for (let y = x.H - 1; y >= 0; y--) {
-          grid += `<i class="rl">${y + 1}</i>`;
-          for (let c = 0; c < x.W; c++) {
-            const k = `${c},${y}`, here = x.pos[0] === c && x.pos[1] === y;
-            const cls = ['sq']; if (x.visited.includes(k)) cls.push('seen'); if (x.fell.includes(k)) cls.push('hole'); if (x.traps && x.traps.includes(k)) cls.push('trap');
-            grid += `<div class="${cls.join(' ')}">${here ? '🏮' : x.fell.includes(k) ? '🕳️' : y === x.H - 1 && c === x.exit ? '⭐' : x.traps && x.traps.includes(k) ? '🕳️' : ''}</div>`;
-          }
-        }
-        grid += '<i></i>' + 'ABCDEF'.split('').map(c => `<i class="cl">${c}</i>`).join('');
-        return `<div class="msplit"><div class="mapwrap"><div class="grid">${grid}</div></div>
-          <div class="mside"><div class="lives">${'❤️'.repeat(Math.max(0, x.lives))}${'🖤'.repeat(3 - Math.max(0, x.lives))}</div><div class="mnote">🧭 <b>${names([x.steerer])}</b> steers. Reach the ⭐!</div>
-          ${noteList(x.botRows, 'clues') || '<div class="notes"><div class="nh">🗣️ Shout out your map rows!</div></div>'}</div></div>`;
-      }
-      case 'jar': {
-        const jar = x.n ? jarSvg(x.n) : '<div class="cloth">🧺<div>The jar is hidden!</div></div>';
-        const tb = t => `<div class="tteam" style="--tc:${TEAMHEX[t]}"><b>${teamName(m, t)}</b><small>Captain: ${names([x.captains[t]])}</small>
-          ${x.guesses ? `<div class="title y" style="font-size:calc(var(--u)*4)">${x.guesses[t] != null ? x.guesses[t] : '—'}</div>` : x.guessed.includes(t) ? '<div class="locked">🔒 Guess locked in</div>' : ''}
-          ${x.suggestions.filter(s => s.team === t).map(s => { const p = P(s.id); return `<div class="note small"><b>${esc(p ? p.name : '')}:</b> “${s.guess}?”</div>`; }).join('')}</div>`;
-        return `<div class="jarwrap">${tb('stag')}<div class="jarmid"><div class="mnote big">${x.phase === 'look' ? 'Count the coins! 👀' : x.phase === 'guess' ? 'Captains: type your team\'s guess!' : `There were <b>${x.n}</b> coins!`}</div>${jar}</div>${tb('raven')}</div>`;
-      }
-      case 'cannon': {
-        const wires = x.wires ? `<div class="wires">${x.wires.map((w, i) => `<i class="w ${w} ${i === x.answer ? 'ans' : ''} ${x.cuts.includes(i) ? 'cut' : ''}"></i>`).join('')}</div>` : `<div class="mnote">The cannon has <b>${x.wireCount}</b> wires. Only <b>${names([x.defuser])}</b> can see them!</div>`;
-        return `<div class="msplit"><div class="cannon ${x.outcome || ''}"><div class="cbody">💣</div><div class="fuse"></div>${wires}
-          <div class="mnote big ${x.cuts.length && !x.outcome ? 'bad' : ''}">${x.outcome === 'defused' ? 'Defused! 😅' : x.outcome === 'boom' ? 'BOOM! 💥' : x.cuts.length ? 'Wrong wire! One chance left…' : '✂️ Defuser: describe the wires!'}</div></div>
-          ${noteList(x.botPages, 'rules') || '<div class="notes"><div class="nh">📖 Read your rule pages out loud!</div></div>'}</div>`;
+      case 'guard': {
+        const team = t => `<div class="mteam" style="--tc:${TEAMHEX[t]}"><b class="tname">${teamName(m, t)}</b>
+          <div class="guardlist">${x.teams[t].map(id => `<div class="grow2"><span>${pname(id)}</span>${x.counts ? `<span class="gcount">${x.counts[id] ? '💂'.repeat(x.counts[id]) : '<em>nobody</em>'}</span>` : `<span class="gtick">${x.picked.includes(id) ? '✔' : '…'}</span>`}</div>`).join('')}</div></div>`;
+        const raids = x.raids ? `<div class="raids">${x.raids.length ? x.raids.map(r => `<div class="raid ${r.stopped ? 'ok' : 'bad'}">${r.stopped ? '🛡️ A raid on' : '🗡️'} <b>${pname(r.target)}</b>${r.stopped ? '\'s room was STOPPED by the guards' : '\'s room was RAIDED'}! The raider was on ${teamName(m, r.fromTeam)}.</div>`).join('') : '<div class="raid ok">🌙 No raids tonight. All quiet in the castle.</div>'}</div>` : '';
+        return `${doNow(x.phase === 'pick' ? '📱 Pick someone from the OTHER team to guard' : x.phase === 'reveal' ? '📜 The guard report' : '🌙 And the raids…')}<div class="mteams">${team('stag')}${team('raven')}</div>${raids}`;
       }
     }
     return '';
   }
-  function jarSvg(n) {
-    let seed = n * 9301 + 49297; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    let coins = '';
-    const W = 200, top = 70, bottom = 290;
-    for (let i = 0; i < n; i++) {
-      const y = bottom - 8 - Math.pow(rnd(), 1.05) * (bottom - top - 20) * Math.min(1, n / 200 + .35);
-      const x = 40 + rnd() * (W - 80);
-      coins += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="5.5" fill="hsl(${42 + rnd() * 10},${80 + rnd() * 15}%,${45 + rnd() * 18}%)" stroke="#6b4a10" stroke-width="1"/>`;
-    }
-    return `<svg class="jar" viewBox="0 0 200 300"><path d="M60 20 h80 v20 q40 20 40 60 v170 q0 25 -25 25 h-110 q-25 0 -25 -25 v-170 q0 -40 40 -60z" fill="rgba(200,230,255,.12)" stroke="rgba(220,240,255,.7)" stroke-width="4"/>
-      <clipPath id="jc"><path d="M62 42 q-38 20 -38 58 v170 q0 23 23 23 h106 q23 0 23 -23 v-170 q0 -38 -38 -58z"/></clipPath><g clip-path="url(#jc)">${coins}</g>
-      <rect x="55" y="8" width="90" height="16" rx="4" fill="#8a5a2a" stroke="#3a2010" stroke-width="2"/><path d="M40 60 q-8 60 0 200" stroke="rgba(255,255,255,.35)" stroke-width="6" fill="none"/></svg>`;
+  function evidenceScroll(ev, big) {
+    if (!ev || !ev.lines || !ev.lines.length) return '';
+    return `<div class="evidence ${big ? 'big' : ''}"><div class="eh">🔍 ${big ? "Today's clues" : `Clues from ${esc(ev.mission)}`}</div>${ev.lines.map(l => `<div>• ${esc(l)}</div>`).join('')}</div>`;
   }
   function tMissionEnd() {
     const m = S.mission, r = m.result || {};
     return `<div class="centre" style="gap:calc(var(--u)*1)"><div style="display:flex;align-items:center;gap:calc(var(--u)*1.2)"><span class="memoji">${m.emoji}</span>${plaque(esc(m.name))}</div>
-      <div class="title ${r.earned ? 'y' : 'p'}" style="font-size:calc(var(--u)*5)">${r.earned ? 'Mission complete' : 'Mission failed'}</div>
-      <div class="bubble" style="font-size:calc(var(--u)*2.1)">${esc(r.summary || '')}</div>
+      <div class="title ${r.earned ? 'y' : 'p'}" style="font-size:calc(var(--u)*4.4)">${esc(r.summary || '')}</div>
       <div style="display:flex;align-items:center;gap:calc(var(--u)*1.5)"><div class="title y" style="font-size:calc(var(--u)*4)">+${money(r.earned)}</div>${plaque('Prize pot: ' + money(S.pot), 'pot')}</div>
-      ${m.shieldWon ? '<div class="bubble" style="animation-delay:1.2s">🛡️ Someone has won a <b>shield</b>. They are safe from murder tonight… but only they know.</div>' : ''}</div>${tPods({ aliveOnly: true })}`;
+      ${evidenceScroll(S.evidence, true)}
+      ${m.shieldWon ? '<div class="bubble" style="font-size:calc(var(--u)*1.6)">🛡️ Someone has won a <b>shield</b>. They are safe from murder tonight… but only they know.</div>' : ''}</div>`;
   }
 
   // ----- round table -----
   function tDiscuss(voting) {
     const tied = S.revoteAmong ? S.revoteAmong.map(P).filter(Boolean) : null;
     const n = S.players.filter(p => p.voted).length, voters = S.players.filter(p => p.alive && !(S.revoteAmong || []).includes(p.id)).length;
-    const centre = `<div class="title y" style="font-size:calc(var(--u)*3.4);white-space:nowrap">${voting ? (tied ? 'Tie! Vote again' : 'Write a name…') : 'Who is a traitor?'}</div>
+    const centre = `<div class="title y" style="font-size:calc(var(--u)*2.7);white-space:nowrap;margin-top:calc(var(--u)*2)">${voting ? (tied ? 'Tie! Vote again' : 'Write a name…') : 'Who is a traitor?'}</div>
       ${tied ? `<div class="bubble" style="font-size:calc(var(--u)*1.5)">Choose between ${tied.map(p => esc(p.avatar + ' ' + p.name)).join(' and ')}. They don't vote.</div>` : ''}
       ${S.endResult && !voting ? '<div class="bubble" style="font-size:calc(var(--u)*1.5)">Not everyone wanted to end it… so somebody else must go!</div>' : ''}
-      ${voting ? plaque(`🗳️ Vote on your phone · <span id="votedcount">${n} of ${voters}</span>`) : `<div class="tsub">Talk it out. Accuse. Defend. Host: start the vote from your phone or press OK.</div>`}${ring()}`;
+      ${!voting && !tied ? evidenceScroll(S.evidence) : ''}
+      ${voting ? plaque(`🗳️ Vote on your phone · <span id="votedcount">${n} of ${voters}</span>`) : `<div class="tsub">Talk it out. Accuse. Defend.</div>`}${ring()}`;
     return `${tTop(`🕯️ Day ${S.day}: the Round Table${S.endgame ? ' · Endgame' : ''}`)}${roundTable(centre, { chat: !voting ? S.botChat : null })}`;
   }
   function tSlates() {
@@ -1045,7 +1086,8 @@
     const content = `<div class="title y" style="font-size:calc(var(--u)*4)">Reveal yourselves…</div>
       <div class="later2" style="animation-delay:${d}s;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.8)">
         <div class="title ${r.side === 'traitor' ? 'p' : 'y'}" style="font-size:calc(var(--u)*7)">${r.side === 'traitor' ? 'The Traitors win!' : 'The Faithful win!'}</div>
-        ${plaque(win.length ? `${win.map(p => esc(p.name)).join(', ')} take ${money(r.share)} each` : 'Nobody takes the pot', 'pot')}</div>`;
+        ${plaque(win.length ? `${win.map(p => esc(p.name)).join(', ')} take ${money(r.share)} each` : 'Nobody takes the pot', 'pot')}
+        ${r.stash ? `<div class="bubble" style="font-size:calc(var(--u)*1.5)">🗡️ The traitors' secret stash held <b>${money(r.stash)}</b>${r.side === 'traitor' ? ', and they take it all!' : '. The Faithful found it and kept it out of their hands.'}</div>` : ''}</div>`;
     return firePit(content, { reveal: true });
   }
 
@@ -1125,6 +1167,7 @@
       if (S.game === 'traitors') {
         document.querySelectorAll('.portrait[data-id]').forEach(el => { const p = P(el.dataset.id); if (p) { el.classList.toggle('lit', isLit(p)); el.classList.toggle('off', !p.connected && !p.bot); } });
         if (S.phase === 'missionPlay') { const mb = document.getElementById('mbody'), h = missionBody(); if (mb && mb.dataset.h !== h) { mb.innerHTML = h; mb.dataset.h = h; } }
+        if (S.phase === 'missionIntro') document.querySelectorAll('[data-rid]').forEach(el => { const p = P(el.dataset.rid); el.classList.toggle('rdy', !!(p && p.answered) || ((S.mission || {}).ready || []).includes(el.dataset.rid)); });
         if (S.phase === 'missionIntro') { const e = document.getElementById('readycount'); if (e) e.textContent = `${S.players.filter(p => p.answered).length} of ${S.players.filter(p => p.alive).length} ready`; }
       } else if (pods) pods.outerHTML = S.game === 'faker' ? fPods() : podiumsHTML();
       if (S.game === 'traitors') {
@@ -1257,43 +1300,25 @@
   function missionSounds(m, o) {
     const x = m.pub; if (!o) return;
     switch (m.id) {
-      case 'vault': if (x.tries.length > o.tries.length) SFX.play(x.tries[x.tries.length - 1].right === 4 ? 'correct' : 'wrong'); break;
-      case 'tug': if (x.pulling && !o.pulling) { SFX.play('slam'); SFX.say('go'); } if (x.winner && !o.winner) SFX.play('fanfare'); break;
-      case 'chimes':
-        if (x.lastTap && (!o.lastTap || x.lastTap.at !== o.lastTap.at)) flashBell(x.lastTap.colour);
-        if (x.outcome && !o.outcome) SFX.play(x.outcome === 'complete' ? 'fanfare' : 'wrong');
-        else if (x.phase === 'cleared' && o.phase !== 'cleared') setTimeout(() => SFX.play('streak'), 300);
+      case 'pledge':
+        if (x.played.length > o.played.length) SFX.play('pop');
+        if (x.chests && o.chests) for (const t of ['stag', 'raven']) (x.chests[t].cards || []).forEach((c, i) => { if (c && !(o.chests[t].cards || [])[i]) SFX.play(c.type === 'poison' ? 'boom' : c.type === 'shield' ? 'whoosh' : 'streak'); });
         break;
-      case 'chests': x.chests.forEach((c, i) => { if (c.open && !o.chests[i].open) SFX.play(c.type === 'curse' ? 'boom' : c.type === 'shield' ? 'correct' : 'streak'); }); break;
-      case 'map':
-        if (x.fell.length > o.fell.length || x.lives < o.lives) SFX.play('wrong');
-        else if (x.visited.length > o.visited.length || x.pos.join() !== o.pos.join()) SFX.play('pop');
-        if (x.traps && !o.traps) SFX.play(x.lives > 0 && x.pos[1] === x.H - 1 ? 'correct' : 'wrong');
+      case 'split':
+        if (x.chosen.length > o.chosen.length) SFX.play('pop');
+        x.pairs.forEach((p, i) => { if (p.result && !o.pairs[i].result) { SFX.play('drumroll'); setTimeout(() => SFX.play(p.result === 'shared' ? 'correct' : 'wrong'), 900); } });
         break;
-      case 'jar':
-        if (x.phase === 'guess' && o.phase === 'look') SFX.play('whoosh');
-        if (x.guessed.length > o.guessed.length) SFX.play('join');
-        if (x.suggestions.length > o.suggestions.length) SFX.play('pop');
-        if (x.phase === 'reveal' && o.phase !== 'reveal') SFX.play('drumroll');
+      case 'gates':
+        if (x.phase === 'push' && o.phase !== 'push') { SFX.play('slam'); SFX.say('go'); }
+        if (x.pushed.length > o.pushed.length) SFX.play('tock');
+        if (x.phase === 'result' && o.phase !== 'result') { const l = x.results[x.results.length - 1]; SFX.play(l.stag === 'held' && l.raven === 'held' ? 'correct' : 'boom'); }
         break;
-      case 'cannon':
-        if (x.outcome === 'boom' && !o.outcome) SFX.play('boom');
-        else if (x.outcome === 'defused' && !o.outcome) SFX.play('correct');
-        else if (x.cuts.length > o.cuts.length) SFX.play('wrong');
+      case 'guard':
+        if (x.picked.length > o.picked.length) SFX.play('pop');
+        if (x.phase === 'reveal' && o.phase === 'pick') SFX.play('whoosh');
+        if (x.phase === 'raids' && o.phase !== 'raids') SFX.play((x.raids || []).some(r => !r.stopped) ? 'boom' : 'correct');
         break;
     }
-  }
-  function flashBell(i) {
-    SFX.chime(i);
-    const el = document.getElementById('bell' + i); if (!el) return;
-    el.classList.remove('ring'); void el.offsetWidth; el.classList.add('ring');
-    setTimeout(() => { const e = document.getElementById('bell' + i); if (e) e.classList.remove('ring'); }, 450);
-  }
-  let shownRound = null;
-  function chimeShow() {
-    if (!S || S.game !== 'traitors' || S.phase !== 'missionPlay' || !S.mission || S.mission.id !== 'chimes') { shownRound = null; return; }
-    const x = S.mission.pub;
-    if (x.phase === 'show' && x.seq && shownRound !== x.round) { shownRound = x.round; x.seq.forEach((c, i) => setTimeout(() => flashBell(c), 300 + i * 800)); }
   }
   function sounds() {
     if (!prev) return;
@@ -1357,7 +1382,6 @@
     const passed = prev && prev.bomb && S.bomb && prev.phase === 'question' && S.phase === 'question' && prev.bomb.holderId !== S.bomb.holderId && prev.bomb.number === S.bomb.number;
     const from = passed ? rectOf(prev.bomb.holderId) : null;
     render();
-    chimeShow();
     if (passed) flyBomb(from, rectOf(S.bomb.holderId));
     sounds();
     if (S.phase !== 'lobby') document.getElementById('soundhint').hidden = true;
