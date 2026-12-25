@@ -592,7 +592,7 @@
       if (s.phase === 'roundIntro') {
         SFX.play('sting');
         const last = s.roundIndex === s.roundCount - 1;
-        setTimeout(() => last ? SFX.say('final-round') : SFX.say('round', String(Math.min(5, s.roundIndex + 1))), 500);
+        setTimeout(() => last ? SFX.say('final-round') : (s.roundIndex < 5 ? SFX.say('round', String(s.roundIndex + 1)) : SFX.say('round')), 500);
       }
       if (s.phase === 'reveal') { SFX.play('timeup'); setTimeout(() => SFX.play(s.reveal.results.some(r => r.correct) ? 'correct' : 'wrong'), 450); if (s.fc && s.reveal.results.some(r => r.out)) setTimeout(() => SFX.play('boom'), 1300); }
       if (s.phase === 'bombExplode') { SFX.play('boom'); const f = document.createElement('div'); f.className = 'flash'; $fx.appendChild(f); setTimeout(() => f.remove(), 800); }

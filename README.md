@@ -47,13 +47,15 @@ That link always points to the newest build. GitHub rebuilds it automatically wh
 - If a phone goes to sleep, just reopen the page and it rejoins automatically with your score kept.
 
 ### The rounds
-1. **Point Builder**: everyone answers, and a right answer scores 500.
-2. **Fastest Finger**: the faster you answer correctly, the more you score (up to 1,000).
-3. **Buzz In**: hit the big red buzzer first. Right is +750; wrong is −250 and you're locked out.
-4. **Pass the Bomb**: three bombs. Answer right, then pick who gets the bomb next. Holding it when it explodes costs 500.
+The game has 7 rounds: Point Builder, Pass the Bomb, Fastest Finger, Pass the Bomb, Buzz In, Pass the Bomb, then The Final Countdown.
+
+- **Point Builder**: everyone answers, and a right answer scores 500.
+- **Fastest Finger**: the faster you answer correctly, the more you score (up to 1,000).
+- **Buzz In**: hit the big red buzzer first. Right is +750; wrong is −250 and you're locked out.
+- **Pass the Bomb** (three times): answer right, then pick who gets the bomb next. Holding it when it explodes costs 500. There are 2 bombs per round with 4 or more players, otherwise 1.
+- **The Final Countdown**: like Buzz!, everyone's points become the height of their podium (the bottom players are lifted to at least 40% of the leader's height). During each question every podium sinks until you answer. The first right answer gets a boost, a wrong answer drops you further, and if your podium hits the floor you're out. Last one standing wins the game.
 
 Every question has one comedy answer in place of a wrong one. Pick it and the TV will let everyone know.
-5. **The Final Countdown**: like Buzz!, everyone's points become the height of their podium (the bottom players are lifted to at least 40% of the leader's height). During each question every podium sinks until you answer. The first right answer gets a boost, a wrong answer drops you further, and if your podium hits the floor you're out. Last one standing wins the game.
 
 ## Updating to a new version
 

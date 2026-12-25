@@ -46,7 +46,7 @@ const ROUND_DEFS = {
   },
 };
 
-const DEFAULT_ROUNDS = ['points', 'fastest', 'buzzin', 'bomb', 'final'];
+const DEFAULT_ROUNDS = ['points', 'bomb', 'fastest', 'bomb', 'buzzin', 'bomb', 'final'];
 const MAX_PLAYERS = 8;
 
 const T = {
@@ -630,7 +630,7 @@ class Game {
   // ---------- pass the bomb ----------
   startBombRound() {
     const n = this.bombLive().length;
-    this.bomb = { left: this.tiebreak ? 1 : 3, number: 0, holderId: null, feedback: null, exploded: null };
+    this.bomb = { left: this.tiebreak ? 1 : n >= 4 ? 2 : 1, number: 0, holderId: null, feedback: null, exploded: null };
     this.startBomb();
   }
 
