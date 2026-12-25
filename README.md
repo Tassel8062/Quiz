@@ -1,34 +1,4 @@
-# Quiz Showdown 🎤 + The Traitors 🗡️ + Who's Faking? 🕵️
-
-Two local party games on one server. The TV opens on a **games menu**: use ◀ ▶ and **OK** on the remote, or the host picks on their phone. Press ◀ in a game's lobby (or use the host's phone) to get back to the menu.
-
-- **Quiz Showdown:** a Buzz!-style quiz for 1 to 8 players.
-- **The Traitors:** for 5 to 8 players in one sitting (about 20–40 minutes). 1 traitor for 5–6 players, 2 for 7–8. Each day:
-  1. **Breakfast:** who was murdered overnight is revealed.
-  2. **Mission:** a team game that adds gold to the prize pot, but the traitors can secretly sabotage it. The TV only ever shows which team or pair was affected, never one name, and faithfuls can cause the same results by accident, so missions start arguments rather than prove anything. Each one explains itself step by step on the TV and on every phone:
-     - 🃏 **The Pledge:** from the card game. Each player puts one card face down in their team's chest: gold, a shield claim, or (traitors only) poison.
-     - 🤝 **Split the Gold:** pairs secretly choose share or steal. A faithful who steals might win the shield; a traitor who steals fills the traitors' secret stash.
-     - 🚪 **Seal the Gates:** teams push their gate shut three times. Hands can slip, and traitors have a secret jam button.
-     - 💂 **Guard Duty:** each team guards the other team's rooms, and traitors may raid an unguarded one.
-   - **Secret tasks:** every player gets a secret task each day, like the board game's assignment cards. Faithful tasks add gold to the pot; traitor tasks fill the secret stash, which the traitors take if they win.
-  3. **Round table:** everyone votes on their phone, then the votes are revealed one by one.
-  4. **Banishment:** the banished player's role is revealed.
-  5. **Night:** the traitors pick a victim, or recruit if one of them was banished.
-  6. **Endgame:** at 4 players left, the game ends only if everyone votes to end it, and any traitor still in steals the pot.
-- **Traitor chat 🗡️:** every living player has a 💬 button, so nobody can tell who's using it. Only traitors see messages there. Name a faithful, or tap one of the 🎯 buttons, to set the target, and any computer traitors reply and follow your lead at night and at the round table.
-- **Computer players 🤖:** in Quiz Showdown and The Traitors, the host can tap **Add a computer player** in the lobby, so two of you can still play a full game. Each bot has its own skill level for quiz questions, and Traitors bots vote, accuse people at the round table and murder at night.
-- **Who's Faking?:** a find-the-faker game for 3 to 8 players, like Jackbox's Fakin' It. Everyone gets a secret instruction on their phone, such as "raise your hand if…", except the faker, who has to blend in. Then everyone votes on who was faking.
-
-### Who's Faking? categories
-- ✋ **Hands of Truth**: hands up or down.
-- ☝️ **Number Pressure**: hold up a number on your fingers.
-- 👉 **You Gotta Point**: point at someone.
-- 😜 **Face Value**: pull a face.
-- 📱 **Number Crunch**: type a number, and the answers go on the TV.
-
-Each case has one faker and up to two tasks. Catching them on the first task scores 500 for everyone who voted for them, and 300 on the second. A faker who escapes both tasks scores 1,000. To add your own instructions, edit `app/faker-prompts.js` and run the update.
-
-
+# Quiz Showdown 🎤
 A Buzz!-style quiz show for up to 8 players. The TV shows the game and everyone plays on their own phone. It all runs on your home network, so no internet or accounts are needed.
 
 ## What's in the box
@@ -36,7 +6,7 @@ A Buzz!-style quiz show for up to 8 players. The TV shows the game and everyone 
 | Folder / file | What it is |
 |---|---|
 | `app/` | The game server, TV screen, phone buzzer and question bank |
-| `app/questions/` | 225 built-in questions across 9 categories (editable JSON) |
+| `app/questions/` | Over 1,000 built-in questions across 11 categories (editable JSON) |
 | `docker-compose.yml` | Runs the game on your QNAP |
 | `shield-app/` | Source for the Shield TV launcher app (GitHub Actions builds the APK) |
 

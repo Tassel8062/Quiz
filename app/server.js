@@ -6,7 +6,6 @@ const os = require('os');
 const { WebSocketServer } = require('ws');
 const QRCode = require('qrcode');
 const { Hub } = require('./hub');
-const fakerPrompts = require('./faker-prompts');
 const { parseBank, categoryFromFilename } = require('./questions-format');
 
 const PORT = Number(process.env.PORT || 8899);
@@ -74,7 +73,7 @@ QRCode.toString(JOIN_URL, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', c
 
 // ---------- game ----------
 const clients = new Set(); // {ws, role, playerId}
-const hub = new Hub({ getQuestions: allQuestions, prompts: fakerPrompts, onChange: () => broadcast() });
+const hub = new Hub({ getQuestions: allQuestions, onChange: () => broadcast() });
 
 let pending = false;
 // changes whenever the app is updated, so open phones and the TV reload themselves onto the new version
@@ -177,7 +176,7 @@ const server = http.createServer(async (req, res) => {
       custom.splice(i, 1); saveCustom(custom); broadcast();
       return json(res, 200, { ok: true });
     }
-    if (p === '/healthz') return json(res, 200, { ok: true, players: hub.players.length, phase: hub.active ? hub.active.phase : 'menu', mode: hub.mode });
+    if (p === '/healthz') return json(res, 200, { ok: true, players: hub.players.length, phase: hub.quiz.phase });
 
     const file = ROUTES[p] || p.replace(/^\/+/, '');
     const full = path.normalize(path.join(PUBLIC_DIR, file));
@@ -218,27 +217,12 @@ wss.on('connection', (ws, req) => {
       }
       case 'leave': if (c.playerId) { hub.leave(c.playerId); c.playerId = null; sendState(c); } break;
       case 'answer':
-        if (c.playerId && hub.mode === 'quiz') hub.quiz.answer(c.playerId, m.choice);
+        if (c.playerId) hub.quiz.answer(c.playerId, m.choice);
         break;
-      case 'passTo': if (c.playerId && hub.mode === 'quiz' && hub.quiz.passBombTo) hub.quiz.passBombTo(c.playerId, m.to); break;
-      case 'buzz': if (c.playerId && hub.mode === 'quiz') hub.quiz.buzzIn(c.playerId); break;
+      case 'passTo': if (c.playerId && hub.quiz.passBombTo) hub.quiz.passBombTo(c.playerId, m.to); break;
+      case 'buzz': if (c.playerId) hub.quiz.buzzIn(c.playerId); break;
       case 'profile': if (c.playerId) hub.updateProfile(c.playerId, m); break;
-      case 'vote':
-        if (c.playerId && hub.mode === 'faker') hub.faker.vote(c.playerId, m.target);
-        if (c.playerId && hub.mode === 'traitors') hub.traitors.vote(c.playerId, m.target);
-        break;
-      case 'ready': if (c.playerId && hub.mode === 'traitors') hub.traitors.markReady(c.playerId); break;
-      case 'mInput': if (c.playerId && hub.mode === 'traitors') hub.traitors.missionInput(c.playerId, m.data); break;
-      case 'mReady': if (c.playerId && hub.mode === 'traitors') hub.traitors.missionReady(c.playerId); break;
-      case 'tChat': if (c.playerId && hub.mode === 'traitors') hub.traitors.chat(c.playerId, m.text); break;
-      case 'nightPick': if (c.playerId && hub.mode === 'traitors') hub.traitors.nightPick(c.playerId, m.target); break;
-      case 'endVote': if (c.playerId && hub.mode === 'traitors') hub.traitors.endVote(c.playerId, m.choice); break;
       case 'addBot': if (who) hub.addBot(who); break;
-      case 'fakerInput': if (c.playerId && hub.mode === 'faker') hub.faker.input(c.playerId, m.value); break;
-      case 'skipDiscuss': if (who && hub.active && hub.active.skipDiscuss) hub.active.skipDiscuss(who); break;
-      case 'pickGame': if (who) hub.pickGame(who, m.game); break;
-      case 'toMenu': if (who) hub.toMenu(who); break;
-      case 'menuMove': if (who) hub.menuMove(who, m.dir); break;
       case 'start': if (who) hub.start(who, m.settings || {}); break;
       case 'playAgain': if (who && hub.active) hub.active.playAgain(who); break;
       case 'endGame': if (who && hub.active) hub.active.endGame(who); break;
