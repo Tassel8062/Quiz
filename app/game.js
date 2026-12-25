@@ -232,9 +232,13 @@ class Game {
     return { player: p };
   }
 
-  updateProfile(id, { avatar, sound, colour }) {
+  updateProfile(id, { avatar, sound, colour, name }) {
     const p = this.player(id);
     if (!p) return;
+    if (typeof name === 'string') {
+      const nm = name.trim().replace(/\s+/g, ' ').slice(0, 14);
+      if (nm && !this.players.some(o => o !== p && o.name.toLowerCase() === nm.toLowerCase())) p.name = nm;
+    }
     if (AVATARS.includes(avatar) && !this.players.some(o => o !== p && o.avatar === avatar)) p.avatar = avatar;
     if (SOUNDS.includes(sound)) p.sound = sound;
     if (COLOURS.some(c => c.id === colour) && !this.players.some(o => o !== p && o.colour === colour)) p.colour = colour;

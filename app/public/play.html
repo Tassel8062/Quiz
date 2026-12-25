@@ -221,7 +221,7 @@
     if (!prof.avatar || ta.has(prof.avatar)) prof.avatar = S.avatars.find(a => !ta.has(a)) || '';
     if (!prof.sound) prof.sound = S.sounds[Math.floor(Math.random() * S.sounds.length)];
     const meHex = colourHex(S, prof.colour);
-    return `${isEdit ? '' : `<div><label for="nm">Your name</label><input id="nm" type="text" maxlength="14" autocomplete="off" autocapitalize="words" value="${esc(prof.name)}" placeholder="e.g. Nan"></div><div style="height:14px"></div>`}
+    return `${`<div><label for="nm">Your name</label><input id="nm" type="text" maxlength="14" autocomplete="off" autocapitalize="words" value="${esc(prof.name)}" placeholder="e.g. Nan"></div><div style="height:14px"></div>`}
       <div class="lbl">Pick your face</div><div class="grid avs" style="--me:${meHex}">${S.avatars.map(a => `<button data-av="${a}" class="${a === prof.avatar ? 'sel' : ''}" ${ta.has(a) ? 'disabled' : ''}>${a}</button>`).join('')}</div>
       <div style="height:14px"></div>
       <div class="lbl">Your colour</div><div class="grid cols">${S.colours.map(c => `<button data-col="${c.id}" style="--c:${c.hex}" class="${c.id === prof.colour ? 'sel' : ''}" ${tc.has(c.id) ? 'disabled' : ''} aria-label="${c.name}"></button>`).join('')}</div>
@@ -250,7 +250,7 @@
 
   function lobbyScreen() {
     const m = me();
-    const changeBtn = `<button class="btn alt" id="editBtn">✏️ Change face, colour or buzzer</button>`;
+    const changeBtn = `<button class="btn alt" id="editBtn">✏️ Change name, face, colour or buzzer</button>`;
     if (S.isHost) {
       const sel = new Set(hostSettings.categories);
       return `<div class="grow">
@@ -387,7 +387,10 @@
 
   function openSheet() {
     editing = true;
-    const m = me(); prof.avatar = m.avatar; prof.colour = m.colour; prof.sound = m.sound;
+    const m = me(); prof.name = m.name; prof.avatar = m.avatar; prof.colour = m.colour; prof.sound = m.sound;
+    drawSheet();
+  }
+  function drawSheet() {
     $sheet.innerHTML = `<div class="sheet" id="sheetBg"><div class="card">${profileForm(true)}<div style="height:16px"></div><button class="btn go" id="saveProf">Done</button></div></div>`;
   }
   function closeSheet() { editing = false; $sheet.innerHTML = ''; }
@@ -417,7 +420,7 @@
     else if (t.dataset.snd) { prof.sound = t.dataset.snd; SFX.unlock(); SFX.buzzer(prof.sound); }
     else return false;
     const n = document.getElementById('nm'); if (n) prof.name = n.value;
-    if (live) { openSheet(); } else { key = ''; render(); }
+    if (live) { drawSheet(); } else { key = ''; render(); }
     return true;
   }
 
@@ -426,8 +429,9 @@
     const t = e.target.closest('button'); if (!t || t.disabled) return;
     if (profileClick(t, true)) return;
     if (t.id === 'saveProf') {
-      LS.set('qs_avatar', prof.avatar); LS.set('qs_colour', prof.colour); LS.set('qs_sound', prof.sound);
-      conn.send({ type: 'profile', avatar: prof.avatar, colour: prof.colour, sound: prof.sound });
+      const nmEl = document.getElementById('nm'); if (nmEl && nmEl.value.trim()) prof.name = nmEl.value.trim();
+      ['name', 'avatar', 'colour', 'sound'].forEach(k => LS.set('qs_' + k, prof[k]));
+      conn.send({ type: 'profile', name: prof.name, avatar: prof.avatar, colour: prof.colour, sound: prof.sound });
       closeSheet();
     }
   });
