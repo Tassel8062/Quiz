@@ -41,7 +41,7 @@ const ROUND_DEFS = {
   },
   final: {
     name: 'The Final Countdown',
-    desc: 'Catch-up time! Right answers are worth more the further behind you are, up to ×3, but only enough to close the gap. Wrong: −500.',
+    desc: 'Your points are your podium! Podiums sink until you answer. Fastest right answer shoots you up, wrong drops you. Hit the floor and you\'re out. Last one standing wins!',
   },
 };
 
@@ -52,7 +52,7 @@ const T = {
   roundIntro: 6000,
   answer: 15000,
   fastest: 12000,
-  final: 15000,
+  final: 12000,
   buzzOpen: 12000,
   buzzReopen: 8000,
   buzzAnswer: 7000,
@@ -200,6 +200,7 @@ class Game {
     this.buzz = null;
     this.setDeadline(0);
     this.winners = null;
+    this.fc = null; this.finalRanking = null;
   }
 
   // ---------- players ----------
@@ -286,14 +287,40 @@ class Game {
     }
   }
 
-  // catch-up for the final round, worked out fresh before every question from the scores right now:
-  // leader x1, chasing pack x2, bottom half x3. The bonus above 1,000 can only close the gap to the leader,
-  // so a comeback can level things up but never rocket anyone miles ahead.
-  setCatchUp() {
-    const ps = this.players.slice().sort((a, b) => b.score - a.score), top = ps.length ? ps[0].score : 0;
-    this.mult = new Map(ps.map((p, i) => [p.id, p.score === top ? 1 : i >= ps.length / 2 ? 3 : 2]));
-    this.catchTop = top;
-    this.catchStart = new Map(ps.map(p => [p.id, p.score]));
+  // ---------- the final countdown (Buzz! style) ----------
+  // your score becomes the height of your podium. During each question every podium sinks until its player
+  // answers; the first right answer gets a boost, a wrong answer drops you. Hit zero and you're out.
+  // Last one standing wins the whole game. Players at the bottom are lifted to at least 40% of the leader's
+  // height, so they've still got a fighting chance.
+  setupFinal() {
+    const top = Math.max(0, ...this.players.map(p => p.score));
+    const base = top > 0 ? top : 1000;
+    const floor = Math.max(100, Math.round(base * 0.4 / 10) * 10);
+    for (const p of this.players) p.score = top > 0 ? Math.max(p.score, floor) : base;
+    const max = Math.max(...this.players.map(p => p.score), 100), U = max / 10;
+    this.fc = {
+      max, drain: U * 0.25, // points lost per second while you haven't answered
+      boost: Math.round(U * 1.5 / 10) * 10, // first correct answer
+      wrong: Math.round(U * 1 / 10) * 10, // wrong answer
+      out: new Map(), // id -> { q, raw }
+    };
+  }
+  standing() { return this.players.filter(p => !(this.fc && this.fc.out.has(p.id))); }
+  liveTower(p) {
+    if (!this.fc || !this.q || this.phase !== 'question') return p.score;
+    const a = this.q.answers.get(p.id), until = a ? a.at : this.now();
+    return p.score - this.fc.drain * (until - this.q.startedAt) / 1000 / SCALE;
+  }
+  finishFinal() {
+    this.clearTimers();
+    const fc = this.fc, st = this.standing().sort((a, b) => b.score - a.score);
+    const out = this.players.filter(p => fc.out.has(p.id)).sort((a, b) => {
+      const x = fc.out.get(a.id), y = fc.out.get(b.id);
+      return y.q - x.q || y.raw - x.raw;
+    });
+    this.finalRanking = [...st, ...out].map(p => p.id);
+    this.forceEnd = true; // the countdown decides the winner: no tie-break bomb
+    this.gameOver();
   }
 
   // ---------- questions ----------
@@ -386,8 +413,8 @@ class Game {
     if (this.roundIndex >= this.settings.rounds.length) return this.gameOver();
     this.qIndex = 0;
     this.roundStart = new Map(this.players.map(p => [p.id, p.score]));
-    this.mult = null;
-    if (this.roundType === 'final') this.setCatchUp();
+    this.fc = null;
+    if (this.roundType === 'final') this.setupFinal();
     this.phase = 'roundIntro';
     this.setDeadline(T.roundIntro);
     this.schedule(T.roundIntro, () => {
@@ -398,9 +425,10 @@ class Game {
   }
 
   nextQuestion() {
-    if (this.qIndex >= this.settings.questionsPerRound) return this.roundScores();
+    if (this.roundType === 'final') {
+      if (this.standing().length <= 1 || this.qIndex >= 30) return this.finishFinal();
+    } else if (this.qIndex >= this.settings.questionsPerRound) return this.roundScores();
     this.qIndex++;
-    if (this.roundType === 'final') this.setCatchUp();
     this.q = this.draw();
     this.q.answers = new Map(); // playerId -> {choice, at}
     this.q.deltas = new Map(); // playerId -> points
@@ -431,6 +459,7 @@ class Game {
     if (t === 'bomb') return this.bombAnswer(p, choice);
     if (t === 'buzzin') return this.buzzAnswer(p, choice);
     if (this.q.answers.has(id)) return; // no changing answers
+    if (t === 'final' && (this.fc.out.has(id) || this.liveTower(p) <= 0)) return; // already on the floor
     this.q.answers.set(id, { choice, at: this.now() });
     this.changed();
     this.checkAllAnswered();
@@ -438,7 +467,8 @@ class Game {
 
   checkAllAnswered() {
     if (this.phase !== 'question' || !this.q) return;
-    const live = this.connected();
+    let live = this.connected();
+    if (this.roundType === 'final') live = live.filter(p => !this.fc.out.has(p.id) && this.liveTower(p) > 0);
     if (live.length && live.every(p => this.q.answers.has(p.id))) {
       clearTimeout(this.timer);
       this.schedule(T.questionLead, () => this.doReveal());
@@ -449,7 +479,8 @@ class Game {
     if (this.phase !== 'question' || !this.q) return;
     const t = this.roundType;
     const q = this.q;
-    if (['points', 'fastest', 'final'].includes(t)) {
+    if (t === 'final') this.revealFinal(q);
+    else if (['points', 'fastest'].includes(t)) {
       for (const p of this.players) {
         const a = q.answers.get(p.id);
         const right = a && a.choice === q.correct;
@@ -460,12 +491,6 @@ class Game {
             const frac = Math.max(0, 1 - (a.at - q.startedAt) / q.duration);
             d = Math.round((250 + 750 * frac) / 10) * 10;
           }
-        } else if (t === 'final') {
-          if (right) {
-            const m = this.mult && this.mult.get(p.id) || 1, start = this.catchStart ? this.catchStart.get(p.id) : p.score;
-            d = 1000 + Math.min((m - 1) * 1000, Math.max(0, (this.catchTop || 0) - (start == null ? p.score : start) - 100));
-          }
-          else if (p.connected || a) d = -500;
         }
         if (d) { q.deltas.set(p.id, d); p.score += d; }
         if (right) p.streak = (p.streak || 0) + 1;
@@ -481,6 +506,8 @@ class Game {
         correct: a ? a.choice === q.correct : false,
         delta: q.deltas.get(p.id) || 0,
         ms: a ? a.at - q.startedAt : null,
+        first: q.firstId === p.id,
+        out: !!(q.knockedOut && q.knockedOut.has(p.id)),
       };
     });
     this.reveal = { correct: q.correct, results };
@@ -489,6 +516,24 @@ class Game {
     this.setDeadline(T.reveal);
     this.schedule(T.reveal, () => this.nextQuestion());
     this.changed();
+  }
+
+  revealFinal(q) {
+    const fc = this.fc, end = Math.min(this.now(), q.startedAt + q.duration);
+    const rights = [...q.answers.entries()].filter(([, a]) => a.choice === q.correct).sort((x, y) => x[1].at - y[1].at);
+    q.firstId = rights.length ? rights[0][0] : null;
+    q.knockedOut = new Set();
+    for (const p of this.standing()) {
+      const a = q.answers.get(p.id), right = a && a.choice === q.correct;
+      let d = -fc.drain * ((a ? a.at : end) - q.startedAt) / 1000 / SCALE;
+      if (right && q.firstId === p.id) d += fc.boost;
+      else if (a && !right) d -= fc.wrong;
+      const raw = p.score + d;
+      if (raw <= 0) { fc.out.set(p.id, { q: this.qIndex, raw }); q.knockedOut.add(p.id); d = -p.score; p.score = 0; }
+      else { p.score = Math.round(raw / 10) * 10; d = Math.round(d / 10) * 10; }
+      q.deltas.set(p.id, Math.round(d));
+      if (right) p.streak = (p.streak || 0) + 1; else p.streak = 0;
+    }
   }
 
   roundScores() {
@@ -508,6 +553,7 @@ class Game {
     if (tied.length >= 2 && !this.forceEnd) return this.startTiebreak(tied.map(p => p.id));
     this.forceEnd = false;
     this.phase = 'gameOver';
+
     this.q = null; this.reveal = null; this.bomb = null; this.buzz = null;
     this.setDeadline(0);
     this.changed();
@@ -720,7 +766,8 @@ class Game {
         avatar: p.avatar, sound: p.sound, streak: p.streak || 0, bot: !!p.bot,
         roundGain: this.roundStart && this.roundStart.has(p.id) ? p.score - this.roundStart.get(p.id) : 0,
         answered: !!(this.q && this.q.answers && this.q.answers.has(p.id)),
-        mult: this.roundType === 'final' && this.mult ? this.mult.get(p.id) || 1 : null,
+        out: !!(this.fc && this.fc.out.has(p.id)),
+        ansMs: this.fc && this.q && this.q.answers && this.q.answers.has(p.id) ? this.q.answers.get(p.id).at - this.q.startedAt : null,
       })),
       colours: COLOURS,
       avatars: AVATARS,
@@ -745,6 +792,11 @@ class Game {
     }
     if (this.phase === 'gameOver' || this.phase === 'roundScores') {
       v.ranking = this.players.slice().sort((a, b) => b.score - a.score).map(p => p.id);
+      if (this.phase === 'gameOver' && this.finalRanking) v.ranking = this.finalRanking.filter(id => this.player(id)).concat(v.ranking.filter(id => !this.finalRanking.includes(id)));
+    }
+    if (this.fc && t === 'final') {
+      v.fc = { max: this.fc.max, drain: this.fc.drain, boost: this.fc.boost, wrong: this.fc.wrong, standing: this.standing().length,
+        elapsedMs: this.q && this.phase === 'question' ? this.now() - this.q.startedAt : null };
     }
     if (joinInfo) Object.assign(v, joinInfo);
     if (forPlayerId) {

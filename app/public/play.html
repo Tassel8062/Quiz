@@ -177,12 +177,13 @@
     else if (m.type === 'kicked') { token = null; LS.del('qs_token'); key = ''; }
     else if (m.type === 'state') {
       if (m.build) { if (window.__build && window.__build !== m.build) return location.reload(); window.__build = m.build; }
-      prev = S; S = m.state;
+      prev = S; S = m.state; fcRecv = performance.now();
       endsAt = S.remainingMs != null ? performance.now() + S.remainingMs : null;
       feedback(); render();
     }
   }
 
+  let fcRecv = 0;
   const me = () => S && S.youId && S.players.find(p => p.id === S.youId);
   const P = id => S.players.find(p => p.id === id);
   const pc = p => colourHex(S, p && p.colour);
@@ -273,7 +274,7 @@
 
   function introScreen() {
     const mm = me() || {};
-    return `${topLine()}<div class="centre"><div class="big pop">${esc(S.round.name)}</div><div class="mid">${esc(S.round.desc)}</div>${S.round.type === 'final' && mm.mult ? `<div class="big" style="font-size:30px">Your answers: ×${mm.mult}</div>` : ''}${waitSpin()}</div>${hostBar()}${meBar()}`;
+    return `${topLine()}<div class="centre"><div class="big pop">${esc(S.round.name)}</div><div class="mid">${esc(S.round.desc)}</div>${S.round.type === 'final' && S.fc ? `<div class="big" style="font-size:30px">Your podium: ${fmt(mm.score)}</div>` : ''}${waitSpin()}</div>${hostBar()}${meBar()}`;
   }
 
   function controller() {
@@ -304,7 +305,11 @@
     } else {
       canAnswer = !answered;
       info = answered ? 'Locked in! Eyes on the TV 📺' : `Pick your answer <span id="cnt"></span>`;
-      if (t === 'final' && m.mult > 1 && !answered) extra = `<div class="bombbar"><span class="sticker" style="--bg:${m.mult === 3 ? 'var(--red)' : 'var(--yellow)'};--fg:${m.mult === 3 ? '#fff' : 'var(--ink)'};font-size:20px">Catch-up! Up to ×${m.mult} for you</span></div>`;
+      if (t === 'final' && S.fc) {
+        if (m.out) return `${topLine()}<div class="centre"><div class="huge pop">💥</div><div class="big">You're out!</div><div class="mid">Your podium hit the floor. Watch the TV and heckle whoever's left!</div></div>${hostBar()}${meBar()}`;
+        extra = `<div class="bombbar"><span class="sticker" style="--bg:${answered ? '#fff' : 'var(--red)'};--fg:${answered ? 'var(--ink)' : '#fff'};font-size:22px">${answered ? '🛑 Stopped at' : '📉 Sinking!'} <b id="fcme">${fmt(m.score)}</b></span></div>`;
+        if (!answered) info = `Answer fast, you're sinking! <span id="cnt"></span>`;
+      }
     }
     return `${topLine()}<div class="ctrl ${buzzer ? 'buzzmode' : ''}">${extra}<div class="info">${info}</div>
       ${buzzer ? `<div class="buzzwrap"><button class="buzzer ${canBuzz ? 'live' : ''}" id="buzzBtn" ${canBuzz ? '' : 'disabled'}>BUZZ!</button></div>` : ''}
@@ -318,7 +323,9 @@
     const r = S.reveal.results.find(r => r.id === S.youId) || {};
     const t = S.round.type, right = S.question.options[S.reveal.correct], m = me();
     let face, title, mood;
-    if (r.correct) { face = '🎉'; title = 'Correct!'; mood = 'good'; }
+    if (r.out) { face = '💥'; title = "You're out!"; mood = 'bad'; }
+    else if (r.first) { face = '⚡'; title = 'First! Boost!'; mood = 'good'; }
+    else if (r.correct) { face = '🎉'; title = 'Correct!'; mood = 'good'; }
     else if (r.choice == null && t === 'buzzin' && !r.delta) { face = '👀'; title = 'Nobody got you there'; mood = ''; }
     else if (r.choice == null && !r.delta) { face = '⏰'; title = "Time's up!"; mood = 'bad'; }
     else { face = '😬'; title = 'Not quite!'; mood = 'bad'; }
@@ -474,7 +481,14 @@
   setInterval(() => {
     const c = document.getElementById('cnt');
     if (c && endsAt) c.textContent = Math.max(0, Math.ceil((endsAt - performance.now()) / 1000)) + 's';
-  }, 200);
+    const f = document.getElementById('fcme'), m = me();
+    if (f && m && S.fc && S.phase === 'question' && S.fc.elapsedMs != null) {
+      const el = S.fc.elapsedMs + performance.now() - fcRecv, e = m.ansMs != null ? Math.min(m.ansMs, el) : el;
+      const v = Math.max(0, Math.round((m.score - S.fc.drain * e / 1000) / 10) * 10);
+      f.textContent = fmt(v);
+      if (v <= 0 && m.ansMs == null) document.querySelectorAll('.abtn').forEach(x => { x.disabled = true; });
+    }
+  }, 100);
 
   render();
 })();
