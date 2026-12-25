@@ -265,6 +265,7 @@
     else if (m.type === 'error') { joinErr = m.error; if (/name/i.test(m.error)) { token = null; LS.del('qs_token'); } key = ''; render(); }
     else if (m.type === 'kicked') { token = null; LS.del('qs_token'); key = ''; }
     else if (m.type === 'state') {
+      if (m.build) { if (window.__build && window.__build !== m.build) return location.reload(); window.__build = m.build; }
       prev = S; S = m.state;
       endsAt = S.remainingMs != null ? performance.now() + S.remainingMs : null;
       feedback(); render(); updateChat();
@@ -300,6 +301,7 @@
     }
     if (S.phase === 'question' && S.buzz && S.buzz.currentId === S.youId && (!prev.buzz || prev.buzz.currentId !== S.youId)) vib([60, 40, 60]);
     if (S.bomb && S.bomb.holderId === S.youId && (!prev.bomb || prev.bomb.holderId !== S.youId) && S.phase === 'question') { vib(200); SFX.play('pop'); }
+    if (S.bomb && S.bomb.holderId === S.youId && S.bomb.choosing && !(prev.bomb && prev.bomb.choosing)) { vib([100, 60, 100]); SFX.play('correct'); }
     if (S.phase === 'bombExplode' && prev.phase !== 'bombExplode' && S.bomb.exploded.playerId === S.youId) { vib([300, 100, 500]); SFX.play('boom'); }
     if (S.phase === 'reveal' && prev.phase !== 'reveal') {
       const r = S.reveal.results.find(r => r.id === S.youId);
@@ -385,7 +387,7 @@
     } else if (t === 'bomb') {
       const b = S.bomb;
       if (b.holderId === S.youId && b.choosing) {
-        const others = S.players.filter(p => p.connected && p.id !== S.youId);
+        const others = S.players.filter(p => p.connected && p.id !== S.youId && (!S.round.tiebreak || S.round.players.includes(p.id)));
         return `${topLine()}<div class="ctrl"><div class="bombbar"><span class="sticker" style="--bg:#2bd9a5;font-size:22px">✔ Right! Now throw it!</span></div>
           <div class="info">🎯 Who gets the bomb? Quick, it's still burning!</div>
           <div class="throwlist">${others.map(p => `<button class="throwbtn" data-throw="${p.id}" style="--pc:${pc(p)}"><span class="av">${esc(p.avatar)}</span><b>${esc(p.name)}</b><small>${fmt(p.score)}</small></button>`).join('')}</div></div>${meBar()}`;
@@ -866,6 +868,7 @@
   });
 
   $app.addEventListener('click', e => {
+    { const tb = e.target.closest('[data-throw]'); if (tb && !tb.disabled) { conn.send({ type: 'passTo', to: tb.dataset.throw }); tb.disabled = true; return; } }
     const t = e.target.closest('button');
     if (!t || t.disabled) return;
     if (profileClick(t, false)) return;

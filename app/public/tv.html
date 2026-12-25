@@ -682,7 +682,7 @@
   function soundHint() { const ok = SFX.unlock(); document.getElementById('soundhint').hidden = ok || (S && S.phase !== 'lobby'); }
   setTimeout(soundHint, 800);
 
-  const conn = QS.connect('tv', msg => { if (msg.type === 'state') { prev = S; S = msg.state; onState(); } },
+  const conn = QS.connect('tv', msg => { if (msg.type === 'state') { if (msg.build) { if (window.__build && window.__build !== msg.build) return location.reload(); window.__build = msg.build; } prev = S; S = msg.state; onState(); } },
     ok => { document.getElementById('conn').textContent = ok ? '' : 'Reconnecting to game server…'; });
 
   document.addEventListener('keydown', e => {
@@ -736,7 +736,7 @@
     const t = S.round && S.round.type;
     return `<div class="podiums" id="podiums" style="--n:${S.players.length}">${S.players.map(p => {
       const cls = ['pod']; let tag = '', delta = '';
-      if (!p.connected) cls.push('off');
+      if (!p.connected || (S.round && S.round.tiebreak && !S.round.players.includes(p.id))) cls.push('off');
       if (S.phase === 'question') {
         if (t === 'buzzin' && S.buzz) {
           if (S.buzz.locked.includes(p.id)) cls.push('lock');
@@ -771,6 +771,9 @@
   }
 
   function roundIntro() {
+    if (S.round.tiebreak) return `<div class="centre"><div class="burst" style="--b1:rgba(255,36,51,.25)"></div><span class="sticker rnum" style="--bg:var(--red);--fg:#fff">Tie-break!</span>
+      <div class="remoji">💣</div><div class="title p rtitle">Sudden Death!</div>
+      <div class="bubble rdesc">${S.round.players.map(id => esc((P(id) || {}).name || '')).join(' and ')} are level. One bomb, just you lot. Whoever's holding it when it blows loses.</div></div>${podiumsHTML()}`;
     return `<div class="centre"><div class="burst"></div><span class="sticker rnum">Round ${S.roundIndex + 1} of ${S.roundCount}</span>
       <div class="remoji">${EMOJI[S.round.type]}</div><div class="title y rtitle">${esc(S.round.name)}</div>
       <div class="bubble rdesc">${esc(S.round.desc)}</div></div>${podiumsHTML()}`;
@@ -784,7 +787,7 @@
       else if (S.buzz.open) status = `<span class="sticker live">🚨 Buzzers live! 🚨</span>`;
     } else if (t === 'bomb') {
       const h = P(S.bomb.holderId);
-      return `${top(`<span class="sticker" style="--r:2deg">Bomb ${S.bomb.number} of ${S.bomb.total}</span>`)}${qcard(q, false)}
+      return `${top(`<span class="sticker" style="--r:2deg">${S.round.tiebreak ? 'Sudden death!' : `Bomb ${S.bomb.number} of ${S.bomb.total}`}</span>`)}${qcard(q, false)}
         <div class="status">${S.bomb.choosing ? `<span class="sticker live" style="font-size:calc(var(--u)*2.2)">🎯 ${esc(h ? h.name : '')} is choosing who gets it next…</span>`
           : `${S.bomb.lastPass && P(S.bomb.lastPass.from) ? `<span class="sticker" style="--bg:#fff;--r:-3deg;font-size:calc(var(--u)*1.6)">😈 ${esc(P(S.bomb.lastPass.from).name)} threw it to…</span>` : ''}<span class="sticker" style="--bg:${pc(h)};--fg:#fff;font-size:calc(var(--u)*2.2)">${esc(h ? h.avatar + ' ' + h.name : '')} has the bomb!</span>`}</div>
         <div class="bombrow">${answersHTML(q)}<div class="bombside"><div class="bombscale" id="bombscale"><div class="bombglow" id="bombglow"></div><div class="bomb" id="bomb"><svg viewBox="0 0 140 140" class="bombsvg"><defs><radialGradient id="bg1" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#6a6f80"/><stop offset=".35" stop-color="#2a2d38"/><stop offset="1" stop-color="#07080c"/></radialGradient>
@@ -1208,18 +1211,18 @@
       if (['scores', 'gameOver'].includes(s.phase) && s.ranking && s.ranking.length > 1) {
         const last = (P(s.ranking[s.ranking.length - 1]) || {}).name, top = (P(s.ranking[0]) || {}).name;
         const L = s.phase === 'gameOver' ? [`${top} is the best liar in the family. Make of that what you will.`, `${top} wins. Never trust them again.`, `${last} came last. Too honest for their own good, bless them.`]
-          : [`${last}, Sherlock Holmes you are not.`, `${last} couldn't detect a fart in a phone box.`, `${top} is top detective. Bit smug about it, too.`, `${last}, are you actually watching, or just eating?`];
+          : [`${last}, Sherlock Holmes you are not.`, `${last} couldn't detect a fart in a phone box.`, `${last}, you couldn't find your own arse with both hands and a map.`, `${last} is the worst detective since Inspector Clouseau.`, `${top} is top detective. Bit smug about it, too.`, `${last}, are you actually watching, or just eating?`];
         return L[Math.floor(Math.random() * L.length)];
       }
       if (s.phase !== 'reveal' || !s.result) return '';
       const f = (P(s.result.fakerId) || {}).name, a = (P(s.result.accusedId) || {}).name;
       const L = {
-        caught: [`${f}, you were about as subtle as a brass band.`, `Nice try, ${f}. Detective work: 10/10.`, `${f} has been rumbled!`, `${f}, you've got a face like a slapped arse when you lie.`,
+        caught: [`${f}, you were about as subtle as a brass band.`, `Nice try, ${f}. Detective work: 10/10.`, `${f} has been rumbled!`, `${f}, you've got a face like a slapped arse when you lie.`, `${f}, you're about as convincing as a three-pound note.`, `${f} sweated like a turkey in December.`, `Caught red-handed, ${f}. Pathetic, frankly.`,
           `${f}, you lie like a cheap rug.`, `Busted! ${f} couldn't bluff their way out of a paper bag.`, `${f} cracked faster than a Christmas cracker.`, `Never play poker, ${f}. Ever.`],
         escaped: [`${f} fooled the lot of you. Award-winning stuff.`, `Smooth operator, ${f}. Very smooth.`, `${f} should take up poker.`, `${f} is a born liar. Lock up your valuables.`,
-          `You absolute mugs. ${f} ran rings round you.`, `${f} got away with it. Bit worrying how good they are at that.`, `Give ${f} a BAFTA. The rest of you, give your heads a wobble.`],
+          `You absolute mugs. ${f} ran rings round you.`, `${f} lied to your faces and you swallowed it. Shameful.`, `${f}, you sneaky little sod. Well played.`, `None of you spotted ${f}? Christ alive. Useless.`, `${f} got away with it. Bit worrying how good they are at that.`, `Give ${f} a BAFTA. The rest of you, give your heads a wobble.`],
         wrongPerson: [`Poor ${a}, accused of something they didn't do.`, `${a} is innocent! Apologise immediately.`, `Wrong suspect! ${a} is clean.`, `Sorry ${a}, you've just got one of those guilty faces.`,
-          `${a} looked shifty, to be fair. But innocent!`, `You've stitched up ${a}. Shame on the lot of you.`],
+          `${a} looked shifty, to be fair. But innocent!`, `You've stitched up ${a}. Shame on the lot of you.`, `${a}: innocent. The rest of you: idiots.`, `Poor ${a}. Thrown under the bus by their own family. Merry Christmas.`],
         undecided: ['A hung jury! Nobody could make their mind up.', 'Split vote! The faker breathes a sigh of relief.', 'Couldn\'t agree? Typical family.', 'Total stalemate. Like a family Monopoly game.'],
         fakerLeft: ['The faker has fled the scene!'],
       }[s.result.outcome] || [''];

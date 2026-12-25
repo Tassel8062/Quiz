@@ -35,6 +35,10 @@ const ROUND_DEFS = {
     name: 'Pass the Bomb',
     desc: 'Answer correctly, then pick who gets the bomb next! Holding it when it blows up costs you 500.',
   },
+  tiebreak: {
+    name: 'Sudden Death!',
+    desc: 'It\'s a tie! Only the tied players play one last bomb. Whoever is holding it when it goes off loses.',
+  },
   final: {
     name: 'The Final Countdown',
     desc: 'Catch-up time! Right answers are worth more the further behind you are, up to ×3, but only enough to close the gap. Wrong: −500.',
@@ -55,7 +59,7 @@ const T = {
   reveal: 5500,
   roundScores: 7000,
   bombFeedback: 1300,
-  bombPick: 8000,
+  bombPick: 12000,
   bombExplode: 6000,
   bombFuseMin: 18000,
   bombFuseMax: 75000,
@@ -179,10 +183,13 @@ class Game {
   player(id) { return this.players.find(p => p.id === id); }
   host() { return this.players.find(p => p.connected && !p.bot) || this.players.find(p => !p.bot) || null; }
   isHost(id) { const h = this.host(); return !!h && h.id === id; }
-  get roundType() { return this.settings.rounds[this.roundIndex]; }
+  get roundType() { return this.tiebreak ? 'bomb' : this.settings.rounds[this.roundIndex]; }
+  // who's in the bomb: everyone, or just the tied players in a sudden-death tie-break
+  bombLive() { return this.connected().filter(p => !this.tiebreak || this.tiebreak.includes(p.id)); }
 
   resetToLobby() {
     this.clearTimers();
+    this.tiebreak = null;
     this.phase = 'lobby';
     this.roundIndex = -1;
     this.gameAnswers = new Set(); this.gameAsked = new Set();
@@ -491,10 +498,30 @@ class Game {
 
   gameOver() {
     this.clearTimers();
+    // a tie at the top? Sudden death: the tied players play one more bomb
+    const live = this.connected(), top = live.length ? Math.max(...live.map(p => p.score)) : 0;
+    const tied = live.filter(p => p.score === top);
+    if (tied.length >= 2 && !this.forceEnd) return this.startTiebreak(tied.map(p => p.id));
+    this.forceEnd = false;
     this.phase = 'gameOver';
     this.q = null; this.reveal = null; this.bomb = null; this.buzz = null;
     this.setDeadline(0);
     this.changed();
+  }
+
+  startTiebreak(ids) {
+    this.tiebreak = ids;
+    this.q = null; this.reveal = null; this.bomb = null; this.buzz = null;
+    this.phase = 'roundIntro';
+    this.setDeadline(T.roundIntro);
+    this.schedule(T.roundIntro, () => this.startBombRound());
+    this.changed();
+  }
+  endTiebreak() {
+    this.tiebreak = null;
+    this.q = null; this.bomb = null;
+    // if three or more were tied there may still be a tie: gameOver() checks again
+    this.gameOver();
   }
 
   // ---------- buzz in ----------
@@ -550,14 +577,14 @@ class Game {
 
   // ---------- pass the bomb ----------
   startBombRound() {
-    const n = this.connected().length;
-    this.bomb = { left: n >= 4 ? 2 : 1, number: 0, holderId: null, feedback: null, exploded: null };
+    const n = this.bombLive().length;
+    this.bomb = { left: this.tiebreak ? 1 : n >= 4 ? 2 : 1, number: 0, holderId: null, feedback: null, exploded: null };
     this.startBomb();
   }
 
   startBomb() {
-    const live = this.connected();
-    if (!live.length) return this.roundScores();
+    const live = this.bombLive();
+    if (!live.length) return this.tiebreak ? this.endTiebreak() : this.roundScores();
     const b = this.bomb;
     b.number++;
     b.exploded = null;
@@ -584,9 +611,9 @@ class Game {
   }
 
   passBomb() {
-    const live = this.connected();
+    const live = this.bombLive();
     if (!live.length) return;
-    const order = this.players.filter(p => p.connected);
+    const order = live;
     const idx = order.findIndex(p => p.id === this.bomb.holderId);
     this.bomb.holderId = order[(idx + 1) % order.length].id;
     this.bomb.passes++;
@@ -596,7 +623,7 @@ class Game {
     if (!this.bomb || this.bomb.exploded) return;
     const holder = this.player(this.bomb.holderId);
     if (!holder || !holder.connected) {
-      if (!this.connected().length) return;
+      if (!this.bombLive().length) return;
       this.passBomb();
     }
     this.bomb.choosing = false;
@@ -630,7 +657,7 @@ class Game {
   // the holder got it right: they choose who gets the bomb next (the fuse keeps burning, so be quick!)
   startBombPick(p) {
     const b = this.bomb;
-    const targets = this.connected().filter(x => x.id !== p.id);
+    const targets = this.bombLive().filter(x => x.id !== p.id);
     if (!targets.length) return this.nextBombQuestion();
     b.choosing = true; b.feedback = null;
     this.changed();
@@ -646,7 +673,7 @@ class Game {
   passBombTo(fromId, toId) {
     const b = this.bomb;
     if (!b || b.exploded || !b.choosing || b.holderId !== fromId || fromId === toId) return;
-    const to = this.player(toId); if (!to || !to.connected) return;
+    const to = this.player(toId); if (!to || !to.connected || (this.tiebreak && !this.tiebreak.includes(toId))) return;
     b.choosing = false;
     b.holderId = toId; b.passes++;
     b.lastPass = { from: fromId, to: toId };
@@ -665,7 +692,7 @@ class Game {
     this.phase = 'bombExplode';
     this.q = null;
     this.setDeadline(T.bombExplode);
-    this.schedule(T.bombExplode, () => (b.left > 0 ? this.startBomb() : this.roundScores()));
+    this.schedule(T.bombExplode, () => (this.tiebreak ? this.endTiebreak() : b.left > 0 ? this.startBomb() : this.roundScores()));
     this.changed();
   }
 
@@ -677,7 +704,7 @@ class Game {
       phase: this.phase,
       roundIndex: this.roundIndex,
       roundCount: this.settings.rounds.length,
-      round: t ? { type: t, ...ROUND_DEFS[t] } : null,
+      round: t ? (this.tiebreak ? { type: 'bomb', ...ROUND_DEFS.tiebreak, tiebreak: true, players: this.tiebreak } : { type: t, ...ROUND_DEFS[t] }) : null,
       qNum: this.qIndex,
       qTotal: this.settings.questionsPerRound,
       remainingMs,

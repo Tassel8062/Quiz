@@ -77,6 +77,8 @@ const clients = new Set(); // {ws, role, playerId}
 const hub = new Hub({ getQuestions: allQuestions, prompts: fakerPrompts, onChange: () => broadcast() });
 
 let pending = false;
+// changes whenever the app is updated, so open phones and the TV reload themselves onto the new version
+const BUILD = String(Date.now());
 function broadcast() {
   if (pending) return;
   pending = true;
@@ -95,7 +97,7 @@ function sendState(c) {
   const join = { joinUrl: JOIN_URL, categories: categoriesInfo() };
   if (c.role === 'tv') join.qrSvg = qrSvg;
   const v = hub.view(c.role === 'player' ? c.playerId : null, join);
-  c.ws.send(JSON.stringify({ type: 'state', state: v }));
+  c.ws.send(JSON.stringify({ type: 'state', state: v, build: BUILD }));
 }
 function send(c, msg) { if (c.ws.readyState === 1) c.ws.send(JSON.stringify(msg)); }
 
