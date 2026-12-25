@@ -118,6 +118,8 @@
   .pod.lit .light { filter: none; background: radial-gradient(circle at 35% 30%, #fff 0 10%, #ff6b6b 25%, var(--red) 60%, #a30010); box-shadow: 0 0 calc(var(--u)*2) var(--red); }
   .pod.lock .light { filter: grayscale(1) brightness(.4); }
   .pod.off { opacity: .35; }
+  .ans.dim.isjoke { opacity: .75; filter: none; }
+  .ans .stamp.joke { --bg: #fff; --fg: var(--ink); --r: -8deg; opacity: 1; }
   /* ---- the final countdown: podiums as tall as your points ---- */
   body.fcd .answers { display: grid; grid-template-columns: 1fr 1fr; width: calc(var(--u)*94); gap: calc(var(--u)*.7) calc(var(--u)*1.4); }
   body.fcd .ans .stamp { right: calc(var(--u)*-1); }
@@ -301,7 +303,7 @@
     return `<div class="answers">${q.options.map((o, i) => {
       const c = ANSWER_COLOURS[i];
       let cls = 'ans ' + c.id, extra = '';
-      if (opt.correct != null) { if (i === opt.correct) { cls += ' right'; extra = '<span class="sticker stamp">Correct!</span>'; } else cls += ' dim'; }
+      if (opt.correct != null) { if (i === opt.correct) { cls += ' right'; extra = '<span class="sticker stamp">Correct!</span>'; } else { cls += ' dim'; if (i === opt.joke) cls += ' isjoke', extra = '<span class="sticker stamp joke">🤡 Joke!</span>'; } }
       const who = opt.who ? opt.who[i] || [] : [];
       return `<div class="${cls}" style="--c:${c.hex};--dark:${c.dark};--light:${c.light};font-size:calc(var(--u)*${sz})"><span class="dome"></span><span class="txt">${esc(o)}</span>
         ${who.length ? `<span class="who">${who.map(id => { const p = P(id); return `<i style="--pc:${pc(p)}">${esc(p ? p.avatar : '?')}</i>`; }).join('')}</span>` : ''}${extra}</div>`;
@@ -401,7 +403,7 @@
   function revealScreen() {
     const q = S.question, who = [[], [], [], []];
     for (const r of S.reveal.results) if (r.choice != null) who[r.choice].push(r.id);
-    return `${top()}${qcard(q, false)}<div class="status"><div class="bubble">${esc(line)}</div></div>${answersHTML(q, { correct: S.reveal.correct, who })}${podiumsHTML()}`;
+    return `${top()}${qcard(q, false)}<div class="status"><div class="bubble">${esc(line)}</div></div>${answersHTML(q, { correct: S.reveal.correct, joke: S.reveal.joke, who })}${podiumsHTML()}`;
   }
 
   function explodeScreen() {
@@ -454,6 +456,13 @@
         return quip('nobodyAnswered');
       }
       if (!answered.length) return quip('nobodyAnswered');
+      const ko = res.filter(r => r.out);
+      if (ko.length) return quip('knockedOut', ko.map(r => (P(r.id) || {}).name).join(' and '));
+      const jk = s.reveal.joke != null ? res.filter(r => r.choice === s.reveal.joke) : [];
+      if (jk.length === 1) return quip('jokePick', (P(jk[0].id) || {}).name);
+      if (jk.length > 1) return quip('jokePicks');
+      const fst = res.find(r => r.first);
+      if (fst && Math.random() < .4) return quip('fcFirst', (P(fst.id) || {}).name);
       const wrong = res.filter(r => !r.correct && (r.choice != null || (P(r.id) || {}).connected));
       if (wrong.length === 1 && right.length >= 2) return quip('oneWrong', (P(wrong[0].id) || {}).name);
       const hot = s.players.filter(p => p.streak >= 3 && right.some(r => r.id === p.id));

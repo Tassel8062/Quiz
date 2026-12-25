@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const Bots = require('./bots');
+const { jokeFor } = require('./jokes');
 // Quiz Showdown - authoritative game state machine.
 
 const COLOURS = [
@@ -363,12 +364,13 @@ class Game {
     this.saveUsed();
     const correctText = pick.options[pick.answer];
     const options = shuffle(pick.options);
-    return {
-      text: pick.q,
-      options,
-      correct: options.indexOf(correctText),
-      category: pick.category,
-    };
+    const correct = options.indexOf(correctText);
+    // swap one wrong answer for a comedy one
+    let joke = null;
+    const wrongs = [0, 1, 2, 3].filter(i => i !== correct && i < options.length);
+    const jt = wrongs.length ? jokeFor(pick.category, correctText, options) : null;
+    if (jt) { joke = wrongs[Math.floor(Math.random() * wrongs.length)]; options[joke] = jt; }
+    return { text: pick.q, options, correct, joke, category: pick.category };
   }
 
   // ---------- flow ----------
@@ -510,7 +512,7 @@ class Game {
         out: !!(q.knockedOut && q.knockedOut.has(p.id)),
       };
     });
-    this.reveal = { correct: q.correct, results };
+    this.reveal = { correct: q.correct, joke: q.joke, results };
     this.buzz && (this.buzz.open = false);
     this.phase = 'reveal';
     this.setDeadline(T.reveal);
@@ -628,7 +630,7 @@ class Game {
   // ---------- pass the bomb ----------
   startBombRound() {
     const n = this.bombLive().length;
-    this.bomb = { left: this.tiebreak ? 1 : n >= 4 ? 2 : 1, number: 0, holderId: null, feedback: null, exploded: null };
+    this.bomb = { left: this.tiebreak ? 1 : 3, number: 0, holderId: null, feedback: null, exploded: null };
     this.startBomb();
   }
 

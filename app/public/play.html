@@ -326,6 +326,7 @@
     if (r.out) { face = '💥'; title = "You're out!"; mood = 'bad'; }
     else if (r.first) { face = '⚡'; title = 'First! Boost!'; mood = 'good'; }
     else if (r.correct) { face = '🎉'; title = 'Correct!'; mood = 'good'; }
+    else if (r.choice != null && r.choice === S.reveal.joke) { face = '🤡'; title = 'That was the joke answer!'; mood = 'bad'; }
     else if (r.choice == null && t === 'buzzin' && !r.delta) { face = '👀'; title = 'Nobody got you there'; mood = ''; }
     else if (r.choice == null && !r.delta) { face = '⏰'; title = "Time's up!"; mood = 'bad'; }
     else { face = '😬'; title = 'Not quite!'; mood = 'bad'; }
