@@ -600,6 +600,286 @@
     "Dick Whittington"
    ],
    "answer": 0
+  },
+  {
+   "q": "What is the name of the Grinch's home mountain?",
+   "options": [
+    "Mount Crumpit",
+    "Mount Whoville",
+    "Mount Snowdon",
+    "Mount Crumble"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Home Alone 2', which city is Kevin lost in?",
+   "options": [
+    "New York",
+    "Chicago",
+    "Paris",
+    "Miami"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which actor plays the Grinch in the 2000 live-action film?",
+   "options": [
+    "Jim Carrey",
+    "Robin Williams",
+    "Steve Martin",
+    "Mike Myers"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Nightmare Before Christmas', what is Jack Skellington king of?",
+   "options": [
+    "Halloween Town",
+    "Christmas Town",
+    "Easter Town",
+    "Spooky Town"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Elf', what is the name of the department store where Buddy works?",
+   "options": [
+    "Gimbels",
+    "Macy's",
+    "Harrods",
+    "Bloomingdale's"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the song 'Jingle Bells', how many horses pull the sleigh?",
+   "options": [
+    "One",
+    "Two",
+    "Four",
+    "Eight"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do children in the Netherlands traditionally leave out for Sinterklaas's horse?",
+   "options": [
+    "Their shoes, filled with carrots or hay",
+    "A stocking of sugar",
+    "A bowl of milk",
+    "Mince pies"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which fruit is traditionally found in the toe of a Christmas stocking?",
+   "options": [
+    "An orange (satsuma)",
+    "A banana",
+    "A pear",
+    "A plum"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the boy in 'The Snowman'?",
+   "options": [
+    "James",
+    "Billy",
+    "Tom",
+    "Joe"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band had the 1987 Christmas number one 'Always on My Mind'?",
+   "options": [
+    "Pet Shop Boys",
+    "Erasure",
+    "Wham!",
+    "Spandau Ballet"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who had a Christmas hit with 'Merry Christmas Everyone' in 1985?",
+   "options": [
+    "Shakin' Stevens",
+    "Cliff Richard",
+    "Slade",
+    "Wizzard"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band sang 'I Wish It Could Be Christmas Everyday'?",
+   "options": [
+    "Wizzard",
+    "Slade",
+    "Mud",
+    "The Darkness"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band released 'Christmas Time (Don't Let the Bells End)' in 2003?",
+   "options": [
+    "The Darkness",
+    "Busted",
+    "McFly",
+    "Kaiser Chiefs"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'A Christmas Carol', what is the name of Scrooge's kind nephew?",
+   "options": [
+    "Fred",
+    "Bob",
+    "Peter",
+    "Jacob"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a 'yule log' as a Christmas dessert?",
+   "options": [
+    "A chocolate sponge roll",
+    "A fruit cake",
+    "A trifle",
+    "A mince pie"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Christmas tradition did Prince Albert make popular in Britain?",
+   "options": [
+    "The Christmas tree",
+    "Crackers",
+    "Christmas cards",
+    "Carol singing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Scrooged', which actor plays the Scrooge character?",
+   "options": [
+    "Bill Murray",
+    "Michael Caine",
+    "Jim Carrey",
+    "Tom Hanks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Scrooge in 'The Muppet Christmas Carol'?",
+   "options": [
+    "Michael Caine",
+    "Patrick Stewart",
+    "Albert Finney",
+    "George C. Scott"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the traditional Christmas dinner meat in Britain?",
+   "options": [
+    "Turkey",
+    "Goose",
+    "Beef",
+    "Ham"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which country is Father Christmas said to live, according to the Finnish tradition?",
+   "options": [
+    "Finland (Lapland)",
+    "Iceland",
+    "Greenland",
+    "Norway"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which spice is the main flavour of a gingerbread man?",
+   "options": [
+    "Ginger",
+    "Cinnamon",
+    "Nutmeg",
+    "Cloves"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote the poem that begins 'Twas the night before Christmas' (as usually credited)?",
+   "options": [
+    "Clement Clarke Moore",
+    "Charles Dickens",
+    "Robert Burns",
+    "Lewis Carroll"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Rudolph's dad in the 1964 TV special?",
+   "options": [
+    "Donner",
+    "Comet",
+    "Dasher",
+    "Blitzen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What colour are the berries on holly?",
+   "options": [
+    "Red",
+    "White",
+    "Black",
+    "Purple"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the 'Twelve Days of Christmas', how many lords are a-leaping?",
+   "options": [
+    "Ten",
+    "Eight",
+    "Nine",
+    "Twelve"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Christmas film features the Kevin McCallister booby traps in his house?",
+   "options": [
+    "Home Alone",
+    "The Santa Clause",
+    "Jingle All the Way",
+    "Christmas with the Kranks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Advent?",
+   "options": [
+    "The four weeks leading up to Christmas",
+    "The day after Christmas",
+    "The twelve days after Christmas",
+    "New Year's Eve"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What date is Twelfth Night, when decorations traditionally come down?",
+   "options": [
+    "5 or 6 January",
+    "1 January",
+    "31 December",
+    "2 February"
+   ],
+   "answer": 0
   }
  ]
 }

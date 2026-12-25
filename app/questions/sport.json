@@ -600,6 +600,296 @@
     "Fiji"
    ],
    "answer": 0
+  },
+  {
+   "q": "Which football club is nicknamed 'The Lilywhites' and plays at Deepdale?",
+   "options": [
+    "Preston North End",
+    "Blackburn Rovers",
+    "Bolton Wanderers",
+    "Burnley"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Preston North End won the first ever Football League title in which season?",
+   "options": [
+    "1888–89",
+    "1900–01",
+    "1920–21",
+    "1872–73"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Blackpool legend scored a hat-trick in the 1953 FA Cup final?",
+   "options": [
+    "Stan Mortensen",
+    "Stanley Matthews",
+    "Jimmy Armfield",
+    "Alan Ball"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "The 1953 FA Cup final is often named after which Blackpool winger?",
+   "options": [
+    "Stanley Matthews",
+    "Stan Mortensen",
+    "Tom Finney",
+    "Bobby Charlton"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Preston North End legend was known as 'the Preston Plumber'?",
+   "options": [
+    "Tom Finney",
+    "Bill Shankly",
+    "Stanley Matthews",
+    "Nat Lofthouse"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many players are on a volleyball team on court?",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the highest score possible with one dart?",
+   "options": [
+    "60 (treble 20)",
+    "50 (bullseye)",
+    "40",
+    "100"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which sport would you use a 'putter'?",
+   "options": [
+    "Golf",
+    "Polo",
+    "Hockey",
+    "Cricket"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country invented the sport of rugby, named after a school?",
+   "options": [
+    "England",
+    "Wales",
+    "New Zealand",
+    "Ireland"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which horse won the Grand National three times in the 1970s?",
+   "options": [
+    "Red Rum",
+    "Arkle",
+    "Shergar",
+    "Desert Orchid"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which football competition is known as the 'Champions League'?",
+   "options": [
+    "UEFA Champions League",
+    "The FA Cup",
+    "The Premier League",
+    "The Carabao Cup"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In cricket, what does LBW stand for?",
+   "options": [
+    "Leg before wicket",
+    "Long ball wide",
+    "Last batsman walks",
+    "Low bounce wicket"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many sets do men play at most in a Grand Slam tennis match?",
+   "options": [
+    "5",
+    "3",
+    "4",
+    "7"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country hosts the Tour de France?",
+   "options": [
+    "France",
+    "Italy",
+    "Spain",
+    "Belgium"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which British boxer was known as 'the Hitman'?",
+   "options": [
+    "Ricky Hatton",
+    "Amir Khan",
+    "Frank Bruno",
+    "Carl Froch"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which darts player won the World Championship aged 17 in 2025?",
+   "options": [
+    "Luke Littler",
+    "Luke Humphries",
+    "Michael Smith",
+    "Gerwyn Price"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What colour is the bullseye's outer ring on a standard dartboard?",
+   "options": [
+    "Green",
+    "Red",
+    "Black",
+    "White"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which snooker ball is worth 6 points?",
+   "options": [
+    "Pink",
+    "Blue",
+    "Brown",
+    "Green"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a 'birdie' in badminton?",
+   "options": [
+    "The shuttlecock",
+    "A point won",
+    "A serve",
+    "A smash"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which sport do teams compete for the Stanley Cup?",
+   "options": [
+    "Ice hockey",
+    "Baseball",
+    "American football",
+    "Basketball"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many points is a touchdown worth in American football?",
+   "options": [
+    "6",
+    "7",
+    "3",
+    "5"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which British female tennis player won the 2021 US Open as a qualifier?",
+   "options": [
+    "Emma Raducanu",
+    "Johanna Konta",
+    "Heather Watson",
+    "Laura Robson"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the trophy awarded to Wimbledon's women's champion?",
+   "options": [
+    "The Venus Rosewater Dish",
+    "The Silver Salver",
+    "The Ladies' Plate",
+    "The Rosewater Cup"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which sport is played at the Crucible Theatre?",
+   "options": [
+    "Snooker",
+    "Darts",
+    "Boxing",
+    "Table tennis"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which seaside town hosts the World Matchplay darts?",
+   "options": [
+    "Blackpool",
+    "Brighton",
+    "Scarborough",
+    "Skegness"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which jockey rode all seven winners at Ascot in 1996, the 'Magnificent Seven'?",
+   "options": [
+    "Frankie Dettori",
+    "Tony McCoy",
+    "Lester Piggott",
+    "Ryan Moore"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many players are on a hockey (field hockey) team on the pitch?",
+   "options": [
+    "11",
+    "10",
+    "9",
+    "12"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the term for a score of zero in cricket?",
+   "options": [
+    "A duck",
+    "A blob",
+    "Nil",
+    "Love"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which country did the sport of sumo wrestling originate?",
+   "options": [
+    "Japan",
+    "China",
+    "Korea",
+    "Mongolia"
+   ],
+   "answer": 0
   }
  ]
 }

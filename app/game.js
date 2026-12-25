@@ -90,7 +90,12 @@ class Game {
     // question texts already asked: kept on disk so a container restart doesn't bring old questions back
     this.usedFile = path.join(process.env.DATA_DIR || path.join(__dirname, 'data'), 'used-questions.json');
     this.used = new Set();
-    try { this.used = new Set(JSON.parse(fs.readFileSync(this.usedFile, 'utf8'))); } catch (e) {}
+    this.recentAnswers = []; // the last couple of hundred answers, across games and restarts
+    try {
+      const saved = JSON.parse(fs.readFileSync(this.usedFile, 'utf8'));
+      if (Array.isArray(saved)) this.used = new Set(saved);
+      else { this.used = new Set(saved.used || []); this.recentAnswers = saved.recent || []; }
+    } catch (e) {}
     this.gameAnswers = new Set(); // answers already given this game, so 'Oasis' doesn't come up twice in one night
     this.gameAsked = new Set();
     this.settings = { questionsPerRound: 5, categories: null, rounds: DEFAULT_ROUNDS.slice() };
@@ -284,7 +289,7 @@ class Game {
   saveUsed() {
     clearTimeout(this.usedSave);
     this.usedSave = setTimeout(() => {
-      try { fs.mkdirSync(path.dirname(this.usedFile), { recursive: true }); fs.writeFileSync(this.usedFile, JSON.stringify([...this.used])); } catch (e) {}
+      try { fs.mkdirSync(path.dirname(this.usedFile), { recursive: true }); fs.writeFileSync(this.usedFile, JSON.stringify({ used: [...this.used], recent: this.recentAnswers })); } catch (e) {}
     }, 2000);
   }
   pool() {
@@ -304,10 +309,19 @@ class Game {
       if (!fresh.length) { for (const q of pool) this.used.delete(q.q); fresh = pool; }
     }
     const ans = q => String(q.options[q.answer]).trim().toLowerCase();
+    // never the same answer twice in one game, and steer clear of answers from the last few games too
     const varied = fresh.filter(q => !this.gameAnswers.has(ans(q)));
     if (varied.length) fresh = varied;
+    const recent = new Set(this.recentAnswers);
+    const unfamiliar = fresh.filter(q => !recent.has(ans(q)));
+    if (unfamiliar.length) fresh = unfamiliar;
+    // mix the categories up: avoid the same category twice in a row when there's a choice
+    const notSameCat = fresh.filter(q => q.category !== this.lastCategory);
+    if (notSameCat.length && !(this.settings.categories && this.settings.categories.length === 1)) fresh = notSameCat;
     const pick = fresh[Math.floor(Math.random() * fresh.length)];
+    this.lastCategory = pick.category;
     this.used.add(pick.q); this.gameAsked.add(pick.q); this.gameAnswers.add(ans(pick));
+    this.recentAnswers.push(ans(pick)); if (this.recentAnswers.length > 200) this.recentAnswers.splice(0, this.recentAnswers.length - 200);
     this.saveUsed();
     const correctText = pick.options[pick.answer];
     const options = shuffle(pick.options);

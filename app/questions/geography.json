@@ -600,6 +600,306 @@
     "Burnley"
    ],
    "answer": 0
+  },
+  {
+   "q": "Which is the longest river in Europe?",
+   "options": [
+    "The Volga",
+    "The Danube",
+    "The Rhine",
+    "The Thames"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Belgium?",
+   "options": [
+    "Brussels",
+    "Antwerp",
+    "Bruges",
+    "Amsterdam"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which UK city is known as the 'Granite City'?",
+   "options": [
+    "Aberdeen",
+    "Edinburgh",
+    "Dundee",
+    "Inverness"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country is home to the fjords and the city of Bergen?",
+   "options": [
+    "Norway",
+    "Sweden",
+    "Finland",
+    "Denmark"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Mount Everest sits on the border of Nepal and which other country?",
+   "options": [
+    "China (Tibet)",
+    "India",
+    "Bhutan",
+    "Pakistan"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Turkey?",
+   "options": [
+    "Ankara",
+    "Istanbul",
+    "Izmir",
+    "Antalya"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Canadian city hosts the Calgary Stampede?",
+   "options": [
+    "Calgary",
+    "Vancouver",
+    "Toronto",
+    "Montreal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of South Korea?",
+   "options": [
+    "Seoul",
+    "Busan",
+    "Pyongyang",
+    "Tokyo"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which river flows through Rome?",
+   "options": [
+    "The Tiber",
+    "The Arno",
+    "The Po",
+    "The Seine"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which English county is known as the 'Garden of England'?",
+   "options": [
+    "Kent",
+    "Surrey",
+    "Devon",
+    "Somerset"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country is the Rock of Gibraltar connected to?",
+   "options": [
+    "Spain",
+    "Morocco",
+    "Portugal",
+    "France"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Switzerland?",
+   "options": [
+    "Bern",
+    "Zürich",
+    "Geneva",
+    "Basel"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Lancashire town is home to the Pleasure Beach and its Big One rollercoaster?",
+   "options": [
+    "Blackpool",
+    "Morecambe",
+    "Fleetwood",
+    "Southport"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which sea lies between Italy and the Balkans?",
+   "options": [
+    "The Adriatic Sea",
+    "The Aegean Sea",
+    "The Black Sea",
+    "The Baltic Sea"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which is the most northerly capital city in the world?",
+   "options": [
+    "Reykjavík",
+    "Oslo",
+    "Helsinki",
+    "Moscow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which river runs through Preston?",
+   "options": [
+    "The Ribble",
+    "The Mersey",
+    "The Lune",
+    "The Wyre"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which city is on the River Mersey?",
+   "options": [
+    "Liverpool",
+    "Manchester",
+    "Chester",
+    "Leeds"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country's capital is Nairobi?",
+   "options": [
+    "Kenya",
+    "Uganda",
+    "Tanzania",
+    "Ethiopia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Spanish island group includes Majorca and Ibiza?",
+   "options": [
+    "The Balearic Islands",
+    "The Canary Islands",
+    "The Azores",
+    "The Cyclades"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Tenerife is part of which island group?",
+   "options": [
+    "The Canary Islands",
+    "The Balearic Islands",
+    "Madeira",
+    "The Azores"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Vietnam?",
+   "options": [
+    "Hanoi",
+    "Ho Chi Minh City",
+    "Bangkok",
+    "Phnom Penh"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which US state is home to Las Vegas?",
+   "options": [
+    "Nevada",
+    "Arizona",
+    "California",
+    "Utah"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous US canyon is in Arizona?",
+   "options": [
+    "The Grand Canyon",
+    "Bryce Canyon",
+    "Zion Canyon",
+    "Antelope Canyon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Hungary?",
+   "options": [
+    "Budapest",
+    "Prague",
+    "Vienna",
+    "Bucharest"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country has the city of Porto?",
+   "options": [
+    "Portugal",
+    "Spain",
+    "Italy",
+    "Brazil"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which lake is the largest in England?",
+   "options": [
+    "Windermere",
+    "Ullswater",
+    "Coniston Water",
+    "Derwentwater"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Denmark?",
+   "options": [
+    "Copenhagen",
+    "Aarhus",
+    "Oslo",
+    "Stockholm"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which mountain range runs down the west of South America?",
+   "options": [
+    "The Andes",
+    "The Rockies",
+    "The Himalayas",
+    "The Atlas Mountains"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country is both in Europe and Asia and has Istanbul as its largest city?",
+   "options": [
+    "Turkey",
+    "Greece",
+    "Russia",
+    "Georgia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Welsh city is the capital and home to the Principality Stadium?",
+   "options": [
+    "Cardiff",
+    "Swansea",
+    "Newport",
+    "Bangor"
+   ],
+   "answer": 0
   }
  ]
 }

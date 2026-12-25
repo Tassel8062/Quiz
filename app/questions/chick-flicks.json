@@ -840,6 +840,306 @@
     "Seattle"
    ],
    "answer": 0
+  },
+  {
+   "q": "Who plays the title role in 'Erin Brockovich'?",
+   "options": [
+    "Julia Roberts",
+    "Sandra Bullock",
+    "Meg Ryan",
+    "Michelle Pfeiffer"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Sex and the City', what is the name of Carrie's long-time love?",
+   "options": [
+    "Mr. Big",
+    "Aidan",
+    "Steve",
+    "Smith"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Carrie Bradshaw?",
+   "options": [
+    "Sarah Jessica Parker",
+    "Kim Cattrall",
+    "Cynthia Nixon",
+    "Kristin Davis"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Bridesmaids', which actress plays the scene-stealing Megan?",
+   "options": [
+    "Melissa McCarthy",
+    "Rebel Wilson",
+    "Rose Byrne",
+    "Maya Rudolph"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Pitch Perfect', what is the name of the girls' a cappella group?",
+   "options": [
+    "The Barden Bellas",
+    "The Treblemakers",
+    "The Harmonies",
+    "The Acapellas"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Fat Amy in 'Pitch Perfect'?",
+   "options": [
+    "Rebel Wilson",
+    "Melissa McCarthy",
+    "Anna Kendrick",
+    "Brittany Snow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film stars Heath Ledger and Julia Stiles at Padua High School?",
+   "options": [
+    "10 Things I Hate About You",
+    "She's All That",
+    "Clueless",
+    "Mean Girls"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Shakespeare play is '10 Things I Hate About You' based on?",
+   "options": [
+    "The Taming of the Shrew",
+    "Much Ado About Nothing",
+    "Romeo and Juliet",
+    "Twelfth Night"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Jane Austen novel is 'Clueless' based on?",
+   "options": [
+    "Emma",
+    "Pride and Prejudice",
+    "Persuasion",
+    "Mansfield Park"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Cher in 'Clueless'?",
+   "options": [
+    "Alicia Silverstone",
+    "Brittany Murphy",
+    "Reese Witherspoon",
+    "Sarah Michelle Gellar"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film has the line 'You had me at hello'?",
+   "options": [
+    "Jerry Maguire",
+    "Notting Hill",
+    "Sleepless in Seattle",
+    "Pretty Woman"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Jerry Maguire?",
+   "options": [
+    "Tom Cruise",
+    "Tom Hanks",
+    "Hugh Grant",
+    "Richard Gere"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Love Actually', which actor plays the writer who falls for his Portuguese housekeeper?",
+   "options": [
+    "Colin Firth",
+    "Hugh Grant",
+    "Alan Rickman",
+    "Liam Neeson"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film stars Hugh Grant and Drew Barrymore as songwriters?",
+   "options": [
+    "Music and Lyrics",
+    "Two Weeks Notice",
+    "Mickey Blue Eyes",
+    "About a Boy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film stars Sandra Bullock and Hugh Grant as a lawyer and her boss?",
+   "options": [
+    "Two Weeks Notice",
+    "The Proposal",
+    "Miss Congeniality",
+    "While You Were Sleeping"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film sees Sandra Bullock go undercover at a beauty pageant?",
+   "options": [
+    "Miss Congeniality",
+    "The Proposal",
+    "Practical Magic",
+    "Hope Floats"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film has Julia Roberts running away from her weddings?",
+   "options": [
+    "Runaway Bride",
+    "My Best Friend's Wedding",
+    "Pretty Woman",
+    "Mystic Pizza"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'My Best Friend's Wedding', who plays Michael, the friend Julia Roberts wants to stop marrying?",
+   "options": [
+    "Dermot Mulroney",
+    "Rupert Everett",
+    "Hugh Grant",
+    "Richard Gere"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which actress plays Mia in 'The Princess Diaries'?",
+   "options": [
+    "Anne Hathaway",
+    "Hilary Duff",
+    "Mandy Moore",
+    "Lindsay Lohan"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays the queen (Mia's grandmother) in 'The Princess Diaries'?",
+   "options": [
+    "Julie Andrews",
+    "Judi Dench",
+    "Maggie Smith",
+    "Helen Mirren"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film features a magical pair of jeans shared between four friends?",
+   "options": [
+    "The Sisterhood of the Traveling Pants",
+    "Freaky Friday",
+    "Aquamarine",
+    "Bring It On"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which 2003 film has Lindsay Lohan swapping bodies with her mum?",
+   "options": [
+    "Freaky Friday",
+    "Mean Girls",
+    "The Parent Trap",
+    "Just My Luck"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays the mum in the 2003 'Freaky Friday'?",
+   "options": [
+    "Jamie Lee Curtis",
+    "Michelle Pfeiffer",
+    "Diane Keaton",
+    "Goldie Hawn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film stars Kirsten Dunst as a cheerleading captain?",
+   "options": [
+    "Bring It On",
+    "Clueless",
+    "She's All That",
+    "Legally Blonde"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which 2016 musical stars Ryan Gosling and Emma Stone?",
+   "options": [
+    "La La Land",
+    "The Notebook",
+    "Crazy, Stupid, Love",
+    "Gangster Squad"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'La La Land', what does Mia want to become?",
+   "options": [
+    "An actress",
+    "A singer",
+    "A dancer",
+    "A writer"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film features the Wedding Singer, Robbie Hart?",
+   "options": [
+    "The Wedding Singer",
+    "50 First Dates",
+    "Blended",
+    "Click"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which actress plays Julia in 'The Wedding Singer'?",
+   "options": [
+    "Drew Barrymore",
+    "Cameron Diaz",
+    "Jennifer Aniston",
+    "Meg Ryan"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Sleepless in Seattle', what is the name of Tom Hanks's son?",
+   "options": [
+    "Jonah",
+    "Josh",
+    "Jack",
+    "Joe"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film features Tom Hanks and Meg Ryan for the first time together, in 1990?",
+   "options": [
+    "Joe Versus the Volcano",
+    "Sleepless in Seattle",
+    "You've Got Mail",
+    "Big"
+   ],
+   "answer": 0
   }
  ]
 }

@@ -600,6 +600,296 @@
     "The stem"
    ],
    "answer": 0
+  },
+  {
+   "q": "What is the chemical symbol for silver?",
+   "options": [
+    "Ag",
+    "Si",
+    "Sv",
+    "Au"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which planet is known as the 'Morning Star'?",
+   "options": [
+    "Venus",
+    "Mars",
+    "Mercury",
+    "Jupiter"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many legs does an insect have?",
+   "options": [
+    "6",
+    "8",
+    "4",
+    "10"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the largest living land animal?",
+   "options": [
+    "The African elephant",
+    "The hippo",
+    "The rhino",
+    "The giraffe"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the process by which plants make food from sunlight?",
+   "options": [
+    "Photosynthesis",
+    "Respiration",
+    "Digestion",
+    "Osmosis"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which organ in the body produces insulin?",
+   "options": [
+    "The pancreas",
+    "The liver",
+    "The kidney",
+    "The stomach"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What type of animal is a newt?",
+   "options": [
+    "An amphibian",
+    "A reptile",
+    "A fish",
+    "A mammal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of a baby owl?",
+   "options": [
+    "An owlet",
+    "A cygnet",
+    "A kit",
+    "A cub"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which gas makes up most of the Sun?",
+   "options": [
+    "Hydrogen",
+    "Oxygen",
+    "Helium",
+    "Carbon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the scientific study of plants called?",
+   "options": [
+    "Botany",
+    "Zoology",
+    "Geology",
+    "Ecology"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which part of the eye controls how much light gets in?",
+   "options": [
+    "The iris",
+    "The retina",
+    "The lens",
+    "The cornea"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do you call a scientist who studies weather?",
+   "options": [
+    "A meteorologist",
+    "A geologist",
+    "An astronomer",
+    "A seismologist"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which British naturalist presented 'Planet Earth' and 'Blue Planet'?",
+   "options": [
+    "David Attenborough",
+    "Chris Packham",
+    "Steve Backshall",
+    "Bill Oddie"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the largest ocean animal by weight?",
+   "options": [
+    "The blue whale",
+    "The whale shark",
+    "The sperm whale",
+    "The giant squid"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which planet has a day longer than its year?",
+   "options": [
+    "Venus",
+    "Mercury",
+    "Mars",
+    "Neptune"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does a seismograph measure?",
+   "options": [
+    "Earthquakes",
+    "Wind speed",
+    "Rainfall",
+    "Temperature"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which bird is the national bird of New Zealand?",
+   "options": [
+    "The kiwi",
+    "The kea",
+    "The tui",
+    "The penguin"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the common name for the Aurora Borealis?",
+   "options": [
+    "The Northern Lights",
+    "The Milky Way",
+    "Shooting stars",
+    "The Southern Cross"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the chemical formula for table salt?",
+   "options": [
+    "NaCl",
+    "KCl",
+    "H2O",
+    "CO2"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which blood cells fight infection?",
+   "options": [
+    "White blood cells",
+    "Red blood cells",
+    "Platelets",
+    "Plasma"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which insect 'sings' by rubbing its back legs against its wings?",
+   "options": [
+    "The grasshopper",
+    "The ant",
+    "The ladybird",
+    "The moth"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the largest bird of prey in the UK?",
+   "options": [
+    "The white-tailed eagle",
+    "The golden eagle",
+    "The buzzard",
+    "The red kite"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which British bird has a red breast?",
+   "options": [
+    "The robin",
+    "The blue tit",
+    "The wren",
+    "The sparrow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name for animals that are active at night?",
+   "options": [
+    "Nocturnal",
+    "Diurnal",
+    "Dormant",
+    "Migratory"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which planet has a moon called Titan?",
+   "options": [
+    "Saturn",
+    "Jupiter",
+    "Uranus",
+    "Mars"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How long does it take the Earth to orbit the Sun?",
+   "options": [
+    "About 365 days",
+    "About 30 days",
+    "About 24 hours",
+    "About 1,000 days"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the force that slows things down when surfaces rub?",
+   "options": [
+    "Friction",
+    "Gravity",
+    "Magnetism",
+    "Inertia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the fastest bird in a dive?",
+   "options": [
+    "The peregrine falcon",
+    "The golden eagle",
+    "The swift",
+    "The ostrich"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which part of a cell is known as its 'powerhouse'?",
+   "options": [
+    "The mitochondria",
+    "The nucleus",
+    "The ribosome",
+    "The membrane"
+   ],
+   "answer": 0
   }
  ]
 }

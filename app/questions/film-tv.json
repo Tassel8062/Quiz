@@ -600,6 +600,306 @@
     "Little and Large"
    ],
    "answer": 0
+  },
+  {
+   "q": "Who played Jack Sparrow in 'Pirates of the Caribbean'?",
+   "options": [
+    "Johnny Depp",
+    "Orlando Bloom",
+    "Javier Bardem",
+    "Geoffrey Rush"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Godfather', what is the family's surname?",
+   "options": [
+    "Corleone",
+    "Soprano",
+    "Gambino",
+    "Montana"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film features the line 'Here's Johnny!'?",
+   "options": [
+    "The Shining",
+    "Psycho",
+    "Halloween",
+    "Carrie"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played Harry Potter in the films?",
+   "options": [
+    "Daniel Radcliffe",
+    "Rupert Grint",
+    "Tom Felton",
+    "Robert Pattinson"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which TV drama follows the Crawley family and their servants?",
+   "options": [
+    "Downton Abbey",
+    "Bridgerton",
+    "The Crown",
+    "Victoria"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which TV detective drives a red Jaguar Mk2 in Oxford?",
+   "options": [
+    "Inspector Morse",
+    "Inspector Lewis",
+    "Vera",
+    "Inspector Barnaby"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Only Fools and Horses', what is the name of Del Boy's younger brother?",
+   "options": [
+    "Rodney",
+    "Raquel",
+    "Trigger",
+    "Boycie"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which TV quiz features 'the Chasers'?",
+   "options": [
+    "The Chase",
+    "Eggheads",
+    "Pointless",
+    "Tipping Point"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who hosted 'Pointless' alongside Richard Osman?",
+   "options": [
+    "Alexander Armstrong",
+    "Bradley Walsh",
+    "Stephen Fry",
+    "Jeremy Vine"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which sitcom features the line 'I don't believe it!'?",
+   "options": [
+    "One Foot in the Grave",
+    "Fawlty Towers",
+    "Porridge",
+    "Yes Minister"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Friends', what is the name of Joey's stuffed penguin?",
+   "options": [
+    "Hugsy",
+    "Pingu",
+    "Waddles",
+    "Mr Flippy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote the Harry Potter books?",
+   "options": [
+    "J.K. Rowling",
+    "Philip Pullman",
+    "Roald Dahl",
+    "Terry Pratchett"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which actress played Princess Leia?",
+   "options": [
+    "Carrie Fisher",
+    "Natalie Portman",
+    "Daisy Ridley",
+    "Sigourney Weaver"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the evil AI computer in '2001: A Space Odyssey'?",
+   "options": [
+    "HAL 9000",
+    "Skynet",
+    "Mother",
+    "Joshua"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Matrix', which colour pill does Neo take?",
+   "options": [
+    "Red",
+    "Blue",
+    "Green",
+    "Yellow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film features a giant ape climbing the Empire State Building?",
+   "options": [
+    "King Kong",
+    "Godzilla",
+    "Mighty Joe Young",
+    "Planet of the Apes"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played Rocky Balboa?",
+   "options": [
+    "Sylvester Stallone",
+    "Arnold Schwarzenegger",
+    "Robert De Niro",
+    "Bruce Willis"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which TV show features the 'Iron Throne'?",
+   "options": [
+    "Game of Thrones",
+    "The Witcher",
+    "Vikings",
+    "House of Cards"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Breaking Bad', what is Walter White's alias?",
+   "options": [
+    "Heisenberg",
+    "Einstein",
+    "Mr Pink",
+    "The Cook"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which sitcom is set in the Nag's Head pub?",
+   "options": [
+    "Only Fools and Horses",
+    "Cheers",
+    "The Royle Family",
+    "Minder"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which TV soap is set in Weatherfield?",
+   "options": [
+    "Coronation Street",
+    "EastEnders",
+    "Emmerdale",
+    "Doctors"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film won the first-ever Oscar for Best Animated Feature, in 2002?",
+   "options": [
+    "Shrek",
+    "Toy Story",
+    "Finding Nemo",
+    "Monsters, Inc."
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played The Joker in 'The Dark Knight' (2008)?",
+   "options": [
+    "Heath Ledger",
+    "Jack Nicholson",
+    "Joaquin Phoenix",
+    "Jared Leto"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Dad's Army', what is the name of the town?",
+   "options": [
+    "Walmington-on-Sea",
+    "Royston Vasey",
+    "Holby",
+    "Midsomer"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which TV series follows the Shelby family?",
+   "options": [
+    "Peaky Blinders",
+    "Shameless",
+    "The Sopranos",
+    "Boardwalk Empire"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who presented 'Top Gear' with Richard Hammond and James May?",
+   "options": [
+    "Jeremy Clarkson",
+    "Chris Evans",
+    "Matt LeBlanc",
+    "Paddy McGuinness"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which 1980s film features a DeLorean time machine?",
+   "options": [
+    "Back to the Future",
+    "The Terminator",
+    "Bill & Ted's Excellent Adventure",
+    "Flight of the Navigator"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Wallace & Gromit film features a giant vegetable-eating rabbit?",
+   "options": [
+    "The Curse of the Were-Rabbit",
+    "A Grand Day Out",
+    "The Wrong Trousers",
+    "A Close Shave"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What kind of animal is Gromit?",
+   "options": [
+    "A dog",
+    "A rabbit",
+    "A sheep",
+    "A penguin"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which TV show's catchphrase is 'You are the weakest link, goodbye'?",
+   "options": [
+    "The Weakest Link",
+    "The Chase",
+    "Mastermind",
+    "Pointless"
+   ],
+   "answer": 0
   }
  ]
 }

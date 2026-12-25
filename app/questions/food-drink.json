@@ -600,6 +600,286 @@
     "Bolognese"
    ],
    "answer": 0
+  },
+  {
+   "q": "What is the main ingredient of a traditional black pudding?",
+   "options": [
+    "Blood",
+    "Black beans",
+    "Liquorice",
+    "Chocolate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which county is famous for its cream tea with clotted cream?",
+   "options": [
+    "Devon (and Cornwall)",
+    "Kent",
+    "Norfolk",
+    "Lancashire"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Italian dessert's name means 'pick me up'?",
+   "options": [
+    "Tiramisu",
+    "Panna cotta",
+    "Cannoli",
+    "Zabaglione"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which fish is traditionally used in kedgeree?",
+   "options": [
+    "Smoked haddock",
+    "Salmon",
+    "Cod",
+    "Mackerel"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main ingredient of a Spanish omelette besides eggs?",
+   "options": [
+    "Potato",
+    "Peppers",
+    "Chorizo",
+    "Rice"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is 'mushy peas' made from?",
+   "options": [
+    "Marrowfat peas",
+    "Garden peas",
+    "Chickpeas",
+    "Split lentils"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What drink is made by fermenting pears?",
+   "options": [
+    "Perry",
+    "Cider",
+    "Mead",
+    "Kombucha"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the Japanese spicy green paste served with sushi?",
+   "options": [
+    "Wasabi",
+    "Miso",
+    "Teriyaki",
+    "Tempura"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which herb is used in a classic Mojito?",
+   "options": [
+    "Mint",
+    "Basil",
+    "Coriander",
+    "Rosemary"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Pimm's No.1 is based on which spirit?",
+   "options": [
+    "Gin",
+    "Rum",
+    "Vodka",
+    "Whisky"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which nuts are in a Ferrero Rocher?",
+   "options": [
+    "Hazelnuts",
+    "Almonds",
+    "Peanuts",
+    "Walnuts"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What kind of pastry is used in a traditional baklava?",
+   "options": [
+    "Filo",
+    "Puff",
+    "Shortcrust",
+    "Choux"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which two vegetables star in a classic ratatouille?",
+   "options": [
+    "Aubergine and courgette",
+    "Potato and leek",
+    "Cabbage and bacon",
+    "Carrot and swede"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the large Italian sausage often sliced in sandwiches?",
+   "options": [
+    "Mortadella",
+    "Chorizo",
+    "Bratwurst",
+    "Kielbasa"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country does the Pavlova dessert come from (disputed between two)?",
+   "options": [
+    "Australia or New Zealand",
+    "France or Italy",
+    "USA or Canada",
+    "Russia or Ukraine"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Scottish fizzy drink is famously 'made in Scotland from girders'?",
+   "options": [
+    "Irn-Bru",
+    "Vimto",
+    "Tizer",
+    "Lucozade"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Vimto was first made in which city?",
+   "options": [
+    "Manchester",
+    "Leeds",
+    "Glasgow",
+    "Liverpool"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous Lancashire dish is a meat and potato stew baked in a pot?",
+   "options": [
+    "Lancashire hotpot",
+    "Scouse",
+    "Cawl",
+    "Stovies"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "'Scouse' is a stew associated with which city?",
+   "options": [
+    "Liverpool",
+    "Manchester",
+    "Newcastle",
+    "Leeds"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What type of cheese is Wensleydale?",
+   "options": [
+    "A crumbly Yorkshire cheese",
+    "A Welsh blue",
+    "A soft French cheese",
+    "A Dutch hard cheese"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which fruit is used to make guacamole?",
+   "options": [
+    "Avocado",
+    "Lime",
+    "Mango",
+    "Kiwi"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main ingredient of a Yorkshire curd tart?",
+   "options": [
+    "Curd cheese",
+    "Custard",
+    "Lemon",
+    "Treacle"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which pudding is made from rice, milk and sugar, often with jam?",
+   "options": [
+    "Rice pudding",
+    "Semolina",
+    "Tapioca",
+    "Bread and butter pudding"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is 'fondue' traditionally made with?",
+   "options": [
+    "Melted cheese",
+    "Melted butter",
+    "Hot oil only",
+    "Gravy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which spirit is used in a Moscow Mule?",
+   "options": [
+    "Vodka",
+    "Gin",
+    "Rum",
+    "Tequila"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does a sommelier specialise in?",
+   "options": [
+    "Wine",
+    "Cheese",
+    "Bread",
+    "Coffee"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which grain is used to make most Scotch whisky?",
+   "options": [
+    "Malted barley",
+    "Rice",
+    "Corn",
+    "Rye"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What colour is the flesh of a cantaloupe melon?",
+   "options": [
+    "Orange",
+    "Green",
+    "White",
+    "Red"
+   ],
+   "answer": 0
   }
  ]
 }

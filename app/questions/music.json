@@ -600,6 +600,306 @@
     "James"
    ],
    "answer": 0
+  },
+  {
+   "q": "Which band sang 'Wonderwall'?",
+   "options": [
+    "Oasis",
+    "Blur",
+    "The Verve",
+    "Travis"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer had a 1984 hit with 'Careless Whisper'?",
+   "options": [
+    "George Michael",
+    "Andrew Ridgeley",
+    "Simon Le Bon",
+    "Boy George"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band sang 'Don't Stop Believin''?",
+   "options": [
+    "Journey",
+    "Foreigner",
+    "Boston",
+    "REO Speedwagon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who sang 'I Will Always Love You' in 'The Bodyguard'?",
+   "options": [
+    "Whitney Houston",
+    "Dolly Parton",
+    "Mariah Carey",
+    "Celine Dion"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who originally wrote and sang 'I Will Always Love You'?",
+   "options": [
+    "Dolly Parton",
+    "Whitney Houston",
+    "Linda Ronstadt",
+    "Tammy Wynette"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band's debut album was 'Whatever People Say I Am, That's What I'm Not'?",
+   "options": [
+    "Arctic Monkeys",
+    "The Libertines",
+    "Kaiser Chiefs",
+    "Franz Ferdinand"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer sang the James Bond theme 'Skyfall'?",
+   "options": [
+    "Adele",
+    "Sam Smith",
+    "Billie Eilish",
+    "Shirley Bassey"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band sang 'Bohemian Rhapsody'?",
+   "options": [
+    "Queen",
+    "The Who",
+    "Led Zeppelin",
+    "Pink Floyd"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Pink Floyd album has a prism on the cover?",
+   "options": [
+    "The Dark Side of the Moon",
+    "The Wall",
+    "Wish You Were Here",
+    "Animals"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who is known as 'The Godfather of Soul'?",
+   "options": [
+    "James Brown",
+    "Marvin Gaye",
+    "Otis Redding",
+    "Ray Charles"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Manchester band sang 'I Am the Resurrection'?",
+   "options": [
+    "The Stone Roses",
+    "Happy Mondays",
+    "Inspiral Carpets",
+    "The Charlatans"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which girl group sang 'About You Now'?",
+   "options": [
+    "Sugababes",
+    "Girls Aloud",
+    "All Saints",
+    "Little Mix"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which group won 'The X Factor' in 2011?",
+   "options": [
+    "Little Mix",
+    "One Direction",
+    "JLS",
+    "Fifth Harmony"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer is known as 'the Material Girl'?",
+   "options": [
+    "Madonna",
+    "Cyndi Lauper",
+    "Kylie Minogue",
+    "Debbie Harry"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What nationality is Kylie Minogue?",
+   "options": [
+    "Australian",
+    "New Zealander",
+    "British",
+    "Canadian"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Beatles album features a zebra crossing on the cover?",
+   "options": [
+    "Abbey Road",
+    "Let It Be",
+    "Revolver",
+    "Help!"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band sang 'Livin' on a Prayer'?",
+   "options": [
+    "Bon Jovi",
+    "Def Leppard",
+    "Aerosmith",
+    "Whitesnake"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who sang 'Uptown Funk' with Mark Ronson?",
+   "options": [
+    "Bruno Mars",
+    "Pharrell Williams",
+    "Justin Timberlake",
+    "The Weeknd"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which classical composer was deaf in later life?",
+   "options": [
+    "Beethoven",
+    "Mozart",
+    "Bach",
+    "Chopin"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which instrument has a bow and is the largest of the string family?",
+   "options": [
+    "Double bass",
+    "Cello",
+    "Viola",
+    "Violin"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band sang 'Sweet Child O' Mine'?",
+   "options": [
+    "Guns N' Roses",
+    "Mötley Crüe",
+    "AC/DC",
+    "Metallica"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer is known as 'the Rocket Man'?",
+   "options": [
+    "Elton John",
+    "David Bowie",
+    "Rod Stewart",
+    "Freddie Mercury"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who released the album 'Thriller'?",
+   "options": [
+    "Michael Jackson",
+    "Prince",
+    "Lionel Richie",
+    "Stevie Wonder"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer's alter ego was Ziggy Stardust?",
+   "options": [
+    "David Bowie",
+    "Marc Bolan",
+    "Iggy Pop",
+    "Lou Reed"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Irish band sang 'Linger' and 'Zombie'?",
+   "options": [
+    "The Cranberries",
+    "The Corrs",
+    "U2",
+    "Snow Patrol"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which family band sang 'Breathless' and 'Runaway'?",
+   "options": [
+    "The Corrs",
+    "The Nolans",
+    "The Osmonds",
+    "Hanson"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer wrote 'Imagine'?",
+   "options": [
+    "John Lennon",
+    "Paul McCartney",
+    "Bob Dylan",
+    "George Harrison"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Spice Girl was known as 'Posh'?",
+   "options": [
+    "Victoria",
+    "Geri",
+    "Mel B",
+    "Emma"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band sang 'Mr Blue Sky'?",
+   "options": [
+    "Electric Light Orchestra",
+    "The Moody Blues",
+    "10cc",
+    "Supertramp"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which musical instrument does Jools Holland play?",
+   "options": [
+    "Piano",
+    "Guitar",
+    "Saxophone",
+    "Drums"
+   ],
+   "answer": 0
   }
  ]
 }

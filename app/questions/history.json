@@ -600,6 +600,296 @@
     "John Nash"
    ],
    "answer": 0
+  },
+  {
+   "q": "Which Tudor monarch founded the Church of England?",
+   "options": [
+    "Henry VIII",
+    "Elizabeth I",
+    "Edward VI",
+    "Henry VII"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the last Anglo-Saxon king of England, killed at Hastings?",
+   "options": [
+    "Harold II",
+    "Edward the Confessor",
+    "Alfred the Great",
+    "Æthelred"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the name of the plague that swept Europe in the 1340s?",
+   "options": [
+    "The Black Death",
+    "The Great Plague",
+    "Spanish flu",
+    "Smallpox"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which monarch was executed in 1649?",
+   "options": [
+    "Charles I",
+    "Charles II",
+    "James I",
+    "Mary, Queen of Scots"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who ruled England as Lord Protector after the Civil War?",
+   "options": [
+    "Oliver Cromwell",
+    "Thomas Cromwell",
+    "Richard III",
+    "William of Orange"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Queen of Scots was executed in 1587?",
+   "options": [
+    "Mary",
+    "Margaret",
+    "Anne",
+    "Elizabeth"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the Suffragettes campaign for?",
+   "options": [
+    "Votes for women",
+    "An end to slavery",
+    "Free schools",
+    "Shorter working hours"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who led the Suffragette movement and founded the WSPU?",
+   "options": [
+    "Emmeline Pankhurst",
+    "Florence Nightingale",
+    "Mary Seacole",
+    "Elizabeth Fry"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous Roman wall was built in Scotland, north of Hadrian's?",
+   "options": [
+    "The Antonine Wall",
+    "Offa's Dyke",
+    "The Great Wall",
+    "Severus's Wall"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the first Roman emperor?",
+   "options": [
+    "Augustus",
+    "Julius Caesar",
+    "Nero",
+    "Caligula"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which British engineer built the Great Western Railway?",
+   "options": [
+    "Isambard Kingdom Brunel",
+    "George Stephenson",
+    "Thomas Telford",
+    "James Watt"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the name of George Stephenson's famous 1829 locomotive?",
+   "options": [
+    "Rocket",
+    "Flying Scotsman",
+    "Mallard",
+    "Puffing Billy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year did the Second World War begin?",
+   "options": [
+    "1939",
+    "1938",
+    "1940",
+    "1941"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the name of the evacuation of troops from France in 1940?",
+   "options": [
+    "Dunkirk",
+    "D-Day",
+    "Arnhem",
+    "Gallipoli"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous code-breaking centre was based at a Buckinghamshire mansion?",
+   "options": [
+    "Bletchley Park",
+    "Chequers",
+    "Blenheim Palace",
+    "Cliveden"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the British Prime Minister when the Falklands War began?",
+   "options": [
+    "Margaret Thatcher",
+    "James Callaghan",
+    "John Major",
+    "Harold Wilson"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which US president was in office during the Cuban Missile Crisis?",
+   "options": [
+    "John F. Kennedy",
+    "Richard Nixon",
+    "Dwight Eisenhower",
+    "Lyndon Johnson"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which wall fell in 1989, reuniting a German city?",
+   "options": [
+    "The Berlin Wall",
+    "The Bonn Wall",
+    "Hadrian's Wall",
+    "The Iron Wall"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the first person to climb Everest with Tenzing Norgay?",
+   "options": [
+    "Edmund Hillary",
+    "George Mallory",
+    "Chris Bonington",
+    "Ranulph Fiennes"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year did they first climb Everest?",
+   "options": [
+    "1953",
+    "1945",
+    "1961",
+    "1969"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous ship sank in the Solent in 1545 and was raised in 1982?",
+   "options": [
+    "The Mary Rose",
+    "The Golden Hind",
+    "HMS Victory",
+    "The Endeavour"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which explorer's ship was called the Golden Hind?",
+   "options": [
+    "Francis Drake",
+    "Walter Raleigh",
+    "James Cook",
+    "John Cabot"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which leader was known as 'the Iron Lady'?",
+   "options": [
+    "Margaret Thatcher",
+    "Golda Meir",
+    "Indira Gandhi",
+    "Angela Merkel"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which ancient wonder stood in Alexandria?",
+   "options": [
+    "The Lighthouse (Pharos)",
+    "The Hanging Gardens",
+    "The Colossus",
+    "The Mausoleum"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which city was nicknamed 'Cottonopolis'?",
+   "options": [
+    "Manchester",
+    "Preston",
+    "Blackburn",
+    "Bolton"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Preston campaigner launched the famous 'teetotal' pledge in 1832?",
+   "options": [
+    "Joseph Livesey",
+    "Richard Arkwright",
+    "John Horrocks",
+    "Edward Baines"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which inventor from Preston created the water frame for spinning cotton?",
+   "options": [
+    "Richard Arkwright",
+    "James Hargreaves",
+    "Samuel Crompton",
+    "Edmund Cartwright"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the first man to sail around the world, whose expedition finished in 1522?",
+   "options": [
+    "Ferdinand Magellan's expedition",
+    "Christopher Columbus",
+    "Vasco da Gama",
+    "Francis Drake"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was Britain's first Labour Prime Minister?",
+   "options": [
+    "Ramsay MacDonald",
+    "Clement Attlee",
+    "Harold Wilson",
+    "Keir Hardie"
+   ],
+   "answer": 0
   }
  ]
 }

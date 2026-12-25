@@ -900,6 +900,306 @@
     "Healing with food"
    ],
    "answer": 0
+  },
+  {
+   "q": "What is the name of Donald Duck's girlfriend?",
+   "options": [
+    "Daisy Duck",
+    "Minnie Mouse",
+    "Clarabelle",
+    "Scrooge"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Donald Duck's rich uncle?",
+   "options": [
+    "Scrooge McDuck",
+    "Ludwig Von Drake",
+    "Gyro Gearloose",
+    "Gladstone Gander"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What are the names of Donald Duck's three nephews?",
+   "options": [
+    "Huey, Dewey and Louie",
+    "Chip, Dale and Pete",
+    "Tick, Tock and Tack",
+    "Larry, Moe and Curly"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What kind of animal is Goofy?",
+   "options": [
+    "A dog",
+    "A cow",
+    "A horse",
+    "A goat"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What are the two chipmunks in Disney cartoons called?",
+   "options": [
+    "Chip and Dale",
+    "Alvin and Simon",
+    "Pip and Squeak",
+    "Tic and Tac"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the fairy in 'Pinocchio' who brings him to life?",
+   "options": [
+    "The Blue Fairy",
+    "Tinker Bell",
+    "Flora",
+    "The Fairy Godmother"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Cinderella', what are the names of the two mice?",
+   "options": [
+    "Jaq and Gus",
+    "Chip and Dale",
+    "Timothy and Tom",
+    "Remy and Emile"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Cinderella's stepmother?",
+   "options": [
+    "Lady Tremaine",
+    "Mother Gothel",
+    "Madame Medusa",
+    "Lady Bane"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Sleeping Beauty', what are the names of the three good fairies?",
+   "options": [
+    "Flora, Fauna and Merryweather",
+    "Rose, Lily and Daisy",
+    "Faith, Hope and Charity",
+    "Tinker, Silver and Iridessa"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Peter Pan's home called?",
+   "options": [
+    "Neverland",
+    "Wonderland",
+    "Narnia",
+    "Atlantis"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which animal follows Captain Hook around in 'Peter Pan'?",
+   "options": [
+    "A crocodile",
+    "A shark",
+    "A parrot",
+    "An octopus"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Jungle Book', what is the name of the tiger?",
+   "options": [
+    "Shere Khan",
+    "Rajah",
+    "Scar",
+    "Bagheera"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Jungle Book', what kind of animal is Kaa?",
+   "options": [
+    "A python",
+    "A cobra",
+    "A tiger",
+    "A monkey"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Tangled', what is the name of Rapunzel's chameleon?",
+   "options": [
+    "Pascal",
+    "Maximus",
+    "Flynn",
+    "Meeko"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Tangled', what is the name of the horse?",
+   "options": [
+    "Maximus",
+    "Pascal",
+    "Philippe",
+    "Khan"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Pocahontas's raccoon friend?",
+   "options": [
+    "Meeko",
+    "Flit",
+    "Percy",
+    "Rocket"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Brave', where is Merida from?",
+   "options": [
+    "Scotland",
+    "Ireland",
+    "Wales",
+    "Norway"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Ratatouille', in which city does Remy cook?",
+   "options": [
+    "Paris",
+    "Rome",
+    "London",
+    "New York"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Coco', what instrument does Miguel want to play?",
+   "options": [
+    "The guitar",
+    "The trumpet",
+    "The violin",
+    "The drums"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Up', what is the name of the talking dog?",
+   "options": [
+    "Dug",
+    "Russell",
+    "Kevin",
+    "Muntz"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Up', what is Kevin?",
+   "options": [
+    "A giant bird",
+    "A dog",
+    "A boy scout",
+    "A balloon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the robot's name in the Pixar film about a lonely rubbish collector?",
+   "options": [
+    "WALL-E",
+    "EVE",
+    "R2-D2",
+    "Baymax"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the inflatable healthcare robot in 'Big Hero 6'?",
+   "options": [
+    "Baymax",
+    "WALL-E",
+    "Hiro",
+    "Bolt"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Lilo & Stitch', on which island does Lilo live?",
+   "options": [
+    "Kauai, Hawaii",
+    "Tahiti",
+    "Fiji",
+    "Bali"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What number is Stitch, as an experiment?",
+   "options": [
+    "626",
+    "007",
+    "101",
+    "42"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Monsters, Inc.', what is the little girl called?",
+   "options": [
+    "Boo",
+    "Mary",
+    "Ellie",
+    "Lucy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Mike Wazowski's university in the Monsters prequel?",
+   "options": [
+    "Monsters University",
+    "Scare College",
+    "Monster Academy",
+    "Fright Hall"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Inside Out', which emotion is the main character's leader?",
+   "options": [
+    "Joy",
+    "Anger",
+    "Fear",
+    "Sadness"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Zootropolis', what kind of animal is Judy Hopps?",
+   "options": [
+    "A rabbit",
+    "A fox",
+    "A sloth",
+    "A sheep"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Zootropolis', what is the sloth at the DMV called?",
+   "options": [
+    "Flash",
+    "Sid",
+    "Speedy",
+    "Slow Joe"
+   ],
+   "answer": 0
   }
  ]
 }

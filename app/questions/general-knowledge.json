@@ -590,6 +590,296 @@
     "196"
    ],
    "answer": 0
+  },
+  {
+   "q": "How many pieces does each player start with in chess?",
+   "options": [
+    "16",
+    "12",
+    "8",
+    "20"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a female fox called?",
+   "options": [
+    "A vixen",
+    "A doe",
+    "A sow",
+    "A jenny"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which is the smallest planet in our solar system?",
+   "options": [
+    "Mercury",
+    "Mars",
+    "Pluto",
+    "Venus"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the plural of 'cactus'?",
+   "options": [
+    "Cacti",
+    "Cactuses only",
+    "Cactae",
+    "Cactuss"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many sides does a pentagon have?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which month has 28 days in a non-leap year?",
+   "options": [
+    "February",
+    "April",
+    "June",
+    "November"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the first book of the Bible?",
+   "options": [
+    "Genesis",
+    "Exodus",
+    "Matthew",
+    "Psalms"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many colours are in a rainbow?",
+   "options": [
+    "7",
+    "6",
+    "5",
+    "8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous ship was found in 1985 by Robert Ballard?",
+   "options": [
+    "The Titanic",
+    "The Mary Rose",
+    "The Lusitania",
+    "The Bismarck"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name for a baby goat?",
+   "options": [
+    "A kid",
+    "A calf",
+    "A lamb",
+    "A foal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which British coin is seven-sided?",
+   "options": [
+    "The 50p (and 20p)",
+    "The £1",
+    "The 10p",
+    "The 2p"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many squares are on a chessboard?",
+   "options": [
+    "64",
+    "81",
+    "100",
+    "49"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the opposite of 'nocturnal'?",
+   "options": [
+    "Diurnal",
+    "Crepuscular",
+    "Lunar",
+    "Seasonal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which word describes a person who doesn't eat any animal products?",
+   "options": [
+    "Vegan",
+    "Vegetarian",
+    "Pescatarian",
+    "Flexitarian"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does 'RSVP' ask you to do?",
+   "options": [
+    "Reply to an invitation",
+    "Bring a present",
+    "Dress smartly",
+    "Arrive early"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Northern Ireland?",
+   "options": [
+    "Belfast",
+    "Derry",
+    "Armagh",
+    "Newry"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the Prime Minister's official London home?",
+   "options": [
+    "10 Downing Street",
+    "11 Downing Street",
+    "Buckingham Palace",
+    "Chequers"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous diarist hid in an Amsterdam annex during WWII?",
+   "options": [
+    "Anne Frank",
+    "Samuel Pepys",
+    "Virginia Woolf",
+    "Etty Hillesum"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which instrument measures temperature?",
+   "options": [
+    "A thermometer",
+    "A barometer",
+    "A seismograph",
+    "A speedometer"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many dots are on a standard six-sided die in total?",
+   "options": [
+    "21",
+    "18",
+    "24",
+    "36"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which word means 'fear of spiders'?",
+   "options": [
+    "Arachnophobia",
+    "Claustrophobia",
+    "Agoraphobia",
+    "Acrophobia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the hardest-working muscle, beating around 100,000 times a day?",
+   "options": [
+    "The heart",
+    "The tongue",
+    "The jaw",
+    "The calf"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which London street is famous for its theatres?",
+   "options": [
+    "Shaftesbury Avenue",
+    "Oxford Street",
+    "Downing Street",
+    "Carnaby Street"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In Cluedo, what colour is Professor Plum?",
+   "options": [
+    "Purple",
+    "Green",
+    "Yellow",
+    "Blue"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many letters are in the English alphabet?",
+   "options": [
+    "26",
+    "24",
+    "28",
+    "25"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Monopoly property is the cheapest in the UK version?",
+   "options": [
+    "Old Kent Road",
+    "Whitechapel Road",
+    "The Angel Islington",
+    "Euston Road"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name for the fear of heights?",
+   "options": [
+    "Acrophobia",
+    "Hydrophobia",
+    "Nyctophobia",
+    "Ophidiophobia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous sleuth was created by Arthur Conan Doyle?",
+   "options": [
+    "Sherlock Holmes",
+    "Hercule Poirot",
+    "Miss Marple",
+    "Father Brown"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which day of the week is named after the Norse god Thor?",
+   "options": [
+    "Thursday",
+    "Tuesday",
+    "Friday",
+    "Wednesday"
+   ],
+   "answer": 0
   }
  ]
 }
