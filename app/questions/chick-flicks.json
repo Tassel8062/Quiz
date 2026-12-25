@@ -420,6 +420,426 @@
     "Ryan Gosling"
    ],
    "answer": 0
+  },
+  {
+   "q": "Who directed 'Pretty Woman'?",
+   "options": [
+    "Garry Marshall",
+    "Nora Ephron",
+    "Rob Reiner",
+    "Richard Curtis"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Richard Gere's character called in 'Pretty Woman'?",
+   "options": [
+    "Edward Lewis",
+    "Edward Rochester",
+    "Mark Darcy",
+    "Will Thacker"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "On which famous street does Vivian go shopping in 'Pretty Woman'?",
+   "options": [
+    "Rodeo Drive",
+    "Fifth Avenue",
+    "Sunset Boulevard",
+    "Oxford Street"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which opera does Edward take Vivian to see?",
+   "options": [
+    "La traviata",
+    "Carmen",
+    "Madame Butterfly",
+    "Tosca"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who sang the original 'Oh, Pretty Woman'?",
+   "options": [
+    "Roy Orbison",
+    "Elvis Presley",
+    "Buddy Holly",
+    "Del Shannon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Julia Roberts's character called in 'Notting Hill'?",
+   "options": [
+    "Anna Scott",
+    "Vivian Ward",
+    "Anna Leonowens",
+    "Julia Scott"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Hugh Grant's scruffy Welsh flatmate in 'Notting Hill'?",
+   "options": [
+    "Spike",
+    "Bernie",
+    "Martin",
+    "Max"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does Will spill on Anna in 'Notting Hill'?",
+   "options": [
+    "Orange juice",
+    "Coffee",
+    "Red wine",
+    "Milkshake"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What colour is Will's famous front door in 'Notting Hill'?",
+   "options": [
+    "Blue",
+    "Red",
+    "Green",
+    "Yellow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote 'Notting Hill', 'Four Weddings' and 'Love Actually'?",
+   "options": [
+    "Richard Curtis",
+    "Nora Ephron",
+    "Ben Elton",
+    "Helen Fielding"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Ronan Keating had a UK number one with which song from 'Notting Hill'?",
+   "options": [
+    "When You Say Nothing at All",
+    "Life Is a Rollercoaster",
+    "Lovin' Each Day",
+    "She"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Dirty Dancing', what is the holiday resort called?",
+   "options": [
+    "Kellerman's",
+    "Butlin's",
+    "Haven",
+    "The Catskill Lodge"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does Baby famously say she carried in 'Dirty Dancing'?",
+   "options": [
+    "A watermelon",
+    "A pineapple",
+    "A suitcase",
+    "A record player"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year is 'Dirty Dancing' set?",
+   "options": [
+    "1963",
+    "1957",
+    "1969",
+    "1972"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Baby in 'Dirty Dancing'?",
+   "options": [
+    "Jennifer Grey",
+    "Jennifer Beals",
+    "Molly Ringwald",
+    "Demi Moore"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote the screenplay for 'Mean Girls'?",
+   "options": [
+    "Tina Fey",
+    "Amy Poehler",
+    "Nora Ephron",
+    "Diablo Cody"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Regina George in 'Mean Girls'?",
+   "options": [
+    "Rachel McAdams",
+    "Lindsay Lohan",
+    "Amanda Seyfried",
+    "Lacey Chabert"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Mean Girls', where did Cady grow up before moving to America?",
+   "options": [
+    "Africa",
+    "Australia",
+    "Canada",
+    "England"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do the Plastics call their scrapbook of insults?",
+   "options": [
+    "The Burn Book",
+    "The Slam Book",
+    "The Black Book",
+    "The Hate Diary"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which word is Gretchen desperately trying to 'make happen' in 'Mean Girls'?",
+   "options": [
+    "Fetch",
+    "Grool",
+    "Sick",
+    "Rad"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Legally Blonde', which boyfriend dumps Elle?",
+   "options": [
+    "Warner Huntington III",
+    "Emmett Richmond",
+    "Professor Callahan",
+    "Brooke's stepson"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Emmett in 'Legally Blonde'?",
+   "options": [
+    "Luke Wilson",
+    "Owen Wilson",
+    "Matthew McConaughey",
+    "Paul Rudd"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the 2003 sequel to 'Legally Blonde' called?",
+   "options": [
+    "Red, White & Blonde",
+    "Blonde Ambition",
+    "Back to Harvard",
+    "Blonde Justice"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Elle's famous flirting move in 'Legally Blonde'?",
+   "options": [
+    "The bend and snap",
+    "The hair flip",
+    "The wink and whistle",
+    "The pout"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote the 'Bridget Jones's Diary' novel?",
+   "options": [
+    "Helen Fielding",
+    "Sophie Kinsella",
+    "Marian Keyes",
+    "Jojo Moyes"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Jane Austen novel inspired 'Bridget Jones's Diary'?",
+   "options": [
+    "Pride and Prejudice",
+    "Emma",
+    "Persuasion",
+    "Sense and Sensibility"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the second Bridget Jones film called?",
+   "options": [
+    "The Edge of Reason",
+    "Bridget Jones's Baby",
+    "Mad About the Boy",
+    "Back to Life"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Noah in 'The Notebook'?",
+   "options": [
+    "Ryan Gosling",
+    "Channing Tatum",
+    "James Marsden",
+    "Zac Efron"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which actress plays the older Allie in 'The Notebook', and is the director's mother?",
+   "options": [
+    "Gena Rowlands",
+    "Diane Keaton",
+    "Shirley MacLaine",
+    "Meryl Streep"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Sophie in 'Mamma Mia!'?",
+   "options": [
+    "Amanda Seyfried",
+    "Lily James",
+    "Anne Hathaway",
+    "Emma Stone"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which James Bond actor sings as Sam in 'Mamma Mia!'?",
+   "options": [
+    "Pierce Brosnan",
+    "Daniel Craig",
+    "Roger Moore",
+    "Timothy Dalton"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was Donna's old band called in 'Mamma Mia!'?",
+   "options": [
+    "Donna and the Dynamos",
+    "The Dancing Queens",
+    "Super Troupers",
+    "The Waterloos"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the 2018 sequel to 'Mamma Mia!' called?",
+   "options": [
+    "Here We Go Again",
+    "Take a Chance on Me",
+    "The Winner Takes It All",
+    "Gimme! Gimme! Gimme!"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country is Sandy from in 'Grease'?",
+   "options": [
+    "Australia",
+    "Canada",
+    "England",
+    "New Zealand"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the school in 'Grease'?",
+   "options": [
+    "Rydell High",
+    "Ridgemont High",
+    "North Shore High",
+    "East High"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Rizzo in 'Grease'?",
+   "options": [
+    "Stockard Channing",
+    "Olivia Newton-John",
+    "Didi Conn",
+    "Dinah Manoff"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Anne Hathaway's character called in 'The Devil Wears Prada'?",
+   "options": [
+    "Andy Sachs",
+    "Emily Charlton",
+    "Mia Thermopolis",
+    "Rachel Green"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which actor plays Nigel, the fashion director, in 'The Devil Wears Prada'?",
+   "options": [
+    "Stanley Tucci",
+    "Simon Baker",
+    "Adrian Grenier",
+    "Hugh Grant"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Harry in 'When Harry Met Sally...'?",
+   "options": [
+    "Billy Crystal",
+    "Tom Hanks",
+    "Steve Martin",
+    "Bill Murray"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which famous deli does the 'I'll have what she's having' scene happen?",
+   "options": [
+    "Katz's",
+    "Carnegie Deli",
+    "Junior's",
+    "Russ & Daughters"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote 'When Harry Met Sally...'?",
+   "options": [
+    "Nora Ephron",
+    "Richard Curtis",
+    "Tina Fey",
+    "Nancy Meyers"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "At the start of 'When Harry Met Sally...', the pair drive from Chicago to which city?",
+   "options": [
+    "New York",
+    "Los Angeles",
+    "Boston",
+    "Seattle"
+   ],
+   "answer": 0
   }
  ]
 }

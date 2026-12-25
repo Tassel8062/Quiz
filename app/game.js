@@ -57,8 +57,8 @@ const T = {
   bombFeedback: 1300,
   bombPick: 8000,
   bombExplode: 6000,
-  bombFuseMin: 35000,
-  bombFuseMax: 55000,
+  bombFuseMin: 18000,
+  bombFuseMax: 75000,
   questionLead: 400,
 };
 
@@ -542,11 +542,20 @@ class Game {
     const fuse = T.bombFuseMin + Math.random() * (T.bombFuseMax - T.bombFuseMin);
     b.fuseEndsAt = this.now() + fuse;
     b.fuseStart = this.now();
+    // what the screens show is a bluff: it ramps against a decoy fuse (could be shorter or longer than the
+    // real one) and wobbles about, so the sights and sounds never give away when it'll actually go bang
+    b.decoy = fuse * (0.55 + Math.random() * 0.9);
+    b.wobble = 0;
     clearTimeout(this.fuseTimer);
     this.fuseTimer = setTimeout(() => this.explode(), fuse);
     // keep screens updated as the fuse burns down, so the tension builds smoothly
     clearInterval(this.heatTimer);
-    this.heatTimer = setInterval(() => { if (this.phase === 'question' && this.bomb && !this.bomb.exploded) this.changed(); }, 1000);
+    this.heatTimer = setInterval(() => {
+      if (this.phase !== 'question' || !this.bomb || this.bomb.exploded) return;
+      const bb = this.bomb;
+      bb.wobble = Math.max(-.15, Math.min(.15, bb.wobble + (Math.random() - .5) * .14));
+      this.changed();
+    }, 1000);
     this.nextBombQuestion();
   }
 
@@ -676,7 +685,7 @@ class Game {
         holderId: b.holderId, feedback: b.feedback, exploded: b.exploded, number: b.number, choosing: !!b.choosing, lastPass: b.lastPass || null,
         total: b.number + b.left - (b.exploded ? 0 : 1) + (b.exploded ? 0 : 0),
         // fuse progress is deliberately vague: 0..1 of elapsed, client uses it for tick speed
-        heat: b.fuseEndsAt ? Math.min(1, (this.now() - b.fuseStart) / (b.fuseEndsAt - b.fuseStart)) : 0,
+        heat: b.fuseEndsAt ? Math.max(0, Math.min(1, (this.now() - b.fuseStart) / (b.decoy || (b.fuseEndsAt - b.fuseStart)) + (b.wobble || 0))) : 0,
       };
     }
     if (this.phase === 'gameOver' || this.phase === 'roundScores') {

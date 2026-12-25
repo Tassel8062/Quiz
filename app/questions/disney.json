@@ -420,6 +420,486 @@
     "Felix"
    ],
    "answer": 0
+  },
+  {
+   "q": "In which year was Disney's 'Snow White and the Seven Dwarfs' released?",
+   "options": [
+    "1937",
+    "1928",
+    "1950",
+    "1944"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which of the Seven Dwarfs never speaks?",
+   "options": [
+    "Dopey",
+    "Bashful",
+    "Sleepy",
+    "Sneezy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which song do the Seven Dwarfs sing on their way home from work?",
+   "options": [
+    "Heigh-Ho",
+    "Bibbidi-Bobbidi-Boo",
+    "Zip-a-Dee-Doo-Dah",
+    "Hakuna Matata"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Walt Disney's special Oscar for 'Snow White' came with how many miniature statuettes?",
+   "options": [
+    "Seven",
+    "Three",
+    "Five",
+    "Twelve"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who voiced Mufasa in 'The Lion King' (1994)?",
+   "options": [
+    "James Earl Jones",
+    "Morgan Freeman",
+    "Samuel L. Jackson",
+    "Denzel Washington"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who voiced Scar in 'The Lion King' (1994)?",
+   "options": [
+    "Jeremy Irons",
+    "Alan Rickman",
+    "Tim Curry",
+    "Anthony Hopkins"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which British comedian voiced Zazu the hornbill in 'The Lion King'?",
+   "options": [
+    "Rowan Atkinson",
+    "John Cleese",
+    "Eddie Izzard",
+    "Ricky Gervais"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote the music for the songs in 'The Lion King' (1994)?",
+   "options": [
+    "Elton John",
+    "Phil Collins",
+    "Alan Menken",
+    "Lin-Manuel Miranda"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which of these is one of the three hyenas in 'The Lion King'?",
+   "options": [
+    "Shenzi",
+    "Nala",
+    "Sarabi",
+    "Kiara"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "'The Lion King' borrows heavily from which Shakespeare play?",
+   "options": [
+    "Hamlet",
+    "Macbeth",
+    "King Lear",
+    "Othello"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who voices Elsa in 'Frozen'?",
+   "options": [
+    "Idina Menzel",
+    "Kristen Bell",
+    "Mandy Moore",
+    "Kristin Chenoweth"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who voices Olaf in 'Frozen'?",
+   "options": [
+    "Josh Gad",
+    "Jonathan Groff",
+    "Josh Groban",
+    "Jack Black"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the kingdom in 'Frozen'?",
+   "options": [
+    "Arendelle",
+    "Corona",
+    "Agrabah",
+    "DunBroch"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "'Frozen' is loosely based on which Hans Christian Andersen tale?",
+   "options": [
+    "The Snow Queen",
+    "The Ice Maiden",
+    "The Little Match Girl",
+    "The Steadfast Tin Soldier"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which charming prince turns out to be the villain in 'Frozen'?",
+   "options": [
+    "Prince Hans",
+    "Prince Eric",
+    "Prince Phillip",
+    "Prince Naveen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Pixar's hopping desk lamp mascot called?",
+   "options": [
+    "Luxo Jr.",
+    "Lampy",
+    "Wall-E",
+    "Pixie"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which tech boss owned Pixar before Disney bought it?",
+   "options": [
+    "Steve Jobs",
+    "Bill Gates",
+    "Jeff Bezos",
+    "Elon Musk"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year did Disney buy Pixar?",
+   "options": [
+    "2006",
+    "1995",
+    "2001",
+    "2012"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who voiced Ariel in 'The Little Mermaid' (1989)?",
+   "options": [
+    "Jodi Benson",
+    "Paige O'Hara",
+    "Linda Larkin",
+    "Idina Menzel"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What are the names of Ursula's two eels?",
+   "options": [
+    "Flotsam and Jetsam",
+    "Sneaky and Slimy",
+    "Fluke and Flounder",
+    "Bubbles and Squeak"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Ariel's father in 'The Little Mermaid'?",
+   "options": [
+    "King Triton",
+    "King Neptune",
+    "King Poseidon",
+    "King Atlas"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does Ariel give Ursula in exchange for legs?",
+   "options": [
+    "Her voice",
+    "Her hair",
+    "Her tail",
+    "Her crown"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which song from 'The Little Mermaid' won the Oscar?",
+   "options": [
+    "Under the Sea",
+    "Part of Your World",
+    "Kiss the Girl",
+    "Poor Unfortunate Souls"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which was the first animated film nominated for the Best Picture Oscar?",
+   "options": [
+    "Beauty and the Beast",
+    "The Lion King",
+    "Snow White and the Seven Dwarfs",
+    "Toy Story"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Gaston's bumbling sidekick?",
+   "options": [
+    "LeFou",
+    "Lumière",
+    "Maurice",
+    "Cogsworth"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Belle's inventor father?",
+   "options": [
+    "Maurice",
+    "Gaston",
+    "Geppetto",
+    "Philippe"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who voiced Mrs Potts in 'Beauty and the Beast' (1991)?",
+   "options": [
+    "Angela Lansbury",
+    "Julie Andrews",
+    "Maggie Smith",
+    "Judi Dench"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Beauty and the Beast', what counts down the time left to break the spell?",
+   "options": [
+    "An enchanted rose",
+    "A clock",
+    "A candle",
+    "An hourglass"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who voiced the Genie in 'Aladdin' (1992)?",
+   "options": [
+    "Robin Williams",
+    "Will Smith",
+    "Eddie Murphy",
+    "Jim Carrey"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Jafar's parrot?",
+   "options": [
+    "Iago",
+    "Abu",
+    "Rajah",
+    "Zazu"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Princess Jasmine's tiger?",
+   "options": [
+    "Rajah",
+    "Shere Khan",
+    "Abu",
+    "Raja"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the city in 'Aladdin'?",
+   "options": [
+    "Agrabah",
+    "Arendelle",
+    "Baghdad",
+    "Corona"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does Aladdin use his last wish for?",
+   "options": [
+    "To free the Genie",
+    "To become a prince",
+    "To marry Jasmine",
+    "To defeat Jafar"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who voices Woody in 'Toy Story'?",
+   "options": [
+    "Tom Hanks",
+    "Tim Allen",
+    "Billy Crystal",
+    "Robin Williams"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who voices Buzz Lightyear in 'Toy Story'?",
+   "options": [
+    "Tim Allen",
+    "Tom Hanks",
+    "Chris Evans",
+    "Jim Carrey"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Toy Story', what is the restaurant with the claw machine aliens?",
+   "options": [
+    "Pizza Planet",
+    "Burger Galaxy",
+    "Taco Rocket",
+    "Space Diner"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the toy-wrecking boy next door in 'Toy Story'?",
+   "options": [
+    "Sid",
+    "Andy",
+    "Al",
+    "Bonnie"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which city was Walt Disney born?",
+   "options": [
+    "Chicago",
+    "Los Angeles",
+    "New York",
+    "Kansas City"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which brother co-founded the Disney company with Walt?",
+   "options": [
+    "Roy",
+    "Ray",
+    "Robert",
+    "Richard"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the first voice of Mickey Mouse?",
+   "options": [
+    "Walt Disney",
+    "Ub Iwerks",
+    "Roy Disney",
+    "Clarence Nash"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year did Walt Disney World in Florida open?",
+   "options": [
+    "1971",
+    "1955",
+    "1966",
+    "1982"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which character did Walt Disney create, and lose the rights to, before Mickey Mouse?",
+   "options": [
+    "Oswald the Lucky Rabbit",
+    "Felix the Cat",
+    "Bugs Bunny",
+    "Peter Rabbit"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Moana's dim-witted rooster?",
+   "options": [
+    "Heihei",
+    "Pua",
+    "Tamatoa",
+    "Kakamora"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Moana's home island?",
+   "options": [
+    "Motunui",
+    "Te Fiti",
+    "Hawaii",
+    "Lalotai"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which country is 'Encanto' set?",
+   "options": [
+    "Colombia",
+    "Mexico",
+    "Peru",
+    "Brazil"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Encanto', what is Luisa's magical gift?",
+   "options": [
+    "Super strength",
+    "Making flowers bloom",
+    "Super hearing",
+    "Shape-shifting"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote the songs for 'Moana' and 'Encanto'?",
+   "options": [
+    "Lin-Manuel Miranda",
+    "Alan Menken",
+    "Elton John",
+    "Robert Lopez"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Encanto', what is Bruno's gift?",
+   "options": [
+    "Seeing the future",
+    "Controlling the weather",
+    "Talking to animals",
+    "Healing with food"
+   ],
+   "answer": 0
   }
  ]
 }
