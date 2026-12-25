@@ -398,7 +398,7 @@
     } else {
       canAnswer = !answered;
       info = answered ? 'Locked in! Eyes on the TV 📺' : `Pick your answer <span id="cnt"></span>`;
-      if (t === 'final' && m.mult > 1 && !answered) extra = `<div class="bombbar"><span class="sticker" style="--bg:${m.mult === 3 ? 'var(--red)' : 'var(--yellow)'};--fg:${m.mult === 3 ? '#fff' : 'var(--ink)'};font-size:20px">Catch-up! Worth ×${m.mult} for you</span></div>`;
+      if (t === 'final' && m.mult > 1 && !answered) extra = `<div class="bombbar"><span class="sticker" style="--bg:${m.mult === 3 ? 'var(--red)' : 'var(--yellow)'};--fg:${m.mult === 3 ? '#fff' : 'var(--ink)'};font-size:20px">Catch-up! Up to ×${m.mult} for you</span></div>`;
     }
     return `${topLine()}<div class="ctrl ${buzzer ? 'buzzmode' : ''}">${extra}<div class="info">${info}</div>
       ${buzzer ? `<div class="buzzwrap"><button class="buzzer ${canBuzz ? 'live' : ''}" id="buzzBtn" ${canBuzz ? '' : 'disabled'}>BUZZ!</button></div>` : ''}

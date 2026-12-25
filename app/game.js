@@ -37,7 +37,7 @@ const ROUND_DEFS = {
   },
   final: {
     name: 'The Final Countdown',
-    desc: 'Catch-up time! The further behind you are, the more a right answer is worth: up to ×3. Wrong: −500.',
+    desc: 'Catch-up time! Right answers are worth more the further behind you are, up to ×3, but only enough to close the gap. Wrong: −500.',
   },
 };
 
@@ -270,6 +270,16 @@ class Game {
     }
   }
 
+  // catch-up for the final round, worked out fresh before every question from the scores right now:
+  // leader x1, chasing pack x2, bottom half x3. The bonus above 1,000 can only close the gap to the leader,
+  // so a comeback can level things up but never rocket anyone miles ahead.
+  setCatchUp() {
+    const ps = this.players.slice().sort((a, b) => b.score - a.score), top = ps.length ? ps[0].score : 0;
+    this.mult = new Map(ps.map((p, i) => [p.id, p.score === top ? 1 : i >= ps.length / 2 ? 3 : 2]));
+    this.catchTop = top;
+    this.catchStart = new Map(ps.map(p => [p.id, p.score]));
+  }
+
   // ---------- questions ----------
   saveUsed() {
     clearTimeout(this.usedSave);
@@ -352,11 +362,7 @@ class Game {
     this.qIndex = 0;
     this.roundStart = new Map(this.players.map(p => [p.id, p.score]));
     this.mult = null;
-    if (this.roundType === 'final') {
-      // catch-up: leader x1, chasing pack x2, bottom half x3
-      const ps = this.players.slice().sort((a, b) => b.score - a.score), top = ps.length ? ps[0].score : 0;
-      this.mult = new Map(ps.map((p, i) => [p.id, p.score === top ? 1 : i >= ps.length / 2 ? 3 : 2]));
-    }
+    if (this.roundType === 'final') this.setCatchUp();
     this.phase = 'roundIntro';
     this.setDeadline(T.roundIntro);
     this.schedule(T.roundIntro, () => {
@@ -369,6 +375,7 @@ class Game {
   nextQuestion() {
     if (this.qIndex >= this.settings.questionsPerRound) return this.roundScores();
     this.qIndex++;
+    if (this.roundType === 'final') this.setCatchUp();
     this.q = this.draw();
     this.q.answers = new Map(); // playerId -> {choice, at}
     this.q.deltas = new Map(); // playerId -> points
@@ -429,7 +436,10 @@ class Game {
             d = Math.round((250 + 750 * frac) / 10) * 10;
           }
         } else if (t === 'final') {
-          if (right) d = 1000 * (this.mult && this.mult.get(p.id) || 1);
+          if (right) {
+            const m = this.mult && this.mult.get(p.id) || 1, start = this.catchStart ? this.catchStart.get(p.id) : p.score;
+            d = 1000 + Math.min((m - 1) * 1000, Math.max(0, (this.catchTop || 0) - (start == null ? p.score : start) - 100));
+          }
           else if (p.connected || a) d = -500;
         }
         if (d) { q.deltas.set(p.id, d); p.score += d; }

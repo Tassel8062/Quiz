@@ -825,13 +825,13 @@
     const next = nextType ? `Next up: ${EMOJI[nextType]} ${esc(S.roundDefs[nextType].name)}` : 'Final results coming up…';
     return `<div class="centre" style="gap:calc(var(--u)*1.2)"><span class="sticker rnum">End of round ${S.roundIndex + 1}</span>
       <div class="title y" style="font-size:calc(var(--u)*5.5)">Scores on the doors!</div><div class="race">${lanes}</div>
-      <span class="sticker" style="--bg:#fff;--r:1deg">${next}</span></div>`;
+      ${line ? `<div class="bubble">${esc(line)}</div>` : ''}<span class="sticker" style="--bg:#fff;--r:1deg">${next}</span></div>`;
   }
 
   function gameOverScreen() {
     const ranked = S.ranking.map(P).filter(Boolean);
     const order = [1, 0, 2].filter(i => ranked[i]);
-    const H = { 0: 17, 1: 11, 2: 7 }, BC = { 0: '#ffe14d', 1: '#d7deef', 2: '#e59a5c' };
+    const H = { 0: 14, 1: 9, 2: 6 }, BC = { 0: '#ffe14d', 1: '#d7deef', 2: '#e59a5c' };
     const steps = order.map(i => {
       const p = ranked[i];
       return `<div class="step" style="animation-delay:${[2.2, 1.2, .4][i]}s">${i === 0 ? '<div class="bigcrown">👑</div>' : ''}${head(p)}<div class="nm">${esc(p.name)}</div>
@@ -839,7 +839,8 @@
     }).join('');
     const rest = ranked.slice(3).map((p, i) => `<span class="sticker" style="--bg:#fff;--r:${i % 2 ? 2 : -2}deg;font-size:calc(var(--u)*1.4)">${i + 4}. ${esc(p.avatar)} ${esc(p.name)} · ${fmt(p.score)}</span>`).join(' ');
     const w = ranked[0], tie = ranked[1] && ranked[1].score === w.score;
-    return `<div class="centre" style="gap:calc(var(--u)*1)"><div class="burst"></div><div class="title y" style="font-size:calc(var(--u)*6.5)">${tie ? "It's a tie!" : `${esc(w.name)} wins!`}</div>
+    return `<div class="centre" style="gap:calc(var(--u)*1)"><div class="burst"></div><div class="title y" style="font-size:calc(var(--u)*5.5)">${tie ? "It's a tie!" : `${esc(w.name)} wins!`}</div>
+      ${line ? `<div class="bubble later" style="font-size:calc(var(--u)*1.6);animation-delay:3s">${esc(line)}</div>` : ''}
       <div class="winners">${steps}</div><div style="display:flex;gap:calc(var(--u)*1.2);flex-wrap:wrap;justify-content:center">${rest}</div>
       <div class="hint">Host: <b>Play again</b> on your phone, or <b>OK</b> on the remote · ◀ for games menu</div></div>`;
   }
@@ -950,7 +951,7 @@
     const lanes = ranked.map((p, i) => `<div class="lane" style="--pc:${pc(p)}"><div class="head">${i === 0 ? '<span class="crown">👑</span>' : ''}${esc(p.avatar)}</div><div class="pts">${fmt(p.score)}</div>
       <div class="bar" data-h="${Math.max(0, p.score) / max}"></div><div class="nm">${esc(p.name)}</div></div>`).join('');
     return `<div class="centre" style="gap:calc(var(--u)*1.2)"><span class="sticker rnum" style="--bg:var(--yellow);--fg:var(--ink)">Case ${S.caseNum} closed</span>
-      <div class="title y" style="font-size:calc(var(--u)*5.5)">Detective rankings</div><div class="race">${lanes}</div></div>`;
+      <div class="title y" style="font-size:calc(var(--u)*5.5)">Detective rankings</div><div class="race">${lanes}</div>${line ? `<div class="bubble">${esc(line)}</div>` : ''}</div>`;
   }
 
   // ---------- The Traitors ----------
@@ -1204,13 +1205,22 @@
     const s = S;
     if (s.game === 'menu') return '';
     if (s.game === 'faker') {
+      if (['scores', 'gameOver'].includes(s.phase) && s.ranking && s.ranking.length > 1) {
+        const last = (P(s.ranking[s.ranking.length - 1]) || {}).name, top = (P(s.ranking[0]) || {}).name;
+        const L = s.phase === 'gameOver' ? [`${top} is the best liar in the family. Make of that what you will.`, `${top} wins. Never trust them again.`, `${last} came last. Too honest for their own good, bless them.`]
+          : [`${last}, Sherlock Holmes you are not.`, `${last} couldn't detect a fart in a phone box.`, `${top} is top detective. Bit smug about it, too.`, `${last}, are you actually watching, or just eating?`];
+        return L[Math.floor(Math.random() * L.length)];
+      }
       if (s.phase !== 'reveal' || !s.result) return '';
       const f = (P(s.result.fakerId) || {}).name, a = (P(s.result.accusedId) || {}).name;
       const L = {
-        caught: [`${f}, you were about as subtle as a brass band.`, `Nice try, ${f}. Detective work: 10/10.`, `${f} has been rumbled!`],
-        escaped: [`${f} fooled the lot of you. Award-winning stuff.`, `Smooth operator, ${f}. Very smooth.`, `${f} should take up poker.`],
-        wrongPerson: [`Poor ${a}, accused of something they didn't do.`, `${a} is innocent! Apologise immediately.`, `Wrong suspect! ${a} is clean.`],
-        undecided: ['A hung jury! Nobody could make their mind up.', 'Split vote! The faker breathes a sigh of relief.'],
+        caught: [`${f}, you were about as subtle as a brass band.`, `Nice try, ${f}. Detective work: 10/10.`, `${f} has been rumbled!`, `${f}, you've got a face like a slapped arse when you lie.`,
+          `${f}, you lie like a cheap rug.`, `Busted! ${f} couldn't bluff their way out of a paper bag.`, `${f} cracked faster than a Christmas cracker.`, `Never play poker, ${f}. Ever.`],
+        escaped: [`${f} fooled the lot of you. Award-winning stuff.`, `Smooth operator, ${f}. Very smooth.`, `${f} should take up poker.`, `${f} is a born liar. Lock up your valuables.`,
+          `You absolute mugs. ${f} ran rings round you.`, `${f} got away with it. Bit worrying how good they are at that.`, `Give ${f} a BAFTA. The rest of you, give your heads a wobble.`],
+        wrongPerson: [`Poor ${a}, accused of something they didn't do.`, `${a} is innocent! Apologise immediately.`, `Wrong suspect! ${a} is clean.`, `Sorry ${a}, you've just got one of those guilty faces.`,
+          `${a} looked shifty, to be fair. But innocent!`, `You've stitched up ${a}. Shame on the lot of you.`],
+        undecided: ['A hung jury! Nobody could make their mind up.', 'Split vote! The faker breathes a sigh of relief.', 'Couldn\'t agree? Typical family.', 'Total stalemate. Like a family Monopoly game.'],
         fakerLeft: ['The faker has fled the scene!'],
       }[s.result.outcome] || [''];
       return L[Math.floor(Math.random() * L.length)];
@@ -1224,12 +1234,18 @@
         return quip('nobodyAnswered');
       }
       if (!answered.length) return quip('nobodyAnswered');
+      const wrong = res.filter(r => !r.correct && (r.choice != null || (P(r.id) || {}).connected));
+      if (wrong.length === 1 && right.length >= 2) return quip('oneWrong', (P(wrong[0].id) || {}).name);
+      const hot = s.players.filter(p => p.streak >= 3 && right.some(r => r.id === p.id));
+      if (hot.length && Math.random() < .35) return quip('streak', hot[0].name);
       if (right.length === 1 && s.players.length > 1) return quip('oneRight', (P(right[0].id) || {}).name);
       if (right.length && right.length === s.players.filter(p => p.connected).length) return quip('allRight');
       if (!right.length) return quip('noneRight');
       return quip('someRight');
     }
     if (s.phase === 'bombExplode') return quip('boom', (P(s.bomb.exploded.playerId) || {}).name);
+    if (s.phase === 'roundScores' && s.ranking && s.ranking.length > 1) return Math.random() < .55 ? quip('scoresLast', (P(s.ranking[s.ranking.length - 1]) || {}).name) : quip('scoresLeader', (P(s.ranking[0]) || {}).name);
+    if (s.phase === 'gameOver' && s.ranking && s.ranking.length > 1) return quip('winner', (P(s.ranking[0]) || {}).name) + ' ' + quip('loser', (P(s.ranking[s.ranking.length - 1]) || {}).name);
 
     return '';
   }
