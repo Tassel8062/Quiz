@@ -46,7 +46,7 @@ const ROUND_DEFS = {
   },
 };
 
-const DEFAULT_ROUNDS = ['points', 'bomb', 'fastest', 'bomb', 'buzzin', 'bomb', 'final'];
+const DEFAULT_ROUNDS = ['points', 'fastest', 'buzzin', 'bomb', 'bomb', 'final'];
 const MAX_PLAYERS = 8;
 
 const T = {
