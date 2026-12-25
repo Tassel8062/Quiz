@@ -346,6 +346,10 @@
       ${ahead}<div class="mid">${over ? 'Thanks for playing!' : 'Check the scoreboard on the TV'}</div></div>${host}${over ? '' : hostBar()}${meBar()}`;
   }
 
+  function hostBar() {
+    return S.isHost && S.phase !== 'lobby' && S.phase !== 'gameOver' ? `<button class="link" id="endBtn">Host: end game</button>` : '';
+  }
+
   // ---------- render ----------
   function keyFor() {
     if (!S || !S.youId || !me()) return 'join:' + (S ? JSON.stringify(S.players.map(p => [p.colour, p.avatar])) : '') + joinErr + JSON.stringify(prof);
