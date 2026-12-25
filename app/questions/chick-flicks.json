@@ -1,0 +1,425 @@
+{
+ "category": "Chick Flicks",
+ "questions": [
+  {
+   "q": "In 'Pretty Woman', who plays Vivian?",
+   "options": [
+    "Julia Roberts",
+    "Meg Ryan",
+    "Sandra Bullock",
+    "Sarah Jessica Parker"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Notting Hill', what kind of shop does Hugh Grant's character run?",
+   "options": [
+    "A travel bookshop",
+    "A flower shop",
+    "A coffee shop",
+    "An antiques shop"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Bridget in 'Bridget Jones's Diary'?",
+   "options": [
+    "Renée Zellweger",
+    "Kate Winslet",
+    "Emma Thompson",
+    "Rachel Weisz"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Mark Darcy in 'Bridget Jones's Diary'?",
+   "options": [
+    "Colin Firth",
+    "Hugh Grant",
+    "Patrick Dempsey",
+    "Jude Law"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which cad does Hugh Grant play in 'Bridget Jones's Diary'?",
+   "options": [
+    "Daniel Cleaver",
+    "Mark Darcy",
+    "Jack Qwant",
+    "Tom"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Dirty Dancing', what is Baby's real first name?",
+   "options": [
+    "Frances",
+    "Penny",
+    "Lisa",
+    "Elizabeth"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Johnny Castle in 'Dirty Dancing'?",
+   "options": [
+    "Patrick Swayze",
+    "John Travolta",
+    "Richard Gere",
+    "Tom Cruise"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Mean Girls', what are Regina George's clique called?",
+   "options": [
+    "The Plastics",
+    "The Heathers",
+    "The Barbies",
+    "The Pink Ladies"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Mean Girls', what colour do they wear on Wednesdays?",
+   "options": [
+    "Pink",
+    "Black",
+    "Red",
+    "White"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Elle Woods in 'Legally Blonde'?",
+   "options": [
+    "Reese Witherspoon",
+    "Cameron Diaz",
+    "Kate Hudson",
+    "Alicia Silverstone"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which law school does Elle Woods get into?",
+   "options": [
+    "Harvard",
+    "Yale",
+    "Stanford",
+    "Princeton"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote the novel 'The Notebook'?",
+   "options": [
+    "Nicholas Sparks",
+    "John Green",
+    "Jojo Moyes",
+    "Danielle Steel"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Sleepless in Seattle', where do the couple finally meet?",
+   "options": [
+    "The Empire State Building",
+    "Central Park",
+    "Times Square",
+    "The Space Needle"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Sally in 'When Harry Met Sally...'?",
+   "options": [
+    "Meg Ryan",
+    "Goldie Hawn",
+    "Michelle Pfeiffer",
+    "Diane Keaton"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays the terrifying editor Miranda Priestly in 'The Devil Wears Prada'?",
+   "options": [
+    "Meryl Streep",
+    "Glenn Close",
+    "Helen Mirren",
+    "Judi Dench"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Miranda's magazine in 'The Devil Wears Prada'?",
+   "options": [
+    "Runway",
+    "Vogue",
+    "Elle",
+    "Glamour"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Grease', what is the name of Rizzo's girl gang?",
+   "options": [
+    "The Pink Ladies",
+    "The Plastics",
+    "The T-Birds",
+    "The Heathers"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Danny Zuko in 'Grease'?",
+   "options": [
+    "John Travolta",
+    "Patrick Swayze",
+    "Richard Gere",
+    "Kevin Bacon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which two actresses swap houses in 'The Holiday'?",
+   "options": [
+    "Cameron Diaz and Kate Winslet",
+    "Julia Roberts and Emma Thompson",
+    "Drew Barrymore and Kate Hudson",
+    "Jennifer Aniston and Rachel Weisz"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Sex and the City', which friend writes a newspaper column?",
+   "options": [
+    "Carrie Bradshaw",
+    "Samantha Jones",
+    "Charlotte York",
+    "Miranda Hobbes"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Clueless', what is Cher's surname?",
+   "options": [
+    "Horowitz",
+    "Hamilton",
+    "Harper",
+    "Hughes"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Jenna in '13 Going on 30'?",
+   "options": [
+    "Jennifer Garner",
+    "Jennifer Aniston",
+    "Kate Hudson",
+    "Anne Hathaway"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Princess Diaries', Mia is heir to which country?",
+   "options": [
+    "Genovia",
+    "Aldovia",
+    "Florin",
+    "Ruritania"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who stars opposite Kate Hudson in 'How to Lose a Guy in 10 Days'?",
+   "options": [
+    "Matthew McConaughey",
+    "Hugh Grant",
+    "Ryan Reynolds",
+    "Gerard Butler"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Charles in 'Four Weddings and a Funeral'?",
+   "options": [
+    "Hugh Grant",
+    "Colin Firth",
+    "Rupert Everett",
+    "Simon Callow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the Greek island in 'Mamma Mia!'?",
+   "options": [
+    "Kalokairi",
+    "Skopelos",
+    "Mykonos",
+    "Santorini"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Titanic', what is the famous blue diamond necklace called?",
+   "options": [
+    "The Heart of the Ocean",
+    "The Star of India",
+    "The Hope Diamond",
+    "The Blue Lagoon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Ghost', which craft do Patrick Swayze and Demi Moore share a famous scene doing?",
+   "options": [
+    "Pottery",
+    "Painting",
+    "Knitting",
+    "Baking"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Elizabeth Bennet in the 2005 'Pride & Prejudice'?",
+   "options": [
+    "Keira Knightley",
+    "Emma Watson",
+    "Carey Mulligan",
+    "Rosamund Pike"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who stars in and co-wrote 'Bridesmaids'?",
+   "options": [
+    "Kristen Wiig",
+    "Melissa McCarthy",
+    "Maya Rudolph",
+    "Rose Byrne"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Proposal', where does Andrew's family live?",
+   "options": [
+    "Alaska",
+    "Maine",
+    "Vermont",
+    "Montana"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays the smooth ladies' man Jacob in 'Crazy, Stupid, Love'?",
+   "options": [
+    "Ryan Gosling",
+    "Ryan Reynolds",
+    "Bradley Cooper",
+    "Channing Tatum"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays the title role in 'The Wedding Planner'?",
+   "options": [
+    "Jennifer Lopez",
+    "Jennifer Aniston",
+    "Katherine Heigl",
+    "Drew Barrymore"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which actress is 'always a bridesmaid' in '27 Dresses'?",
+   "options": [
+    "Katherine Heigl",
+    "Anne Hathaway",
+    "Kate Hudson",
+    "Amy Adams"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote the novel 'Me Before You'?",
+   "options": [
+    "Jojo Moyes",
+    "Nicholas Sparks",
+    "Cecelia Ahern",
+    "Sophie Kinsella"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote the novel 'P.S. I Love You'?",
+   "options": [
+    "Cecelia Ahern",
+    "Jojo Moyes",
+    "Marian Keyes",
+    "Helen Fielding"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'You've Got Mail', what kind of shop does Meg Ryan's character own?",
+   "options": [
+    "A children's bookshop",
+    "A flower shop",
+    "A bakery",
+    "A café"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where is '50 First Dates' set?",
+   "options": [
+    "Hawaii",
+    "Florida",
+    "California",
+    "Mexico"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who sings 'Wind Beneath My Wings' in 'Beaches'?",
+   "options": [
+    "Bette Midler",
+    "Barbra Streisand",
+    "Cher",
+    "Whitney Houston"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who plays Louise in 'Thelma & Louise'?",
+   "options": [
+    "Susan Sarandon",
+    "Geena Davis",
+    "Sigourney Weaver",
+    "Jessica Lange"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who directed the 2023 film 'Barbie'?",
+   "options": [
+    "Greta Gerwig",
+    "Sofia Coppola",
+    "Nora Ephron",
+    "Kathryn Bigelow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which actor plays a male stripper in 'Magic Mike'?",
+   "options": [
+    "Channing Tatum",
+    "Chris Hemsworth",
+    "Zac Efron",
+    "Ryan Gosling"
+   ],
+   "answer": 0
+  }
+ ]
+}

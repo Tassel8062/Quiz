@@ -1,0 +1,425 @@
+{
+ "category": "Disney",
+ "questions": [
+  {
+   "q": "What is the name of Mickey Mouse's girlfriend?",
+   "options": [
+    "Minnie Mouse",
+    "Daisy Duck",
+    "Clarabelle Cow",
+    "Molly Mouse"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Little Mermaid', what is the name of Ariel's crab friend?",
+   "options": [
+    "Sebastian",
+    "Flounder",
+    "Scuttle",
+    "Ursula"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Aladdin', what is the name of the evil royal adviser?",
+   "options": [
+    "Jafar",
+    "Iago",
+    "Gaston",
+    "Hades"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Aladdin's monkey?",
+   "options": [
+    "Abu",
+    "Rajah",
+    "Iago",
+    "Momo"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Beauty and the Beast', what is the talking candlestick called?",
+   "options": [
+    "Lumière",
+    "Cogsworth",
+    "Chip",
+    "Babette"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Beauty and the Beast', what is the talking clock called?",
+   "options": [
+    "Cogsworth",
+    "Lumière",
+    "Mrs Potts",
+    "Maurice"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Frozen', what is the name of Elsa's younger sister?",
+   "options": [
+    "Anna",
+    "Ariel",
+    "Aurora",
+    "Belle"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Frozen', what is the name of Kristoff's reindeer?",
+   "options": [
+    "Sven",
+    "Olaf",
+    "Rudolph",
+    "Hans"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Lion King', what kind of animal is Pumbaa?",
+   "options": [
+    "A warthog",
+    "A meerkat",
+    "A hyena",
+    "A baboon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Lion King', who is Simba's wicked uncle?",
+   "options": [
+    "Scar",
+    "Mufasa",
+    "Rafiki",
+    "Zazu"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Snow White', which dwarf wears glasses and leads the others?",
+   "options": [
+    "Doc",
+    "Grumpy",
+    "Happy",
+    "Bashful"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does the Fairy Godmother turn into Cinderella's carriage?",
+   "options": [
+    "A pumpkin",
+    "A mouse",
+    "A shoe",
+    "A turnip"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Sleeping Beauty's name?",
+   "options": [
+    "Aurora",
+    "Belle",
+    "Ariel",
+    "Jasmine"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who is the villain in 'Sleeping Beauty'?",
+   "options": [
+    "Maleficent",
+    "Ursula",
+    "The Evil Queen",
+    "Mother Gothel"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who is the puppy-snatching villain in '101 Dalmatians'?",
+   "options": [
+    "Cruella de Vil",
+    "Madame Medusa",
+    "Ursula",
+    "Lady Tremaine"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which studio, owned by Disney, made 'Toy Story'?",
+   "options": [
+    "Pixar",
+    "DreamWorks",
+    "Illumination",
+    "Aardman"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Up', what lifts Carl's house into the sky?",
+   "options": [
+    "Balloons",
+    "A hot-air balloon",
+    "A rocket",
+    "Kites"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Moana', which demigod is voiced by Dwayne Johnson?",
+   "options": [
+    "Maui",
+    "Tamatoa",
+    "Hercules",
+    "Kanaloa"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Encanto', who do 'we not talk about'?",
+   "options": [
+    "Bruno",
+    "Mirabel",
+    "Camilo",
+    "Félix"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Disney princess has very long magic hair?",
+   "options": [
+    "Rapunzel",
+    "Merida",
+    "Belle",
+    "Tiana"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Mulan', what is the name of the little red dragon?",
+   "options": [
+    "Mushu",
+    "Cri-Kee",
+    "Khan",
+    "Shan Yu"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who acts as Pinocchio's conscience?",
+   "options": [
+    "Jiminy Cricket",
+    "Geppetto",
+    "Figaro",
+    "Honest John"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Jungle Book', what kind of animal is Baloo?",
+   "options": [
+    "A bear",
+    "A panther",
+    "A tiger",
+    "An orangutan"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Bambi', what is the name of the thumping rabbit?",
+   "options": [
+    "Thumper",
+    "Flower",
+    "Friend Owl",
+    "Hopper"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does Dumbo believe helps him fly?",
+   "options": [
+    "A magic feather",
+    "His big ears",
+    "Peanuts",
+    "A circus hat"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which dish do Lady and the Tramp famously share?",
+   "options": [
+    "Spaghetti and meatballs",
+    "Fish and chips",
+    "Pizza",
+    "Steak"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is 'Zootopia' called in the UK?",
+   "options": [
+    "Zootropolis",
+    "Animal City",
+    "Zooland",
+    "Mammalopolis"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "'Coco' is set during which festival?",
+   "options": [
+    "Day of the Dead",
+    "Christmas",
+    "Carnival",
+    "Halloween"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Finding Nemo', which forgetful fish helps Marlin?",
+   "options": [
+    "Dory",
+    "Gill",
+    "Bruce",
+    "Squirt"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Monsters, Inc.', what is the big blue furry monster called?",
+   "options": [
+    "Sulley",
+    "Mike",
+    "Randall",
+    "Boo"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the racing car star of 'Cars'?",
+   "options": [
+    "Lightning McQueen",
+    "Mater",
+    "Doc Hudson",
+    "Chick Hicks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Inside Out', which emotion is blue?",
+   "options": [
+    "Sadness",
+    "Fear",
+    "Disgust",
+    "Anger"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Ratatouille', what is the name of the rat who wants to cook?",
+   "options": [
+    "Remy",
+    "Emile",
+    "Linguini",
+    "Gusteau"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the surname of the family in 'The Incredibles'?",
+   "options": [
+    "Parr",
+    "Smith",
+    "Best",
+    "Strong"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which park at Walt Disney World is home to Cinderella Castle?",
+   "options": [
+    "Magic Kingdom",
+    "Epcot",
+    "Hollywood Studios",
+    "Animal Kingdom"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the giant silver ball at Epcot called?",
+   "options": [
+    "Spaceship Earth",
+    "The Dome",
+    "Space Mountain",
+    "The Orb"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year did the first Disneyland open in California?",
+   "options": [
+    "1955",
+    "1961",
+    "1971",
+    "1948"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played Bert the chimney sweep in 'Mary Poppins' (1964)?",
+   "options": [
+    "Dick Van Dyke",
+    "Gene Kelly",
+    "Danny Kaye",
+    "Bing Crosby"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Alice in Wonderland', who is always late?",
+   "options": [
+    "The White Rabbit",
+    "The Mad Hatter",
+    "The Cheshire Cat",
+    "The March Hare"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Hercules', what is the name of his winged horse?",
+   "options": [
+    "Pegasus",
+    "Phil",
+    "Zeus",
+    "Spirit"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Englishman does Pocahontas fall for?",
+   "options": [
+    "John Smith",
+    "John Rolfe",
+    "Ratcliffe",
+    "Thomas"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Wreck-It Ralph', which racer girl does Ralph befriend?",
+   "options": [
+    "Vanellope",
+    "Calhoun",
+    "Taffyta",
+    "Felix"
+   ],
+   "answer": 0
+  }
+ ]
+}

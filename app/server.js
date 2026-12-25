@@ -218,6 +218,7 @@ wss.on('connection', (ws, req) => {
       case 'answer':
         if (c.playerId && hub.mode === 'quiz') hub.quiz.answer(c.playerId, m.choice);
         break;
+      case 'passTo': if (c.playerId && hub.mode === 'quiz' && hub.quiz.passBombTo) hub.quiz.passBombTo(c.playerId, m.to); break;
       case 'buzz': if (c.playerId && hub.mode === 'quiz') hub.quiz.buzzIn(c.playerId); break;
       case 'profile': if (c.playerId) hub.updateProfile(c.playerId, m); break;
       case 'vote':

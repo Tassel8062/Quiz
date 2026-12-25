@@ -652,6 +652,8 @@
   .endcard.won { opacity: 1; } .endcard.won .portrait { transform: scale(1.08); }
   .endcard .portrait .rolebadge { bottom: calc(var(--u)*2); }
   .endnote { font-family: 'Cinzel', serif; font-weight: 900; color: #e8d6ad; font-size: calc(var(--u)*1.35); } .endcard.won .endnote { color: #ffd76a; }
+  .multkey { display: flex; gap: calc(var(--u)*1.2); margin-top: calc(var(--u)*.6); } .multkey .sticker { font-size: calc(var(--u)*1.8); }
+  .sticker.mult { font-size: calc(var(--u)*1.8); --bg: #fff; --fg: var(--ink); color: var(--ink); } .sticker.mult.m3 { color: #fff; } .sticker.mult.m2 { --bg: var(--yellow); } .sticker.mult.m3 { --bg: var(--red); --fg: #fff; animation: throb .5s ease-in-out infinite alternate; }
 </style>
 </head>
 <body>
@@ -749,7 +751,7 @@
         if (r && r.correct) cls.push('lit');
       }
       if (S.phase === 'bombExplode' && S.bomb && S.bomb.exploded && S.bomb.exploded.playerId === p.id) delta = '<span class="sticker delta neg">−500</span>';
-      const fire = p.streak >= 3 ? `<span class="sticker fire">🔥${p.streak}</span>` : '';
+      const fire = p.mult && ['roundIntro', 'question'].includes(S.phase) ? `<span class="sticker fire mult m${p.mult}">×${p.mult}</span>` : p.streak >= 3 ? `<span class="sticker fire">🔥${p.streak}</span>` : '';
       return `<div class="${cls.join(' ')}" data-id="${p.id}" style="--pc:${pc(p)}">${delta}${tag}${fire}<span class="light"></span>${head(p)}
         <div class="desk"><div class="plate">${esc(p.name)}</div><div class="sc">${fmt(p.score)}</div></div></div>`;
     }).join('')}</div>`;
@@ -783,7 +785,8 @@
     } else if (t === 'bomb') {
       const h = P(S.bomb.holderId);
       return `${top(`<span class="sticker" style="--r:2deg">Bomb ${S.bomb.number} of ${S.bomb.total}</span>`)}${qcard(q, false)}
-        <div class="status"><span class="sticker" style="--bg:${pc(h)};--fg:#fff;font-size:calc(var(--u)*2.2)">${esc(h ? h.avatar + ' ' + h.name : '')} has the bomb!</span></div>
+        <div class="status">${S.bomb.choosing ? `<span class="sticker live" style="font-size:calc(var(--u)*2.2)">🎯 ${esc(h ? h.name : '')} is choosing who gets it next…</span>`
+          : `${S.bomb.lastPass && P(S.bomb.lastPass.from) ? `<span class="sticker" style="--bg:#fff;--r:-3deg;font-size:calc(var(--u)*1.6)">😈 ${esc(P(S.bomb.lastPass.from).name)} threw it to…</span>` : ''}<span class="sticker" style="--bg:${pc(h)};--fg:#fff;font-size:calc(var(--u)*2.2)">${esc(h ? h.avatar + ' ' + h.name : '')} has the bomb!</span>`}</div>
         <div class="bombrow">${answersHTML(q)}<div class="bombside"><div class="bombscale" id="bombscale"><div class="bombglow" id="bombglow"></div><div class="bomb" id="bomb"><svg viewBox="0 0 140 140" class="bombsvg"><defs><radialGradient id="bg1" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#6a6f80"/><stop offset=".35" stop-color="#2a2d38"/><stop offset="1" stop-color="#07080c"/></radialGradient>
           <radialGradient id="sp1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe14d"/><stop offset=".7" stop-color="#ff7a00"/><stop offset="1" stop-color="rgba(255,60,0,0)"/></radialGradient></defs>
           <path d="M92 34 q14 -22 30 -18" stroke="#c8a46a" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/>
@@ -1241,7 +1244,7 @@
     if (s.question) k += ':' + s.question.text;
     if (s.phase === 'lobby') k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected])) + s.hostId + (s.qrSvg ? 1 : 0);
     if (s.buzz) k += ':' + s.buzz.currentId + ':' + s.buzz.open;
-    if (s.bomb) k += ':' + s.bomb.holderId + ':' + s.bomb.number;
+    if (s.bomb) k += ':' + s.bomb.holderId + ':' + s.bomb.number + ':' + !!s.bomb.choosing;
     return k;
   }
 

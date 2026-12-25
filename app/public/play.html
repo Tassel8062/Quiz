@@ -227,6 +227,10 @@
   .offline { position: fixed; top: 0; left: 0; right: 0; background: var(--red); color: #fff; text-align: center; font-weight: 900; padding: 6px; font-size: 14px; z-index: 50; border-bottom: var(--ol); }
   .sheet { position: fixed; inset: 0; background: rgba(5,7,31,.75); display: flex; align-items: flex-end; z-index: 40; }
   .sheet .card { width: 100%; border-radius: 20px 20px 0 0; max-height: 85dvh; overflow: auto; padding-bottom: max(16px, env(safe-area-inset-bottom)); box-shadow: none; }
+  .throwlist { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .throwbtn { display: flex; flex-direction: column; align-items: center; padding: 14px 6px; border-radius: 18px; border: 4px solid var(--ink, #0a0a1f); background: var(--pc); color: #fff; box-shadow: 0 6px 0 var(--ink, #0a0a1f); text-shadow: 0 2px 2px rgba(0,0,0,.5); }
+  .throwbtn .av { font-size: 40px; line-height: 1.1; } .throwbtn b { font-size: 20px; } .throwbtn small { font-size: 14px; opacity: .9; }
+  .throwbtn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--ink, #0a0a1f); }
 </style>
 </head>
 <body>
@@ -362,7 +366,8 @@
   }
 
   function introScreen() {
-    return `${topLine()}<div class="centre"><div class="big pop">${esc(S.round.name)}</div><div class="mid">${esc(S.round.desc)}</div>${waitSpin()}</div>${hostBar()}${meBar()}`;
+    const mm = me() || {};
+    return `${topLine()}<div class="centre"><div class="big pop">${esc(S.round.name)}</div><div class="mid">${esc(S.round.desc)}</div>${S.round.type === 'final' && mm.mult ? `<div class="big" style="font-size:30px">Your answers: ×${mm.mult}</div>` : ''}${waitSpin()}</div>${hostBar()}${meBar()}`;
   }
 
   function controller() {
@@ -379,14 +384,21 @@
       else if (b.open) { canBuzz = true; info = 'Buzz when you know it!'; }
     } else if (t === 'bomb') {
       const b = S.bomb;
+      if (b.holderId === S.youId && b.choosing) {
+        const others = S.players.filter(p => p.connected && p.id !== S.youId);
+        return `${topLine()}<div class="ctrl"><div class="bombbar"><span class="sticker" style="--bg:#2bd9a5;font-size:22px">✔ Right! Now throw it!</span></div>
+          <div class="info">🎯 Who gets the bomb? Quick, it's still burning!</div>
+          <div class="throwlist">${others.map(p => `<button class="throwbtn" data-throw="${p.id}" style="--pc:${pc(p)}"><span class="av">${esc(p.avatar)}</span><b>${esc(p.name)}</b><small>${fmt(p.score)}</small></button>`).join('')}</div></div>${meBar()}`;
+      }
       if (b.holderId === S.youId) {
         extra = `<div class="bombbar"><span class="sticker" style="--bg:var(--red);--fg:#fff;font-size:22px">💣 You've got the bomb!</span></div>`;
         canAnswer = !b.feedback;
         info = b.feedback ? (b.feedback.right ? '✔ Right! Passing it on…' : '✖ Wrong! Try again…') : 'Answer to pass it on!';
-      } else { const h = P(b.holderId); info = `💣 ${esc(h ? h.name : '')} has the bomb.${b.heat > .6 ? ' It\'s getting hot!' : ' Heckle them!'}`; }
+      } else { const h = P(b.holderId); info = b.choosing ? `🎯 ${esc(h ? h.name : '')} is choosing who gets it next… look innocent!` : `💣 ${esc(h ? h.name : '')} has the bomb.${b.heat > .6 ? ' It\'s getting hot!' : ' Heckle them!'}`; }
     } else {
       canAnswer = !answered;
       info = answered ? 'Locked in! Eyes on the TV 📺' : `Pick your answer <span id="cnt"></span>`;
+      if (t === 'final' && m.mult > 1 && !answered) extra = `<div class="bombbar"><span class="sticker" style="--bg:${m.mult === 3 ? 'var(--red)' : 'var(--yellow)'};--fg:${m.mult === 3 ? '#fff' : 'var(--ink)'};font-size:20px">Catch-up! Worth ×${m.mult} for you</span></div>`;
     }
     return `${topLine()}<div class="ctrl ${buzzer ? 'buzzmode' : ''}">${extra}<div class="info">${info}</div>
       ${buzzer ? `<div class="buzzwrap"><button class="buzzer ${canBuzz ? 'live' : ''}" id="buzzBtn" ${canBuzz ? '' : 'disabled'}>BUZZ!</button></div>` : ''}
@@ -725,7 +737,7 @@
     if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + JSON.stringify(S.categories) + JSON.stringify(hostSettings);
     if (S.question) k += S.question.text + S.myAnswer + m.answered;
     if (S.buzz) k += JSON.stringify(S.buzz);
-    if (S.bomb) k += S.bomb.holderId + JSON.stringify(S.bomb.feedback) + !!S.bomb.exploded + (S.bomb.heat > .6);
+    if (S.bomb) k += S.bomb.holderId + JSON.stringify(S.bomb.feedback) + !!S.bomb.exploded + (S.bomb.heat > .6) + !!S.bomb.choosing;
     return k;
   }
 
@@ -817,6 +829,7 @@
     const t = e.target.closest('button');
     if (!t || t.disabled) return;
     if (S && S.game === 'traitors' && S.phase === 'missionPlay' && missionPointer(t)) { e.preventDefault(); return; }
+    if (t.dataset.throw) { e.preventDefault(); conn.send({ type: 'passTo', to: t.dataset.throw }); vib(80); SFX.play('whoosh'); t.disabled = true; return; }
     if (t.dataset.ans != null) {
       e.preventDefault(); SFX.unlock();
       conn.send({ type: 'answer', choice: Number(t.dataset.ans) });

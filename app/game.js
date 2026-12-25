@@ -33,11 +33,11 @@ const ROUND_DEFS = {
   },
   bomb: {
     name: 'Pass the Bomb',
-    desc: 'Answer correctly to pass the bomb along. Holding it when it blows up costs you 500!',
+    desc: 'Answer correctly, then pick who gets the bomb next! Holding it when it blows up costs you 500.',
   },
   final: {
     name: 'The Final Countdown',
-    desc: 'Right: +1,000. Wrong or no answer: −500. Everything to play for!',
+    desc: 'Catch-up time! The further behind you are, the more a right answer is worth: up to ×3. Wrong: −500.',
   },
 };
 
@@ -55,6 +55,7 @@ const T = {
   reveal: 5500,
   roundScores: 7000,
   bombFeedback: 1300,
+  bombPick: 8000,
   bombExplode: 6000,
   bombFuseMin: 35000,
   bombFuseMax: 55000,
@@ -259,6 +260,7 @@ class Game {
     if (!this.q) return;
     const t = this.roundType;
     if (t === 'bomb' && this.bomb && this.bomb.holderId === p.id) {
+      this.bomb.choosing = false;
       this.passBomb();
       this.nextBombQuestion();
     } else if (t === 'buzzin' && this.buzz && this.buzz.currentId === p.id) {
@@ -349,6 +351,12 @@ class Game {
     if (this.roundIndex >= this.settings.rounds.length) return this.gameOver();
     this.qIndex = 0;
     this.roundStart = new Map(this.players.map(p => [p.id, p.score]));
+    this.mult = null;
+    if (this.roundType === 'final') {
+      // catch-up: leader x1, chasing pack x2, bottom half x3
+      const ps = this.players.slice().sort((a, b) => b.score - a.score), top = ps.length ? ps[0].score : 0;
+      this.mult = new Map(ps.map((p, i) => [p.id, p.score === top ? 1 : i >= ps.length / 2 ? 3 : 2]));
+    }
     this.phase = 'roundIntro';
     this.setDeadline(T.roundIntro);
     this.schedule(T.roundIntro, () => {
@@ -421,7 +429,7 @@ class Game {
             d = Math.round((250 + 750 * frac) / 10) * 10;
           }
         } else if (t === 'final') {
-          if (right) d = 1000;
+          if (right) d = 1000 * (this.mult && this.mult.get(p.id) || 1);
           else if (p.connected || a) d = -500;
         }
         if (d) { q.deltas.set(p.id, d); p.score += d; }
@@ -530,7 +538,7 @@ class Game {
     b.number++;
     b.exploded = null;
     b.holderId = live[Math.floor(Math.random() * live.length)].id;
-    b.passes = 0;
+    b.passes = 0; b.choosing = false; b.lastPass = null;
     const fuse = T.bombFuseMin + Math.random() * (T.bombFuseMax - T.bombFuseMin);
     b.fuseEndsAt = this.now() + fuse;
     b.fuseStart = this.now();
@@ -558,6 +566,7 @@ class Game {
       if (!this.connected().length) return;
       this.passBomb();
     }
+    this.bomb.choosing = false;
     this.q = this.draw();
     this.q.answers = new Map();
     this.q.deltas = new Map();
@@ -572,7 +581,7 @@ class Game {
 
   bombAnswer(p, choice) {
     const b = this.bomb;
-    if (!b || b.exploded || b.holderId !== p.id || this.q.locked) return;
+    if (!b || b.exploded || b.choosing || b.holderId !== p.id || this.q.locked) return;
     this.q.locked = true;
     const right = choice === this.q.correct;
     p.streak = right ? (p.streak || 0) + 1 : 0;
@@ -580,9 +589,35 @@ class Game {
     this.changed();
     this.schedule(T.bombFeedback, () => {
       if (b.exploded) return;
-      if (right) this.passBomb();
-      this.nextBombQuestion();
+      if (right) this.startBombPick(p);
+      else this.nextBombQuestion();
     });
+  }
+
+  // the holder got it right: they choose who gets the bomb next (the fuse keeps burning, so be quick!)
+  startBombPick(p) {
+    const b = this.bomb;
+    const targets = this.connected().filter(x => x.id !== p.id);
+    if (!targets.length) return this.nextBombQuestion();
+    b.choosing = true; b.feedback = null;
+    this.changed();
+    const num = b.number, passes = b.passes;
+    this.schedule(T.bombPick, () => { if (b.choosing && b.number === num && b.passes === passes) this.passBombTo(p.id, Bots.pick(targets).id); });
+    if (p.bot) {
+      // computer players love to bomb the leader
+      const leader = targets.slice().sort((a, c) => c.score - a.score)[0];
+      const pickId = Math.random() < .6 ? leader.id : Bots.pick(targets).id;
+      this.later(Bots.rand(1200, 3000), () => { if (b.choosing && b.number === num && b.passes === passes) this.passBombTo(p.id, pickId); });
+    }
+  }
+  passBombTo(fromId, toId) {
+    const b = this.bomb;
+    if (!b || b.exploded || !b.choosing || b.holderId !== fromId || fromId === toId) return;
+    const to = this.player(toId); if (!to || !to.connected) return;
+    b.choosing = false;
+    b.holderId = toId; b.passes++;
+    b.lastPass = { from: fromId, to: toId };
+    this.nextBombQuestion();
   }
 
   explode() {
@@ -621,6 +656,7 @@ class Game {
         avatar: p.avatar, sound: p.sound, streak: p.streak || 0, bot: !!p.bot,
         roundGain: this.roundStart && this.roundStart.has(p.id) ? p.score - this.roundStart.get(p.id) : 0,
         answered: !!(this.q && this.q.answers && this.q.answers.has(p.id)),
+        mult: this.roundType === 'final' && this.mult ? this.mult.get(p.id) || 1 : null,
       })),
       colours: COLOURS,
       avatars: AVATARS,
@@ -637,7 +673,7 @@ class Game {
     if (this.bomb && t === 'bomb') {
       const b = this.bomb;
       v.bomb = {
-        holderId: b.holderId, feedback: b.feedback, exploded: b.exploded, number: b.number,
+        holderId: b.holderId, feedback: b.feedback, exploded: b.exploded, number: b.number, choosing: !!b.choosing, lastPass: b.lastPass || null,
         total: b.number + b.left - (b.exploded ? 0 : 1) + (b.exploded ? 0 : 0),
         // fuse progress is deliberately vague: 0..1 of elapsed, client uses it for tick speed
         heat: b.fuseEndsAt ? Math.min(1, (this.now() - b.fuseStart) / (b.fuseEndsAt - b.fuseStart)) : 0,
