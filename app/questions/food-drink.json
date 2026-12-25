@@ -250,6 +250,356 @@
     "Bounty"
    ],
    "answer": 0
+  },
+  {
+   "q": "Which country does feta cheese come from?",
+   "options": [
+    "Greece",
+    "Cyprus",
+    "Turkey",
+    "Bulgaria"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Prunes are dried what?",
+   "options": [
+    "Plums",
+    "Grapes",
+    "Dates",
+    "Figs"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Raisins are dried what?",
+   "options": [
+    "Grapes",
+    "Plums",
+    "Cherries",
+    "Figs"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Japanese sake is brewed from what?",
+   "options": [
+    "Rice",
+    "Barley",
+    "Potatoes",
+    "Wheat"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which spirit is made from the agave plant?",
+   "options": [
+    "Tequila",
+    "Rum",
+    "Gin",
+    "Vodka"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which berry gives gin its main flavour?",
+   "options": [
+    "Juniper",
+    "Elderberry",
+    "Blackcurrant",
+    "Sloe"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Stilton?",
+   "options": [
+    "A cheese",
+    "A cake",
+    "A sausage",
+    "A beer"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which meat goes in a traditional Lancashire hotpot?",
+   "options": [
+    "Lamb",
+    "Beef",
+    "Pork",
+    "Chicken"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Bubble and squeak is mainly potato and what?",
+   "options": [
+    "Cabbage",
+    "Carrot",
+    "Onion",
+    "Peas"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Toad in the hole is sausages baked in what?",
+   "options": [
+    "Batter",
+    "Pastry",
+    "Gravy",
+    "Mashed potato"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which vegetable is baba ganoush made from?",
+   "options": [
+    "Aubergine",
+    "Courgette",
+    "Red pepper",
+    "Chickpeas"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is pak choi?",
+   "options": [
+    "A type of cabbage",
+    "A type of noodle",
+    "A type of mushroom",
+    "A type of fish"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does 'al dente' mean in Italian?",
+   "options": [
+    "To the tooth",
+    "Very soft",
+    "With butter",
+    "Well done"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which ingredient makes bread rise?",
+   "options": [
+    "Yeast",
+    "Salt",
+    "Sugar",
+    "Vinegar"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Champagne comes from which country?",
+   "options": [
+    "France",
+    "Italy",
+    "Spain",
+    "Germany"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Tzatziki is cucumber mixed with what?",
+   "options": [
+    "Yoghurt",
+    "Cream cheese",
+    "Mayonnaise",
+    "Sour cream"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which fruit goes into a Piña Colada along with coconut?",
+   "options": [
+    "Pineapple",
+    "Mango",
+    "Banana",
+    "Lime"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Sherry originally comes from which country?",
+   "options": [
+    "Spain",
+    "Portugal",
+    "Italy",
+    "France"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which herb is the main ingredient of pesto?",
+   "options": [
+    "Basil",
+    "Parsley",
+    "Mint",
+    "Coriander"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Eton mess is cream, meringue and which fruit?",
+   "options": [
+    "Strawberries",
+    "Raspberries",
+    "Peaches",
+    "Blueberries"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which tea is flavoured with bergamot?",
+   "options": [
+    "Earl Grey",
+    "Darjeeling",
+    "Assam",
+    "English Breakfast"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which nut goes in a Waldorf salad?",
+   "options": [
+    "Walnuts",
+    "Peanuts",
+    "Cashews",
+    "Hazelnuts"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Gouda cheese comes from which country?",
+   "options": [
+    "Netherlands",
+    "Belgium",
+    "Denmark",
+    "Switzerland"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main ingredient of dhal?",
+   "options": [
+    "Lentils",
+    "Rice",
+    "Potatoes",
+    "Chicken"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is calamari?",
+   "options": [
+    "Squid",
+    "Octopus",
+    "Prawns",
+    "Mussels"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does IPA stand for on a beer?",
+   "options": [
+    "India Pale Ale",
+    "Irish Pale Ale",
+    "Imperial Porter Ale",
+    "Iced Pilsner Ale"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which part of the ginger plant do we eat?",
+   "options": [
+    "The root",
+    "The seed",
+    "The bark",
+    "The flower"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Scottish soup is made with smoked haddock?",
+   "options": [
+    "Cullen skink",
+    "Cock-a-leekie",
+    "Scotch broth",
+    "Partan bree"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What flavour is the jelly in a Jaffa Cake?",
+   "options": [
+    "Orange",
+    "Lemon",
+    "Strawberry",
+    "Raspberry"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Pierogi dumplings come from which country?",
+   "options": [
+    "Poland",
+    "Hungary",
+    "Germany",
+    "Russia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Indian bread is cooked in a tandoor oven?",
+   "options": [
+    "Naan",
+    "Pitta",
+    "Tortilla",
+    "Focaccia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main ingredient of a traditional Welsh rarebit?",
+   "options": [
+    "Cheese",
+    "Rabbit",
+    "Leeks",
+    "Eggs"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Lancashire town is famous for its Eccles cakes?",
+   "options": [
+    "Eccles",
+    "Bury",
+    "Chorley",
+    "Wigan"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the white of an egg called in cooking terms?",
+   "options": [
+    "Albumen",
+    "Yolk",
+    "Shell",
+    "Chalaza"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which sauce is made from egg yolks, butter and lemon juice?",
+   "options": [
+    "Hollandaise",
+    "Béchamel",
+    "Tartare",
+    "Bolognese"
+   ],
+   "answer": 0
   }
  ]
 }

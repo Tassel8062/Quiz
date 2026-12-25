@@ -250,6 +250,356 @@
     "Matt Bellamy"
    ],
    "answer": 0
+  },
+  {
+   "q": "Which Swedish group sang 'Dancing Queen'?",
+   "options": [
+    "ABBA",
+    "Roxette",
+    "Ace of Base",
+    "Europe"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer is nicknamed 'The Boss'?",
+   "options": [
+    "Bruce Springsteen",
+    "Bon Jovi",
+    "Bob Dylan",
+    "Rod Stewart"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band is fronted by Mick Jagger?",
+   "options": [
+    "The Rolling Stones",
+    "The Who",
+    "The Kinks",
+    "The Beatles"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who composed 'The Four Seasons'?",
+   "options": [
+    "Vivaldi",
+    "Mozart",
+    "Bach",
+    "Handel"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer released 'Purple Rain'?",
+   "options": [
+    "Prince",
+    "Stevie Wonder",
+    "Lionel Richie",
+    "George Michael"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which girl group released 'Wannabe' in 1996?",
+   "options": [
+    "Spice Girls",
+    "All Saints",
+    "Girls Aloud",
+    "Sugababes"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band had hits with 'Parklife' and 'Song 2'?",
+   "options": [
+    "Blur",
+    "Pulp",
+    "Suede",
+    "Supergrass"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which instrument has pipes, pedals and stops?",
+   "options": [
+    "Organ",
+    "Harp",
+    "Tuba",
+    "Accordion"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer was born Reginald Dwight?",
+   "options": [
+    "Elton John",
+    "Rod Stewart",
+    "Cliff Richard",
+    "Gary Glitter"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Welsh singer is famous for 'Delilah' and 'It's Not Unusual'?",
+   "options": [
+    "Tom Jones",
+    "Shakin' Stevens",
+    "Bonnie Tyler",
+    "Shirley Bassey"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who had a 1967 hit with 'Respect'?",
+   "options": [
+    "Aretha Franklin",
+    "Diana Ross",
+    "Tina Turner",
+    "Dusty Springfield"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which boy band was Harry Styles in?",
+   "options": [
+    "One Direction",
+    "Take That",
+    "Westlife",
+    "JLS"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band sang 'Hotel California'?",
+   "options": [
+    "Eagles",
+    "Fleetwood Mac",
+    "Journey",
+    "Toto"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which rapper's real name is Marshall Mathers?",
+   "options": [
+    "Eminem",
+    "Snoop Dogg",
+    "Jay-Z",
+    "50 Cent"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band released the album 'Rumours' in 1977?",
+   "options": [
+    "Fleetwood Mac",
+    "Eagles",
+    "Abba",
+    "The Bee Gees"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many lines are on a musical stave?",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Whose concert tour of 2023 and 2024 was called the Eras Tour?",
+   "options": [
+    "Taylor Swift",
+    "Beyoncé",
+    "Adele",
+    "Harry Styles"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band sang 'Smells Like Teen Spirit'?",
+   "options": [
+    "Nirvana",
+    "Pearl Jam",
+    "Foo Fighters",
+    "Green Day"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who sang 'Livin' la Vida Loca'?",
+   "options": [
+    "Ricky Martin",
+    "Enrique Iglesias",
+    "Marc Anthony",
+    "Luis Fonsi"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Sting was the lead singer of which band?",
+   "options": [
+    "The Police",
+    "Dire Straits",
+    "Genesis",
+    "Simple Minds"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Welsh singer sang the Bond themes 'Goldfinger' and 'Diamonds Are Forever'?",
+   "options": [
+    "Shirley Bassey",
+    "Tom Jones",
+    "Duffy",
+    "Katherine Jenkins"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band sang 'Common People'?",
+   "options": [
+    "Pulp",
+    "Blur",
+    "Oasis",
+    "Elastica"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who released the album 'Back to Black'?",
+   "options": [
+    "Amy Winehouse",
+    "Duffy",
+    "Lily Allen",
+    "Adele"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band was Gary Barlow in?",
+   "options": [
+    "Take That",
+    "Boyzone",
+    "East 17",
+    "Westlife"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which composer's Ninth Symphony includes the 'Ode to Joy'?",
+   "options": [
+    "Beethoven",
+    "Mozart",
+    "Brahms",
+    "Haydn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who sang '...Baby One More Time' in 1998?",
+   "options": [
+    "Britney Spears",
+    "Christina Aguilera",
+    "Jessica Simpson",
+    "Mandy Moore"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who sang 'Don't Go Breaking My Heart' with Elton John in 1976?",
+   "options": [
+    "Kiki Dee",
+    "Lulu",
+    "Cilla Black",
+    "Olivia Newton-John"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which band sang 'Under the Bridge'?",
+   "options": [
+    "Red Hot Chili Peppers",
+    "R.E.M.",
+    "Pearl Jam",
+    "Soundgarden"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Scottish singer had a hit with 'Someone You Loved'?",
+   "options": [
+    "Lewis Capaldi",
+    "Paolo Nutini",
+    "Tom Walker",
+    "Calvin Harris"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Bono is the lead singer of which Irish band?",
+   "options": [
+    "U2",
+    "The Cranberries",
+    "Thin Lizzy",
+    "The Script"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which city did The Beatles come from?",
+   "options": [
+    "Liverpool",
+    "Manchester",
+    "London",
+    "Birmingham"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was known as 'The King of Rock and Roll'?",
+   "options": [
+    "Elvis Presley",
+    "Chuck Berry",
+    "Little Richard",
+    "Buddy Holly"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which instrument does a percussionist play?",
+   "options": [
+    "Drums",
+    "Violin",
+    "Flute",
+    "Trumpet"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Bee Gees song plays over the opening scene of 'Saturday Night Fever'?",
+   "options": [
+    "Stayin' Alive",
+    "Tragedy",
+    "Jive Talkin'",
+    "Massachusetts"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Manchester band sang 'This Charming Man'?",
+   "options": [
+    "The Smiths",
+    "New Order",
+    "The Stone Roses",
+    "James"
+   ],
+   "answer": 0
   }
  ]
 }

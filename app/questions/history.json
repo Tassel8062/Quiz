@@ -250,6 +250,356 @@
     "Mughal Empire"
    ],
    "answer": 0
+  },
+  {
+   "q": "Who was the first President of the USA?",
+   "options": [
+    "George Washington",
+    "Thomas Jefferson",
+    "Abraham Lincoln",
+    "John Adams"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year did the First World War begin?",
+   "options": [
+    "1914",
+    "1912",
+    "1916",
+    "1918"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which queen reigned for most of the 19th century?",
+   "options": [
+    "Queen Victoria",
+    "Queen Anne",
+    "Queen Mary",
+    "Queen Elizabeth I"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "On which ship did Admiral Nelson die at Trafalgar?",
+   "options": [
+    "HMS Victory",
+    "HMS Bounty",
+    "HMS Beagle",
+    "HMS Ark Royal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year was the Battle of Trafalgar?",
+   "options": [
+    "1805",
+    "1815",
+    "1066",
+    "1745"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Egyptian boy-king's tomb was found in 1922?",
+   "options": [
+    "Tutankhamun",
+    "Ramesses II",
+    "Cleopatra",
+    "Khufu"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the first Tudor king?",
+   "options": [
+    "Henry VII",
+    "Henry VIII",
+    "Richard III",
+    "Edward VI"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Roman general crossed the Rubicon in 49 BC?",
+   "options": [
+    "Julius Caesar",
+    "Mark Antony",
+    "Augustus",
+    "Nero"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year was the NHS founded?",
+   "options": [
+    "1948",
+    "1945",
+    "1952",
+    "1960"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who patented the telephone in 1876?",
+   "options": [
+    "Alexander Graham Bell",
+    "Thomas Edison",
+    "Nikola Tesla",
+    "Guglielmo Marconi"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was Henry VIII's first wife?",
+   "options": [
+    "Catherine of Aragon",
+    "Anne Boleyn",
+    "Jane Seymour",
+    "Anne of Cleves"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who led the Soviet Union during the Second World War?",
+   "options": [
+    "Joseph Stalin",
+    "Vladimir Lenin",
+    "Nikita Khrushchev",
+    "Leon Trotsky"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year did some women first get the vote in UK general elections?",
+   "options": [
+    "1918",
+    "1908",
+    "1928",
+    "1945"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which explorer sailed to the Americas in 1492?",
+   "options": [
+    "Christopher Columbus",
+    "Vasco da Gama",
+    "Ferdinand Magellan",
+    "Francis Drake"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "On what date was D-Day?",
+   "options": [
+    "6 June 1944",
+    "1 September 1939",
+    "8 May 1945",
+    "11 November 1918"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the British king during the Second World War?",
+   "options": [
+    "George VI",
+    "George V",
+    "Edward VIII",
+    "Edward VII"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Roman town was buried by Vesuvius in AD 79?",
+   "options": [
+    "Pompeii",
+    "Rome",
+    "Carthage",
+    "Florence"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was the first woman to win a Nobel Prize?",
+   "options": [
+    "Marie Curie",
+    "Florence Nightingale",
+    "Rosalind Franklin",
+    "Ada Lovelace"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which British king gave up the throne in 1936?",
+   "options": [
+    "Edward VIII",
+    "George VI",
+    "George V",
+    "Edward VII"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Saxon king is said to have burnt the cakes?",
+   "options": [
+    "Alfred the Great",
+    "Harold II",
+    "Edward the Confessor",
+    "Canute"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which war was fought between the Houses of York and Lancaster?",
+   "options": [
+    "The Wars of the Roses",
+    "The Hundred Years' War",
+    "The English Civil War",
+    "The Crimean War"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote 'The Communist Manifesto' with Friedrich Engels?",
+   "options": [
+    "Karl Marx",
+    "Lenin",
+    "Stalin",
+    "Trotsky"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year did the UK hold its referendum on leaving the EU?",
+   "options": [
+    "2016",
+    "2014",
+    "2017",
+    "2019"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was Concorde?",
+   "options": [
+    "A supersonic passenger jet",
+    "A steam train",
+    "An ocean liner",
+    "A space rocket"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who is usually named as the first Prime Minister of Great Britain?",
+   "options": [
+    "Robert Walpole",
+    "William Pitt",
+    "Winston Churchill",
+    "Benjamin Disraeli"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country did the UK fight in the 1982 Falklands War?",
+   "options": [
+    "Argentina",
+    "Chile",
+    "Spain",
+    "Brazil"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who was defeated at the Battle of Waterloo?",
+   "options": [
+    "Napoleon",
+    "Wellington",
+    "Nelson",
+    "Louis XVI"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year was the Battle of Waterloo?",
+   "options": [
+    "1815",
+    "1805",
+    "1812",
+    "1832"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who made the first successful powered aeroplane flight in 1903?",
+   "options": [
+    "The Wright brothers",
+    "Amelia Earhart",
+    "Louis Blériot",
+    "Charles Lindbergh"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which diarist wrote about the Great Fire of London?",
+   "options": [
+    "Samuel Pepys",
+    "John Evelyn",
+    "Daniel Defoe",
+    "Christopher Wren"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the code name for the D-Day invasion?",
+   "options": [
+    "Operation Overlord",
+    "Operation Market Garden",
+    "Operation Barbarossa",
+    "Operation Dynamo"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which civilisation built Machu Picchu?",
+   "options": [
+    "The Inca",
+    "The Aztecs",
+    "The Maya",
+    "The Olmecs"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who led the first expedition to reach the South Pole, in 1911?",
+   "options": [
+    "Roald Amundsen",
+    "Robert Falcon Scott",
+    "Ernest Shackleton",
+    "Edmund Hillary"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous Lancashire witch trials took place in 1612?",
+   "options": [
+    "Pendle",
+    "Salem",
+    "North Berwick",
+    "Chelmsford"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which architect designed St Paul's Cathedral after the Great Fire?",
+   "options": [
+    "Christopher Wren",
+    "Inigo Jones",
+    "Isambard Kingdom Brunel",
+    "John Nash"
+   ],
+   "answer": 0
   }
  ]
 }

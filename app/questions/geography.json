@@ -250,6 +250,356 @@
     "Arizona"
    ],
    "answer": 0
+  },
+  {
+   "q": "What is the capital of Germany?",
+   "options": [
+    "Berlin",
+    "Munich",
+    "Frankfurt",
+    "Hamburg"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Italy?",
+   "options": [
+    "Rome",
+    "Milan",
+    "Venice",
+    "Naples"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Portugal?",
+   "options": [
+    "Lisbon",
+    "Porto",
+    "Madrid",
+    "Seville"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which mountain range is seen as a border between Europe and Asia?",
+   "options": [
+    "The Ural Mountains",
+    "The Alps",
+    "The Pyrenees",
+    "The Carpathians"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which English city stands on the River Tyne?",
+   "options": [
+    "Newcastle",
+    "Sunderland",
+    "Middlesbrough",
+    "Durham"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which US city is known as the 'Windy City'?",
+   "options": [
+    "Chicago",
+    "Boston",
+    "Seattle",
+    "Denver"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Tasmania is part of which country?",
+   "options": [
+    "Australia",
+    "New Zealand",
+    "Indonesia",
+    "Papua New Guinea"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Barcelona is in which country?",
+   "options": [
+    "Spain",
+    "Portugal",
+    "Italy",
+    "France"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which is the largest US state by area?",
+   "options": [
+    "Alaska",
+    "Texas",
+    "California",
+    "Montana"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of the USA?",
+   "options": [
+    "Washington, D.C.",
+    "New York",
+    "Los Angeles",
+    "Philadelphia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which country is the Taj Mahal?",
+   "options": [
+    "India",
+    "Pakistan",
+    "Bangladesh",
+    "Nepal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the narrowest stretch of sea between England and France called?",
+   "options": [
+    "The Strait of Dover",
+    "The Bristol Channel",
+    "The Solent",
+    "The Irish Sea"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Scafell Pike is in which national park?",
+   "options": [
+    "The Lake District",
+    "The Peak District",
+    "Snowdonia",
+    "The Yorkshire Dales"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the highest mountain in Wales?",
+   "options": [
+    "Snowdon (Yr Wyddfa)",
+    "Pen y Fan",
+    "Cadair Idris",
+    "Tryfan"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country has the largest population in the world?",
+   "options": [
+    "India",
+    "China",
+    "USA",
+    "Indonesia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Greece?",
+   "options": [
+    "Athens",
+    "Thessaloniki",
+    "Sparta",
+    "Corfu"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which ocean lies between Africa and Australia?",
+   "options": [
+    "The Indian Ocean",
+    "The Atlantic Ocean",
+    "The Pacific Ocean",
+    "The Southern Ocean"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which city sits on both sides of the Bosphorus?",
+   "options": [
+    "Istanbul",
+    "Athens",
+    "Cairo",
+    "Beirut"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What currency is used in Japan?",
+   "options": [
+    "The yen",
+    "The won",
+    "The yuan",
+    "The baht"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country has a maple leaf on its flag?",
+   "options": [
+    "Canada",
+    "Switzerland",
+    "Austria",
+    "New Zealand"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Norway?",
+   "options": [
+    "Oslo",
+    "Bergen",
+    "Stockholm",
+    "Helsinki"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the largest island in the world?",
+   "options": [
+    "Greenland",
+    "Madagascar",
+    "Borneo",
+    "Great Britain"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Lancashire seaside town has a famous tower and illuminations?",
+   "options": [
+    "Blackpool",
+    "Morecambe",
+    "Southport",
+    "Lytham St Annes"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which river flows through London?",
+   "options": [
+    "The Thames",
+    "The Severn",
+    "The Mersey",
+    "The Trent"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Egypt?",
+   "options": [
+    "Cairo",
+    "Alexandria",
+    "Luxor",
+    "Giza"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which country is the city of Kraków?",
+   "options": [
+    "Poland",
+    "Czechia",
+    "Hungary",
+    "Slovakia"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which tiny country borders both France and Spain?",
+   "options": [
+    "Andorra",
+    "Monaco",
+    "Liechtenstein",
+    "San Marino"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Europe's highest active volcano?",
+   "options": [
+    "Mount Etna",
+    "Vesuvius",
+    "Stromboli",
+    "Mount Hekla"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Iceland?",
+   "options": [
+    "Reykjavík",
+    "Oslo",
+    "Akureyri",
+    "Tórshavn"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Australian city has a famous Opera House on its harbour?",
+   "options": [
+    "Sydney",
+    "Melbourne",
+    "Brisbane",
+    "Perth"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which English county is called 'God's Own County'?",
+   "options": [
+    "Yorkshire",
+    "Lancashire",
+    "Devon",
+    "Kent"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Lewis and Harris is in which Scottish island group?",
+   "options": [
+    "The Outer Hebrides",
+    "Orkney",
+    "Shetland",
+    "The Inner Hebrides"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Argentina?",
+   "options": [
+    "Buenos Aires",
+    "Santiago",
+    "Lima",
+    "Montevideo"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which UK city is home to the Angel of the North?",
+   "options": [
+    "Gateshead",
+    "Newcastle",
+    "Sunderland",
+    "Leeds"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which county town is the administrative centre of Lancashire?",
+   "options": [
+    "Preston",
+    "Lancaster",
+    "Blackburn",
+    "Burnley"
+   ],
+   "answer": 0
   }
  ]
 }

@@ -250,6 +250,356 @@
     "Eggheads"
    ],
    "answer": 0
+  },
+  {
+   "q": "Who played Hermione Granger in the Harry Potter films?",
+   "options": [
+    "Emma Watson",
+    "Emma Stone",
+    "Keira Knightley",
+    "Bonnie Wright"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Blackadder', what is the name of Blackadder's dim servant?",
+   "options": [
+    "Baldrick",
+    "Percy",
+    "George",
+    "Bob"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the pub in 'EastEnders'?",
+   "options": [
+    "The Queen Vic",
+    "The Rovers Return",
+    "The Woolpack",
+    "The Bull"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the pub in 'Coronation Street'?",
+   "options": [
+    "The Rovers Return",
+    "The Queen Vic",
+    "The Woolpack",
+    "The Dog in the Pond"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played Basil Fawlty in 'Fawlty Towers'?",
+   "options": [
+    "John Cleese",
+    "Michael Palin",
+    "Eric Idle",
+    "Ronnie Barker"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the Spanish waiter in 'Fawlty Towers'?",
+   "options": [
+    "Manuel",
+    "Pedro",
+    "Miguel",
+    "José"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which 1993 film brought dinosaurs back to life on an island park?",
+   "options": [
+    "Jurassic Park",
+    "The Lost World",
+    "King Kong",
+    "Godzilla"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who voiced Donkey in 'Shrek'?",
+   "options": [
+    "Eddie Murphy",
+    "Chris Rock",
+    "Will Smith",
+    "Kevin Hart"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which fictional detective lives at 221B Baker Street?",
+   "options": [
+    "Sherlock Holmes",
+    "Hercule Poirot",
+    "Inspector Morse",
+    "Miss Marple"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played Mary Poppins in the 1964 film?",
+   "options": [
+    "Julie Andrews",
+    "Emily Blunt",
+    "Audrey Hepburn",
+    "Maggie Smith"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of Dorothy's dog in 'The Wizard of Oz'?",
+   "options": [
+    "Toto",
+    "Spot",
+    "Rex",
+    "Benji"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Channel 4 show has a letters game, a numbers game and a 30-second clock?",
+   "options": [
+    "Countdown",
+    "Fifteen to One",
+    "Catchphrase",
+    "Blockbusters"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Friends', what is the name of Ross's monkey?",
+   "options": [
+    "Marcel",
+    "Max",
+    "Bubbles",
+    "George"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played James Bond in 'Casino Royale' (2006)?",
+   "options": [
+    "Daniel Craig",
+    "Pierce Brosnan",
+    "Sean Connery",
+    "Timothy Dalton"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Finding Nemo', what kind of fish is Nemo?",
+   "options": [
+    "Clownfish",
+    "Goldfish",
+    "Angelfish",
+    "Pufferfish"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which city is 'Peaky Blinders' set?",
+   "options": [
+    "Birmingham",
+    "Manchester",
+    "Liverpool",
+    "London"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played Gandalf in 'The Lord of the Rings' films?",
+   "options": [
+    "Ian McKellen",
+    "Patrick Stewart",
+    "Christopher Lee",
+    "Michael Gambon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the Flintstones' pet dinosaur?",
+   "options": [
+    "Dino",
+    "Rex",
+    "Spike",
+    "Barney"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Back to the Future', what speed must the DeLorean reach to travel in time?",
+   "options": [
+    "88 mph",
+    "77 mph",
+    "99 mph",
+    "100 mph"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which sitcom stars Hyacinth Bucket?",
+   "options": [
+    "Keeping Up Appearances",
+    "One Foot in the Grave",
+    "Last of the Summer Wine",
+    "Are You Being Served?"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which 'Dad's Army' character often said 'We're doomed!'?",
+   "options": [
+    "Private Frazer",
+    "Corporal Jones",
+    "Captain Mainwaring",
+    "Private Pike"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who directed 'Pulp Fiction'?",
+   "options": [
+    "Quentin Tarantino",
+    "Martin Scorsese",
+    "Guy Ritchie",
+    "Steven Soderbergh"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played Maximus in 'Gladiator'?",
+   "options": [
+    "Russell Crowe",
+    "Mel Gibson",
+    "Gerard Butler",
+    "Brad Pitt"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Toy Story', what is the name of the space ranger?",
+   "options": [
+    "Buzz Lightyear",
+    "Zurg",
+    "Rex",
+    "Hamm"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which soap is set in the Yorkshire Dales?",
+   "options": [
+    "Emmerdale",
+    "Coronation Street",
+    "Hollyoaks",
+    "Brookside"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the bar in 'The Simpsons'?",
+   "options": [
+    "Moe's Tavern",
+    "Cheers",
+    "The Drunken Clam",
+    "Paddy's Pub"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played Forrest Gump?",
+   "options": [
+    "Tom Hanks",
+    "Kevin Costner",
+    "Robin Williams",
+    "Jim Carrey"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Star Wars', who is Luke Skywalker's father?",
+   "options": [
+    "Darth Vader",
+    "Obi-Wan Kenobi",
+    "Han Solo",
+    "Emperor Palpatine"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Whose songs are used in the musical 'Mamma Mia!'?",
+   "options": [
+    "ABBA",
+    "Queen",
+    "The Bee Gees",
+    "Boney M"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film series follows the spy Ethan Hunt?",
+   "options": [
+    "Mission: Impossible",
+    "The Bourne films",
+    "Kingsman",
+    "James Bond"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Line of Duty', what does AC-12 investigate?",
+   "options": [
+    "Police corruption",
+    "Murders",
+    "Fraud",
+    "Terrorism"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who played the Doctor in 'Doctor Who' from 2005 to 2010?",
+   "options": [
+    "David Tennant",
+    "Matt Smith",
+    "Peter Capaldi",
+    "Christopher Eccleston"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which children's TV show featured Bungle, George and Zippy?",
+   "options": [
+    "Rainbow",
+    "Playdays",
+    "Button Moon",
+    "The Magic Roundabout"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which TV chef campaigned to improve school dinners?",
+   "options": [
+    "Jamie Oliver",
+    "Gordon Ramsay",
+    "Nigella Lawson",
+    "Delia Smith"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which comedy duo were famous for the 'Four Candles' sketch?",
+   "options": [
+    "The Two Ronnies",
+    "Morecambe and Wise",
+    "French and Saunders",
+    "Little and Large"
+   ],
+   "answer": 0
   }
  ]
 }

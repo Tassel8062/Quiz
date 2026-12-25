@@ -250,6 +250,356 @@
     "Whirlpool"
    ],
    "answer": 0
+  },
+  {
+   "q": "What is the chemical symbol for sodium?",
+   "options": [
+    "Na",
+    "So",
+    "Sd",
+    "S"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the chemical symbol for iron?",
+   "options": [
+    "Fe",
+    "Ir",
+    "In",
+    "I"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which is the hottest planet in our solar system?",
+   "options": [
+    "Venus",
+    "Mercury",
+    "Mars",
+    "Jupiter"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many planets are in our solar system?",
+   "options": [
+    "8",
+    "7",
+    "9",
+    "10"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which organs filter your blood to make urine?",
+   "options": [
+    "The kidneys",
+    "The lungs",
+    "The liver",
+    "The spleen"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What kind of animal is a dolphin?",
+   "options": [
+    "A mammal",
+    "A fish",
+    "A reptile",
+    "An amphibian"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Roughly how fast does light travel?",
+   "options": [
+    "300,000 km per second",
+    "300 km per second",
+    "3,000 km per second",
+    "3 million km per second"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does a caterpillar turn into?",
+   "options": [
+    "A butterfly or moth",
+    "A beetle",
+    "A dragonfly",
+    "A bee"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which gas do we need to breathe in to live?",
+   "options": [
+    "Oxygen",
+    "Nitrogen",
+    "Hydrogen",
+    "Helium"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which tiny particle in an atom has a negative charge?",
+   "options": [
+    "The electron",
+    "The proton",
+    "The neutron",
+    "The photon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who came up with the theory of general relativity?",
+   "options": [
+    "Albert Einstein",
+    "Isaac Newton",
+    "Stephen Hawking",
+    "Niels Bohr"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who proposed evolution by natural selection?",
+   "options": [
+    "Charles Darwin",
+    "Gregor Mendel",
+    "Louis Pasteur",
+    "Alfred Wegener"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which is the only mammal that can truly fly?",
+   "options": [
+    "The bat",
+    "The flying squirrel",
+    "The sugar glider",
+    "The colugo"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many teeth does an adult human usually have?",
+   "options": [
+    "32",
+    "28",
+    "30",
+    "36"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "At what temperature are Celsius and Fahrenheit the same?",
+   "options": [
+    "-40",
+    "0",
+    "-32",
+    "100"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the smallest bone in the human body?",
+   "options": [
+    "The stapes, in the ear",
+    "The little toe bone",
+    "The coccyx",
+    "The kneecap"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a baby frog called?",
+   "options": [
+    "A tadpole",
+    "A froglet",
+    "A polliwag",
+    "A hopper"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which element has the symbol K?",
+   "options": [
+    "Potassium",
+    "Krypton",
+    "Calcium",
+    "Carbon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does DNA stand for?",
+   "options": [
+    "Deoxyribonucleic acid",
+    "Dinitrogen acid",
+    "Dynamic nuclear atom",
+    "Double nucleus acid"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which instrument measures air pressure?",
+   "options": [
+    "A barometer",
+    "A thermometer",
+    "An anemometer",
+    "A hygrometer"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many chambers does the human heart have?",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "6"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What type of rock forms when lava cools?",
+   "options": [
+    "Igneous",
+    "Sedimentary",
+    "Metamorphic",
+    "Limestone"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which animal is called the 'ship of the desert'?",
+   "options": [
+    "The camel",
+    "The horse",
+    "The llama",
+    "The elephant"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who is said to have thought about gravity after an apple fell?",
+   "options": [
+    "Isaac Newton",
+    "Galileo Galilei",
+    "Albert Einstein",
+    "Johannes Kepler"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the largest organ inside the human body?",
+   "options": [
+    "The liver",
+    "The heart",
+    "The brain",
+    "The lungs"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which planet is furthest from the Sun?",
+   "options": [
+    "Neptune",
+    "Uranus",
+    "Saturn",
+    "Pluto"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is frozen carbon dioxide called?",
+   "options": [
+    "Dry ice",
+    "Hail",
+    "Frost",
+    "Snow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the largest kind of shark?",
+   "options": [
+    "The whale shark",
+    "The great white",
+    "The hammerhead",
+    "The tiger shark"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do you call animals that eat only plants?",
+   "options": [
+    "Herbivores",
+    "Carnivores",
+    "Omnivores",
+    "Insectivores"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which vitamin are oranges famous for?",
+   "options": [
+    "Vitamin C",
+    "Vitamin A",
+    "Vitamin B12",
+    "Vitamin K"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which scientist imagined a cat in a box that is both alive and dead?",
+   "options": [
+    "Erwin Schrödinger",
+    "Albert Einstein",
+    "Niels Bohr",
+    "Max Planck"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the largest planet's biggest storm called?",
+   "options": [
+    "The Great Red Spot",
+    "The Great Dark Spot",
+    "The Eye",
+    "The Big Swirl"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which bird lays the largest eggs?",
+   "options": [
+    "The ostrich",
+    "The emu",
+    "The albatross",
+    "The swan"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the hottest layer of the Earth?",
+   "options": [
+    "The inner core",
+    "The crust",
+    "The mantle",
+    "The outer core"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which part of a plant takes in water from the soil?",
+   "options": [
+    "The roots",
+    "The leaves",
+    "The flowers",
+    "The stem"
+   ],
+   "answer": 0
   }
  ]
 }

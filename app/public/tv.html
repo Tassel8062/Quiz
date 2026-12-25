@@ -1270,7 +1270,7 @@
     } else {
       const pods = document.getElementById('podiums');
       if (S.game === 'traitors') {
-        document.querySelectorAll('.portrait[data-id]').forEach(el => { const p = P(el.dataset.id); if (p) { el.classList.toggle('lit', isLit(p)); el.classList.toggle('off', !p.connected && !p.bot); } });
+        document.querySelectorAll('.portrait[data-id]').forEach(el => { const p = P(el.dataset.id); if (p) { el.classList.toggle('lit', !!isLit(p)); el.classList.toggle('off', !p.connected && !p.bot); } });
         if (S.phase === 'missionPlay') { const mb = document.getElementById('mbody'), h = missionBody(); if (mb && mb.dataset.h !== h) { mb.innerHTML = h; mb.dataset.h = h; } }
         if (S.phase === 'missionIntro') document.querySelectorAll('[data-rid]').forEach(el => { const p = P(el.dataset.rid); el.classList.toggle('rdy', !!(p && p.answered) || ((S.mission || {}).ready || []).includes(el.dataset.rid)); });
         if (S.phase === 'missionIntro') { const e = document.getElementById('readycount'); if (e) e.textContent = `${S.players.filter(p => p.answered).length} of ${S.players.filter(p => p.alive).length} ready`; }
@@ -1302,7 +1302,7 @@
     const heat = live ? S.bomb.heat : 0;
     document.getElementById('danger').style.opacity = live ? (.15 + heat * .85).toFixed(2) : 0;
     const scr = document.getElementById('screen');
-    scr.classList.toggle('tremble', live && heat > .7);
+    scr.classList.toggle('tremble', !!(live && heat > .7));
     scr.style.setProperty('--amp', `calc(var(--u)*${((heat - .7) * 1.2).toFixed(2)})`);
     if (!live) return;
     const bomb = document.getElementById('bomb'), sc = document.getElementById('bombscale'), glow = document.getElementById('bombglow'), msg = document.getElementById('heatmsg');

@@ -250,6 +250,356 @@
     "Rizzo the Rat"
    ],
    "answer": 0
+  },
+  {
+   "q": "In 'Home Alone', what is the name of the boy left behind?",
+   "options": [
+    "Kevin",
+    "Fuller",
+    "Buzz",
+    "Harry"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Christmas dinner vegetable looks like a miniature cabbage?",
+   "options": [
+    "Brussels sprout",
+    "Kale",
+    "Savoy",
+    "Pak choi"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which singer released 'All I Want for Christmas Is You' in 1994?",
+   "options": [
+    "Mariah Carey",
+    "Whitney Houston",
+    "Celine Dion",
+    "Kylie Minogue"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'A Christmas Carol', who is Scrooge's dead business partner?",
+   "options": [
+    "Jacob Marley",
+    "Bob Cratchit",
+    "Mr Fezziwig",
+    "Tiny Tim"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "After Marley, how many ghosts visit Scrooge?",
+   "options": [
+    "Three",
+    "Two",
+    "Four",
+    "Five"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country gives London a Christmas tree for Trafalgar Square every year?",
+   "options": [
+    "Norway",
+    "Sweden",
+    "Denmark",
+    "Finland"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which of Santa's reindeer has a name meaning 'thunder' in German?",
+   "options": [
+    "Donner",
+    "Blitzen",
+    "Comet",
+    "Dasher"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Elf', what does Buddy pour on his spaghetti?",
+   "options": [
+    "Maple syrup",
+    "Chocolate sauce",
+    "Custard",
+    "Ketchup"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Pogues song features Kirsty MacColl?",
+   "options": [
+    "Fairytale of New York",
+    "Merry Christmas Everyone",
+    "Stop the Cavalry",
+    "Wonderful Christmastime"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which year was 'Do They Know It's Christmas?' first released?",
+   "options": [
+    "1984",
+    "1982",
+    "1986",
+    "1988"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Slade singer belts out 'Merry Xmas Everybody'?",
+   "options": [
+    "Noddy Holder",
+    "Dave Hill",
+    "Jim Lea",
+    "Don Powell"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "On which date is Boxing Day?",
+   "options": [
+    "26 December",
+    "24 December",
+    "27 December",
+    "28 December"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Polar Express', where is the train going?",
+   "options": [
+    "The North Pole",
+    "Lapland",
+    "Iceland",
+    "Greenland"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which supermarket's Christmas adverts star Kevin the Carrot?",
+   "options": [
+    "Aldi",
+    "Lidl",
+    "Tesco",
+    "Sainsbury's"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Xmas', what does the X stand for?",
+   "options": [
+    "The Greek letter Chi",
+    "The Roman number ten",
+    "A kiss",
+    "Nothing at all"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which German Christmas cake has a marzipan centre?",
+   "options": [
+    "Stollen",
+    "Panettone",
+    "Lebkuchen",
+    "Pandoro"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'It's a Wonderful Life', what is the angel's name?",
+   "options": [
+    "Clarence",
+    "Gabriel",
+    "Harold",
+    "Joseph"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which film does Arnold Schwarzenegger hunt for a Turbo-Man toy?",
+   "options": [
+    "Jingle All the Way",
+    "Kindergarten Cop",
+    "Twins",
+    "Last Action Hero"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Dickens character says 'God bless us, every one!'?",
+   "options": [
+    "Tiny Tim",
+    "Ebenezer Scrooge",
+    "Bob Cratchit",
+    "Fred"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the Nativity story, in which town was Jesus born?",
+   "options": [
+    "Bethlehem",
+    "Nazareth",
+    "Jerusalem",
+    "Jericho"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What gifts did the Wise Men bring?",
+   "options": [
+    "Gold, frankincense and myrrh",
+    "Gold, silver and bronze",
+    "Bread, wine and oil",
+    "Silk, spices and gold"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What do the Scots call New Year's Eve?",
+   "options": [
+    "Hogmanay",
+    "Burns Night",
+    "Ceilidh",
+    "Up Helly Aa"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'The Snowman', which song plays as they fly?",
+   "options": [
+    "Walking in the Air",
+    "Flying High",
+    "Winter Wonderland",
+    "Silent Night"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote 'How the Grinch Stole Christmas!'?",
+   "options": [
+    "Dr. Seuss",
+    "Roald Dahl",
+    "Maurice Sendak",
+    "Shel Silverstein"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who invented the Christmas cracker in Victorian London?",
+   "options": [
+    "Tom Smith",
+    "Charles Dickens",
+    "Henry Cole",
+    "Prince Albert"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is Glühwein?",
+   "options": [
+    "Mulled wine",
+    "Ginger beer",
+    "Eggnog",
+    "Spiced rum"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which film has the line 'Keep the change, ya filthy animal'?",
+   "options": [
+    "Home Alone",
+    "Elf",
+    "Scrooged",
+    "The Santa Clause"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Cliff Richard song was the 1988 Christmas number one?",
+   "options": [
+    "Mistletoe and Wine",
+    "Saviour's Day",
+    "Living Doll",
+    "Summer Holiday"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In 'Love Actually', who plays the Prime Minister?",
+   "options": [
+    "Hugh Grant",
+    "Colin Firth",
+    "Alan Rickman",
+    "Liam Neeson"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Christmas drink is made with eggs, milk, sugar and often brandy?",
+   "options": [
+    "Eggnog",
+    "Snowball",
+    "Sherry",
+    "Mulled cider"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "A Snowball cocktail is advocaat mixed with what?",
+   "options": [
+    "Lemonade",
+    "Cola",
+    "Tonic water",
+    "Ginger ale"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many candles go round a traditional Advent wreath (not counting a centre one)?",
+   "options": [
+    "Four",
+    "Three",
+    "Five",
+    "Seven"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which saint is Santa Claus based on?",
+   "options": [
+    "Saint Nicholas",
+    "Saint Stephen",
+    "Saint Christopher",
+    "Saint Patrick"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What colour is Father Christmas's suit usually?",
+   "options": [
+    "Red",
+    "Green",
+    "Blue",
+    "Purple"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which Christmas pantomime features Widow Twankey?",
+   "options": [
+    "Aladdin",
+    "Cinderella",
+    "Jack and the Beanstalk",
+    "Dick Whittington"
+   ],
+   "answer": 0
   }
  ]
 }

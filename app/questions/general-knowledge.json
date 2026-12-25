@@ -250,6 +250,346 @@
     "Biscuits"
    ],
    "answer": 0
+  },
+  {
+   "q": "How many sides does an octagon have?",
+   "options": [
+    "8",
+    "6",
+    "10",
+    "12"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the largest organ of the human body?",
+   "options": [
+    "The skin",
+    "The liver",
+    "The brain",
+    "The lungs"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many seconds are in an hour?",
+   "options": [
+    "3,600",
+    "360",
+    "6,000",
+    "1,440"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which planet is closest to the Sun?",
+   "options": [
+    "Mercury",
+    "Venus",
+    "Earth",
+    "Mars"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What colour do you get by mixing blue and yellow?",
+   "options": [
+    "Green",
+    "Purple",
+    "Orange",
+    "Brown"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many weeks are in a year?",
+   "options": [
+    "52",
+    "48",
+    "50",
+    "56"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Ireland?",
+   "options": [
+    "Dublin",
+    "Cork",
+    "Belfast",
+    "Galway"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a group of geese on the ground called?",
+   "options": [
+    "A gaggle",
+    "A murder",
+    "A pride",
+    "A school"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How much do you collect for passing GO in classic UK Monopoly?",
+   "options": [
+    "£200",
+    "£100",
+    "£150",
+    "£500"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the main language spoken in Brazil?",
+   "options": [
+    "Portuguese",
+    "Spanish",
+    "Brazilian",
+    "French"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which detective, created by Agatha Christie, has a famous moustache?",
+   "options": [
+    "Hercule Poirot",
+    "Sherlock Holmes",
+    "Inspector Clouseau",
+    "Father Brown"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who wrote 'Romeo and Juliet'?",
+   "options": [
+    "William Shakespeare",
+    "Charles Dickens",
+    "Jane Austen",
+    "Christopher Marlowe"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the tallest animal in the world?",
+   "options": [
+    "Giraffe",
+    "Elephant",
+    "Ostrich",
+    "Camel"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many zeros are in one million?",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "9"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which famous London landmark is a giant wheel on the South Bank?",
+   "options": [
+    "The London Eye",
+    "The Shard",
+    "The Gherkin",
+    "Tower Bridge"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many cards are in a standard deck, without jokers?",
+   "options": [
+    "52",
+    "50",
+    "54",
+    "48"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a young swan called?",
+   "options": [
+    "A cygnet",
+    "A gosling",
+    "A duckling",
+    "A fledgling"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is a word that reads the same backwards called?",
+   "options": [
+    "A palindrome",
+    "An anagram",
+    "An acronym",
+    "A homophone"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which gemstone is red?",
+   "options": [
+    "Ruby",
+    "Sapphire",
+    "Emerald",
+    "Topaz"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many lines does a limerick have?",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is 50 in Roman numerals?",
+   "options": [
+    "L",
+    "C",
+    "D",
+    "X"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In the phonetic alphabet, which word stands for M?",
+   "options": [
+    "Mike",
+    "Mary",
+    "Mother",
+    "Max"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does a philatelist collect?",
+   "options": [
+    "Stamps",
+    "Coins",
+    "Postcards",
+    "Butterflies"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the fairy in 'Peter Pan'?",
+   "options": [
+    "Tinker Bell",
+    "Silvermist",
+    "Fairy Godmother",
+    "Navi"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the capital of Wales?",
+   "options": [
+    "Cardiff",
+    "Swansea",
+    "Newport",
+    "Wrexham"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which wedding anniversary is celebrated after 25 years?",
+   "options": [
+    "Silver",
+    "Gold",
+    "Ruby",
+    "Pearl"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which nursery rhyme character sat on a wall and had a great fall?",
+   "options": [
+    "Humpty Dumpty",
+    "Little Bo Peep",
+    "Jack Horner",
+    "Old King Cole"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "In which game would you say 'checkmate'?",
+   "options": [
+    "Chess",
+    "Draughts",
+    "Backgammon",
+    "Scrabble"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does NHS stand for?",
+   "options": [
+    "National Health Service",
+    "National Hospital Service",
+    "New Health System",
+    "National Healthcare Scheme"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which is the largest continent?",
+   "options": [
+    "Asia",
+    "Africa",
+    "North America",
+    "Europe"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many years are in a century?",
+   "options": [
+    "100",
+    "50",
+    "1,000",
+    "10"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the name of the UK's national anthem?",
+   "options": [
+    "God Save the King",
+    "Land of Hope and Glory",
+    "Rule, Britannia!",
+    "Jerusalem"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which household item has a 'hob'?",
+   "options": [
+    "A cooker",
+    "A fridge",
+    "A kettle",
+    "A toaster"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many hours are in a week?",
+   "options": [
+    "168",
+    "144",
+    "120",
+    "196"
+   ],
+   "answer": 0
   }
  ]
 }
