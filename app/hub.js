@@ -17,7 +17,7 @@ class Hub {
     this.onChange = onChange;
     this.quiz = new Game({ getQuestions, onChange, registry: this.registry });
     this.racing = new RacingGame({ registry: this.registry, onChange, dataDir: dataDir || path.join(__dirname, 'data') });
-    this.bingo = new BingoGame({ registry: this.registry, onChange });
+    this.bingo = new BingoGame({ registry: this.registry, onChange, dataDir: dataDir || path.join(__dirname, 'data') });
     this.mode = 'quiz';
     this.quiz.resetToLobby();
   }
@@ -47,8 +47,9 @@ class Hub {
 
   // from the end-of-game screen back to the lobby (the remote's Back button)
   toLobby(who) {
-    if (!this.allowed(who) || this.active.phase !== 'gameOver') return;
+    if (!this.allowed(who) || !['gameOver', 'settle'].includes(this.active.phase)) return;
     for (const p of this.players) p.score = 0;
+    if (this.active.toLobby) return this.active.toLobby();
     this.active.resetToLobby();
     this.onChange();
   }

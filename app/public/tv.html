@@ -517,14 +517,15 @@
     if (endKeys(e)) return;
     if (e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack') { window.qsBack(); return; }
     const ok = e.key === 'Enter' || e.key === ' ' || e.key === 'MediaPlayPause' || e.keyCode === 23;
-    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (S.phase === 'lobby' || S.phase === 'gameOver') && S.games && S.games.length > 1) {
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && S.phase === 'lobby' && S.games && S.games.length > 1) {
       const i = S.games.findIndex(g => g.id === S.game), n = S.games.length;
       conn.send({ type: 'pickGame', game: S.games[(i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n].id });
       return;
     }
     if (ok) {
       if (S.phase === 'lobby') conn.send({ type: 'start' });
-      else if (S.phase === 'gameOver') conn.send({ type: 'playAgain' });
+      else if (S.phase === 'gameOver' || S.phase === 'settle') conn.send({ type: 'playAgain' });
+      else if (S.phase === 'cards') conn.send({ type: 'start' });
     }
   });
   document.addEventListener('click', soundHint);
@@ -731,7 +732,7 @@
   function keyFor(s) {
     if (s.game === 'bingo') {
       let k = 'bingo:' + s.phase + ':' + s.called.length + ':' + s.paused + ':' + JSON.stringify(s.winners) + ':' + (s.falseCall ? s.falseCall.at : '') + ':' + s.sleeper;
-      k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected, p.needs]));
+      k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected, p.needs, p.cards, p.ready])) + JSON.stringify(s.tally) + s.gameNum;
       if (s.phase === 'lobby') k += s.hostId + (s.qrSvg ? 1 : 0);
       return k;
     }
@@ -761,7 +762,7 @@
       document.body.classList.toggle('bingo', S.game === 'bingo');
       let fn;
       if (S.game === 'racing') fn = { lobby: rLobby, betting: rBetting, race: rRace, result: rResult, gameOver: rGameOver }[S.phase];
-      else if (S.game === 'bingo') fn = { lobby: bLobby, playing: bPlay, win: bPlay, gameOver: bOver }[S.phase];
+      else if (S.game === 'bingo') fn = { lobby: bLobby, cards: bCards, playing: bPlay, win: bPlay, gameOver: bOver, settle: bSettle }[S.phase];
       else fn = { lobby, roundIntro, question: questionScreen, reveal: revealScreen, bombExplode: explodeScreen, roundScores: scoresScreen, gameOver: gameOverScreen }[S.phase];
       towerFrom = null;
       if (isFC()) {
@@ -780,7 +781,7 @@
       requestAnimationFrame(() => requestAnimationFrame(() => {
         document.querySelectorAll('.lane .bar[data-h]').forEach(el => { el.style.height = `calc(var(--u)*${(1 + el.dataset.h * 17).toFixed(2)})`; });
       }));
-      if ((S.phase === 'gameOver' && S.game !== 'racing') || (S.phase === 'win' && S.game === 'bingo')) confetti(); else $fx.innerHTML = '';
+      if ((S.phase === 'gameOver' && S.game === 'quiz') || (S.phase === 'win' && S.game === 'bingo')) confetti(); else $fx.innerHTML = '';
     } else {
       const pods = document.getElementById('podiums');
       if (pods) pods.outerHTML = podiumsHTML();
@@ -1228,7 +1229,12 @@
   let endSel = 0;
   const inGame = () => S && !['lobby', 'gameOver'].includes(S.phase);
   function drawEnd() {
-    const over = S.phase === 'gameOver';
+    const over = S.phase === 'gameOver' || S.phase === 'settle';
+    if (S.game === 'bingo' && S.phase === 'gameOver') {
+      $end.innerHTML = `<div class="eb"><h2>End the bingo night?</h2><p>We'll show the final tally${S.settings.price ? ' and who pays who' : ''}.</p>
+        <div class="opts"><span class="opt ${endSel === 0 ? 'sel' : ''}">Keep playing</span><span class="opt danger ${endSel === 1 ? 'sel' : ''}">${S.settings.price ? 'Settle up' : 'Final tally'}</span></div><small>◀ ▶ to choose · OK to confirm · Back to cancel</small></div>`;
+      return;
+    }
     $end.innerHTML = `<div class="eb"><h2>${over ? 'Back to the main menu?' : 'End the game?'}</h2>
       <p>${over ? 'Pick a new game, change the settings or let more people join.' : S.game === 'racing' ? 'Bets on a race that\'s running go back to their owners, then it\'s straight to the settle-up.' : 'Everyone goes back to the main menu and the scores are wiped.'}</p>
       <div class="opts"><span class="opt ${endSel === 0 ? 'sel' : ''}">${over ? 'Stay here' : 'Keep playing'}</span><span class="opt danger ${endSel === 1 ? 'sel' : ''}">${over ? 'Main menu' : S.game === 'racing' ? 'End & settle up' : 'End & main menu'}</span></div>
@@ -1241,7 +1247,7 @@
     if (!S || S.phase === 'lobby') return false; // in the lobby the Shield app shows its own menu
     openEnd(); return true;
   };
-  window.qsEndGame = function () { closeEnd(); conn.send({ type: S && S.phase === 'gameOver' ? 'toLobby' : 'endGame' }); };
+  window.qsEndGame = function () { closeEnd(); conn.send({ type: S && (S.phase === 'gameOver' || S.phase === 'settle') ? 'toLobby' : 'endGame' }); };
   function endKeys(e) {
     if ($end.hidden) return false;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { endSel = 1 - endSel; drawEnd(); }
@@ -1271,14 +1277,15 @@
     return `<div class="lobby rlobby">
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
       <div class="lright">${gameTabs()}<div class="title y" style="font-size:calc(var(--u)*8)">Eyes<br><span style="color:#fff">Down!</span> 🎱</div>
-        <div class="bubble rules">Proper 90-ball bingo. The balls come out on the telly and your <b>card is on your phone</b>. <b>Tap off</b> each number yourself, no help!
-          First to call a <b>line</b>, then <b>two lines</b>, then a <b>full house</b> wins. Call it wrong and you're <b>benched</b>.</div>
+        <div class="bubble rules">Proper 90-ball bingo. The balls come out on the telly and your <b>cards are on your phone</b> (buy up to 6 a game). <b>Tap off</b> each number yourself, no help!
+          Prizes for a <b>line</b>, <b>two lines</b> and a <b>full house</b>, paid from the card money. Call it wrong and you're <b>benched</b>. We keep a tally all night, then settle up.</div>
+        ${S.lastNight ? `<div class="warnbox">⚠️ Last bingo night wasn't settled up (${S.lastNight.games} games). Where it stood: ${S.lastNight.tally.map(t => `<b>${esc(t.name)} ${smoney(t.net)}</b>`).join(' · ')}</div>` : ''}
         <div class="money" style="justify-content:flex-start">${chips || '<span class="hint">Nobody here yet…</span>'}</div>
         <div class="hint">${host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : 'Scan the code with your phone camera to join.'}</div></div></div>`;
   }
   function prizeBar() {
     const done = new Set(S.winners.map(w => w.prize));
-    return `<div class="prizes">${S.prizes.map(p => `<span class="prz ${done.has(p.id) ? 'done' : p.id === S.prize.id ? 'now' : ''}">${done.has(p.id) ? '✓ ' : ''}${esc(p.name)}</span>`).join('')}</div>`;
+    return `<div class="prizes">${S.prizes.map((p, i) => `<span class="prz ${done.has(p.id) ? 'done' : p.id === S.prize.id ? 'now' : ''}">${done.has(p.id) ? '✓ ' : ''}${esc(p.name)}${S.settings.price ? ` · ${money(S.prizeMoney[i])}` : ''}</span>`).join('')}</div>`;
   }
   function globe() {
     let h = '';
@@ -1293,6 +1300,7 @@
     const live = S.players.filter(p => p.connected);
     const needs = live.slice().sort((a, b) => (a.needs ?? 99) - (b.needs ?? 99)).map(p => {
       const n = p.needs, cls = n === 1 ? 'hot1' : n === 2 ? 'hot' : '';
+      if (n == null) return '';
       return `<div class="need ${cls}">${head(p)}${esc(p.name)} · ${n === 0 ? 'got it!' : n === 1 ? 'needs 1!' : `${n} to go`}${p.wins.length ? ' ' + p.wins.map(w => '🏆').join('') : ''}</div>`;
     }).join('');
     const flash = Array.from({ length: 90 }, (_, i) => i + 1).map(n => `<div class="fn ${called.has(n) ? 'on' : ''} ${n === last ? 'new' : ''}" style="--bc:${bcol(n)}">${n}</div>`).join('');
@@ -1304,34 +1312,69 @@
     if (S.phase === 'win' && S.lastWin) {
       const ws = S.lastWin.ids.map(id => P(id)).filter(Boolean);
       over = `<div class="bgover"><div class="card2"><div class="big">${S.lastWin.prize === 'house' ? 'House!' : S.lastWin.prize === 'two' ? 'Two lines!' : 'Line!'}</div>
-        <div class="who">${ws.map(p => `<div class="chip">${head(p)}${esc(p.name)}</div>`).join('')}</div>
+        <div class="who">${ws.map(p => `<div class="chip">${head(p)}${esc(p.name)}${S.settings.price ? ` · ${money(S.lastWin.each)}` : ''}</div>`).join('')}</div>
         <div style="margin-top:calc(var(--u)*1.6)"><span class="bubble" style="display:inline-block">${esc(line)}</span></div></div></div>`;
     }
     const fc = S.falseCall && P(S.falseCall.id), sl = S.sleeper && P(S.sleeper);
     const banner = S.phase === 'playing' && fc ? `<div class="banner2"><span class="sticker" style="--bg:var(--red);--fg:#fff;font-size:calc(var(--u)*2.4)">🚫 False call! ${esc(fc.name)} is benched</span></div>`
       : S.phase === 'playing' && sl ? `<div class="banner2"><span class="sticker" style="font-size:calc(var(--u)*2.2)">😴 Oi ${esc(sl.name)}! Check your card, you've got it!</span></div>` : '';
-    return `<div class="bgtop">${prizeBar()}<span class="sticker" style="--bg:#fff;--r:2deg">Ball ${S.called.length} of 90</span></div>
+    return `<div class="bgtop">${prizeBar()}<span class="sticker" style="--bg:#fff;--r:2deg">Game ${S.gameNum} · Ball ${S.called.length} of 90${S.settings.price ? ` · Pot ${money(S.pot)}` : ''}</span></div>
       <div class="bgmain"><div class="caller"><div class="machine">${globe()}${last ? `<div class="bigball" style="--bc:${bcol(last)}"><b>${last}</b></div>` : ''}</div>${mid}
         <div class="recent">${recent ? '<span>Before that</span>' + recent : ''}</div></div>
         <div class="flashboard">${flash}</div></div>
       <div class="bgfoot">${needs}</div>${banner}${over}`;
   }
+  function tallyTable(settle) {
+    const paid = S.settings.price > 0;
+    const rows = (S.tally || []).slice().sort((a, b) => b.net - a.net || (b.house * 9 + b.two * 3 + b.line) - (a.house * 9 + a.two * 3 + a.line));
+    const prizes = t => `${'🏠'.repeat(t.house)}${'✌️'.repeat(t.two)}${'➖'.repeat(t.line)}` || '—';
+    if (!rows.length) return '';
+    return `<table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Cards</th><th>Prizes</th>${paid ? '<th style="text-align:right">Spent</th><th style="text-align:right">Won</th>' : ''}<th style="text-align:right">${paid ? (settle ? 'Settle up' : 'Up / down') : 'Wins'}</th></tr></thead>
+      <tbody>${rows.map((t, i) => `<tr><td>${i === 0 && (paid ? t.net > 0 : t.house + t.two + t.line > 0) ? '👑 ' : ''}${head(t)}${esc(t.name)}</td><td class="n">${t.cards}</td><td>${prizes(t)}</td>
+        ${paid ? `<td class="n">${money(t.spent)}</td><td class="n">${money(t.won)}</td>` : ''}
+        <td class="n ${t.net > 0 ? 'up' : t.net < 0 ? 'down' : ''} ${settle ? 'big' : ''}">${paid ? (settle ? (t.net > 0 ? `Gets ${money(t.net)}` : t.net < 0 ? `Pays ${money(-t.net)}` : 'Quits') : smoney(t.net)) : t.house + t.two + t.line}</td></tr>`).join('')}</tbody>
+      ${paid ? `<tfoot><tr><td colspan="3">Total card money ${S.tally.reduce((a, t) => a + t.spent, 0) === S.tally.reduce((a, t) => a + t.won, 0) ? '✅ all paid out' : ''}</td><td class="n">${money(S.tally.reduce((a, t) => a + t.spent, 0))}</td><td class="n">${money(S.tally.reduce((a, t) => a + t.won, 0))}</td><td></td></tr></tfoot>` : ''}</table>`;
+  }
+  function bCards() {
+    const live = S.players.filter(p => p.connected), price = S.settings.price;
+    const pot = S.players.reduce((a, p) => a + p.cards * price, 0);
+    return `<div class="bgtop"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:calc(var(--u)*2.2)">🎱 Game ${S.gameNum + 1} · Get your cards</span>${rClock()}</div>
+      <div style="text-align:center;margin-top:calc(var(--u)*1)"><div class="title y" style="font-size:calc(var(--u)*6)">How many cards?</div>
+        <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1.2)">${price ? `Cards are <b>${money(price)}</b> each, up to ${S.maxCards}. Pick on your phone and press ready.` : 'Free bingo! Up to ' + S.maxCards + ' cards each. Pick on your phone and press ready.'}</span></div>
+      <div class="bgfoot" style="margin-top:calc(var(--u)*3)">${live.map(p => `<div class="need ${p.ready ? '' : 'hot'}" style="font-size:calc(var(--u)*2)">${head(p)}${esc(p.name)} · ${p.cards} card${p.cards === 1 ? '' : 's'} ${p.ready ? '✅' : '…'}</div>`).join('')}</div>
+      ${price ? `<div style="text-align:center;margin-top:calc(var(--u)*2)"><span class="potbig" style="font-size:calc(var(--u)*3.4)">Pot <b>${money(pot)}</b></span>
+        <div class="hint" style="margin-top:calc(var(--u)*.8)">Line ${money(Math.floor(pot * .2))} · Two lines ${money(Math.floor(pot * .3))} · Full house ${money(pot - Math.floor(pot * .2) - Math.floor(pot * .3))}</div></div>` : ''}`;
+  }
   function bOver() {
-    const rows = S.prizes.map(pr => {
+    const rows = S.prizes.map((pr, i) => {
       const w = S.winners.find(x => x.prize === pr.id);
-      const who = w ? w.ids.map(id => P(id)).filter(Boolean).map(p => `${head(p)}${esc(p.name)}`).join(' & ') : '<span style="opacity:.5">Nobody</span>';
-      return `<div class="row"><b>${esc(pr.name)}</b><div>${who}${w ? ` <small style="opacity:.6;font-size:.65em">on ball ${w.ball}</small>` : ''}</div></div>`;
+      const who = w ? w.ids.map(id => P(id) || (S.tally || []).find(t => t.id === id)).filter(Boolean).map(p => `${head(p)}${esc(p.name)}`).join(' & ') : '<span style="opacity:.5">Nobody</span>';
+      return `<div class="row"><b>${esc(pr.name)}</b><div>${who}${w ? ` <small style="opacity:.6;font-size:.65em">ball ${w.ball}${S.settings.price ? ` · ${money(w.each)}${w.ids.length > 1 ? ' each' : ''}` : ''}</small>` : ''}</div></div>`;
     }).join('');
-    return `<div style="text-align:center;margin-top:calc(var(--u)*1)"><div class="title y" style="font-size:calc(var(--u)*7)">That's the game! 🎱</div>
-      <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1.2)">${esc(line)}</span></div>
-      <div class="bgres">${rows}</div>
-      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.6)">Press <b>OK</b> for another game, or <b>Back</b> for the main menu.</div>`;
+    return `<div style="text-align:center"><div class="title y" style="font-size:calc(var(--u)*4.6)">Game ${S.gameNum} done! 🎱</div>
+      <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*.8);font-size:calc(var(--u)*1.6)">${esc(line)}</span></div>
+      <div class="bgres" style="margin-top:calc(var(--u)*1);gap:calc(var(--u)*.5)">${rows.replace(/class="row"/g, 'class="row" style="font-size:calc(var(--u)*1.7);padding:calc(var(--u)*.4) calc(var(--u)*1.4)"')}</div>
+      ${S.refunded ? `<div class="hint" style="text-align:center;margin-top:calc(var(--u)*.6)">Game ended early: ${money(S.refunded)} of unwon prize money went back to the card buyers.</div>` : ''}
+      <div style="text-align:center;margin-top:calc(var(--u)*1.2)"><span class="sticker" style="--bg:var(--cyan)">The night so far · ${S.gameNum} game${S.gameNum === 1 ? '' : 's'}</span></div>
+      <div style="transform:scale(.88);transform-origin:50% 0">${tallyTable(false)}</div>
+      <div class="hint" style="text-align:center;margin-top:auto;padding-bottom:calc(var(--u)*1)"><b>OK</b>: next game · <b>Back</b>: end the night and settle up</div>`;
+  }
+  function bSettle() {
+    return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="title y" style="font-size:calc(var(--u)*6.4)">${S.settings.price ? 'Settle up! 💷' : 'Bingo night over! 🎱'}</div>
+      <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
+      ${tallyTable(true)}
+      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">${S.settings.price ? 'Host: collect from the people who <b>pay</b> and send the people who <b>get</b>. ' : ''}Press <b>OK</b> for a new bingo night, <b>Back</b> for the main menu.</div>`;
   }
   function bingoLine() {
     const s = S, nm = id => ((P(id) || {}).name || 'someone');
     if (s.phase === 'lobby') return quip('bingoLobby');
     if (s.phase === 'win' && s.lastWin) return quip(s.lastWin.prize === 'house' ? 'bingoHouse' : 'bingoLine', s.lastWin.ids.map(nm).join(' and '));
     if (s.phase === 'gameOver') { const h = s.winners.find(w => w.prize === 'house'); return h ? quip('bingoHouse', h.ids.map(nm).join(' and ')) : quip('bingoLobby'); }
+    if (s.phase === 'settle') {
+      const rows = (s.tally || []).slice().sort((a, b) => b.net - a.net);
+      if (rows.length < 2 || !s.settings.price) return quip('bingoLobby');
+      return quip('raceSettle', rows[0].name).replace('{loser}', rows[rows.length - 1].name);
+    }
     return '';
   }
   function bingoSounds() {
@@ -1342,14 +1385,17 @@
       SFX.play('whoosh'); setTimeout(() => SFX.sample('bubble', { vol: .9 }), 350); setTimeout(() => SFX.play('pop'), 700);
       setTimeout(() => speak(`${s.call}. Number ${s.last}.`), 900);
     }
-    if (s.phase === 'playing' && p.phase === 'lobby') setTimeout(() => speak('Eyes down, look in!'), 1200);
+    if (s.phase === 'playing' && p.phase === 'cards') setTimeout(() => speak(`Game ${s.gameNum}. Eyes down, look in!`), 1200);
     if (s.phase === 'win' && p.phase !== 'win' && s.lastWin) setTimeout(() => speak(`${s.lastWin.name}! Congratulations ${s.lastWin.ids.map(id => (P(id) || {}).name).join(' and ')}.`), 1800);
     if (s.falseCall && (!p.falseCall || p.falseCall.at !== s.falseCall.at)) setTimeout(() => speak(`False call! ${(P(s.falseCall.id) || {}).name}, sit down.`), 900);
     if (s.phase === 'win' && p.phase !== 'win') { const w = s.lastWin && P(s.lastWin.ids[0]); if (w) SFX.buzzer(w.sound); setTimeout(() => { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 }); }, 400); }
     if (s.falseCall && (!p.falseCall || p.falseCall.at !== s.falseCall.at)) { SFX.play('wrong'); setTimeout(() => SFX.play('ooh'), 300); }
     if (s.sleeper && !p.sleeper) SFX.sample('snore');
-    if (s.phase === 'gameOver' && p.phase !== 'gameOver') { SFX.play('drumroll'); setTimeout(() => { SFX.play('fanfare'); SFX.say('congratulations'); }, 1500); }
-    if (s.phase === 'playing' && p.phase === 'lobby') SFX.play('sting');
+    if (s.phase === 'gameOver' && p.phase !== 'gameOver') SFX.play('score');
+    if (s.phase === 'playing' && p.phase === 'cards') SFX.play('sting');
+    if (s.phase === 'cards' && p.phase !== 'cards') SFX.play('sting');
+    if (s.phase === 'cards') for (const x of s.players) { const b = p.players.find(y => y.id === x.id); if (x.ready && b && !b.ready) { SFX.buzzer(x.sound, { quiet: true }); break; } }
+    if (s.phase === 'settle' && p.phase !== 'settle') { SFX.play('drumroll'); setTimeout(() => { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 }); }, 1500); }
   }
 
   // ---------- sounds ----------
@@ -1429,7 +1475,7 @@
       num.textContent = sec;
       box.classList.toggle('urgent', sec <= 5);
       if (sec !== lastSec && S.phase === 'question' && sec > 0) SFX.play(sec <= 5 ? 'tick' : 'tock');
-      if (sec !== lastSec && S.phase === 'betting' && sec > 0 && sec <= 5) SFX.play('tick');
+      if (sec !== lastSec && (S.phase === 'betting' || S.phase === 'cards') && sec > 0 && sec <= 5) SFX.play('tick');
       lastSec = sec;
     }
     if (S.game === 'racing' && S.phase === 'race') raceFrame(t);

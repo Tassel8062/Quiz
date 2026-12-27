@@ -1,16 +1,23 @@
 'use strict';
-// Eyes Down: UK 90-ball bingo. The TV draws the balls; each phone has a real 90-ball ticket (3 rows x 9 columns,
-// 15 numbers, 5 per row) that you dab yourself. Prizes in order: one line, two lines, full house.
+// Eyes Down: UK 90-ball bingo. The TV draws the balls and calls them; each phone has real 90-ball tickets
+// (3 rows x 9 columns, 15 numbers, 5 per row) that you dab yourself. Prizes: one line, two lines, full house.
 // A claim only counts if you've dabbed the numbers yourself: call it wrong and you're benched for a bit.
+// A "bingo night" is several games. Everyone buys 1-6 cards a game at the host's price; the card money makes
+// the pot (20% line, 30% two lines, 50% house). A tally of who spent and won what runs all night, and at the
+// end the settle-up says who gets paid and who owes. Every penny of the pot is always paid out.
+const fs = require('fs');
+const path = require('path');
 
 const SCALE = Number(process.env.TIME_SCALE || 1);
-const T = { start: 6000, win: 9000, falseLock: 10000, nudge: 12000, tail: 25000 };
+const T = { cards: 30000, lead: 3000, start: 6000, win: 9000, falseLock: 10000, nudge: 12000, tail: 25000 };
 if (SCALE !== 1) for (const k of Object.keys(T)) T[k] = Math.round(T[k] * SCALE);
 const PRIZES = [
-  { id: 'line', name: 'One line', rows: 1 },
-  { id: 'two', name: 'Two lines', rows: 2 },
-  { id: 'house', name: 'Full house', rows: 3 },
+  { id: 'line', name: 'One line', rows: 1, share: 20 },
+  { id: 'two', name: 'Two lines', rows: 2, share: 30 },
+  { id: 'house', name: 'Full house', rows: 3, share: 50 },
 ];
+const MAX_CARDS = 6;
+const splitEvenly = (n, k) => { const b = Math.floor(n / k), out = Array(k).fill(b); for (let i = 0; i < n - b * k; i++) out[i]++; return out; };
 // traditional calls, with a few cheekier northern ones
 const CALLS = {
   1: "Kelly's eye", 2: 'One little duck', 3: 'Cup of tea', 4: 'Knock at the door', 5: 'Man alive', 6: 'Tom Mix', 7: 'Lucky seven',
@@ -57,11 +64,13 @@ function makeTicket() {
 }
 
 class BingoGame {
-  constructor({ registry, onChange }) {
+  constructor({ registry, onChange, dataDir }) {
     this.registry = registry;
     this.onChange = onChange;
-    this.settings = { speed: 4500, tickets: 1 };
+    this.file = path.join(dataDir || path.join(__dirname, 'data'), 'bingo-ledger.json');
+    this.settings = { speed: 4500, price: 20 };
     this.timer = null; this.nudgeTimer = null;
+    this.last = this.loadLast();
     this.resetToLobby();
   }
   get players() { return this.registry.list; }
@@ -74,38 +83,100 @@ class BingoGame {
   allowed(who) { return who === 'tv' || this.isHost(who); }
   clearTimers() { clearTimeout(this.timer); clearTimeout(this.nudgeTimer); this.timer = this.nudgeTimer = null; }
   schedule(ms, fn) { clearTimeout(this.timer); this.timer = setTimeout(() => { this.timer = null; fn(); }, ms); }
+  setDeadline(ms) { this.deadline = ms ? this.now() + ms : null; this.deadlineTotal = ms || null; }
 
   resetToLobby() {
     this.clearTimers();
     this.phase = 'lobby';
-    this.bag = []; this.called = [];
-    this.prize = 0; this.winners = []; // [{ prize, ids }]
-    this.cards = new Map(); // id -> { tickets: [grid], dabs: Set, lockedUntil, falseCalls }
+    this.night = null; // { games, tally: Map id -> {...} }
+    this.resetGame();
+    this.setDeadline(0);
+  }
+  resetGame() {
+    this.bag = []; this.called = []; this.paused = false;
+    this.prize = 0; this.winners = []; // [{ prize, ids, each, ball }]
+    this.cards = new Map(); // id -> { tickets: [grid], dabs: Set, lockedUntil, ready }
     this.lastWin = null; this.falseCall = null; this.sleeper = null;
+    this.pot = 0; this.prizeMoney = [0, 0, 0];
   }
 
-  card(p) {
-    let c = this.cards.get(p.id);
-    if (!c) { c = { tickets: Array.from({ length: this.settings.tickets }, makeTicket), dabs: new Set(), lockedUntil: 0, falseCalls: 0 }; this.cards.set(p.id, c); }
-    return c;
+  // ---------- the night's tally (and the saved copy, in case the NAS restarts) ----------
+  tallyFor(p) {
+    let t = this.night.tally.get(p.id);
+    if (!t) { t = { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, games: 0, cards: 0, spent: 0, won: 0, line: 0, two: 0, house: 0 }; this.night.tally.set(p.id, t); }
+    t.name = p.name; t.avatar = p.avatar; t.colour = p.colour;
+    return t;
   }
+  save(final) {
+    if (!this.night) return;
+    const tally = [...this.night.tally.values()];
+    const data = { at: new Date().toISOString(), settled: !!final, price: this.settings.price, games: this.night.games,
+      tally: tally.map(t => ({ name: t.name, avatar: t.avatar, spent: t.spent, won: t.won, net: t.won - t.spent })) };
+    try { fs.writeFileSync(this.file + '.tmp', JSON.stringify(data, null, 2)); fs.renameSync(this.file + '.tmp', this.file); } catch (e) { console.error('Could not save bingo ledger:', e.message); }
+    this.last = data;
+  }
+  loadLast() { try { return JSON.parse(fs.readFileSync(this.file, 'utf8')); } catch { return null; } }
 
+  // ---------- flow ----------
   start(who, s) {
-    if (!this.allowed(who) || this.phase !== 'lobby' || !this.humans().length) return;
-    const pick = (v, ok, d) => ok.includes(Number(v)) ? Number(v) : d;
-    this.settings = { speed: pick(s.speed, [6500, 4500, 3000], this.settings.speed), tickets: pick(s.tickets, [1, 2], this.settings.tickets) };
-    this.resetToLobby();
-    for (const p of this.humans()) this.card(p);
+    if (!this.allowed(who) || !this.humans().length) return;
+    if (this.phase === 'lobby') {
+      const pick = (v, ok, d) => ok.includes(Number(v)) ? Number(v) : d;
+      this.settings = { speed: pick(s.speed, [6500, 4500, 3000], this.settings.speed), price: pick(s.price, [0, 10, 20, 50, 100], this.settings.price) };
+      this.night = { games: 0, tally: new Map() };
+      return this.openCards();
+    }
+    if (this.phase === 'gameOver') return this.openCards(); // next game of the night
+    if (this.phase === 'cards') return this.beginGame(); // host says go now
+  }
+  openCards() {
+    this.clearTimers();
+    this.resetGame();
+    this.phase = 'cards';
+    for (const p of this.humans()) this.cards.set(p.id, { n: 1, ready: false });
+    this.setDeadline(T.cards);
+    this.schedule(T.cards, () => this.beginGame());
+    this.changed();
+  }
+  buy(id, n, ready) {
+    if (this.phase !== 'cards') return;
+    const p = this.player(id); if (!p || p.bot) return;
+    const c = this.cards.get(id) || { n: 1, ready: false };
+    if (n != null) { n = Math.round(Number(n)); if (n >= 0 && n <= MAX_CARDS) c.n = n; }
+    if (ready != null) c.ready = !!ready;
+    this.cards.set(id, c);
+    const live = this.humans().filter(x => x.connected);
+    if (live.length && live.every(x => (this.cards.get(x.id) || {}).ready) && this.deadline - this.now() > T.lead) { this.setDeadline(T.lead); this.schedule(T.lead, () => this.beginGame()); }
+    this.changed();
+  }
+  beginGame() {
+    if (this.phase !== 'cards') return;
+    this.clearTimers();
+    const price = this.settings.price, cards = new Map();
+    for (const p of this.humans()) {
+      const want = (this.cards.get(p.id) || { n: p.connected ? 1 : 0 }).n;
+      if (!want) continue;
+      cards.set(p.id, { tickets: Array.from({ length: want }, makeTicket), dabs: new Set(), lockedUntil: 0 });
+      const t = this.tallyFor(p); t.games++; t.cards += want; t.spent += want * price;
+      this.pot += want * price;
+    }
+    if (!cards.size) { this.cards = new Map(); return this.openCards(); }
+    this.cards = cards;
+    this.night.games++;
+    // the pot split 20/30/50; the house takes any odd pennies so it always adds up
+    const a = Math.floor(this.pot * PRIZES[0].share / 100), b = Math.floor(this.pot * PRIZES[1].share / 100);
+    this.prizeMoney = [a, b, this.pot - a - b];
     this.bag = shuffle(Array.from({ length: 90 }, (_, i) => i + 1));
     this.phase = 'playing';
     this.paused = true;
+    this.setDeadline(0);
     this.schedule(T.start, () => { this.paused = false; this.draw(); });
+    this.save(false);
     this.changed();
   }
 
   draw() {
     if (this.phase !== 'playing') return;
-    for (const p of this.humans()) this.card(p); // late joiners get a ticket
     if (!this.bag.length) { this.schedule(T.tail, () => this.gameOver()); return this.changed(); }
     const n = this.bag.shift();
     this.called.push(n);
@@ -120,7 +191,7 @@ class BingoGame {
   best(c, set) { return Math.max(...c.tickets.map(g => this.rowsDone(g, set))); }
   needs(c) {
     // fewest numbers still to be called to win the current prize
-    if (this.prize >= PRIZES.length) return null;
+    if (this.prize >= PRIZES.length || !c.tickets) return null;
     const want = PRIZES[this.prize].rows, called = new Set(this.called);
     let best = 99;
     for (const g of c.tickets) {
@@ -132,7 +203,7 @@ class BingoGame {
 
   dab(id, n) {
     const c = this.cards.get(id); n = Number(n);
-    if (!c || !['playing', 'win'].includes(this.phase) || !c.tickets.some(g => g.some(r => r.includes(n)))) return;
+    if (!c || !c.tickets || !['playing', 'win'].includes(this.phase) || !c.tickets.some(g => g.some(r => r.includes(n)))) return;
     if (c.dabs.has(n)) c.dabs.delete(n);
     else if (this.called.includes(n)) c.dabs.add(n);
     else return; // can't dab a number that hasn't been called
@@ -141,31 +212,34 @@ class BingoGame {
 
   claim(id) {
     const p = this.player(id), c = this.cards.get(id);
-    if (!p || !c || this.phase !== 'playing' || this.paused) return;
+    if (!p || !c || !c.tickets || this.phase !== 'playing' || this.paused) return;
     if (this.now() < c.lockedUntil) return;
     // valid only for numbers that are called AND dabbed
     const set = new Set([...c.dabs].filter(n => this.called.includes(n)));
     if (this.best(c, set) >= PRIZES[this.prize].rows) {
       this.win([id]);
     } else {
-      c.lockedUntil = this.now() + T.falseLock; c.falseCalls++;
+      c.lockedUntil = this.now() + T.falseLock;
       this.falseCall = { id, at: this.now() };
       this.changed();
     }
   }
 
   win(ids) {
-    clearTimeout(this.nudgeTimer); this.sleeper = null;
+    clearTimeout(this.nudgeTimer); this.nudgeTimer = null; this.sleeper = null;
     // anyone else who could also claim right now shares the prize
     const prize = PRIZES[this.prize];
     for (const [pid, c] of this.cards) {
-      if (ids.includes(pid)) continue;
+      if (ids.includes(pid) || !c.tickets) continue;
       const set = new Set([...c.dabs].filter(n => this.called.includes(n)));
       if (this.best(c, set) >= prize.rows) ids.push(pid);
     }
-    this.winners.push({ prize: prize.id, ids, ball: this.called.length });
-    this.lastWin = { prize: prize.id, name: prize.name, ids };
+    const shares = splitEvenly(this.prizeMoney[this.prize], ids.length);
+    ids.forEach((id, i) => { const p = this.player(id); if (!p) return; const t = this.tallyFor(p); t.won += shares[i]; t[prize.id]++; });
+    this.winners.push({ prize: prize.id, ids, each: shares[0], amounts: shares, ball: this.called.length });
+    this.lastWin = { prize: prize.id, name: prize.name, ids, each: shares[0] };
     this.phase = 'win';
+    this.save(false);
     this.schedule(T.win, () => {
       this.prize++;
       if (this.prize >= PRIZES.length) return this.gameOver();
@@ -180,33 +254,68 @@ class BingoGame {
   checkSleepers() {
     if (this.prize >= PRIZES.length) return;
     const want = PRIZES[this.prize].rows, called = new Set(this.called);
-    const sleeper = [...this.cards].find(([, c]) => this.best(c, called) >= want);
+    const sleeper = [...this.cards].find(([, c]) => c.tickets && this.best(c, called) >= want);
     if (sleeper && !this.nudgeTimer && !this.sleeper) {
       this.nudgeTimer = setTimeout(() => { this.nudgeTimer = null; if (this.phase === 'playing') { this.sleeper = sleeper[0]; this.changed(); } }, T.nudge);
     }
   }
 
-  gameOver() { this.clearTimers(); this.phase = 'gameOver'; this.changed(); }
-  endGame(who) { if (this.allowed(who) && !['lobby', 'gameOver'].includes(this.phase)) this.gameOver(); }
-  playAgain(who) { if (this.allowed(who) && this.phase === 'gameOver') { this.resetToLobby(); this.changed(); } }
+  gameOver() {
+    this.clearTimers();
+    // a game ended early: prize money nobody won goes back to the card buyers, by number of cards
+    if (this.night && this.prize < PRIZES.length && ['playing', 'win', 'cards'].includes(this.phase)) {
+      const from = this.phase === 'win' ? this.prize + 1 : this.prize;
+      const left = this.prizeMoney.slice(from).reduce((a, b) => a + b, 0);
+      const buyers = [...this.cards].filter(([, c]) => c.tickets);
+      const totalCards = buyers.reduce((a, [, c]) => a + c.tickets.length, 0);
+      if (left > 0 && totalCards) {
+        const parts = []; let given = 0;
+        buyers.forEach(([id, c]) => { const v = Math.floor(left * c.tickets.length / totalCards); parts.push([id, v]); given += v; });
+        for (let i = 0; given < left; i = (i + 1) % parts.length, given++) parts[i][1]++;
+        for (const [id, v] of parts) { const p = this.player(id); const t = p ? this.tallyFor(p) : this.night.tally.get(id); if (t) t.won += v; }
+        this.refunded = left;
+      }
+      this.prize = PRIZES.length;
+    }
+    this.phase = 'gameOver';
+    this.setDeadline(0);
+    this.save(false);
+    this.changed();
+  }
+  settle() { this.clearTimers(); this.phase = 'settle'; this.save(true); this.changed(); }
+  endGame(who) {
+    if (!this.allowed(who)) return;
+    if (['playing', 'win', 'cards'].includes(this.phase)) return this.gameOver();
+    if (this.phase === 'gameOver') return this.settle();
+  }
+  playAgain(who) { if (!this.allowed(who)) return; if (this.phase === 'gameOver') this.openCards(); else if (this.phase === 'settle') { this.resetToLobby(); this.changed(); } }
+  // Back on the remote at the end: settle up first if there's money involved, then the main menu
+  toLobby() { if (this.phase === 'gameOver' && this.night) return this.settle(); this.resetToLobby(); this.changed(); }
   setConnected(id, v) { const p = this.player(id); if (p) p.connected = v; this.changed(); }
   onGone() {}
 
   view(forId) {
+    const tally = this.night ? [...this.night.tally.values()].map(t => ({ ...t, net: t.won - t.spent, present: !!this.player(t.id) })) : [];
     const v = {
       game: 'bingo', phase: this.phase, settings: this.settings, paused: !!this.paused,
+      remainingMs: this.deadline ? Math.max(0, this.deadline - this.now()) : null, totalMs: this.deadlineTotal,
       called: this.called, last: this.called[this.called.length - 1] || null, call: this.called.length ? CALLS[this.called[this.called.length - 1]] : null,
       prize: PRIZES[Math.min(this.prize, PRIZES.length - 1)], prizes: PRIZES, winners: this.winners, lastWin: this.lastWin,
-      falseCall: this.falseCall, sleeper: this.sleeper,
+      falseCall: this.falseCall, sleeper: this.sleeper, pot: this.pot, prizeMoney: this.prizeMoney, maxCards: MAX_CARDS,
+      gameNum: this.night ? this.night.games : 0, tally, refunded: this.refunded || 0,
+      lastNight: this.phase === 'lobby' && this.last && !this.last.settled ? this.last : null,
       players: this.players.filter(p => !p.bot).map(p => {
         const c = this.cards.get(p.id);
         return { id: p.id, name: p.name, colour: p.colour, avatar: p.avatar, sound: p.sound, connected: p.connected, score: 0,
-          needs: c && this.phase !== 'lobby' ? this.needs(c) : null, wins: this.winners.filter(w => w.ids.includes(p.id)).map(w => w.prize) };
+          cards: c ? (c.tickets ? c.tickets.length : c.n) : 0, ready: !!(c && c.ready),
+          needs: c && c.tickets && ['playing', 'win'].includes(this.phase) ? this.needs(c) : null,
+          wins: this.winners.filter(w => w.ids.includes(p.id)).map(w => w.prize) };
       }),
     };
     if (forId) {
       const c = this.cards.get(forId);
-      if (c) v.myCard = { tickets: c.tickets, dabs: [...c.dabs], lockedFor: Math.max(0, c.lockedUntil - this.now()) };
+      if (c && c.tickets) v.myCard = { tickets: c.tickets, dabs: [...c.dabs], lockedFor: Math.max(0, c.lockedUntil - this.now()) };
+      if (c && !c.tickets) v.myBuy = { n: c.n, ready: c.ready };
     }
     return v;
   }

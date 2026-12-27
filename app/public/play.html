@@ -80,9 +80,10 @@
   @keyframes blink { 0%,100% { opacity: .3; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
 
   .seg { display: flex; gap: 6px; }
-  .bhead2 { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
-  .bnow { flex: none; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--bc) 50%, #222); box-shadow: 0 4px 10px rgba(0,0,0,.4); }
-  .bnow b { width: 64%; height: 64%; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; font-family: var(--title); font-size: 26px; font-weight: 400; }
+  .bhead2 { display: flex; gap: 12px; align-items: center; margin: -6px -6px 10px; padding: 8px 6px; position: sticky; top: 0; z-index: 5; background: linear-gradient(#141c63 85%, rgba(20,28,99,0)); }
+  #bclaim { position: sticky; bottom: 6px; z-index: 5; }
+  .bnow { flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--bc) 50%, #222); box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+  .bnow b { width: 64%; height: 64%; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; font-family: var(--title); font-size: 32px; font-weight: 400; }
   .bcall { flex: 1; min-width: 0; }
   .bcall .sm { font-size: 13px; opacity: .8; } .bcall .sm b { color: var(--yellow); }
   .bcall .cl { font-family: var(--title); font-size: 19px; text-transform: uppercase; line-height: 1.1; margin: 2px 0 5px; }
@@ -273,7 +274,7 @@
 
   function meBar() {
     const m = me(); if (!m) return '';
-    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'bingo' ? (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '') : fmt(m.score)}</div></div>`;
+    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'bingo' ? (myTally() && S.settings.price ? (myTally().net >= 0 ? '+' : '') + bmoney(myTally().net) : (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '')) : fmt(m.score)}</div></div>`;
   }
   function topLine() {
     if (!S.round) return '';
@@ -486,7 +487,9 @@
   // ================= Eyes Down Bingo =================
   const BCOL = ['#ff4d6d', '#ffd60a', '#2bd9a5', '#1e9bff', '#a855f7', '#ff8a00', '#22e1ff', '#ff5fd2', '#8cff4d'];
   const bcol = n => BCOL[Math.min(8, Math.floor((n - (n === 90 ? 1 : 0)) / 10))];
-  const bset = () => { const b = hostSettings.bingo = hostSettings.bingo || { speed: 4500, tickets: 1 }; return b; };
+  const bset = () => { const b = hostSettings.bingo = hostSettings.bingo || { speed: 4500, price: 20 }; if (b.price == null) b.price = 20; return b; };
+  const bmoney = p => (p < 0 ? '−' : '') + (Math.abs(p) < 100 && p !== 0 ? Math.abs(p) + 'p' : '£' + (Math.abs(p) % 100 === 0 ? Math.abs(p) / 100 : (Math.abs(p) / 100).toFixed(2)));
+  const myTally = () => (S.tally || []).find(t => t.id === S.youId);
   let bingoMsg = '';
   function bLobbyScreen() {
     const m = me(), host = P(S.hostId);
@@ -497,10 +500,11 @@
       return `<div class="grow">${gamePicker()}
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the caller</span></div>
           <div class="lbl">Calling speed</div>${seg('speed', [6500, 4500, 3000], v => ({ 6500: 'Steady', 4500: 'Normal', 3000: 'Rapid' })[v])}
-          <div style="height:12px"></div><div class="lbl">Tickets each</div>${seg('tickets', [1, 2], v => v === 1 ? '1 ticket' : '2 tickets')}</div>
+          <div style="height:12px"></div><div class="lbl">Price per card</div>${seg('price', [0, 10, 20, 50, 100], v => v ? bmoney(v) : 'Free')}
+          <div class="mid" style="margin-top:12px;font-size:15px">${b.price ? `Everyone buys 1 to 6 cards each game. The card money is the prize pot: 20% line, 30% two lines, 50% full house. At the end of the night you'll see who pays and who gets paid.` : 'Free bingo: just for the glory. Everyone can still play up to 6 cards.'}</div></div>
         <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
-        <div style="height:12px"></div><button class="btn go" id="bStartBtn">Eyes down! Start</button>
+        <div style="height:12px"></div><button class="btn go" id="bStartBtn">Start bingo night</button>
         <button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
     }
     return `${gamePicker()}<div class="centre"><div class="huge bob">🎱</div><div class="big">You're in!</div>
@@ -542,11 +546,32 @@
     document.getElementById('bmsg').textContent = bingoMsg;
     return true;
   }
+  function bBuyScreen() {
+    const b = S.myBuy || { n: 1, ready: false }, price = S.settings.price;
+    return `<div class="topline"><span class="sticker" style="--bg:var(--pink);--fg:#fff">Game ${S.gameNum + 1}</span><span class="sticker" style="--r:2deg">Get your cards</span></div>
+      <div class="centre"><div class="big">How many cards?</div><div class="mid">${price ? `${bmoney(price)} each. More cards, more chances.` : 'Free game. More cards, more chances!'} <span id="cnt"></span></div>
+        <div class="seg" style="width:100%;margin:14px 0">${[1, 2, 3, 4, 5, 6].map(n => `<button data-buy="${n}" class="${b.n === n ? 'sel' : ''}" ${b.ready ? 'disabled' : ''}>${n}</button>`).join('')}</div>
+        ${price ? `<div class="big" style="font-size:30px">${bmoney(b.n * price)}</div>` : ''}</div>
+      ${b.ready ? `<button class="btn alt" id="unready">Change my mind</button>` : `<button class="btn go" id="buyReady">${b.n} card${b.n === 1 ? '' : 's'}: I'm ready!</button>`}
+      ${S.isHost ? `<button class="link" id="goNow">Host: start the game now</button>` : ''}
+      <button class="link" id="sitOut">Sit this game out</button>${meBar()}`;
+  }
+  function bSettleScreen() {
+    const t = myTally(), price = S.settings.price, host = P(S.hostId);
+    const mine = !t ? '<div class="big">Bingo night over</div>' : price
+      ? `<div class="huge pop">${t.net > 0 ? '🤑' : t.net < 0 ? '😭' : '😐'}</div><div class="big">${t.net > 0 ? `You get ${bmoney(t.net)}` : t.net < 0 ? `You owe ${bmoney(-t.net)}` : 'You broke even'}</div>
+        <div class="mid">Spent ${bmoney(t.spent)} on ${t.cards} cards, won ${bmoney(t.won)}.</div>${!S.isHost && host && t.net ? `<div class="mid">${t.net > 0 ? `${esc(host.name)} will pay you.` : `Pay ${esc(host.name)}.`}</div>` : ''}`
+      : `<div class="huge pop">🎱</div><div class="big">${t.house + t.two + t.line} prize${t.house + t.two + t.line === 1 ? '' : 's'} tonight</div><div class="mid">${t.house} house · ${t.two} two lines · ${t.line} lines</div>`;
+    const list = S.isHost && price ? `<div class="card" style="margin-top:12px"><div class="lbl">Settle up</div><div class="plist">${(S.tally || []).slice().sort((a, b) => b.net - a.net).map(x => `<div>${av(x)}<span>${esc(x.name)}</span><b>${x.net > 0 ? 'gets ' + bmoney(x.net) : x.net < 0 ? 'pays ' + bmoney(-x.net) : 'quits'}</b></div>`).join('')}</div></div>` : '';
+    return `<div class="centre">${mine}</div>${list}${S.isHost ? `<button class="btn go" id="againBtn">New bingo night</button>` : ''}${meBar()}`;
+  }
   function bOverScreen() {
-    const mine = S.winners.filter(w => w.ids.includes(S.youId));
-    return `<div class="centre"><div class="huge pop">${mine.length ? '🏆' : '🎱'}</div><div class="big">${mine.length ? `You won ${mine.map(w => S.prizes.find(p => p.id === w.prize).name.toLowerCase()).join(' and ')}!` : 'Not your night'}</div>
-      <div class="mid">${mine.length ? 'Look at you, bingo royalty.' : 'There\'s always next time. Or not.'}</div></div>
-      ${S.isHost ? `<button class="btn go" id="againBtn">New game</button>` : ''}${meBar()}`;
+    const mine = S.winners.filter(w => w.ids.includes(S.youId)), t = myTally(), price = S.settings.price;
+    const won = mine.reduce((a, w) => a + w.amounts[w.ids.indexOf(S.youId)], 0);
+    return `<div class="centre"><div class="huge pop">${mine.length ? '🏆' : '🎱'}</div><div class="big">${mine.length ? `You won ${mine.map(w => S.prizes.find(p => p.id === w.prize).name.toLowerCase()).join(' and ')}!` : 'Not this game'}</div>
+      <div class="mid">${mine.length ? (price ? `That's ${bmoney(won)}. ` : '') + 'Look at you, bingo royalty.' : 'There\'s always next game. Or not.'}</div>
+      ${t && price ? `<div class="ans-was">Tonight so far: ${t.net >= 0 ? 'up' : 'down'} ${bmoney(Math.abs(t.net))}</div>` : ''}</div>
+      ${S.isHost ? `<button class="btn go" id="againBtn">Next game</button><button class="btn alt" id="endNight" style="margin-top:10px">End the night${price ? ' & settle up' : ''}</button>` : '<div class="mid" style="text-align:center">Waiting for the host to start the next game…</div>'}${meBar()}`;
   }
 
   // ---------- render ----------
@@ -554,7 +579,7 @@
     if (!S || !S.youId || !me()) return 'join:' + (S ? JSON.stringify(S.players.map(p => [p.colour, p.avatar])) : '') + joinErr + JSON.stringify(prof);
     const m = me();
     if (S.game === 'bingo') {
-      let k = ['bingo', S.phase, S.called && S.called.length, S.paused, m.name, m.avatar, m.colour, S.isHost, JSON.stringify(S.myCard && { d: S.myCard.dabs, l: S.myCard.lockedFor > 0 }), JSON.stringify(S.winners), JSON.stringify(hostSettings.bingo), bingoMsg].join('|');
+      let k = ['bingo', S.phase, S.gameNum, JSON.stringify(S.myBuy), JSON.stringify(S.tally), S.called && S.called.length, S.paused, m.name, m.avatar, m.colour, S.isHost, JSON.stringify(S.myCard && { d: S.myCard.dabs, l: S.myCard.lockedFor > 0 }), JSON.stringify(S.winners), JSON.stringify(hostSettings.bingo), bingoMsg].join('|');
       if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
       return k;
     }
@@ -591,7 +616,7 @@
     const numEl = document.getElementById('numIn'), numVal = numEl ? numEl.value : '', numFocus = numEl && document.activeElement === numEl;
     let fn;
     if (S.game === 'bingo' && bPatch()) return;
-    if (S.game === 'bingo') fn = { lobby: bLobbyScreen, playing: bPlayScreen, win: bPlayScreen, gameOver: bOverScreen }[S.phase];
+    if (S.game === 'bingo') fn = { lobby: bLobbyScreen, cards: bBuyScreen, playing: bPlayScreen, win: bPlayScreen, gameOver: bOverScreen, settle: bSettleScreen }[S.phase];
     else if (S.game === 'racing') fn = { lobby: rLobbyScreen, betting: rBetScreen, race: rRaceScreen, result: rResultScreen, gameOver: rOverScreen }[S.phase];
     else fn = { lobby: lobbyScreen, roundIntro: introScreen, question: controller, reveal: revealScreen, bombExplode: explodeScreen, roundScores: () => scoresScreen(false), gameOver: () => scoresScreen(true) }[S.phase];
     $app.innerHTML = fn ? fn() : '';
@@ -674,6 +699,12 @@
       else { t.classList.remove('nope'); void t.offsetWidth; t.classList.add('nope'); vib([30, 40, 30]); bingoMsg = `${n} hasn't been called yet, you cheeky sod`; const b = document.getElementById('bmsg'); if (b) b.textContent = bingoMsg; }
       return;
     }
+    if (t.dataset.buy) { conn.send({ type: 'buy', n: Number(t.dataset.buy) }); vib(20); return; }
+    if (t.id === 'buyReady') { conn.send({ type: 'buy', ready: true }); vib(60); SFX.play('pop'); return; }
+    if (t.id === 'unready') { conn.send({ type: 'buy', ready: false }); return; }
+    if (t.id === 'sitOut') { conn.send({ type: 'buy', n: 0, ready: true }); return; }
+    if (t.id === 'goNow') { conn.send({ type: 'start' }); return; }
+    if (t.id === 'endNight') { if (confirm('End the bingo night and show the final tally?')) conn.send({ type: 'endGame' }); return; }
     if (t.id === 'claimBtn') { conn.send({ type: 'claim' }); vib(150); SFX.buzzer(me().sound); return; }
     if (t.dataset.rs) { const [k, v] = t.dataset.rs.split(':'); rset()[k] = Number(v); saveSettings(); return; }
     if (t.id === 'rStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: rset() }); return; }

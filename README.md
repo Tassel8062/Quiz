@@ -74,11 +74,11 @@ Private betting like this at home among family and friends is fine under the Gam
 ## Eyes Down Bingo 🎱
 The third game. Pick it in the lobby on the host's phone (or ◀ ▶ on the remote).
 
-- Proper UK 90-ball bingo: each phone gets a real ticket (3 rows, 15 numbers), or two if the host picks 2 tickets each.
-- The TV draws the balls with the traditional calls ("Legs eleven", "Two fat ladies"), lights up the 1–90 board and shows who's close.
-- **You tap off the numbers yourself.** A number that hasn't been called can't be dabbed.
-- Prizes in order: **one line**, **two lines**, **full house**. Press the big button on your phone to claim. Claim wrongly and you're benched for 10 seconds. If two people have it at once, they share it. Sit on a win without claiming and the TV will tell everyone.
-- The host picks the calling speed (steady, normal or rapid).
+- **A bingo night** is as many games as you like. The host sets the card price (Free, 10p, 20p, 50p or £1) and the calling speed.
+- **Before each game** everyone picks 1–6 cards on their phone and presses ready. The card money is the pot: **20% line, 30% two lines, 50% full house**.
+- The TV draws the balls, **calls them out loud** (with the Shield app 1.6 or later), lights up the 1–90 board and shows who's close. Your phone shows the current number at the top and your cards below.
+- **You tap off the numbers yourself.** Prizes: one line, two lines, full house. Claim wrongly and you're benched for 10 seconds; two people at once share the prize.
+- **The tally** of cards, spent, won and prizes runs all night. **End the night** (host's phone, or Back on the remote) shows the settle-up: who pays and who gets paid. Every penny of the pot is paid out; a game ended early gives unwon prize money back to the card buyers.
 
 ## Sound on the TV
 The TV plays the main sound; phones only play small effects for your own taps. If the TV is silent, press **OK** once on the remote (a yellow "Sound is off" sign shows until you do). To check what the TV's sound is doing, open `http://192.168.1.22:8899/api/diag` on your phone.
