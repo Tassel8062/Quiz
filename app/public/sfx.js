@@ -361,7 +361,7 @@ window.SFX = (function () {
     chime(i) { if (ready()) sample('buzz-bell', { vol: .75, rate: [1, 1.12, 1.26, 1.335, 1.5, 1.68, 1.888, 2][i % 8] }); },
     preload(names) { if (ac) preload(names); else pendingList = pendingList.concat(names); },
     preloadAll() {
-      api.preload(['race-crowd', 'race-gallop', 'race-bugle', 'race-bell', 'race-gates', 'race-neigh', 'race-roar', 'slam', 'drum-hit', 'whoosh', 'pop', 'bubble', 'tick', 'correct', 'wrong', 'timeup', 'applause-small', 'applause-big', 'fireworks', 'fanfare', 'countup', 'sparkle',
+      api.preload(['card-deal', 'card-flip', 'chips', 'race-crowd', 'race-gallop', 'race-bugle', 'race-bell', 'race-gates', 'race-neigh', 'race-roar', 'slam', 'drum-hit', 'whoosh', 'pop', 'bubble', 'tick', 'correct', 'wrong', 'timeup', 'applause-small', 'applause-big', 'fireworks', 'fanfare', 'countup', 'sparkle',
         'clock', 'heartbeat', 'riser', 'boom', 'explosion', 'thunder', 'ooh', 'snore', ...Object.values(BUZZERS).filter(b => b.sample).map(b => b.sample),
         ...['round', 'final-round', '1', '2', '3', '4', '5', 'its-a-tie', 'game-over', 'congratulations', 'hurry-up', 'time-over', 'go', 'ready'].map(w => 'vo-' + w)]);
     },

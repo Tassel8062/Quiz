@@ -92,6 +92,15 @@ A group pull, played in turns. The reels are on the TV and each phone is the SPI
 - **Jackpots grow with the pot:** Mini 4%, Minor 10%, Major 25% and Grand 50% of everyone's buy-ins (with a minimum so they're never tiny), capped at what's left. Someone can clean the chippy out in one go, and that's part of the game.
 - **End:** the game ends when everyone's spins are used up or the pot runs dry ("the chippy's been cleaned out"). Anything left in the pot is shared equally, then the TV shows who to pay.
 
+## Blackpool Blackjack 🃏
+
+Casino-style blackjack against a computer dealer, with **the host as the bank**.
+
+- **Money:** everyone buys chips from the host (£5, £10 or £20). At the end the host pays each player back **whatever chips they've got left**, so the bank keeps the difference (or covers it after a lucky night). The settle-up shows exactly who gets what and how the bank did.
+- **Play:** bet with chips on your phone (or sit a hand out), then everyone plays their hand at the same time: **Hit, Stand, Double, Split**. The cards are dealt on the TV and the dealer talks you through it.
+- **Rules:** 6-deck shoe, dealer stands on all 17s, blackjack pays 3 to 2, double on any two cards, one split (split aces get one card each), the dealer peeks for blackjack. 10, 15 or 25 hands; the game ends early if everyone's skint.
+- It counts towards tonight's money, and the remote's Back button pauses it like every other game.
+
 ## Pausing, and tonight's money
 
 - **Pause:** press **Back** on the remote during any game and pick **Pause** (or the host taps *Pause* on their phone). Everything freezes: countdowns, the race, bingo calls, slot spins and the sound. Press **OK** (or *Carry on* on the host's phone) to pick up exactly where you left off; **Back** while paused lets you end the game instead.

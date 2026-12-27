@@ -80,6 +80,32 @@
   @keyframes blink { 0%,100% { opacity: .3; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
 
   .seg { display: flex; gap: 6px; }
+  .jc { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 44px; height: 62px; background: #fff; color: #111; border-radius: 7px; font-weight: 900; font-size: 19px; line-height: 1; margin-right: -12px; box-shadow: 0 2px 6px rgba(0,0,0,.4); vertical-align: middle; }
+  .jc i { font-style: normal; font-size: 20px; } .jc.red { color: #d10f2f; }
+  .jc.back { background: repeating-linear-gradient(45deg, #b3122e 0 5px, #d61f3d 5px 10px); border: 3px solid #fff; }
+  .jdealer { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,.25); border-radius: 14px; padding: 8px 12px; margin: 8px 0; }
+  .jdealer .jc { width: 34px; height: 48px; font-size: 15px; margin-right: -8px; } .jdealer .jc i { font-size: 15px; }
+  .jdealer b { margin-left: 14px; font-family: var(--title); font-weight: 400; font-size: 22px; color: var(--yellow); }
+  .jhands { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
+  .jhand { background: #0f5132; border: 3px solid #1d7a4a; border-radius: 16px; padding: 12px 14px 10px; text-align: center; min-width: 150px; }
+  .jhand.live { border-color: var(--yellow); box-shadow: 0 0 18px rgba(255,214,10,.5); }
+  .jhand .jcards { padding-right: 12px; min-height: 62px; }
+  .jhand .jt { font-family: var(--title); font-size: 28px; color: #fff; margin-top: 6px; }
+  .jhand .jbetline { font-size: 13px; opacity: .8; }
+  .jres { font-family: var(--title); font-size: 18px; text-transform: uppercase; border-radius: 10px; padding: 2px 8px; margin-top: 4px; }
+  .jres.win, .jres.blackjack { background: #2bd9a5; color: #062417; } .jres.blackjack { background: var(--yellow); } .jres.lose, .jres.bust { background: var(--red); color: #fff; } .jres.push { background: #ddd; color: #111; }
+  .jacts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .jbtn { font-family: var(--title); font-size: 30px; text-transform: uppercase; border: 4px solid #0a0a1f; border-radius: 18px; padding: 18px 0; box-shadow: 0 6px 0 #0a0a1f; color: #0a0a1f; }
+  .jbtn:active { transform: translateY(5px); box-shadow: 0 1px 0 #0a0a1f; }
+  .jbtn.hit { background: #2bd9a5; } .jbtn.stand { background: #ff6b81; } .jbtn.dbl { background: var(--yellow); } .jbtn.spl { background: #1e9bff; color: #fff; }
+  .jbtn:disabled { opacity: .4; }
+  .jbet { background: #0f5132; border: 3px solid #1d7a4a; border-radius: 18px; padding: 14px; text-align: center; margin: 8px 0 12px; }
+  .jamt { font-family: var(--title); font-size: 46px; color: var(--yellow); margin: 2px 0 10px; }
+  .jchips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .jchip { width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle, #fff 0 40%, var(--cc) 41% 100%); border: 4px dashed #fff; font-weight: 900; font-size: 15px; color: #111; box-shadow: 0 4px 0 rgba(0,0,0,.4); }
+  .jchip:active { transform: translateY(3px); } .jchip:disabled { opacity: .35; }
+  .seg.gpick { display: grid; grid-template-columns: 1fr 1fr; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .pauseov { position: fixed; inset: 0; z-index: 80; background: rgba(10,10,31,.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
   .pauseov .pi { font-size: 90px; line-height: 1; }
   .pauseov .btn { max-width: 320px; }
@@ -303,7 +329,7 @@
   function meBar() {
     const m = me(); if (!m) return '';
     if (S.phase === 'lobby' && myNight()) return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc"><small style="font-size:12px;opacity:.7">Tonight </small>${smoney(myNight().net)}</div></div>`;
-    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'chippy' ? (S.me ? bmoney(S.me.won) : '') : S.game === 'bingo' ? (myTally() && S.settings.price ? (myTally().net >= 0 ? '+' : '') + bmoney(myTally().net) : (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '')) : fmt(m.score)}</div></div>`;
+    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'chippy' ? (S.me ? bmoney(S.me.won) : '') : S.game === 'blackjack' ? (S.me ? bmoney(S.me.stack) : '') : S.game === 'bingo' ? (myTally() && S.settings.price ? (myTally().net >= 0 ? '+' : '') + bmoney(myTally().net) : (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '')) : fmt(m.score)}</div></div>`;
   }
   function topLine() {
     if (!S.round) return '';
@@ -432,7 +458,7 @@
   function gamePicker() {
     if (!S.games || S.games.length < 2) return '';
     if (!S.isHost) { const g = S.games.find(x => x.id === S.game); return g ? `<div class="mid" style="margin-bottom:8px">Game: <b>${g.emoji} ${esc(g.name)}</b></div>` : ''; }
-    return `<div class="card"><div class="lbl">Which game?</div><div class="seg">${S.games.map(g => `<button data-game="${g.id}" class="${g.id === S.game ? 'sel' : ''}" style="font-size:17px">${g.emoji} ${esc(g.name)}</button>`).join('')}</div></div><div style="height:12px"></div>`;
+    return `<div class="card"><div class="lbl">Which game?</div><div class="seg gpick">${S.games.map(g => `<button data-game="${g.id}" class="${g.id === S.game ? 'sel' : ''}" style="font-size:17px">${g.emoji} ${esc(g.name)}</button>`).join('')}</div></div><div style="height:12px"></div>`;
   }
 
   function rLobbyScreen() {
@@ -615,6 +641,76 @@
       ${S.isHost ? `<button class="btn go" id="againBtn">Next game</button><button class="btn alt" id="endNight" style="margin-top:10px">End the night${price ? ' & settle up' : ''}</button>` : '<div class="mid" style="text-align:center">Waiting for the host to start the next game…</div>'}${meBar()}`;
   }
 
+  // ================= Blackpool Blackjack =================
+  const jset = () => { const c = hostSettings.blackjack = hostSettings.blackjack || { buyIn: 1000, minBet: 50, hands: 15 }; return c; };
+  let jbet = { hand: -1, amount: 0, touched: false };
+  const jcard = c => c.back ? `<span class="jc back"></span>` : `<span class="jc ${c.s === '♥' || c.s === '♦' ? 'red' : ''}">${c.r}<i>${c.s}</i></span>`;
+  const jtot = h => h.bj ? 'Blackjack!' : h.total > 21 ? `Bust (${h.total})` : h.soft && h.total < 21 ? `${h.total - 10} or ${h.total}` : String(h.total);
+  function jLobbyScreen() {
+    const host = P(S.hostId), changeBtn = `<button class="btn alt" id="editBtn">✏️ Change name, face, colour or buzzer</button>`;
+    if (S.isHost) {
+      const c = jset();
+      const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-js="${key}:${v}" class="${c[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
+      return `<div class="grow">${gamePicker()}
+        <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host (and the bank)</span></div>
+          <div class="lbl">Everyone buys chips for</div>${seg('buyIn', [500, 1000, 2000], bmoney)}
+          <div style="height:12px"></div><div class="lbl">Smallest bet</div>${seg('minBet', [20, 50, 100], bmoney)}
+          <div style="height:12px"></div><div class="lbl">Hands</div>${seg('hands', [10, 15, 25], v => v)}
+          <div class="mid" style="margin-top:12px;font-size:15px">Collect <b>${bmoney(c.buyIn)}</b> from everyone. At the end you pay each player back <b>whatever chips they've got left</b>: the bank keeps the difference, or covers it if they've had a lucky night.</div></div>
+        <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
+        <div style="height:12px"></div>${changeBtn}</div>
+        <div style="height:12px"></div><button class="btn go" id="jStartBtn">Open the table!</button>
+        <button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+    }
+    return `${gamePicker()}<div class="centre"><div class="huge bob">🃏</div><div class="big">You're in!</div>
+      <div class="mid">Send <b>${esc(host ? host.name : 'the host')}</b> ${bmoney(S.settings.buyIn)} for your chips. Waiting for them to open the table…</div>${waitSpin()}</div>
+      ${changeBtn}<button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+  }
+  function jDealerRow() {
+    const d = S.dealer; if (!d || !d.cards.length) return '';
+    return `<div class="jdealer"><span class="lbl" style="margin:0">Dealer</span> ${d.cards.map(jcard).join('')} <b>${d.bj ? 'Blackjack' : d.full != null ? (d.full > 21 ? `Bust ${d.full}` : d.full) : d.total}</b></div>`;
+  }
+  function jBetScreen() {
+    const me2 = S.me;
+    if (!me2) return `<div class="centre"><div class="huge">🃏</div><div class="big">Pull up a chair</div><div class="mid">You'll be dealt in next hand.</div></div>${meBar()}`;
+    if (me2.broke) return `<div class="centre"><div class="huge">💸</div><div class="big">Skint!</div><div class="mid">You've no chips left. Pull up a chair and watch the carnage.</div></div>${meBar()}`;
+    if (jbet.hand !== S.handNum) jbet = { hand: S.handNum, amount: me2.bet, touched: false };
+    if (!jbet.touched) jbet.amount = me2.bet;
+    const chips = [20, 50, 100, 200, 500].filter(v => v >= S.settings.minBet);
+    const amt = jbet.amount;
+    return `<div class="topline"><span class="sticker" style="--bg:var(--pink);--fg:#fff">🃏 Hand ${S.handNum}/${S.settings.hands}</span><span class="sticker" style="--r:2deg">Chips ${bmoney(me2.stack)}</span></div>
+      <div class="jbet"><div class="lbl">Your bet</div><div class="jamt">${amt ? bmoney(amt) : 'No bet'}</div>
+        <div class="jchips">${chips.map(v => `<button class="jchip" data-jchip="${v}" style="--cc:${({ 20: '#a855f7', 50: '#1e9bff', 100: '#2bd9a5', 200: '#ff8a00', 500: '#ff2d55' })[v]}" ${amt + v > me2.stack ? 'disabled' : ''}>${bmoney(v)}</button>`).join('')}</div>
+        <div class="row2"><button class="btn alt" id="jClear">Clear</button><button class="btn alt" id="jAllIn">All in</button></div></div>
+      ${me2.ready && amt ? `<div class="mid" style="text-align:center">✔ You're in for <b>${bmoney(amt)}</b>. Waiting for the others…</div>` : `<button class="btn go" id="jDeal" ${amt < S.settings.minBet ? 'disabled' : ''}>Deal me in${amt ? ` · ${bmoney(amt)}` : ''}</button>`}
+      <button class="link" id="jSit">${me2.sitOut ? "You're sitting this one out" : 'Sit this hand out'}</button>
+      ${S.isHost ? `<button class="btn alt" id="jDealNow" style="margin-top:6px">Host: deal now</button>` : ''}${hostBar()}${meBar()}`;
+  }
+  function jPlayScreen() {
+    const me2 = S.me;
+    const banner = S.phase === 'shuffle' ? 'Shuffling the shoe…' : S.phase === 'dealing' ? 'Dealing…' : S.phase === 'dealer' ? "Dealer's turn" : S.phase === 'result' ? (S.msg || '') : '';
+    if (!me2 || !me2.hands.length) return `<div class="topline"><span class="sticker" style="--bg:var(--pink);--fg:#fff">🃏 Hand ${S.handNum}/${S.settings.hands}</span></div>${jDealerRow()}
+      <div class="centre"><div class="huge">🍿</div><div class="big">Watching this one</div><div class="mid">${esc(banner || 'Back in next hand.')}</div></div>${hostBar()}${meBar()}`;
+    const hands = me2.hands.map((h, i) => `<div class="jhand ${me2.canAct && me2.handIndex === i ? 'live' : ''}">
+        <div class="jcards">${h.cards.map(jcard).join('')}</div>
+        <div class="jt">${jtot(h)}${h.doubled ? ' · doubled' : ''}</div>
+        ${h.result ? `<div class="jres ${h.result}">${{ win: 'You win', blackjack: 'Blackjack!', lose: 'Dealer wins', bust: 'Bust', push: 'Push: bet back' }[h.result]}${h.net ? ` ${h.net > 0 ? '+' : '−'}${bmoney(Math.abs(h.net))}` : ''}</div>` : `<div class="jbetline">Bet ${bmoney(h.bet)}</div>`}</div>`).join('');
+    const acts = me2.canAct ? `<div class="jacts"><button class="jbtn hit" data-jact="hit">Hit</button><button class="jbtn stand" data-jact="stand">Stand</button>
+        ${me2.canDouble ? `<button class="jbtn dbl" data-jact="double">Double</button>` : ''}${me2.canSplit ? `<button class="jbtn spl" data-jact="split">Split</button>` : ''}</div>`
+      : `<div class="mid" style="text-align:center;margin:10px 0">${esc(banner || (S.phase === 'playing' ? 'Done! Waiting for the others…' : ''))}</div>`;
+    return `<div class="topline"><span class="sticker" style="--bg:var(--pink);--fg:#fff">🃏 Hand ${S.handNum}/${S.settings.hands}</span><span class="sticker" style="--r:2deg">Chips ${bmoney(me2.stack)}</span></div>
+      ${jDealerRow()}<div class="jhands">${hands}</div>${acts}${hostBar()}${meBar()}`;
+  }
+  function jOverScreen() {
+    const a = S.me, host = P(S.hostId);
+    const rows = (S.seats || []).slice().sort((x, y) => (y.stack - y.paid) - (x.stack - x.paid));
+    const bank = rows.reduce((s, x) => s + x.paid - x.stack, 0);
+    const mine = a ? `<div class="huge pop">${a.stack > a.paid ? '🤑' : a.stack < a.paid ? '😭' : '😐'}</div><div class="big">You get ${bmoney(a.stack)} back</div>
+      <div class="mid">You bought in for ${bmoney(a.paid)}: ${a.stack >= a.paid ? 'up' : 'down'} ${bmoney(Math.abs(a.stack - a.paid))}.${a.bjs ? ` ${a.bjs} blackjack${a.bjs > 1 ? 's' : ''}!` : ''}</div>` : '<div class="big">Table closed</div>';
+    const list = S.isHost ? `<div class="card" style="margin-top:12px"><div class="lbl">Who to pay · the bank is ${bank >= 0 ? 'up' : 'down'} ${bmoney(Math.abs(bank))}</div><div class="plist">${rows.map(x => `<div>${av(x)}<span>${esc(x.name)}</span><b>${bmoney(x.stack)}</b></div>`).join('')}</div></div>` : '';
+    return `<div class="centre">${mine}${!S.isHost && host ? `<div class="mid">${esc(host.name)} will send it over.</div>` : ''}</div>${list}${S.isHost ? `<button class="btn go" id="againBtn">New game</button>` : ''}${meBar()}`;
+  }
+
   // ================= Chippy Link =================
   const cset = () => { const c = hostSettings.chippy = hostSettings.chippy || { buyIn: 1000, value: 20, perTurn: 3 }; return c; };
   function cLobbyScreen() {
@@ -662,6 +758,12 @@
   function keyFor() {
     if (!S || !S.youId || !me()) return 'join:' + (S ? JSON.stringify(S.players.map(p => [p.colour, p.avatar])) : '') + joinErr + JSON.stringify(prof);
     const m = me();
+    if (S.game === 'blackjack') {
+      let k = ['bj', S.phase, S.handNum, S.dealId, S.msg, JSON.stringify(S.me), JSON.stringify(S.dealer), JSON.stringify(jbet), m.name, m.avatar, m.colour, S.isHost, JSON.stringify(hostSettings.blackjack), JSON.stringify(S.settings)].join('|');
+      if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
+      if (S.phase === 'gameOver') k += JSON.stringify(S.seats);
+      return k;
+    }
     if (S.game === 'chippy') {
       let k = ['chippy', S.phase, S.stage, S.spinId, S.current, S.turnLeft, S.pot, JSON.stringify(S.me), m.name, m.avatar, m.colour, S.isHost, JSON.stringify(hostSettings.chippy), JSON.stringify(S.settings)].join('|');
       if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
@@ -692,7 +794,7 @@
   // the night's running money, across Derby Day, Bingo and Chippy Link (shown on the main menu)
   function nightCard() {
     const n = S.nightMoney; if (!n) return '';
-    const g = { racing: '🏇', bingo: '🎱', chippy: '🍟' };
+    const g = { racing: '🏇', bingo: '🎱', chippy: '🍟', blackjack: '🃏' };
     return `<div class="card nightcard"><div class="lbl">💷 Tonight's money, all games</div>
       <table class="ntab"><tr><th></th><th>Put in</th><th>Gets back</th><th>Up/down</th></tr>
       ${n.players.map(p => `<tr class="${p.id === S.youId ? 'mine' : ''}"><td>${esc(p.avatar || '')} ${esc(p.name)}<div class="ng">${Object.entries(p.games).filter(([, v]) => v).map(([k, v]) => `${g[k]} ${smoney(v)}`).join(' · ')}</div></td><td>${money(p.paid)}</td><td>${money(p.back)}</td><td class="${p.net > 0 ? 'up' : p.net < 0 ? 'down' : ''}">${smoney(p.net)}</td></tr>`).join('')}</table>
@@ -719,7 +821,8 @@
     const numEl = document.getElementById('numIn'), numVal = numEl ? numEl.value : '', numFocus = numEl && document.activeElement === numEl;
     let fn;
     if (S.game === 'bingo' && !S.paused && !document.querySelector('.pauseov') && bPatch()) { bFlash(); return; }
-    if (S.game === 'chippy') fn = { lobby: cLobbyScreen, playing: cPlayScreen, gameOver: cOverScreen }[S.phase];
+    if (S.game === 'blackjack') fn = S.phase === 'lobby' ? jLobbyScreen : S.phase === 'gameOver' ? jOverScreen : S.phase === 'betting' ? jBetScreen : jPlayScreen;
+    else if (S.game === 'chippy') fn = { lobby: cLobbyScreen, playing: cPlayScreen, gameOver: cOverScreen }[S.phase];
     else
     if (S.game === 'bingo') fn = { lobby: bLobbyScreen, cards: bBuyScreen, playing: bPlayScreen, win: bPlayScreen, gameOver: bOverScreen, settle: bSettleScreen }[S.phase];
     else if (S.game === 'racing') fn = { lobby: rLobbyScreen, betting: rBetScreen, race: rRaceScreen, result: rResultScreen, gameOver: rOverScreen }[S.phase];
@@ -806,6 +909,15 @@
       return;
     }
     if (t.dataset.cs) { const [k, v] = t.dataset.cs.split(':'); cset()[k] = Number(v); saveSettings(); return; }
+    if (t.dataset.js) { const [k, v] = t.dataset.js.split(':'); jset()[k] = Number(v); saveSettings(); return; }
+    if (t.id === 'jStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: jset() }); return; }
+    if (t.dataset.jchip && S.me) { jbet.touched = true; jbet.amount = Math.min(S.me.stack, jbet.amount + Number(t.dataset.jchip)); conn.send({ type: 'bjBet', amount: jbet.amount, ready: false }); render(); vib(20); return; }
+    if (t.id === 'jClear') { jbet.touched = true; jbet.amount = 0; render(); return; }
+    if (t.id === 'jAllIn' && S.me) { jbet.touched = true; jbet.amount = S.me.stack; conn.send({ type: 'bjBet', amount: jbet.amount, ready: false }); render(); return; }
+    if (t.id === 'jDeal') { conn.send({ type: 'bjBet', amount: jbet.amount, ready: true }); vib(60); return; }
+    if (t.id === 'jSit') { jbet.touched = true; jbet.amount = 0; conn.send({ type: 'bjBet', amount: 0, ready: true }); return; }
+    if (t.id === 'jDealNow') { conn.send({ type: 'bjDeal' }); return; }
+    if (t.dataset.jact) { conn.send({ type: 'bjAct', act: t.dataset.jact }); t.disabled = true; vib(40); return; }
     if (t.id === 'cStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: cset() }); return; }
     if (t.id === 'spinBtn') { conn.send({ type: 'spin' }); t.disabled = true; vib(90); return; }
     if (t.dataset.buy) { conn.send({ type: 'buy', n: Number(t.dataset.buy) }); vib(20); return; }

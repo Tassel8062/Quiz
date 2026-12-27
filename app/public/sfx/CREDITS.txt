@@ -14,3 +14,4 @@ Converted to mono MP3 and loudness-normalised for the game.
   - race-neigh: horse neigh by foxen10 (freesound.org), CC0
   - race-crowd / race-roar: built from the SFX Kit applause recordings (Wyzowl, CC0), slowed and layered
   - race-bugle / race-bell / race-gates: made for this game
+- card-deal / card-flip / chips (Blackjack): made for this game
