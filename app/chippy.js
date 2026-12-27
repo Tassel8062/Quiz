@@ -10,7 +10,10 @@ const M = require('./chippy-maths');
 const SCALE = Number(process.env.TIME_SCALE || 1);
 const T = { turnIntro: 2600, spin: 2700, tease: 2200, noWin: 900, win: 2600, bigWin: 4200, featureIntro: 3500, respin: 1700, respinGap: 700, featureEnd: 5000, idle: 15000, respinIdle: 6000 };
 if (SCALE !== 1) for (const k of Object.keys(T)) T[k] = Math.round(T[k] * SCALE);
-const JACKPOT_BETS = { MINI: 10, MINOR: 25, MAJOR: 60 };
+// jackpots are a share of the whole kitty (everyone's buy-ins), so they grow with the number of players,
+// with a floor in bets so they're never tiny; always capped by what's left in the pot
+const JACKPOT_SHARE = { MINI: 0.04, MINOR: 0.10, MAJOR: 0.25, GRAND: 0.5 };
+const JACKPOT_FLOOR = { MINI: 10, MINOR: 25, MAJOR: 60, GRAND: 150 };
 
 class ChippyGame {
   constructor({ registry, onChange, dataDir }) {
@@ -47,8 +50,9 @@ class ChippyGame {
   bets(x) { return Math.round(x * this.settings.value); } // bets -> pence
   jackpots() {
     const pot = this.pot;
-    return { MINI: Math.min(pot, this.bets(JACKPOT_BETS.MINI)), MINOR: Math.min(pot, this.bets(JACKPOT_BETS.MINOR)), MAJOR: Math.min(pot, this.bets(JACKPOT_BETS.MAJOR)),
-      GRAND: Math.min(pot, Math.max(this.bets(150), Math.round(pot * 0.2))) };
+    const kitty = [...this.bank.values()].reduce((a, x) => a + x.paid, 0), out = {};
+    for (const k of Object.keys(JACKPOT_SHARE)) out[k] = Math.min(pot, Math.max(this.bets(JACKPOT_FLOOR[k]), Math.round(kitty * JACKPOT_SHARE[k])));
+    return out;
   }
   pay(id, pence) {
     const amt = Math.max(0, Math.min(this.pot, Math.round(pence)));
@@ -110,6 +114,7 @@ class ChippyGame {
     const a = this.bank.get(id);
     a.spins--; this.turnLeft--;
     this.grid = M.spinGrid();
+    if (process.env.CHIPPY_TEST_FEATURE && this.spinId === 0) [0, 2, 4, 6, 8, 10, 13].forEach((i, k) => { this.grid[Math.floor(i / 3)][i % 3] = { s: 'scallop', v: [2, 5, 'MINI', 1, 3, 8, 2][k] }; }); // TESTHOOK
     this.spinId++;
     this.win = null; this.feature = null;
     this.stage = 'spinning';

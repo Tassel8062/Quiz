@@ -17,12 +17,12 @@ const SYMBOLS = {
   scallop: { emoji: '🥔', name: 'Golden scallop', bonus: true },
 };
 // how often each symbol lands in any one spot (reels 1 and 5 have no wilds)
-const WEIGHTS = { fish: 5, pie: 6, sausage: 7, chips: 9, pint: 10, egg: 12, salt: 12, sauce: 12, wild: 3, scallop: 13.2 };
+const WEIGHTS = { fish: 5, pie: 6, sausage: 7, chips: 9, pint: 10, egg: 12, salt: 12, sauce: 12, wild: 3, scallop: 15.5 };
 const WAYS_DIVISOR = 7.6; // ways pay = pay x number of ways / this
 
 // golden scallop values in bets, and the jackpot labels
-const SCALLOP_VALUES = [[1, 34], [2, 26], [3, 15], [5, 10], [8, 5], [10, 3], [15, 1.5], ['MINI', 1.6], ['MINOR', 0.35], ['MAJOR', 0.08]];
-const RESPIN_CHANCE = 0.045; // each empty spot during hold & spin
+const SCALLOP_VALUES = [[1, 34], [2, 26], [3, 15], [5, 10], [8, 5], [10, 3], [15, 1.5], ['MINI', 3.5], ['MINOR', 1.4], ['MAJOR', 0.45]];
+const RESPIN_CHANCE = 0.05; // each empty spot during hold & spin
 
 function pickWeighted(list) {
   const tot = list.reduce((a, [, w]) => a + w, 0); let r = Math.random() * tot;

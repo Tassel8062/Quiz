@@ -87,8 +87,9 @@ A group pull, played in turns. The reels are on the TV and each phone is the SPI
 - **Money:** everyone sends the host the buy-in (£5, £10 or £20), and it all goes into one pot. Each spin is worth 10p, 20p or 50p, so with £10 at 20p everyone gets 50 spins.
 - **Turns:** you get 1, 3 or 5 spins, then it moves on to the next person. If you don't press SPIN within 15 seconds, it spins for you.
 - **Wins:** paid out of the pot and kept by whoever won them. Nothing is shared except what's left at the end. Wins pay "all ways" left to right, and 🔥 is wild.
-- **Hold & Spin:** land 6 or more golden scallops 🥔 to trigger it. The scallops lock in place and you get 3 respins, which go back to 3 every time a new scallop lands. Fill all 15 spots for the GRAND. Scallops can carry cash or a MINI, MINOR or MAJOR jackpot.
+- **Hold & Spin:** each empty spot spins like its own little reel. Land 6 or more golden scallops 🥔 to trigger it. The scallops lock in place and you get 3 respins, which go back to 3 every time a new scallop lands. Fill all 15 spots for the GRAND. Scallops can carry cash or a MINI, MINOR or MAJOR jackpot.
 - **Music:** easy-listening lounge music for normal spins, upbeat bonus music for Hold & Spin that builds as the board fills, and suspense music for the last respin, when you're close to the Grand, or when the last reel is teasing a trigger.
+- **Jackpots grow with the pot:** Mini 4%, Minor 10%, Major 25% and Grand 50% of everyone's buy-ins (with a minimum so they're never tiny), capped at what's left. Someone can clean the chippy out in one go, and that's part of the game.
 - **End:** the game ends when everyone's spins are used up or the pot runs dry ("the chippy's been cleaned out"). Anything left in the pot is shared equally, then the TV shows who to pay.
 
 ## Sound on the TV

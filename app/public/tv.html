@@ -386,13 +386,20 @@
   @keyframes fadein { to { opacity: 1; } }
   .reel.teasing { animation: teaseglow .45s ease-in-out 2.1s infinite alternate; }
   @keyframes teaseglow { from { box-shadow: 0 0 0 calc(var(--u)*.3) #ffd84d, 0 0 calc(var(--u)*2) #ffd84d; } to { box-shadow: 0 0 0 calc(var(--u)*.5) #fff, 0 0 calc(var(--u)*5) #ff9a1a; } }
-  .reels.hs .reel { background: radial-gradient(circle, #5a0a14, #23030a); }
-  .hscell { height: calc(var(--u)*10.5); display: grid; place-items: center; position: relative; }
-  .hscell.empty::after { content: ''; width: 60%; height: 60%; border-radius: 50%; border: calc(var(--u)*.3) dashed rgba(255,216,77,.25); }
-  .hscell.spinning::after { animation: emptyspin .25s linear infinite; border-color: rgba(255,216,77,.7); }
-  @keyframes emptyspin { to { transform: rotate(360deg); } }
-  .hscell.freshin .coin { animation: coinin .5s cubic-bezier(.2,1.6,.4,1) var(--d, 1.2s) both; }
-  @keyframes coinin { from { transform: scale(0) rotate(-180deg); } to { transform: none; } }
+  .reels.hs .reel { background: none; display: flex; flex-direction: column; gap: calc(var(--u)*.4); overflow: visible; }
+  .hscell { height: calc(var(--u)*10.2); display: grid; place-items: center; position: relative; overflow: hidden; border-radius: calc(var(--u)*.7);
+    background: linear-gradient(180deg, #12020a, #3a0812 20%, #4f0c18 50%, #3a0812 80%, #12020a); box-shadow: inset 0 0 0 calc(var(--u)*.18) rgba(255,216,77,.3); }
+  .hscell.locked { background: radial-gradient(circle, #8a2a10, #3a0608 75%); box-shadow: inset 0 0 0 calc(var(--u)*.25) #ffd84d, 0 0 calc(var(--u)*1.2) rgba(255,216,77,.35); }
+  .hscell.empty::after { content: ''; width: 55%; height: 55%; border-radius: 50%; border: calc(var(--u)*.25) dashed rgba(255,216,77,.18); }
+  .mstrip { position: absolute; top: 0; left: 0; right: 0; animation: reelspin var(--dur) cubic-bezier(.25,.1,.3,1.08) both; }
+  .msym { height: calc(var(--u)*10.2); display: grid; place-items: center; font-size: calc(var(--u)*5.6); }
+  .mstrip .msym:not(:first-child) { filter: blur(calc(var(--u)*.12)) brightness(.8); }
+  .msym .coin { width: calc(var(--u)*8.8); height: calc(var(--u)*8.8); }
+  .hscell.land { animation: landflash .7s ease-out var(--dur) both; }
+  .hscell.land .mstrip .msym:first-child .coin { animation: coinbump .5s cubic-bezier(.2,1.8,.4,1) var(--dur) both; }
+  @keyframes landflash { 0% { box-shadow: inset 0 0 0 calc(var(--u)*.18) rgba(255,216,77,.3); } 30% { box-shadow: inset 0 0 0 calc(var(--u)*.5) #fff, 0 0 calc(var(--u)*4) #ffd84d; background: radial-gradient(circle, #ffd84d, #8a2a10 75%); }
+    100% { box-shadow: inset 0 0 0 calc(var(--u)*.25) #ffd84d, 0 0 calc(var(--u)*1.2) rgba(255,216,77,.35); background: radial-gradient(circle, #8a2a10, #3a0608 75%); } }
+  @keyframes coinbump { 0% { transform: none; } 40% { transform: scale(1.25); } 100% { transform: none; } }
   .hsbar { display: flex; gap: calc(var(--u)*1.4); align-items: center; justify-content: center; margin-top: calc(var(--u)*.8); font-family: var(--title); font-size: calc(var(--u)*2); color: #ffd84d; text-transform: uppercase; }
   .hsbar .dots { display: flex; gap: calc(var(--u)*.6); }
   .hsbar .dots i { width: calc(var(--u)*1.8); height: calc(var(--u)*1.8); border-radius: 50%; background: rgba(255,255,255,.15); border: calc(var(--u)*.2) solid #ffd84d; }
@@ -1521,13 +1528,27 @@
       return `<div class="reel${tz ? ' teasing' : ''}"><div class="strip go" style="--from:calc(var(--u)*-${(n * 10.5).toFixed(1)});--dur:${(1.1 + r * .33 + (tz ? 2.2 : 0)).toFixed(2)}s">${finals.join('')}${rands.join('')}</div></div>`;
     }).join('')}</div>`;
   }
+  // the empty spots in hold & spin each spin like a little reel, stopping one after another
+  function respinPlan() {
+    const f = S.feature, out = [];
+    f.locked.forEach((c, i) => { const fresh = f.fresh.includes(i); if (!c || fresh) out.push({ i, fresh, dur: Math.min(1.45, .5 + out.length * .075) }); });
+    return out;
+  }
+  const FOODS = ['fish', 'pie', 'sausage', 'chips', 'pint', 'egg', 'salt', 'sauce'];
   function holdHTML() {
     const f = S.feature, spinning = S.stage === 'respinning';
+    const plan = spinning ? Object.fromEntries(respinPlan().map(p => [p.i, p])) : {};
     const cells = i => {
-      const c = f.locked[i], fresh = spinning && f.fresh.includes(i);
-      if (c && !fresh) return `<div class="hscell">${coinHTML(c)}</div>`;
-      if (fresh) return `<div class="hscell freshin" style="--d:${(.9 + Math.random() * .5).toFixed(2)}s">${coinHTML(c)}</div>`;
-      return `<div class="hscell empty ${spinning ? 'spinning' : ''}"></div>`;
+      const c = f.locked[i], p = plan[i];
+      if (p) {
+        const n = 12 + Math.round(p.dur * 10), rands = Array.from({ length: n }, () => Math.random() < .3
+          ? `<div class="msym">${coinHTML({ v: [1, 2, 3, 5, 8][Math.floor(Math.random() * 5)] })}</div>`
+          : Math.random() < .35 ? '<div class="msym"></div>' : `<div class="msym">${ckSym(FOODS[Math.floor(Math.random() * 8)])}</div>`).join('');
+        const final = p.fresh ? `<div class="msym">${coinHTML(c)}</div>` : '<div class="msym"></div>';
+        return `<div class="hscell ${p.fresh ? 'land' : ''}" style="--dur:${p.dur.toFixed(2)}s"><div class="mstrip" style="--from:calc(var(--u)*-${(n * 10.2).toFixed(1)});--dur:${p.dur.toFixed(2)}s">${final}${rands}</div></div>`;
+      }
+      if (c) return `<div class="hscell locked">${coinHTML(c)}</div>`;
+      return `<div class="hscell empty"></div>`;
     };
     return `<div class="reels hs">${[0, 1, 2, 3, 4].map(r => `<div class="reel">${[0, 1, 2].map(row => cells(r * 3 + row)).join('')}</div>`).join('')}</div>`;
   }
@@ -1617,7 +1638,11 @@
     }
     if (s.stage === 'result' && s.win && s.win.pence) { SFX.music.duck(s.win.big ? 4 : 1.5); s.win.big ? (SFX.play('fanfare'), SFX.sample('applause-big', { vol: .8 })) : SFX.sample('countup', { vol: .8 }); }
     if (s.stage === 'featureIntro') { SFX.sample('riser', { vol: .9 }); setTimeout(() => { SFX.play('fanfare'); speak('Hold and spin!'); }, 900); }
-    if (s.stage === 'respinning') { SFX.reelWhirr && SFX.reelWhirr(1.2); if (s.feature.fresh.length) setTimeout(() => { SFX.sample('sparkle'); SFX.play('pop'); }, 1100); }
+    if (s.stage === 'respinning') {
+      const plan = respinPlan(), last = plan.reduce((m, p) => Math.max(m, p.dur), 0);
+      SFX.reelWhirr && SFX.reelWhirr(last);
+      plan.forEach(p => setTimeout(() => { if (p.fresh) { SFX.sample('sparkle'); SFX.play('pop'); } else SFX.play('tick'); }, p.dur * 1000));
+    }
     if (s.stage === 'featureEnd') {
       const f = s.feature, jps = f.locked.filter(c => c && typeof c.v === 'string').map(c => c.v).concat(f.grand ? ['GRAND'] : []);
       SFX.play('drumroll'); setTimeout(() => { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 }); if (jps.length) speak(`${jps.join(' and ')} jackpot! ${cur.name} wins!`); }, 1300);
