@@ -968,6 +968,259 @@
    ],
    "answer": 0,
    "joke": "Fryday"
+  },
+  {
+   "q": "How many players are there in a team for 'University Challenge'?",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "6"
+   ],
+   "answer": 0,
+   "joke": "However many can stay awake"
+  },
+  {
+   "q": "What do you call a word made by rearranging the letters of another word?",
+   "options": [
+    "An anagram",
+    "A palindrome",
+    "A homophone",
+    "A synonym"
+   ],
+   "answer": 0,
+   "joke": "A Scrabble tantrum"
+  },
+  {
+   "q": "Which animal is on the logo of the car maker Ferrari?",
+   "options": [
+    "A horse",
+    "A bull",
+    "A lion",
+    "A jaguar"
+   ],
+   "answer": 0,
+   "joke": "A Lancashire hotpot"
+  },
+  {
+   "q": "What colour are the stars on the European Union flag?",
+   "options": [
+    "Gold",
+    "White",
+    "Silver",
+    "Red"
+   ],
+   "answer": 0,
+   "joke": "Beige"
+  },
+  {
+   "q": "How many days are in the month of September?",
+   "options": [
+    "30",
+    "31",
+    "29",
+    "28"
+   ],
+   "answer": 0,
+   "joke": "Too many before payday"
+  },
+  {
+   "q": "Which number is the 'hot' end of a dartboard, at the top?",
+   "options": [
+    "20",
+    "1",
+    "5",
+    "19"
+   ],
+   "answer": 0,
+   "joke": "Dad's age, apparently"
+  },
+  {
+   "q": "In the board game 'Cluedo', what is the name of the victim in the UK version?",
+   "options": [
+    "Dr Black",
+    "Mr Boddy",
+    "Colonel Mustard",
+    "Professor Plum"
+   ],
+   "answer": 0,
+   "joke": "The person who lost the instructions"
+  },
+  {
+   "q": "How many squares are there on a Scrabble board along each side?",
+   "options": [
+    "15",
+    "12",
+    "16",
+    "20"
+   ],
+   "answer": 0,
+   "joke": "Not enough for Nan's words"
+  },
+  {
+   "q": "In Scrabble, how many points is the letter Q worth?",
+   "options": [
+    "10",
+    "8",
+    "5",
+    "12"
+   ],
+   "answer": 0,
+   "joke": "Nowt without a U"
+  },
+  {
+   "q": "What does the abbreviation 'e.g.' stand for?",
+   "options": [
+    "Exempli gratia",
+    "Example given",
+    "Each group",
+    "Every good one"
+   ],
+   "answer": 0,
+   "joke": "Eat Greggs"
+  },
+  {
+   "q": "How many years in a decade?",
+   "options": [
+    "10",
+    "5",
+    "12",
+    "100"
+   ],
+   "answer": 0,
+   "joke": "Two Christmases with the in-laws"
+  },
+  {
+   "q": "What is the plural of 'mouse' (the animal)?",
+   "options": [
+    "Mice",
+    "Mouses",
+    "Meese",
+    "Mousen"
+   ],
+   "answer": 0,
+   "joke": "Mickeys"
+  },
+  {
+   "q": "Which planet is named after the Roman god of the sea?",
+   "options": [
+    "Neptune",
+    "Saturn",
+    "Mars",
+    "Jupiter"
+   ],
+   "answer": 0,
+   "joke": "Plymouth"
+  },
+  {
+   "q": "What is a female sheep called?",
+   "options": [
+    "A ewe",
+    "A ram",
+    "A doe",
+    "A nanny"
+   ],
+   "answer": 0,
+   "joke": "Barbara"
+  },
+  {
+   "q": "What is a male duck called?",
+   "options": [
+    "A drake",
+    "A drakelet",
+    "A gander",
+    "A cob"
+   ],
+   "answer": 0,
+   "joke": "Donald"
+  },
+  {
+   "q": "Which is the odd one out: Venus, Mars, Mercury or Moon?",
+   "options": [
+    "Moon",
+    "Venus",
+    "Mars",
+    "Mercury"
+   ],
+   "answer": 0,
+   "joke": "Dad's bum"
+  },
+  {
+   "q": "What is the next number in the series 1, 1, 2, 3, 5, 8...?",
+   "options": [
+    "13",
+    "11",
+    "12",
+    "10"
+   ],
+   "answer": 0,
+   "joke": "A taxi number"
+  },
+  {
+   "q": "Which UK chain's bakeries are famous for the vegan sausage roll launched in 2019?",
+   "options": [
+    "Greggs",
+    "Pret",
+    "Subway",
+    "Costa"
+   ],
+   "answer": 0,
+   "joke": "Nan's kitchen"
+  },
+  {
+   "q": "What is the name of the plastic brick toy from Denmark?",
+   "options": [
+    "Lego",
+    "Meccano",
+    "K'Nex",
+    "Duplo"
+   ],
+   "answer": 0,
+   "joke": "Dad's lost Christmas present"
+  },
+  {
+   "q": "Which rhyme starts 'Twinkle twinkle...'?",
+   "options": [
+    "Little star",
+    "Little car",
+    "Little bar",
+    "Little scar"
+   ],
+   "answer": 0,
+   "joke": "Little Uncle Gary"
+  },
+  {
+   "q": "What does 'BST' stand for in UK time?",
+   "options": [
+    "British Summer Time",
+    "British Standard Time",
+    "Big Sunny Time",
+    "Basic Saving Time"
+   ],
+   "answer": 0,
+   "joke": "Barbecues Start Today"
+  },
+  {
+   "q": "What colour is the 'Victoria' line on the London Underground map?",
+   "options": [
+    "Light blue",
+    "Green",
+    "Brown",
+    "Pink"
+   ],
+   "answer": 0,
+   "joke": "Beige"
+  },
+  {
+   "q": "Which is the only even prime number?",
+   "options": [
+    "2",
+    "4",
+    "0",
+    "6"
+   ],
+   "answer": 0,
+   "joke": "The one Dad always picks"
   }
  ]
 }

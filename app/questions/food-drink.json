@@ -968,6 +968,237 @@
    ],
    "answer": 0,
    "joke": "Green, like the Hulk"
+  },
+  {
+   "q": "What is the main ingredient of a traditional Lancashire butter pie?",
+   "options": [
+    "Potato and onion",
+    "Beef and onion",
+    "Cheese and onion",
+    "Butter and jam"
+   ],
+   "answer": 0,
+   "joke": "Butter and more butter"
+  },
+  {
+   "q": "What is a 'chip barm' in Lancashire?",
+   "options": [
+    "A bread roll filled with chips",
+    "Chips with gravy and cheese",
+    "A battered sausage",
+    "A chip-shop fishcake"
+   ],
+   "answer": 0,
+   "joke": "A Lancashire hotpot in a cone"
+  },
+  {
+   "q": "What is a 'pie barm' in Wigan?",
+   "options": [
+    "A meat pie in a bread roll",
+    "A pie with mushy peas on top",
+    "A pie and chips",
+    "A pie made of bread"
+   ],
+   "answer": 0,
+   "joke": "A pie that's had a few pints"
+  },
+  {
+   "q": "Which chocolate bar has the slogan 'Have a break'?",
+   "options": [
+    "Kit Kat",
+    "Twix",
+    "Penguin",
+    "Mars"
+   ],
+   "answer": 0,
+   "joke": "Sofa"
+  },
+  {
+   "q": "Which fizzy drink was originally called 'Brad's Drink'?",
+   "options": [
+    "Pepsi",
+    "Coca-Cola",
+    "Dr Pepper",
+    "Tango"
+   ],
+   "answer": 0,
+   "joke": "Vimto's dad"
+  },
+  {
+   "q": "Which Italian city is pizza Margherita said to have been created in?",
+   "options": [
+    "Naples",
+    "Rome",
+    "Milan",
+    "Venice"
+   ],
+   "answer": 0,
+   "joke": "Wigan"
+  },
+  {
+   "q": "What is halloumi?",
+   "options": [
+    "A Cypriot cheese that squeaks",
+    "A Greek yoghurt",
+    "A Turkish bread",
+    "A Lebanese dip"
+   ],
+   "answer": 0,
+   "joke": "A dog's chew toy"
+  },
+  {
+   "q": "What is the traditional filling of a Cornish pasty?",
+   "options": [
+    "Beef, potato, swede and onion",
+    "Pork and apple",
+    "Chicken and leek",
+    "Cheese and onion"
+   ],
+   "answer": 0,
+   "joke": "Whatever the cat didn't eat"
+  },
+  {
+   "q": "What type of pastry is used for a sausage roll?",
+   "options": [
+    "Puff pastry",
+    "Choux pastry",
+    "Filo pastry",
+    "Hot water crust"
+   ],
+   "answer": 0,
+   "joke": "Greggs pastry"
+  },
+  {
+   "q": "Which brown sauce is named after the Houses of Parliament?",
+   "options": [
+    "HP Sauce",
+    "Daddies",
+    "OK Sauce",
+    "Branston"
+   ],
+   "answer": 0,
+   "joke": "Gravy from a jar"
+  },
+  {
+   "q": "Which drink is known as 'the black stuff'?",
+   "options": [
+    "Guinness",
+    "Coca-Cola",
+    "Espresso",
+    "Vimto"
+   ],
+   "answer": 0,
+   "joke": "Dad's coffee"
+  },
+  {
+   "q": "What is the name of the meal eaten at about 4pm with sandwiches, scones and cakes?",
+   "options": [
+    "Afternoon tea",
+    "High tea",
+    "Elevenses",
+    "Supper"
+   ],
+   "answer": 0,
+   "joke": "Dad's second lunch"
+  },
+  {
+   "q": "What is the main ingredient of the cold Spanish soup gazpacho?",
+   "options": [
+    "Tomatoes",
+    "Avocado",
+    "Peppers",
+    "Cucumber"
+   ],
+   "answer": 0,
+   "joke": "Gravy (cold)"
+  },
+  {
+   "q": "Which country does the dish 'pad thai' come from?",
+   "options": [
+    "Thailand",
+    "Vietnam",
+    "China",
+    "Japan"
+   ],
+   "answer": 0,
+   "joke": "A takeaway in Penwortham"
+  },
+  {
+   "q": "Which famous cooking show features Paul Hollywood handshakes?",
+   "options": [
+    "The Great British Bake Off",
+    "MasterChef",
+    "Saturday Kitchen",
+    "Hell's Kitchen"
+   ],
+   "answer": 0,
+   "joke": "Come Dine with Me"
+  },
+  {
+   "q": "What is crème brûlée topped with?",
+   "options": [
+    "Caramelised sugar",
+    "Whipped cream",
+    "Chocolate",
+    "Fresh fruit"
+   ],
+   "answer": 0,
+   "joke": "Gravy"
+  },
+  {
+   "q": "What is 'Lancashire' cheese famous for being, when cooked?",
+   "options": [
+    "Great for toasting",
+    "Very smelly",
+    "Blue-veined",
+    "Bright orange"
+   ],
+   "answer": 0,
+   "joke": "Scary"
+  },
+  {
+   "q": "Which fruit is a 'Granny Smith'?",
+   "options": [
+    "An apple",
+    "A pear",
+    "A plum",
+    "A grape"
+   ],
+   "answer": 0,
+   "joke": "Nan's slipper"
+  },
+  {
+   "q": "What spirit is used in a traditional Pina Colada?",
+   "options": [
+    "Rum",
+    "Gin",
+    "Vodka",
+    "Tequila"
+   ],
+   "answer": 0,
+   "joke": "Lambrini"
+  },
+  {
+   "q": "What is the name of the egg-shaped chocolate made by Cadbury and sold mainly at Easter?",
+   "options": [
+    "Creme Egg",
+    "Chocolate Orange",
+    "Kinder Egg",
+    "Mini Egg"
+   ],
+   "answer": 0,
+   "joke": "A Scotch egg"
+  },
+  {
+   "q": "Which sweet treat is 'Blackpool' famously known for?",
+   "options": [
+    "Rock",
+    "Toffee apples",
+    "Candyfloss",
+    "Fudge"
+   ],
+   "answer": 0,
+   "joke": "Seagull-stolen chips"
   }
  ]
 }

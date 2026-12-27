@@ -968,6 +968,303 @@
    ],
    "answer": 0,
    "joke": "When Mum says so"
+  },
+  {
+   "q": "In 'Home Alone', what are the two burglars nicknamed?",
+   "options": [
+    "The Wet Bandits",
+    "The Sticky Thieves",
+    "The Holiday Crooks",
+    "The Christmas Robbers"
+   ],
+   "answer": 0,
+   "joke": "Del Boy and Rodney"
+  },
+  {
+   "q": "In 'Elf', what are the four main food groups according to Buddy?",
+   "options": [
+    "Candy, candy canes, candy corns and syrup",
+    "Chocolate, biscuits, cake and sweets",
+    "Turkey, stuffing, sprouts and gravy",
+    "Sugar, spice, milk and cookies"
+   ],
+   "answer": 0,
+   "joke": "Pringles, Quality Street, Baileys and regret"
+  },
+  {
+   "q": "In 'The Grinch', what is the name of the town below Mount Crumpit?",
+   "options": [
+    "Whoville",
+    "Snowtown",
+    "Grinchville",
+    "Christmas Town"
+   ],
+   "answer": 0,
+   "joke": "Wigan"
+  },
+  {
+   "q": "Which actor voiced the Grinch in the 2018 animated film?",
+   "options": [
+    "Benedict Cumberbatch",
+    "Jim Carrey",
+    "Eddie Redmayne",
+    "Tom Hiddleston"
+   ],
+   "answer": 0,
+   "joke": "Uncle Gary, after a cold"
+  },
+  {
+   "q": "What is the name of the Christmas-loving sister city in 'The Nightmare Before Christmas'?",
+   "options": [
+    "Christmas Town",
+    "Holly Town",
+    "Santa City",
+    "Yule Village"
+   ],
+   "answer": 0,
+   "joke": "Lapland, Lancashire"
+  },
+  {
+   "q": "Which Christmas film features a department store Santa who claims to be the real one, put on trial?",
+   "options": [
+    "Miracle on 34th Street",
+    "The Santa Clause",
+    "Fred Claus",
+    "Christmas with the Kranks"
+   ],
+   "answer": 0,
+   "joke": "The Trial of Uncle Gary"
+  },
+  {
+   "q": "In 'The Santa Clause', which actor accidentally becomes Santa?",
+   "options": [
+    "Tim Allen",
+    "Steve Martin",
+    "Robin Williams",
+    "Chevy Chase"
+   ],
+   "answer": 0,
+   "joke": "Dad, after a big dinner"
+  },
+  {
+   "q": "In which film does Chevy Chase decorate his house with 25,000 lights?",
+   "options": [
+    "National Lampoon's Christmas Vacation",
+    "Home Alone",
+    "Jingle All the Way",
+    "Deck the Halls"
+   ],
+   "answer": 0,
+   "joke": "Blackpool Illuminations: The Movie"
+  },
+  {
+   "q": "Which X Factor winner had the 2008 Christmas number one with 'Hallelujah'?",
+   "options": [
+    "Alexandra Burke",
+    "Leona Lewis",
+    "Shayne Ward",
+    "Joe McElderry"
+   ],
+   "answer": 0,
+   "joke": "Nan, in the bath"
+  },
+  {
+   "q": "Which band's 'Killing in the Name' beat The X Factor to the 2009 Christmas number one?",
+   "options": [
+    "Rage Against the Machine",
+    "The Prodigy",
+    "Green Day",
+    "Foo Fighters"
+   ],
+   "answer": 0,
+   "joke": "Dad versus the washing up"
+  },
+  {
+   "q": "Which YouTube family had five Christmas number ones in a row (2018–2022) with songs about sausage rolls?",
+   "options": [
+    "LadBaby",
+    "KSI",
+    "The Sidemen",
+    "Joe Sugg"
+   ],
+   "answer": 0,
+   "joke": "Greggs' head of marketing"
+  },
+  {
+   "q": "Which brand's 'Holidays Are Coming' advert features a red lorry?",
+   "options": [
+    "Coca-Cola",
+    "Pepsi",
+    "Tesco",
+    "Sainsbury's"
+   ],
+   "answer": 0,
+   "joke": "Ribble Valley Buses"
+  },
+  {
+   "q": "Which department store's Christmas adverts are famous for 'The Bear and the Hare' and 'Monty the Penguin'?",
+   "options": [
+    "John Lewis",
+    "Marks & Spencer",
+    "Debenhams",
+    "Harrods"
+   ],
+   "answer": 0,
+   "joke": "Iceland (the shop, not the country)"
+  },
+  {
+   "q": "In 'The Twelve Days of Christmas', what are the eight maids doing?",
+   "options": [
+    "A-milking",
+    "A-dancing",
+    "A-swimming",
+    "A-leaping"
+   ],
+   "answer": 0,
+   "joke": "A-moaning about the washing up"
+  },
+  {
+   "q": "Which Christmas church service features an orange with a candle in it?",
+   "options": [
+    "Christingle",
+    "Midnight Mass",
+    "Evensong",
+    "Matins"
+   ],
+   "answer": 0,
+   "joke": "Pub Crawl Evensong"
+  },
+  {
+   "q": "What is traditionally put inside a Christmas pudding for good luck?",
+   "options": [
+    "A silver coin",
+    "A ring",
+    "A thimble",
+    "A walnut"
+   ],
+   "answer": 0,
+   "joke": "Dad's car keys"
+  },
+  {
+   "q": "Which Christmas carol begins 'Once in royal David's city'?",
+   "options": [
+    "Once in Royal David's City",
+    "Hark! The Herald Angels Sing",
+    "O Little Town of Bethlehem",
+    "Away in a Manger"
+   ],
+   "answer": 0,
+   "joke": "In Preston Bus Station, On a Cold Wet Night"
+  },
+  {
+   "q": "Which carol includes the line 'Good King Wenceslas looked out'?",
+   "options": [
+    "Good King Wenceslas",
+    "The Holly and the Ivy",
+    "Ding Dong Merrily on High",
+    "God Rest Ye Merry, Gentlemen"
+   ],
+   "answer": 0,
+   "joke": "Nan Looked Out (for the Ice Cream Van)"
+  },
+  {
+   "q": "In 'Love Actually', what does the boy Sam learn to play to impress his crush?",
+   "options": [
+    "The drums",
+    "The guitar",
+    "The piano",
+    "The saxophone"
+   ],
+   "answer": 0,
+   "joke": "The spoons"
+  },
+  {
+   "q": "In 'Love Actually', where does Jamie propose to Aurelia?",
+   "options": [
+    "At the restaurant where she works",
+    "At the airport",
+    "On a bridge in Marseille",
+    "At a wedding"
+   ],
+   "answer": 0,
+   "joke": "In the queue at Greggs"
+  },
+  {
+   "q": "Which actor plays the angel Clarence's charge, George Bailey, in 'It's a Wonderful Life'?",
+   "options": [
+    "James Stewart",
+    "Cary Grant",
+    "Gregory Peck",
+    "Henry Fonda"
+   ],
+   "answer": 0,
+   "joke": "Jimmy Krankie"
+  },
+  {
+   "q": "Which Christmas TV special sees a boy and a snowman fly to meet Father Christmas?",
+   "options": [
+    "The Snowman",
+    "Father Christmas",
+    "The Snowman and the Snowdog",
+    "Room on the Broom"
+   ],
+   "answer": 0,
+   "joke": "Frosty Goes to Fleetwood"
+  },
+  {
+   "q": "Which country's Christmas tradition includes the witch La Befana bringing gifts on 6 January?",
+   "options": [
+    "Italy",
+    "Spain",
+    "Greece",
+    "Portugal"
+   ],
+   "answer": 0,
+   "joke": "Wigan, if you're lucky"
+  },
+  {
+   "q": "In which country do many families eat KFC for Christmas dinner?",
+   "options": [
+    "Japan",
+    "South Korea",
+    "Philippines",
+    "USA"
+   ],
+   "answer": 0,
+   "joke": "Dad's house, since the oven broke"
+  },
+  {
+   "q": "What is a 'Christmas jumper day' charity event usually raising money for in the UK?",
+   "options": [
+    "Save the Children",
+    "Oxfam",
+    "Comic Relief",
+    "Children in Need"
+   ],
+   "answer": 0,
+   "joke": "Dad's bar tab"
+  },
+  {
+   "q": "What are the names of Santa's reindeer that come right after Dasher in the poem?",
+   "options": [
+    "Dancer and Prancer",
+    "Comet and Cupid",
+    "Donner and Blitzen",
+    "Vixen and Comet"
+   ],
+   "answer": 0,
+   "joke": "Dave and Gary"
+  },
+  {
+   "q": "What colour are poinsettia leaves (bracts) traditionally at Christmas?",
+   "options": [
+    "Red",
+    "White",
+    "Gold",
+    "Purple"
+   ],
+   "answer": 0,
+   "joke": "Beige, like Nan's tights"
   }
  ]
 }

@@ -1254,6 +1254,281 @@
    ],
    "answer": 0,
    "joke": "Tom and Meg Do Butlins"
+  },
+  {
+   "q": "In 'The Notebook', in which American state is the story mainly set?",
+   "options": [
+    "South Carolina",
+    "Texas",
+    "Georgia",
+    "Maine"
+   ],
+   "answer": 0,
+   "joke": "Skelmersdale"
+  },
+  {
+   "q": "In 'Dirty Dancing', what famous line does Johnny say about Baby?",
+   "options": [
+    "Nobody puts Baby in a corner",
+    "I carried a watermelon",
+    "Time of my life",
+    "Baby, it's cold outside"
+   ],
+   "answer": 0,
+   "joke": "I've had the time of my life (said Dad after a pint)"
+  },
+  {
+   "q": "Which song plays during the famous lift at the end of 'Dirty Dancing'?",
+   "options": [
+    "(I've Had) The Time of My Life",
+    "Hungry Eyes",
+    "She's Like the Wind",
+    "Do You Love Me?"
+   ],
+   "answer": 0,
+   "joke": "The Birdie Song"
+  },
+  {
+   "q": "Who plays Allie in 'The Notebook'?",
+   "options": [
+    "Rachel McAdams",
+    "Kate Hudson",
+    "Mandy Moore",
+    "Amanda Seyfried"
+   ],
+   "answer": 0,
+   "joke": "Nan, in her younger days"
+  },
+  {
+   "q": "In 'Bridget Jones's Diary', what does Mark Darcy wear at the Turkey Curry Buffet?",
+   "options": [
+    "A reindeer jumper",
+    "A Santa hat",
+    "A bow tie",
+    "A Christmas cracker crown"
+   ],
+   "answer": 0,
+   "joke": "A Preston North End shirt"
+  },
+  {
+   "q": "In 'The Holiday', which English county is Iris's cottage in?",
+   "options": [
+    "Surrey",
+    "Devon",
+    "Kent",
+    "Cornwall"
+   ],
+   "answer": 0,
+   "joke": "Skem"
+  },
+  {
+   "q": "In 'The Holiday', who plays Iris's brother Graham?",
+   "options": [
+    "Jude Law",
+    "Hugh Grant",
+    "Colin Firth",
+    "Ewan McGregor"
+   ],
+   "answer": 0,
+   "joke": "Uncle Gary on a good day"
+  },
+  {
+   "q": "Who plays the title character in 'Bridget Jones: Mad About the Boy' (2025)?",
+   "options": [
+    "Renée Zellweger",
+    "Emma Thompson",
+    "Sally Phillips",
+    "Shirley Henderson"
+   ],
+   "answer": 0,
+   "joke": "A big pair of knickers"
+  },
+  {
+   "q": "In 'Ghost', what is the famous song playing during the pottery scene?",
+   "options": [
+    "Unchained Melody",
+    "Wonderful Tonight",
+    "I Will Always Love You",
+    "Take My Breath Away"
+   ],
+   "answer": 0,
+   "joke": "Agadoo"
+  },
+  {
+   "q": "Which film features the line 'I'm just a girl, standing in front of a boy, asking him to love her'?",
+   "options": [
+    "Notting Hill",
+    "Four Weddings and a Funeral",
+    "Love Actually",
+    "Bridget Jones's Diary"
+   ],
+   "answer": 0,
+   "joke": "Mrs Brown's Boys"
+  },
+  {
+   "q": "In '13 Going on 30', which 80s song does Jenna dance to at the party?",
+   "options": [
+    "Thriller",
+    "Like a Virgin",
+    "Footloose",
+    "Girls Just Want to Have Fun"
+   ],
+   "answer": 0,
+   "joke": "The Macarena"
+  },
+  {
+   "q": "Who plays the lead in 'Sleepless in Seattle' opposite Tom Hanks?",
+   "options": [
+    "Meg Ryan",
+    "Julia Roberts",
+    "Sandra Bullock",
+    "Michelle Pfeiffer"
+   ],
+   "answer": 0,
+   "joke": "A sleepy Nan"
+  },
+  {
+   "q": "In 'Notting Hill', which magazine does Will pretend to work for at the press junket?",
+   "options": [
+    "Horse & Hound",
+    "Cat World",
+    "Country Life",
+    "Pigeon Racing Gazette"
+   ],
+   "answer": 0,
+   "joke": "Pie Weekly"
+  },
+  {
+   "q": "In 'Mamma Mia!', on what occasion are Sophie's possible dads invited to the island?",
+   "options": [
+    "Her wedding",
+    "Her birthday",
+    "Her mum's birthday",
+    "A hotel opening"
+   ],
+   "answer": 0,
+   "joke": "Nan's 80th"
+  },
+  {
+   "q": "How many possible dads does Sophie have in 'Mamma Mia!'?",
+   "options": [
+    "Three",
+    "Two",
+    "Four",
+    "Five"
+   ],
+   "answer": 0,
+   "joke": "Too many, Donna"
+  },
+  {
+   "q": "In 'Clueless', which city do Cher and her friends live in?",
+   "options": [
+    "Beverly Hills",
+    "San Francisco",
+    "Malibu",
+    "Palm Springs"
+   ],
+   "answer": 0,
+   "joke": "Leyland"
+  },
+  {
+   "q": "In 'Legally Blonde', what is the name of Elle's chihuahua?",
+   "options": [
+    "Bruiser",
+    "Tinkerbell",
+    "Peanut",
+    "Princess"
+   ],
+   "answer": 0,
+   "joke": "Gnasher"
+  },
+  {
+   "q": "In 'Grease', what is the name of the car the boys rebuild?",
+   "options": [
+    "Greased Lightnin'",
+    "Thunder Road",
+    "Hot Rod Lincoln",
+    "Rydell Rocket"
+   ],
+   "answer": 0,
+   "joke": "A Vauxhall Corsa"
+  },
+  {
+   "q": "Which song do Sandy and Danny sing at the carnival at the end of 'Grease'?",
+   "options": [
+    "You're the One That I Want",
+    "Summer Nights",
+    "Hopelessly Devoted to You",
+    "Greased Lightnin'"
+   ],
+   "answer": 0,
+   "joke": "Agadoo, Again"
+  },
+  {
+   "q": "In 'The Devil Wears Prada', what colour jumper does Miranda lecture Andy about?",
+   "options": [
+    "Cerulean",
+    "Turquoise",
+    "Lavender",
+    "Navy"
+   ],
+   "answer": 0,
+   "joke": "Bolton Wanderers white"
+  },
+  {
+   "q": "Which 2018 film follows a Chinese-American professor meeting her boyfriend's super-rich family in Singapore?",
+   "options": [
+    "Crazy Rich Asians",
+    "Always Be My Maybe",
+    "To All the Boys I've Loved Before",
+    "The Farewell"
+   ],
+   "answer": 0,
+   "joke": "Bargain Hunt: Singapore"
+  },
+  {
+   "q": "In 'To All the Boys I've Loved Before', what happens to Lara Jean's secret letters?",
+   "options": [
+    "They are posted to the boys",
+    "They are burned",
+    "They are published online",
+    "They are lost"
+   ],
+   "answer": 0,
+   "joke": "Dad reads them out at Christmas"
+  },
+  {
+   "q": "Which Netflix film series stars Joey King as Elle, with a kissing booth at a school fair?",
+   "options": [
+    "The Kissing Booth",
+    "Kissing Contest",
+    "The Love Stall",
+    "Prom Night Kisses"
+   ],
+   "answer": 0,
+   "joke": "Snogathon at the Spoons"
+  },
+  {
+   "q": "In 'Pride & Prejudice' (2005), which actor plays Mr Darcy?",
+   "options": [
+    "Matthew Macfadyen",
+    "Colin Firth",
+    "Rupert Friend",
+    "Tom Hollander"
+   ],
+   "answer": 0,
+   "joke": "Mr Bean in breeches"
+  },
+  {
+   "q": "Which 1990s TV series had Rachel, Monica and Phoebe living in New York?",
+   "options": [
+    "Friends",
+    "Sex and the City",
+    "Ally McBeal",
+    "Will & Grace"
+   ],
+   "answer": 0,
+   "joke": "Coronation Street"
   }
  ]
 }

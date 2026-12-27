@@ -979,6 +979,292 @@
    ],
    "answer": 0,
    "joke": "Ronald McDonald"
+  },
+  {
+   "q": "Which Preston celebration has been held every 20 years since 1542?",
+   "options": [
+    "Preston Guild",
+    "Preston Fair",
+    "The Preston Pageant",
+    "The Ribble Regatta"
+   ],
+   "answer": 0,
+   "joke": "The day the bus station got painted"
+  },
+  {
+   "q": "In which year was the last Preston Guild held?",
+   "options": [
+    "2012",
+    "2002",
+    "2020",
+    "1992"
+   ],
+   "answer": 0,
+   "joke": "When the buses were on time"
+  },
+  {
+   "q": "In which battle of 1648, during the Civil War, did Cromwell defeat a Scottish army near Preston?",
+   "options": [
+    "The Battle of Preston",
+    "The Battle of Marston Moor",
+    "The Battle of Naseby",
+    "The Battle of Ribbleton Roundabout"
+   ],
+   "answer": 0,
+   "joke": "The Battle of Deepdale"
+  },
+  {
+   "q": "In which year did Blackpool Tower open?",
+   "options": [
+    "1894",
+    "1910",
+    "1851",
+    "1923"
+   ],
+   "answer": 0,
+   "joke": "When Nan's nan was a lass"
+  },
+  {
+   "q": "Which Blackpool landmark was inspired by the Eiffel Tower?",
+   "options": [
+    "Blackpool Tower",
+    "The Big One",
+    "The Winter Gardens",
+    "North Pier"
+   ],
+   "answer": 0,
+   "joke": "Dad's stack of pizza boxes"
+  },
+  {
+   "q": "Who was the first British monarch to live at Buckingham Palace?",
+   "options": [
+    "Queen Victoria",
+    "George III",
+    "William IV",
+    "Edward VII"
+   ],
+   "answer": 0,
+   "joke": "Nan (she thinks)"
+  },
+  {
+   "q": "Which famous ocean liner was the sister ship of the Titanic?",
+   "options": [
+    "Olympic",
+    "Lusitania",
+    "Queen Mary",
+    "Carpathia"
+   ],
+   "answer": 0,
+   "joke": "The Mersey Ferry"
+  },
+  {
+   "q": "In which year did the Channel Tunnel open?",
+   "options": [
+    "1994",
+    "1987",
+    "2000",
+    "1979"
+   ],
+   "answer": 0,
+   "joke": "When Dad last went to France"
+  },
+  {
+   "q": "Who was the first person to swim the English Channel, in 1875?",
+   "options": [
+    "Matthew Webb",
+    "David Walliams",
+    "Mark Spitz",
+    "Captain Birdseye"
+   ],
+   "answer": 0,
+   "joke": "A seagull called Steve"
+  },
+  {
+   "q": "Which famous British comedian duo were Stan and Ollie?",
+   "options": [
+    "Laurel and Hardy",
+    "Morecambe and Wise",
+    "Cannon and Ball",
+    "Little and Large"
+   ],
+   "answer": 0,
+   "joke": "Ant and Dec, aged 90"
+  },
+  {
+   "q": "In which English town was comedian Stan Laurel born?",
+   "options": [
+    "Ulverston",
+    "Blackpool",
+    "Preston",
+    "Bolton"
+   ],
+   "answer": 0,
+   "joke": "Hollywood, Lancashire"
+  },
+  {
+   "q": "Who was the first woman to fly solo from England to Australia, in 1930?",
+   "options": [
+    "Amy Johnson",
+    "Amelia Earhart",
+    "Jean Batten",
+    "Beryl Markham"
+   ],
+   "answer": 0,
+   "joke": "Nan, on Ryanair"
+  },
+  {
+   "q": "Which famous ship did Captain Cook sail to Australia in 1770?",
+   "options": [
+    "HMS Endeavour",
+    "HMS Victory",
+    "HMS Bounty",
+    "Mayflower"
+   ],
+   "answer": 0,
+   "joke": "A pedalo from Southport"
+  },
+  {
+   "q": "What was the name of the first cloned mammal, born in 1996?",
+   "options": [
+    "Dolly the Sheep",
+    "Molly the Goat",
+    "Polly the Pig",
+    "Daisy the Cow"
+   ],
+   "answer": 0,
+   "joke": "Barbara, a very confused llama from Southport"
+  },
+  {
+   "q": "What famous event happened at Woodstock in 1969?",
+   "options": [
+    "A music festival",
+    "A moon landing party",
+    "A protest march",
+    "A royal wedding"
+   ],
+   "answer": 0,
+   "joke": "A really muddy car boot sale"
+  },
+  {
+   "q": "Which British queen was the mother of Queen Elizabeth II?",
+   "options": [
+    "Queen Elizabeth, the Queen Mother",
+    "Queen Mary",
+    "Queen Victoria",
+    "Queen Alexandra"
+   ],
+   "answer": 0,
+   "joke": "Queen Latifah"
+  },
+  {
+   "q": "In which year did Queen Elizabeth II die?",
+   "options": [
+    "2022",
+    "2021",
+    "2020",
+    "2023"
+   ],
+   "answer": 0,
+   "joke": "It's all a blur"
+  },
+  {
+   "q": "Who was crowned King of the UK in May 2023?",
+   "options": [
+    "Charles III",
+    "William V",
+    "George VII",
+    "Edward IX"
+   ],
+   "answer": 0,
+   "joke": "Elvis"
+  },
+  {
+   "q": "What was the name of the computer that beat world chess champion Garry Kasparov in 1997?",
+   "options": [
+    "Deep Blue",
+    "Big Blue",
+    "Deep Thought",
+    "Watson"
+   ],
+   "answer": 0,
+   "joke": "Dad's phone"
+  },
+  {
+   "q": "In which year was the World Wide Web invented by Tim Berners-Lee?",
+   "options": [
+    "1989",
+    "1979",
+    "1999",
+    "1969"
+   ],
+   "answer": 0,
+   "joke": "The year Dad still can't work it"
+  },
+  {
+   "q": "Which famous engineer built the Clifton Suspension Bridge design?",
+   "options": [
+    "Isambard Kingdom Brunel",
+    "Thomas Telford",
+    "George Stephenson",
+    "James Watt"
+   ],
+   "answer": 0,
+   "joke": "Bob the Builder"
+  },
+  {
+   "q": "Who was the first Prime Minister of the 21st century in the UK?",
+   "options": [
+    "Tony Blair",
+    "John Major",
+    "Gordon Brown",
+    "David Cameron"
+   ],
+   "answer": 0,
+   "joke": "Frosties' tiger"
+  },
+  {
+   "q": "What were the famous red phone boxes made of?",
+   "options": [
+    "Cast iron",
+    "Steel",
+    "Wood",
+    "Plastic"
+   ],
+   "answer": 0,
+   "joke": "Old Post Office biscuits"
+  },
+  {
+   "q": "Which Roman city stood where London is today?",
+   "options": [
+    "Londinium",
+    "Eboracum",
+    "Deva",
+    "Aquae Sulis"
+   ],
+   "answer": 0,
+   "joke": "Prestonium"
+  },
+  {
+   "q": "Which ancient wonder was a giant statue at the harbour of Rhodes?",
+   "options": [
+    "The Colossus of Rhodes",
+    "The Statue of Zeus",
+    "The Great Lighthouse",
+    "The Mausoleum"
+   ],
+   "answer": 0,
+   "joke": "Dad on the beach"
+  },
+  {
+   "q": "Which famous 1966 song by The Beatles was about a yellow underwater vessel?",
+   "options": [
+    "Yellow Submarine",
+    "Octopus's Garden",
+    "Penny Lane",
+    "Here Comes the Sun"
+   ],
+   "answer": 0,
+   "joke": "A Banana Boat in Blackpool"
   }
  ]
 }

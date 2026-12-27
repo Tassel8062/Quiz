@@ -979,6 +979,248 @@
    ],
    "answer": 0,
    "joke": "Mighty Mito-Kondo"
+  },
+  {
+   "q": "Which animal has black and white stripes and lives in Africa?",
+   "options": [
+    "Zebra",
+    "Okapi",
+    "Tapir",
+    "Badger"
+   ],
+   "answer": 0,
+   "joke": "A Newcastle United fan"
+  },
+  {
+   "q": "How many legs does a crab have, not counting its claws?",
+   "options": [
+    "8",
+    "6",
+    "10",
+    "4"
+   ],
+   "answer": 0,
+   "joke": "Enough to dance sideways"
+  },
+  {
+   "q": "What is the hardest part of the human body?",
+   "options": [
+    "Tooth enamel",
+    "Thigh bone",
+    "Skull",
+    "Toenails"
+   ],
+   "answer": 0,
+   "joke": "Dad's head"
+  },
+  {
+   "q": "Which planet spins on its side?",
+   "options": [
+    "Uranus",
+    "Neptune",
+    "Saturn",
+    "Venus"
+   ],
+   "answer": 0,
+   "joke": "Nan's washing machine"
+  },
+  {
+   "q": "What is the name of the nearest large spiral galaxy to our Milky Way?",
+   "options": [
+    "Andromeda",
+    "Triangulum",
+    "Sombrero",
+    "Whirlpool"
+   ],
+   "answer": 0,
+   "joke": "The Galaxy chocolate shelf"
+  },
+  {
+   "q": "How many hearts does an earthworm have (in pairs called aortic arches)?",
+   "options": [
+    "5",
+    "1",
+    "2",
+    "10"
+   ],
+   "answer": 0,
+   "joke": "Nowt, it's heartless"
+  },
+  {
+   "q": "Which part of your body has the most sweat glands?",
+   "options": [
+    "The soles of the feet",
+    "The armpits",
+    "The forehead",
+    "The back"
+   ],
+   "answer": 0,
+   "joke": "Dad's back after mowing"
+  },
+  {
+   "q": "Which animal is the largest living reptile?",
+   "options": [
+    "Saltwater crocodile",
+    "Komodo dragon",
+    "Leatherback turtle",
+    "Anaconda"
+   ],
+   "answer": 0,
+   "joke": "Godzilla"
+  },
+  {
+   "q": "What colour is a polar bear's skin?",
+   "options": [
+    "Black",
+    "White",
+    "Pink",
+    "Grey"
+   ],
+   "answer": 0,
+   "joke": "Tartan"
+  },
+  {
+   "q": "How many eyes does a typical spider have?",
+   "options": [
+    "8",
+    "6",
+    "2",
+    "4"
+   ],
+   "answer": 0,
+   "joke": "One, it's had a rough life"
+  },
+  {
+   "q": "What is the name of the scale used to measure the hardness of minerals?",
+   "options": [
+    "Mohs scale",
+    "Richter scale",
+    "Beaufort scale",
+    "Kelvin scale"
+   ],
+   "answer": 0,
+   "joke": "Nan's rock cake scale"
+  },
+  {
+   "q": "What does the Beaufort scale measure?",
+   "options": [
+    "Wind speed",
+    "Earthquakes",
+    "Temperature",
+    "Rainfall"
+   ],
+   "answer": 0,
+   "joke": "Dad's snoring"
+  },
+  {
+   "q": "What is the main gas in the bubbles of fizzy drinks?",
+   "options": [
+    "Carbon dioxide",
+    "Oxygen",
+    "Nitrogen",
+    "Helium"
+   ],
+   "answer": 0,
+   "joke": "Dad's burps"
+  },
+  {
+   "q": "Which part of a flower makes pollen?",
+   "options": [
+    "The anther (stamen)",
+    "The petal",
+    "The sepal",
+    "The stem"
+   ],
+   "answer": 0,
+   "joke": "The bee"
+  },
+  {
+   "q": "Which mammal lays eggs?",
+   "options": [
+    "Platypus",
+    "Bat",
+    "Kangaroo",
+    "Hedgehog"
+   ],
+   "answer": 0,
+   "joke": "The Easter Bunny"
+  },
+  {
+   "q": "What is a group of whales called?",
+   "options": [
+    "A pod",
+    "A school",
+    "A herd",
+    "A pack"
+   ],
+   "answer": 0,
+   "joke": "A Weight Watchers class"
+  },
+  {
+   "q": "Which British animal is famous for building dams?",
+   "options": [
+    "Beaver",
+    "Otter",
+    "Badger",
+    "Water vole"
+   ],
+   "answer": 0,
+   "joke": "Bob the Builder"
+  },
+  {
+   "q": "Which animal sleeps upside down, hanging by its feet?",
+   "options": [
+    "Bat",
+    "Sloth",
+    "Owl",
+    "Koala"
+   ],
+   "answer": 0,
+   "joke": "Uncle Gary after Christmas"
+  },
+  {
+   "q": "What is the main food of a giant panda?",
+   "options": [
+    "Bamboo",
+    "Eucalyptus",
+    "Fish",
+    "Berries"
+   ],
+   "answer": 0,
+   "joke": "Takeaway noodles"
+  },
+  {
+   "q": "How long is a day on the Moon, roughly in Earth days?",
+   "options": [
+    "About 29.5",
+    "1",
+    "7",
+    "365"
+   ],
+   "answer": 0,
+   "joke": "As long as a Monday at work"
+  },
+  {
+   "q": "Which planet has a moon called Europa?",
+   "options": [
+    "Jupiter",
+    "Saturn",
+    "Mars",
+    "Neptune"
+   ],
+   "answer": 0,
+   "joke": "The European Union"
+  },
+  {
+   "q": "Which famous scientist developed the three laws of motion?",
+   "options": [
+    "Isaac Newton",
+    "Albert Einstein",
+    "Galileo Galilei",
+    "Stephen Hawking"
+   ],
+   "answer": 0,
+   "joke": "Dad, explaining the remote"
   }
  ]
 }

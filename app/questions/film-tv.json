@@ -990,6 +990,325 @@
    ],
    "answer": 0,
    "joke": "Bargain Hunt"
+  },
+  {
+   "q": "In 'Gavin & Stacey', what is Nessa's famous catchphrase?",
+   "options": [
+    "What's occurring?",
+    "Oh my days!",
+    "Tidy!",
+    "Lush!"
+   ],
+   "answer": 0,
+   "joke": "Where's the kebab?"
+  },
+  {
+   "q": "In 'Gavin & Stacey', which town in Essex is Gavin from?",
+   "options": [
+    "Billericay",
+    "Basildon",
+    "Chelmsford",
+    "Romford"
+   ],
+   "answer": 0,
+   "joke": "Barry (wrong end)"
+  },
+  {
+   "q": "In 'The Royle Family', which actor played Jim Royle?",
+   "options": [
+    "Ricky Tomlinson",
+    "Craig Cash",
+    "Ralf Little",
+    "Johnny Vegas"
+   ],
+   "answer": 0,
+   "joke": "A sofa cushion"
+  },
+  {
+   "q": "Which Peter Kay sitcom is set entirely inside a car?",
+   "options": [
+    "Car Share",
+    "Phoenix Nights",
+    "Max & Paddy's Road to Nowhere",
+    "That Peter Kay Thing"
+   ],
+   "answer": 0,
+   "joke": "Dad's Taxi"
+  },
+  {
+   "q": "In 'Phoenix Nights', what is the name of the club?",
+   "options": [
+    "The Phoenix Club",
+    "The Rovers Return",
+    "The Bolton Social",
+    "The Golden Pheasant"
+   ],
+   "answer": 0,
+   "joke": "The Spoons"
+  },
+  {
+   "q": "Which BBC sitcom features Mrs Brown, played by Brendan O'Carroll?",
+   "options": [
+    "Mrs Brown's Boys",
+    "Bread",
+    "Father Ted",
+    "The Vicar of Dibley"
+   ],
+   "answer": 0,
+   "joke": "Nan's Life Story"
+  },
+  {
+   "q": "Which TV comedy is set on Craggy Island?",
+   "options": [
+    "Father Ted",
+    "Hamish Macbeth",
+    "Ballykissangel",
+    "Derry Girls"
+   ],
+   "answer": 0,
+   "joke": "Skegness Island"
+  },
+  {
+   "q": "In 'Derry Girls', what is the name of the English boy in the group?",
+   "options": [
+    "James",
+    "Michael",
+    "Jonathan",
+    "David"
+   ],
+   "answer": 0,
+   "joke": "Kevin from Accounts"
+  },
+  {
+   "q": "Which sitcom features the 'Trotters Independent Traders' van?",
+   "options": [
+    "Only Fools and Horses",
+    "Steptoe and Son",
+    "Minder",
+    "Rab C. Nesbitt"
+   ],
+   "answer": 0,
+   "joke": "Bargain Hunt"
+  },
+  {
+   "q": "In 'Blackadder Goes Forth', which war is it set in?",
+   "options": [
+    "The First World War",
+    "The Second World War",
+    "The Crimean War",
+    "The Boer War"
+   ],
+   "answer": 0,
+   "joke": "The War on Biscuits"
+  },
+  {
+   "q": "In 'Friends', which character says 'How you doin'?'",
+   "options": [
+    "Joey",
+    "Chandler",
+    "Ross",
+    "Gunther"
+   ],
+   "answer": 0,
+   "joke": "Dad, at the bar"
+  },
+  {
+   "q": "In 'Friends', what is the name of Phoebe's most famous song?",
+   "options": [
+    "Smelly Cat",
+    "Stinky Dog",
+    "Hairy Hamster",
+    "Grumpy Goat"
+   ],
+   "answer": 0,
+   "joke": "Whiffy Dad"
+  },
+  {
+   "q": "Which film sees a toy cowboy and a space ranger get lost at a petrol station?",
+   "options": [
+    "Toy Story",
+    "Toy Story 2",
+    "Small Soldiers",
+    "The Lego Movie"
+   ],
+   "answer": 0,
+   "joke": "Uncle Gary's Christmas"
+  },
+  {
+   "q": "Which 2023 film had Margot Robbie leaving 'Barbie Land'?",
+   "options": [
+    "Barbie",
+    "Oppenheimer",
+    "Wish",
+    "Asteroid City"
+   ],
+   "answer": 0,
+   "joke": "Sindy: The Movie"
+  },
+  {
+   "q": "Which film about the atomic bomb was released on the same day as 'Barbie' in 2023?",
+   "options": [
+    "Oppenheimer",
+    "Dunkirk",
+    "The Imitation Game",
+    "Tenet"
+   ],
+   "answer": 0,
+   "joke": "Dad's curry"
+  },
+  {
+   "q": "In 'Jaws', what is the name of the island town?",
+   "options": [
+    "Amity Island",
+    "Shark Island",
+    "Nantucket",
+    "Martha's Vineyard"
+   ],
+   "answer": 0,
+   "joke": "Fleetwood"
+  },
+  {
+   "q": "Which film features the line 'You're gonna need a bigger boat'?",
+   "options": [
+    "Jaws",
+    "Titanic",
+    "Waterworld",
+    "The Perfect Storm"
+   ],
+   "answer": 0,
+   "joke": "Dad at the Pleasure Beach"
+  },
+  {
+   "q": "What is the name of the coffee shop in 'Gilmore Girls'?",
+   "options": [
+    "Luke's Diner",
+    "Central Perk",
+    "Monk's Café",
+    "The Max"
+   ],
+   "answer": 0,
+   "joke": "Greggs"
+  },
+  {
+   "q": "In 'The Simpsons', what is the name of Homer's favourite beer?",
+   "options": [
+    "Duff",
+    "Buzz",
+    "Fudd",
+    "Moe's Lager"
+   ],
+   "answer": 0,
+   "joke": "Stella"
+  },
+  {
+   "q": "In 'The Simpsons', what is the name of the town's nuclear plant owner?",
+   "options": [
+    "Mr Burns",
+    "Mr Smithers",
+    "Mr Flanders",
+    "Mr Moe"
+   ],
+   "answer": 0,
+   "joke": "Mr Blobby"
+  },
+  {
+   "q": "What is the name of the family dog in 'The Simpsons'?",
+   "options": [
+    "Santa's Little Helper",
+    "Snowball",
+    "Krusty",
+    "Rover"
+   ],
+   "answer": 0,
+   "joke": "Scruffy McDonut"
+  },
+  {
+   "q": "In 'Strictly Come Dancing', what is the name of the trophy?",
+   "options": [
+    "The Glitterball",
+    "The Silver Shoe",
+    "The Golden Slipper",
+    "The Mirrorball"
+   ],
+   "answer": 0,
+   "joke": "Bruno's hairpiece"
+  },
+  {
+   "q": "Which TV programme has dragons investing in businesses?",
+   "options": [
+    "Dragons' Den",
+    "The Apprentice",
+    "Shark Tank UK",
+    "Money Talks"
+   ],
+   "answer": 0,
+   "joke": "Game of Thrones"
+  },
+  {
+   "q": "Who is famous for saying 'You're fired!' on the UK 'The Apprentice'?",
+   "options": [
+    "Lord Sugar",
+    "Peter Jones",
+    "Deborah Meaden",
+    "Duncan Bannatyne"
+   ],
+   "answer": 0,
+   "joke": "The boss at the chippy"
+  },
+  {
+   "q": "In 'Coronation Street', who was Jack Duckworth's wife?",
+   "options": [
+    "Vera",
+    "Bet",
+    "Hilda",
+    "Rita"
+   ],
+   "answer": 0,
+   "joke": "Peggy Mitchell"
+  },
+  {
+   "q": "In 'EastEnders', what is the surname of brothers Phil and Grant?",
+   "options": [
+    "Mitchell",
+    "Beale",
+    "Butcher",
+    "Slater"
+   ],
+   "answer": 0,
+   "joke": "Bald"
+  },
+  {
+   "q": "Which ITV game show has contestants drop counters onto pushing shelves?",
+   "options": [
+    "Tipping Point",
+    "The Wall",
+    "Bullseye",
+    "The Cube"
+   ],
+   "answer": 0,
+   "joke": "The 2p machines at Blackpool"
+  },
+  {
+   "q": "Which darts-themed game show had Bully the bull as its mascot?",
+   "options": [
+    "Bullseye",
+    "Catchphrase",
+    "Blankety Blank",
+    "Family Fortunes"
+   ],
+   "answer": 0,
+   "joke": "Dad's Den"
+  },
+  {
+   "q": "Which show's host says 'Say what you see'?",
+   "options": [
+    "Catchphrase",
+    "Blockbusters",
+    "Family Fortunes",
+    "Wheel of Fortune"
+   ],
+   "answer": 0,
+   "joke": "Specsavers adverts"
   }
  ]
 }

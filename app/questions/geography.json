@@ -990,6 +990,292 @@
    ],
    "answer": 0,
    "joke": "Swansea, to annoy them"
+  },
+  {
+   "q": "Which Lancashire river flows through Lancaster?",
+   "options": [
+    "The Lune",
+    "The Ribble",
+    "The Wyre",
+    "The Hodder"
+   ],
+   "answer": 0,
+   "joke": "The River of Gravy"
+  },
+  {
+   "q": "Which island in the Irish Sea has its own TT motorbike races?",
+   "options": [
+    "The Isle of Man",
+    "Anglesey",
+    "The Isle of Wight",
+    "Arran"
+   ],
+   "answer": 0,
+   "joke": "Dad's Island (the sofa)"
+  },
+  {
+   "q": "What is the capital of Scotland?",
+   "options": [
+    "Edinburgh",
+    "Glasgow",
+    "Aberdeen",
+    "Inverness"
+   ],
+   "answer": 0,
+   "joke": "Gretna Green"
+  },
+  {
+   "q": "Which famous rock formation in Wiltshire is a prehistoric stone circle?",
+   "options": [
+    "Stonehenge",
+    "Avebury Crescent",
+    "The Ring of Brodgar",
+    "Castlerigg"
+   ],
+   "answer": 0,
+   "joke": "Uncle Gary's garden rockery"
+  },
+  {
+   "q": "What is the largest city in the USA by population?",
+   "options": [
+    "New York City",
+    "Los Angeles",
+    "Chicago",
+    "Houston"
+   ],
+   "answer": 0,
+   "joke": "Preston, Lancashire (it's not)"
+  },
+  {
+   "q": "In which country is the city of Bruges?",
+   "options": [
+    "Belgium",
+    "Netherlands",
+    "France",
+    "Luxembourg"
+   ],
+   "answer": 0,
+   "joke": "Bolton"
+  },
+  {
+   "q": "Which country is the largest in South America?",
+   "options": [
+    "Brazil",
+    "Argentina",
+    "Peru",
+    "Colombia"
+   ],
+   "answer": 0,
+   "joke": "Disneyland"
+  },
+  {
+   "q": "Which is the longest river in the world (by most measures)?",
+   "options": [
+    "The Nile",
+    "The Amazon",
+    "The Yangtze",
+    "The Mississippi"
+   ],
+   "answer": 0,
+   "joke": "The queue for the Big One"
+  },
+  {
+   "q": "Which US city is famous for the Golden Gate Bridge?",
+   "options": [
+    "San Francisco",
+    "Los Angeles",
+    "Seattle",
+    "San Diego"
+   ],
+   "answer": 0,
+   "joke": "Southport"
+  },
+  {
+   "q": "Which country has the most islands in the world?",
+   "options": [
+    "Sweden",
+    "Norway",
+    "Indonesia",
+    "Philippines"
+   ],
+   "answer": 0,
+   "joke": "The Isle of Wight (it's one)"
+  },
+  {
+   "q": "Which Florida city is home to Walt Disney World and Universal Orlando?",
+   "options": [
+    "Orlando",
+    "Miami",
+    "Tampa",
+    "Jacksonville"
+   ],
+   "answer": 0,
+   "joke": "Mickey-ville"
+  },
+  {
+   "q": "Which US city is nicknamed 'Sin City'?",
+   "options": [
+    "Las Vegas",
+    "Miami",
+    "New Orleans",
+    "Atlantic City"
+   ],
+   "answer": 0,
+   "joke": "Blackpool"
+  },
+  {
+   "q": "What is the name of the famous street of casinos in Las Vegas?",
+   "options": [
+    "The Strip",
+    "Broadway",
+    "The Boulevard",
+    "Fremont Avenue"
+   ],
+   "answer": 0,
+   "joke": "Talbot Road"
+  },
+  {
+   "q": "Which UK motorway runs past Preston?",
+   "options": [
+    "M6",
+    "M1",
+    "M62",
+    "M5"
+   ],
+   "answer": 0,
+   "joke": "The A6 (and it's always slow)"
+  },
+  {
+   "q": "Which Lancashire town is famous for its pleasure pier and is home to the Winter Gardens?",
+   "options": [
+    "Blackpool",
+    "Morecambe",
+    "Southport",
+    "Lytham"
+   ],
+   "answer": 0,
+   "joke": "Wigan"
+  },
+  {
+   "q": "Which seaside town is famous for the statue of comedian Eric Morecambe?",
+   "options": [
+    "Morecambe",
+    "Blackpool",
+    "Fleetwood",
+    "Scarborough"
+   ],
+   "answer": 0,
+   "joke": "Wise-on-Sea"
+  },
+  {
+   "q": "Which country is home to the Great Barrier Reef?",
+   "options": [
+    "Australia",
+    "New Zealand",
+    "Fiji",
+    "Indonesia"
+   ],
+   "answer": 0,
+   "joke": "Blackpool Sea Life Centre"
+  },
+  {
+   "q": "What is the capital of the Netherlands?",
+   "options": [
+    "Amsterdam",
+    "Rotterdam",
+    "The Hague",
+    "Utrecht"
+   ],
+   "answer": 0,
+   "joke": "Edam"
+  },
+  {
+   "q": "What is the largest desert in the world, including cold deserts?",
+   "options": [
+    "Antarctica",
+    "The Sahara",
+    "The Gobi",
+    "The Arabian Desert"
+   ],
+   "answer": 0,
+   "joke": "Wigan on a Sunday"
+  },
+  {
+   "q": "Which ocean is the Bermuda Triangle in?",
+   "options": [
+    "The Atlantic",
+    "The Pacific",
+    "The Indian",
+    "The Arctic"
+   ],
+   "answer": 0,
+   "joke": "Dad's sock drawer"
+  },
+  {
+   "q": "Which country is home to the city of Dubrovnik, where 'Game of Thrones' was filmed?",
+   "options": [
+    "Croatia",
+    "Greece",
+    "Montenegro",
+    "Italy"
+   ],
+   "answer": 0,
+   "joke": "Westeros"
+  },
+  {
+   "q": "In which US state is Miami?",
+   "options": [
+    "Florida",
+    "California",
+    "Georgia",
+    "Texas"
+   ],
+   "answer": 0,
+   "joke": "Magaluf, USA"
+  },
+  {
+   "q": "Which Welsh mountain range contains Pen y Fan?",
+   "options": [
+    "The Brecon Beacons (Bannau Brycheiniog)",
+    "Snowdonia",
+    "The Cambrian Mountains",
+    "The Berwyns"
+   ],
+   "answer": 0,
+   "joke": "The Pennines"
+  },
+  {
+   "q": "Which English city is home to the famous Cavern Club?",
+   "options": [
+    "Liverpool",
+    "Manchester",
+    "Leeds",
+    "Birmingham"
+   ],
+   "answer": 0,
+   "joke": "Cavern-on-Sea"
+  },
+  {
+   "q": "Which US national park is famous for the Old Faithful geyser?",
+   "options": [
+    "Yellowstone",
+    "Yosemite",
+    "Grand Canyon",
+    "Zion"
+   ],
+   "answer": 0,
+   "joke": "Dad's kettle"
+  },
+  {
+   "q": "Which American road is known as 'the Mother Road'?",
+   "options": [
+    "Route 66",
+    "Route 1",
+    "The Pacific Coast Highway",
+    "Interstate 95"
+   ],
+   "answer": 0,
+   "joke": "The A59"
   }
  ]
 }

@@ -1320,6 +1320,798 @@
    ],
    "answer": 0,
    "joke": "Dad at the post office"
+  },
+  {
+   "q": "Which of these is NOT one of the four theme parks at Walt Disney World?",
+   "options": [
+    "Disney California Adventure",
+    "EPCOT",
+    "Disney's Animal Kingdom",
+    "Disney's Hollywood Studios"
+   ],
+   "answer": 0,
+   "joke": "Wigan Pier Experience"
+  },
+  {
+   "q": "In which US state is Walt Disney World?",
+   "options": [
+    "Florida",
+    "California",
+    "Texas",
+    "Georgia"
+   ],
+   "answer": 0,
+   "joke": "Lancashire (the American bit)"
+  },
+  {
+   "q": "In which year did EPCOT open?",
+   "options": [
+    "1982",
+    "1971",
+    "1989",
+    "1998"
+   ],
+   "answer": 0,
+   "joke": "The year Dad got his perm"
+  },
+  {
+   "q": "What does the 'EPCOT' acronym stand for?",
+   "options": [
+    "Experimental Prototype Community of Tomorrow",
+    "Every Person Comes Out Tired",
+    "Experimental Park of Culture and Technology",
+    "Earth Pavilion and Centre of Tomorrow"
+   ],
+   "answer": 0,
+   "joke": "Expensive Pints, Chips Over Twenty quid"
+  },
+  {
+   "q": "Which Walt Disney World park opened on Earth Day, 22 April 1998?",
+   "options": [
+    "Disney's Animal Kingdom",
+    "EPCOT",
+    "Disney's Hollywood Studios",
+    "Magic Kingdom"
+   ],
+   "answer": 0,
+   "joke": "Chessington, World of Adventures"
+  },
+  {
+   "q": "What was Disney's Hollywood Studios called when it opened in 1989?",
+   "options": [
+    "Disney-MGM Studios",
+    "Disney-Universal Studios",
+    "Disney-Pixar Studios",
+    "Disney-Warner Lot"
+   ],
+   "answer": 0,
+   "joke": "Dad's Shed Studios"
+  },
+  {
+   "q": "What is the giant carved tree at the centre of Disney's Animal Kingdom called?",
+   "options": [
+    "The Tree of Life",
+    "The Great Banyan",
+    "The Jungle Oak",
+    "The Hakuna Matata Tree"
+   ],
+   "answer": 0,
+   "joke": "The Big Leafy Thing Dad Walked Into"
+  },
+  {
+   "q": "Which Animal Kingdom land is based on James Cameron's 'Avatar'?",
+   "options": [
+    "Pandora",
+    "Asia",
+    "Africa",
+    "DinoLand U.S.A."
+   ],
+   "answer": 0,
+   "joke": "Smurf Village"
+  },
+  {
+   "q": "Which rollercoaster at Animal Kingdom features an angry yeti?",
+   "options": [
+    "Expedition Everest",
+    "Big Thunder Mountain Railroad",
+    "Primeval Whirl",
+    "Seven Dwarfs Mine Train"
+   ],
+   "answer": 0,
+   "joke": "Nan, on the stairlift"
+  },
+  {
+   "q": "Which Magic Kingdom ride promises '999 happy haunts'?",
+   "options": [
+    "The Haunted Mansion",
+    "Pirates of the Caribbean",
+    "Space Mountain",
+    "Peter Pan's Flight"
+   ],
+   "answer": 0,
+   "joke": "Nan's spare room"
+  },
+  {
+   "q": "Which famous pineapple soft-serve treat is sold at Aloha Isle in Magic Kingdom?",
+   "options": [
+    "Dole Whip",
+    "Mickey Bar",
+    "Churro Sundae",
+    "Pineapple Pop"
+   ],
+   "answer": 0,
+   "joke": "A Fab lolly"
+  },
+  {
+   "q": "Which ride replaced Splash Mountain at Magic Kingdom in 2024?",
+   "options": [
+    "Tiana's Bayou Adventure",
+    "Moana's Island Splash",
+    "Frozen Ever After",
+    "Encanto River Ride"
+   ],
+   "answer": 0,
+   "joke": "A paddling pool and a hose"
+  },
+  {
+   "q": "Which Magic Kingdom coaster, opened in 2023, has riders sit on motorbike-style vehicles?",
+   "options": [
+    "TRON Lightcycle / Run",
+    "Space Mountain",
+    "Seven Dwarfs Mine Train",
+    "Big Thunder Mountain Railroad"
+   ],
+   "answer": 0,
+   "joke": "The Skelmersdale Scooter Run"
+  },
+  {
+   "q": "Which EPCOT coaster, themed to Marvel heroes, spins riders around?",
+   "options": [
+    "Guardians of the Galaxy: Cosmic Rewind",
+    "Avengers Assemble: Flight Force",
+    "Spider-Man Web Slingers",
+    "Iron Man Experience"
+   ],
+   "answer": 0,
+   "joke": "Thanos's Teacups"
+  },
+  {
+   "q": "In which EPCOT World Showcase pavilion is 'Frozen Ever After'?",
+   "options": [
+    "Norway",
+    "Canada",
+    "Germany",
+    "United Kingdom"
+   ],
+   "answer": 0,
+   "joke": "The freezer aisle at Iceland"
+  },
+  {
+   "q": "In which EPCOT pavilion would you find 'Remy's Ratatouille Adventure'?",
+   "options": [
+    "France",
+    "Italy",
+    "Canada",
+    "Germany"
+   ],
+   "answer": 0,
+   "joke": "A kitchen with a pest-control problem"
+  },
+  {
+   "q": "Which EPCOT pavilion has a pub called the Rose & Crown?",
+   "options": [
+    "United Kingdom",
+    "Canada",
+    "Ireland",
+    "Norway"
+   ],
+   "answer": 0,
+   "joke": "Dad's second home"
+  },
+  {
+   "q": "Which EPCOT ride lets you 'fly' over the world in a hang-glider-style seat?",
+   "options": [
+    "Soarin' Around the World",
+    "Spaceship Earth",
+    "Mission: SPACE",
+    "Test Track"
+   ],
+   "answer": 0,
+   "joke": "Nan's Ryanair seat"
+  },
+  {
+   "q": "Which Hollywood Studios land is set on the planet Batuu?",
+   "options": [
+    "Star Wars: Galaxy's Edge",
+    "Toy Story Land",
+    "Sunset Boulevard",
+    "Animation Courtyard"
+   ],
+   "answer": 0,
+   "joke": "Bolton Wanderers' away end"
+  },
+  {
+   "q": "What is the Star Wars ride at Hollywood Studios where you're captured by the First Order?",
+   "options": [
+    "Star Wars: Rise of the Resistance",
+    "Star Tours",
+    "Millennium Falcon: Smugglers Run",
+    "Jedi Training Academy"
+   ],
+   "answer": 0,
+   "joke": "Dad's Ten-Minute Lightsaber Rant"
+  },
+  {
+   "q": "Which Hollywood Studios coaster is a giant toy dog?",
+   "options": [
+    "Slinky Dog Dash",
+    "Rex's Rumble",
+    "Buzz Lightyear's Space Ranger Spin",
+    "Woody's Roundup"
+   ],
+   "answer": 0,
+   "joke": "Scooby's Snack Attack"
+  },
+  {
+   "q": "Which Hollywood Studios ride drops you down a lift shaft in a haunted hotel?",
+   "options": [
+    "The Twilight Zone Tower of Terror",
+    "The Haunted Mansion",
+    "Expedition Everest",
+    "Space Mountain"
+   ],
+   "answer": 0,
+   "joke": "The lift at Preston bus station"
+  },
+  {
+   "q": "Which ride replaced the Great Movie Ride at Hollywood Studios?",
+   "options": [
+    "Mickey & Minnie's Runaway Railway",
+    "Toy Story Mania!",
+    "Slinky Dog Dash",
+    "Rise of the Resistance"
+   ],
+   "answer": 0,
+   "joke": "Dad's train set"
+  },
+  {
+   "q": "What is the night-time show at Hollywood Studios where Mickey battles villains on water?",
+   "options": [
+    "Fantasmic!",
+    "Happily Ever After",
+    "Illuminations",
+    "World of Color"
+   ],
+   "answer": 0,
+   "joke": "Bonfire Night in Avenham Park"
+  },
+  {
+   "q": "What is the name of the cable-car system linking EPCOT and Hollywood Studios with resorts?",
+   "options": [
+    "Disney Skyliner",
+    "Disney Monorail",
+    "Mickey's Gondola",
+    "Magic Sky Ride"
+   ],
+   "answer": 0,
+   "joke": "The Emirates Air Line (wrong country)"
+  },
+  {
+   "q": "Which Walt Disney World resort hotel has the monorail running right through its middle?",
+   "options": [
+    "Disney's Contemporary Resort",
+    "Disney's Polynesian Village Resort",
+    "Disney's Grand Floridian Resort",
+    "Disney's Wilderness Lodge"
+   ],
+   "answer": 0,
+   "joke": "A Premier Inn in Preston"
+  },
+  {
+   "q": "What are Walt Disney World's two water parks?",
+   "options": [
+    "Typhoon Lagoon and Blizzard Beach",
+    "Typhoon Lagoon and Volcano Bay",
+    "Blizzard Beach and Aquatica",
+    "River Country and Wet 'n Wild"
+   ],
+   "answer": 0,
+   "joke": "Southport beach and a puddle"
+  },
+  {
+   "q": "What was Disney Springs previously called?",
+   "options": [
+    "Downtown Disney",
+    "Disney Village",
+    "Pleasure Island Plaza",
+    "Lake Buena Vista Mall"
+   ],
+   "answer": 0,
+   "joke": "The Trafford Centre"
+  },
+  {
+   "q": "Which restaurant inside Beast's castle in Magic Kingdom famously serves 'the grey stuff'?",
+   "options": [
+    "Be Our Guest",
+    "Cinderella's Royal Table",
+    "Gaston's Tavern",
+    "The Crystal Palace"
+   ],
+   "answer": 0,
+   "joke": "Nan's gravy station"
+  },
+  {
+   "q": "Where in Magic Kingdom is 'Cinderella's Royal Table'?",
+   "options": [
+    "Inside Cinderella Castle",
+    "Main Street, U.S.A.",
+    "Liberty Square",
+    "Tomorrowland"
+   ],
+   "answer": 0,
+   "joke": "A Harvester in Chorley"
+  },
+  {
+   "q": "Which Magic Kingdom attraction is a slow boat ride with a famously catchy song about the world being small?",
+   "options": [
+    "it's a small world",
+    "Jungle Cruise",
+    "Pirates of the Caribbean",
+    "Peter Pan's Flight"
+   ],
+   "answer": 0,
+   "joke": "The Ribble Steam Railway"
+  },
+  {
+   "q": "Which Magic Kingdom land is home to Space Mountain?",
+   "options": [
+    "Tomorrowland",
+    "Fantasyland",
+    "Frontierland",
+    "Adventureland"
+   ],
+   "answer": 0,
+   "joke": "Dad's Shed-land"
+  },
+  {
+   "q": "Which Magic Kingdom land is home to Big Thunder Mountain Railroad?",
+   "options": [
+    "Frontierland",
+    "Adventureland",
+    "Liberty Square",
+    "Tomorrowland"
+   ],
+   "answer": 0,
+   "joke": "Thunder Thighs Land"
+  },
+  {
+   "q": "In which Magic Kingdom land is the Hall of Presidents?",
+   "options": [
+    "Liberty Square",
+    "Main Street, U.S.A.",
+    "Frontierland",
+    "Tomorrowland"
+   ],
+   "answer": 0,
+   "joke": "The Downing Street car park"
+  },
+  {
+   "q": "What is the name of the famous Animal Kingdom safari ride?",
+   "options": [
+    "Kilimanjaro Safaris",
+    "Serengeti Express",
+    "Simba's Savannah Trek",
+    "Pride Lands Jeep Tour"
+   ],
+   "answer": 0,
+   "joke": "Knowsley Safari Park"
+  },
+  {
+   "q": "What is the 'Partners' statue in front of Cinderella Castle?",
+   "options": [
+    "Walt Disney holding hands with Mickey",
+    "Mickey and Minnie dancing",
+    "Walt and Roy Disney shaking hands",
+    "Cinderella and Prince Charming"
+   ],
+   "answer": 0,
+   "joke": "Dad and his first pint"
+  },
+  {
+   "q": "What is the first street you walk down in Magic Kingdom?",
+   "options": [
+    "Main Street, U.S.A.",
+    "Sunset Boulevard",
+    "Hollywood Boulevard",
+    "Liberty Street"
+   ],
+   "answer": 0,
+   "joke": "Fishergate"
+  },
+  {
+   "q": "Which Magic Kingdom family coaster, opened in 2014, takes you through the dwarfs' diamond mine?",
+   "options": [
+    "Seven Dwarfs Mine Train",
+    "Big Thunder Mountain Railroad",
+    "Barnstormer",
+    "Gadget's Go Coaster"
+   ],
+   "answer": 0,
+   "joke": "The Wigan Pier Ghost Train"
+  },
+  {
+   "q": "In which EPCOT pavilion is the boat ride 'Gran Fiesta Tour' with the Three Caballeros?",
+   "options": [
+    "Mexico",
+    "Spain",
+    "Morocco",
+    "China"
+   ],
+   "answer": 0,
+   "joke": "A Taco Bell drive-thru"
+  },
+  {
+   "q": "What do Disney fans call the little Mickey-head shapes hidden around the parks?",
+   "options": [
+    "Hidden Mickeys",
+    "Secret Mickeys",
+    "Mouse Marks",
+    "Mickey Spots"
+   ],
+   "answer": 0,
+   "joke": "Cheese Crumbs"
+  },
+  {
+   "q": "In 'The Princess and the Frog', in which city does Tiana live?",
+   "options": [
+    "New Orleans",
+    "Atlanta",
+    "Memphis",
+    "Nashville"
+   ],
+   "answer": 0,
+   "joke": "New Brighton"
+  },
+  {
+   "q": "In 'The Princess and the Frog', what kind of animal is Louis, who dreams of playing jazz?",
+   "options": [
+    "An alligator",
+    "A frog",
+    "A firefly",
+    "A heron"
+   ],
+   "answer": 0,
+   "joke": "A very musical pigeon"
+  },
+  {
+   "q": "What is the name of the voodoo villain in 'The Princess and the Frog'?",
+   "options": [
+    "Dr. Facilier",
+    "Mama Odie",
+    "Mr. Fenner",
+    "Baron Samedi"
+   ],
+   "answer": 0,
+   "joke": "Dr. Pepper"
+  },
+  {
+   "q": "In 'The Emperor's New Groove', what is Emperor Kuzco turned into?",
+   "options": [
+    "A llama",
+    "A goat",
+    "A frog",
+    "A camel"
+   ],
+   "answer": 0,
+   "joke": "A man from Wigan with no groove"
+  },
+  {
+   "q": "Who is Yzma's dim but loveable sidekick in 'The Emperor's New Groove'?",
+   "options": [
+    "Kronk",
+    "Pacha",
+    "Gus",
+    "Bruno"
+   ],
+   "answer": 0,
+   "joke": "Uncle Gary on his day off"
+  },
+  {
+   "q": "In 'The Hunchback of Notre Dame', what is the hunchback's name?",
+   "options": [
+    "Quasimodo",
+    "Clopin",
+    "Phoebus",
+    "Frollo"
+   ],
+   "answer": 0,
+   "joke": "Gary the Bell Boy"
+  },
+  {
+   "q": "In Disney's 'Robin Hood' (1973), what kind of animal is Robin?",
+   "options": [
+    "A fox",
+    "A wolf",
+    "A badger",
+    "A bear"
+   ],
+   "answer": 0,
+   "joke": "A Preston North End fan"
+  },
+  {
+   "q": "In 'The Aristocats', in which city do Duchess and her kittens live?",
+   "options": [
+    "Paris",
+    "Rome",
+    "London",
+    "Vienna"
+   ],
+   "answer": 0,
+   "joke": "Kitten-on-Sea"
+  },
+  {
+   "q": "What is the name of the alley cat who helps Duchess in 'The Aristocats'?",
+   "options": [
+    "Thomas O'Malley",
+    "Scat Cat",
+    "Toulouse",
+    "Sergeant Tibbs"
+   ],
+   "answer": 0,
+   "joke": "Top Cat"
+  },
+  {
+   "q": "In 'The Fox and the Hound', what are the two friends called?",
+   "options": [
+    "Tod and Copper",
+    "Rusty and Max",
+    "Tod and Chief",
+    "Copper and Rusty"
+   ],
+   "answer": 0,
+   "joke": "Bob and Barry"
+  },
+  {
+   "q": "In 'Hercules', what kind of creature is Phil, his trainer?",
+   "options": [
+    "A satyr",
+    "A centaur",
+    "A minotaur",
+    "A cyclops"
+   ],
+   "answer": 0,
+   "joke": "A personal trainer from the Bolton Virgin gym"
+  },
+  {
+   "q": "In 'Hercules', who is the lord of the Underworld?",
+   "options": [
+    "Hades",
+    "Zeus",
+    "Ares",
+    "Poseidon"
+   ],
+   "answer": 0,
+   "joke": "The bloke who runs the car park at Asda"
+  },
+  {
+   "q": "In 'Tarzan' (1999), who wrote and sang the songs?",
+   "options": [
+    "Phil Collins",
+    "Elton John",
+    "Sting",
+    "Peter Gabriel"
+   ],
+   "answer": 0,
+   "joke": "Dad, in the bath"
+  },
+  {
+   "q": "In 'Luca', what are Luca and Alberto secretly?",
+   "options": [
+    "Sea monsters",
+    "Mermaids",
+    "Ghosts",
+    "Werewolves"
+   ],
+   "answer": 0,
+   "joke": "Bolton Wanderers fans"
+  },
+  {
+   "q": "In 'Turning Red', what does Mei turn into when she gets emotional?",
+   "options": [
+    "A giant red panda",
+    "A red dragon",
+    "A fox",
+    "A tiger"
+   ],
+   "answer": 0,
+   "joke": "Dad when he sees the gas bill"
+  },
+  {
+   "q": "In which city is 'Turning Red' set?",
+   "options": [
+    "Toronto",
+    "Vancouver",
+    "San Francisco",
+    "Seattle"
+   ],
+   "answer": 0,
+   "joke": "Scunthorpe"
+  },
+  {
+   "q": "In 'Soul', what instrument does Joe Gardner play?",
+   "options": [
+    "Piano",
+    "Saxophone",
+    "Trumpet",
+    "Double bass"
+   ],
+   "answer": 0,
+   "joke": "The spoons"
+  },
+  {
+   "q": "In 'Elemental', what element is Ember?",
+   "options": [
+    "Fire",
+    "Water",
+    "Air",
+    "Earth"
+   ],
+   "answer": 0,
+   "joke": "Gravy"
+  },
+  {
+   "q": "Which new emotion leads the takeover in 'Inside Out 2'?",
+   "options": [
+    "Anxiety",
+    "Envy",
+    "Embarrassment",
+    "Ennui"
+   ],
+   "answer": 0,
+   "joke": "Hangxiety"
+  },
+  {
+   "q": "In 'Coco', what is the name of Miguel's scruffy dog?",
+   "options": [
+    "Dante",
+    "Pepita",
+    "Chico",
+    "Diego"
+   ],
+   "answer": 0,
+   "joke": "Scruffy McRuffles"
+  },
+  {
+   "q": "In 'Ratatouille', what is the name of the scary food critic?",
+   "options": [
+    "Anton Ego",
+    "Skinner",
+    "Gusteau",
+    "Linguini"
+   ],
+   "answer": 0,
+   "joke": "Gordon Ramsay"
+  },
+  {
+   "q": "In 'Up', what is the name of the young Wilderness Explorer?",
+   "options": [
+    "Russell",
+    "Kevin",
+    "Dug",
+    "Carl"
+   ],
+   "answer": 0,
+   "joke": "Little Barry from Scouts"
+  },
+  {
+   "q": "In 'Cars', what is the name of the rusty tow truck?",
+   "options": [
+    "Mater",
+    "Doc Hudson",
+    "Luigi",
+    "Sarge"
+   ],
+   "answer": 0,
+   "joke": "Del Boy's Reliant"
+  },
+  {
+   "q": "In 'Toy Story 3', what is the name of the strawberry-scented pink bear?",
+   "options": [
+    "Lotso",
+    "Bullseye",
+    "Hamm",
+    "Stinky Pete"
+   ],
+   "answer": 0,
+   "joke": "Mr Snugglepuss"
+  },
+  {
+   "q": "In 'Toy Story 4', what is Bonnie's homemade toy made from a plastic spork?",
+   "options": [
+    "Forky",
+    "Sporky",
+    "Knifey",
+    "Spoony"
+   ],
+   "answer": 0,
+   "joke": "Dad's lost cutlery"
+  },
+  {
+   "q": "In 'Big Hero 6', what is the name of the city?",
+   "options": [
+    "San Fransokyo",
+    "New Tokyo",
+    "Tokyo Bay",
+    "Silicon City"
+   ],
+   "answer": 0,
+   "joke": "Preston-Tokyo"
+  },
+  {
+   "q": "In 'Zootropolis', what kind of animal is Nick Wilde?",
+   "options": [
+    "A fox",
+    "A wolf",
+    "A raccoon",
+    "A weasel"
+   ],
+   "answer": 0,
+   "joke": "A ferret in a shirt"
+  },
+  {
+   "q": "In 'Raya and the Last Dragon', what is the dragon called?",
+   "options": [
+    "Sisu",
+    "Mushu",
+    "Elliot",
+    "Toothless"
+   ],
+   "answer": 0,
+   "joke": "Puff"
+  },
+  {
+   "q": "In 'Wreck-It Ralph', what is the name of Ralph's arcade game?",
+   "options": [
+    "Fix-It Felix Jr.",
+    "Sugar Rush",
+    "Hero's Duty",
+    "Wreck Street"
+   ],
+   "answer": 0,
+   "joke": "Pac-Man's Dad"
+  },
+  {
+   "q": "In 'Encanto', which member of the Madrigal family has no magical gift?",
+   "options": [
+    "Mirabel",
+    "Isabela",
+    "Luisa",
+    "Dolores"
+   ],
+   "answer": 0,
+   "joke": "Dad"
+  },
+  {
+   "q": "In 'Frozen 2', which song does Elsa sing as she hears a mysterious voice?",
+   "options": [
+    "Into the Unknown",
+    "Let It Go",
+    "Show Yourself",
+    "Some Things Never Change"
+   ],
+   "answer": 0,
+   "joke": "Into the Kebab Shop"
+  },
+  {
+   "q": "In 'Wish' (2023), what is the name of the girl who wishes on a star?",
+   "options": [
+    "Asha",
+    "Mirabel",
+    "Raya",
+    "Moana"
+   ],
+   "answer": 0,
+   "joke": "Ashley from Accrington"
   }
  ]
 }

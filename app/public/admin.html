@@ -98,7 +98,7 @@
 
   <section class="card">
     <h2>📄 The file format</h2>
-    <p class="sub"><b>CSV:</b> the first row must be these headings. Column order doesn't matter, and <code>category</code> is optional. Put text with commas inside "double quotes".</p>
+    <p class="sub"><b>CSV:</b> the first row must be these headings. Column order doesn't matter, and <code>category</code> and <code>joke</code> (a funny wrong answer for that question) are optional. Put text with commas inside "double quotes".</p>
     <pre>question,correct,wrong1,wrong2,wrong3,category
 Who always falls asleep after dinner?,Grandad,Dad,The dog,Aunty Sue,Family
 "In 'Home Alone', where are the family flying to?",Paris,London,Rome,New York,Christmas Films</pre>
@@ -171,10 +171,11 @@ Rules:
 - Only use facts you are confident are true and that won't change over time. No trick questions.
 - Keep questions under 200 characters and answers under 60 characters.
 - No duplicate answers within a question.
+- Also add a "joke" answer: a daft, cheeky wrong answer loosely related to the question (UK humour), that shares no words with the correct answer.
 
 Reply with ONLY a CSV code block, no other text, in exactly this format:
-question,correct,wrong1,wrong2,wrong3,category
-"<question>","<correct answer>","<wrong>","<wrong>","<wrong>","${cat}"`;
+question,correct,wrong1,wrong2,wrong3,category,joke
+"<question>","<correct answer>","<wrong>","<wrong>","<wrong>","${cat}","<joke answer>"`;
   try { await navigator.clipboard.writeText(prompt); $('aimsg').innerHTML = '<span class="ok">✔ Copied! Paste it into your AI chatbot.</span>'; }
   catch (e) { $('paste').value = prompt; document.querySelector('[data-tab=paste]').click(); $('aimsg').innerHTML = 'Couldn\'t copy automatically, so the prompt is in the Paste box. Copy it from there.'; }
 };

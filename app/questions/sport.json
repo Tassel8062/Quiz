@@ -979,6 +979,237 @@
    ],
    "answer": 0,
    "joke": "Belgium"
+  },
+  {
+   "q": "What is the name of Blackpool FC's stadium?",
+   "options": [
+    "Bloomfield Road",
+    "Deepdale",
+    "Turf Moor",
+    "Ewood Park"
+   ],
+   "answer": 0,
+   "joke": "The Pleasure Beach"
+  },
+  {
+   "q": "What is the name of Preston North End's stadium?",
+   "options": [
+    "Deepdale",
+    "Bloomfield Road",
+    "Turf Moor",
+    "Highbury"
+   ],
+   "answer": 0,
+   "joke": "The bus station"
+  },
+  {
+   "q": "Which club are Blackpool's fiercest local rivals?",
+   "options": [
+    "Preston North End",
+    "Burnley",
+    "Blackburn Rovers",
+    "Bolton Wanderers"
+   ],
+   "answer": 0,
+   "joke": "The seagulls on the prom"
+  },
+  {
+   "q": "In which season did Blackpool play in the Premier League?",
+   "options": [
+    "2010–11",
+    "2005–06",
+    "2015–16",
+    "1999–2000"
+   ],
+   "answer": 0,
+   "joke": "When Dad still had hair"
+  },
+  {
+   "q": "Who was Blackpool's manager when they reached the Premier League in 2010?",
+   "options": [
+    "Ian Holloway",
+    "Sam Allardyce",
+    "Neil Warnock",
+    "Tony Pulis"
+   ],
+   "answer": 0,
+   "joke": "Dad (in his head)"
+  },
+  {
+   "q": "Which Burnley-born England cricketer is the leading wicket-taker among fast bowlers in Test history?",
+   "options": [
+    "James Anderson",
+    "Stuart Broad",
+    "Andrew Flintoff",
+    "Fred Trueman"
+   ],
+   "answer": 0,
+   "joke": "A Burnley bus driver"
+  },
+  {
+   "q": "Which Preston-born cricketer was nicknamed 'Freddie'?",
+   "options": [
+    "Andrew Flintoff",
+    "Fred Trueman",
+    "Graeme Swann",
+    "Ian Botham"
+   ],
+   "answer": 0,
+   "joke": "Fred from the chippy"
+  },
+  {
+   "q": "Which darts player is nicknamed 'Bully Boy'?",
+   "options": [
+    "Michael Smith",
+    "Michael van Gerwen",
+    "Gerwyn Price",
+    "Peter Wright"
+   ],
+   "answer": 0,
+   "joke": "Uncle Gary at the bar"
+  },
+  {
+   "q": "Which darts player is nicknamed 'The Nuke'?",
+   "options": [
+    "Luke Littler",
+    "Luke Humphries",
+    "Nathan Aspinall",
+    "Rob Cross"
+   ],
+   "answer": 0,
+   "joke": "Dad's microwave"
+  },
+  {
+   "q": "Which snooker venue in Sheffield hosts the World Championship?",
+   "options": [
+    "The Crucible Theatre",
+    "The O2",
+    "Alexandra Palace",
+    "Sheffield Arena"
+   ],
+   "answer": 0,
+   "joke": "The Spoons on Fargate"
+  },
+  {
+   "q": "In golf, what is three under par on a single hole called?",
+   "options": [
+    "Albatross",
+    "Eagle",
+    "Condor",
+    "Hawk"
+   ],
+   "answer": 0,
+   "joke": "A miracle"
+  },
+  {
+   "q": "How many points does a snooker player get for potting the blue?",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "3"
+   ],
+   "answer": 0,
+   "joke": "A pint"
+  },
+  {
+   "q": "Which tennis tournament is played on clay courts in Paris?",
+   "options": [
+    "The French Open (Roland Garros)",
+    "Wimbledon",
+    "The US Open",
+    "The Australian Open"
+   ],
+   "answer": 0,
+   "joke": "The Paris Pigeon Cup"
+  },
+  {
+   "q": "Which country hosted the 2024 Summer Olympics?",
+   "options": [
+    "France",
+    "Japan",
+    "USA",
+    "Australia"
+   ],
+   "answer": 0,
+   "joke": "Blackpool"
+  },
+  {
+   "q": "Which city will host the 2028 Summer Olympics?",
+   "options": [
+    "Los Angeles",
+    "Brisbane",
+    "Paris",
+    "Madrid"
+   ],
+   "answer": 0,
+   "joke": "Preston (if the buses run)"
+  },
+  {
+   "q": "Which Lancashire town's rugby league team are the 'Warriors'?",
+   "options": [
+    "Wigan",
+    "St Helens",
+    "Warrington",
+    "Leigh"
+   ],
+   "answer": 0,
+   "joke": "Preston"
+  },
+  {
+   "q": "What do you call a tennis score of 40-40?",
+   "options": [
+    "Deuce",
+    "Advantage",
+    "Love-all",
+    "Tie"
+   ],
+   "answer": 0,
+   "joke": "A draw (said Dad)"
+  },
+  {
+   "q": "In which sport would you see a 'scrum-half' and a 'fly-half'?",
+   "options": [
+    "Rugby",
+    "Hockey",
+    "Netball",
+    "Lacrosse"
+   ],
+   "answer": 0,
+   "joke": "Synchronised swimming"
+  },
+  {
+   "q": "How long is a standard Premier League football pitch, roughly?",
+   "options": [
+    "105 metres",
+    "75 metres",
+    "150 metres",
+    "200 metres"
+   ],
+   "answer": 0,
+   "joke": "The length of Dad's garden"
+  },
+  {
+   "q": "Which football club is known as 'The Toffees'?",
+   "options": [
+    "Everton",
+    "Liverpool",
+    "Blackburn Rovers",
+    "Bury"
+   ],
+   "answer": 0,
+   "joke": "Blackpool (rock, not toffee)"
+  },
+  {
+   "q": "Which Formula One driver won the 2008 World Championship as a 23-year-old?",
+   "options": [
+    "Lewis Hamilton",
+    "Jenson Button",
+    "Sebastian Vettel",
+    "Fernando Alonso"
+   ],
+   "answer": 0,
+   "joke": "The bloke at Kwik Fit"
   }
  ]
 }

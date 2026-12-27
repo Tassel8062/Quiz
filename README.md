@@ -131,6 +131,7 @@ Who always falls asleep after dinner?,Grandad,Dad,The dog,Aunty Sue,Family
 ```
 - The first row must be the headings. Column order doesn't matter.
 - `category` is optional. Rows without one use the category you choose on upload, or the file name.
+- `joke` is optional: a comedy wrong answer for that question (it replaces one of the wrong answers on screen). Without one, the game picks a general joke.
 - Put text containing commas in "double quotes". Semicolon- and tab-separated files work too.
 
 ### JSON alternative
