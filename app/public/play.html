@@ -122,17 +122,7 @@
   .nightcard tr.mine td:first-child { color: var(--pink); }
   .nightcard .ng { font-size: 11px; font-weight: 600; opacity: .75; }
   .nightcard .up { color: #2bd9a5; font-weight: 900; } .nightcard .down { color: #ff6b81; font-weight: 900; }
-  .cstats { display: flex; gap: 10px; margin: 10px 0; }
-  .cstats div { flex: 1; background: rgba(255,255,255,.1); border-radius: 14px; padding: 10px; text-align: center; }
-  .cstats small { display: block; font-size: 12px; opacity: .75; text-transform: uppercase; letter-spacing: .06em; }
-  .cstats b { font-family: var(--title); font-size: 28px; color: var(--yellow); font-weight: 400; }
-  .cbtn { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
-  .spinbtn { display: block; width: 74vw; max-width: 300px; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; border: 6px solid #5a0a00; font-family: var(--title); font-size: 54px; color: #fff;
     background: radial-gradient(circle at 35% 30%, #ff8a8a 0 8%, #e0101e 45%, #7a0010 100%); box-shadow: 0 10px 0 #5a0a00, 0 0 40px rgba(255,60,60,.6); text-shadow: 0 3px 0 #5a0a00; animation: spinpulse 1.2s ease-in-out infinite; }
-  .spinbtn.hs { background: radial-gradient(circle at 35% 30%, #fff6c2 0 8%, #ffd84d 45%, #b07800 100%); color: #5a0a00; text-shadow: none; font-size: 44px; }
-  .spinbtn:active:not(:disabled) { transform: translateY(8px); box-shadow: 0 2px 0 #5a0a00; }
-  .spinbtn:disabled { animation: none; opacity: .45; font-size: 40px; }
-  @keyframes spinpulse { 50% { transform: scale(1.04); } }
   .bhead2 { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: -6px -6px 10px; padding: 8px 6px; position: sticky; top: 0; z-index: 5; background: linear-gradient(#141c63 85%, rgba(20,28,99,0)); }
   #bclaim { position: sticky; bottom: 6px; z-index: 5; }
   .bnow { flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--bc) 50%, #222); box-shadow: 0 4px 10px rgba(0,0,0,.4); }
@@ -256,6 +246,8 @@
   let prof = { name: LS.get('qs_name') || '', colour: LS.get('qs_colour') || '', avatar: LS.get('qs_avatar') || '', sound: LS.get('qs_sound') || '' };
   let joinErr = '', editing = false;
   let hostSettings = JSON.parse(LS.get('qs_settings') || 'null') || { questionsPerRound: 5, categories: [] };
+  // v2: stakes sized for a whole night from one pit; older saved money settings are dropped for the new defaults
+  if (hostSettings.v !== 2) { delete hostSettings.racing; delete hostSettings.bingo; delete hostSettings.blackjack; hostSettings.stake = 50; hostSettings.v = 2; }
 
   SFX.preloadBuzzers();
   const conn = QS.connect('player', onMsg, ok => {
@@ -336,7 +328,7 @@
     const m = me(); if (!m) return '';
     if (S.phase === 'lobby' && myNight() && pitOn()) return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc"><small style="font-size:12px;opacity:.7">${S.nightMoney.closed ? 'Gets ' : 'Pit '}</small>${money(myNight().balance)}</div></div>`;
     if (S.phase === 'lobby' && myNight()) return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc"><small style="font-size:12px;opacity:.7">Tonight </small>${smoney(myNight().net)}</div></div>`;
-    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'chippy' ? (S.me ? bmoney(S.me.won) : '') : S.game === 'blackjack' ? (S.me ? bmoney(S.me.stack) : '') : S.game === 'bingo' ? (myTally() && S.settings.price ? (myTally().net >= 0 ? '+' : '') + bmoney(myTally().net) : (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '')) : fmt(m.score)}</div></div>`;
+    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'blackjack' ? (S.me ? bmoney(S.me.stack) : '') : S.game === 'bingo' ? (myTally() && S.settings.price ? (myTally().net >= 0 ? '+' : '') + bmoney(myTally().net) : (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '')) : fmt(m.score)}</div></div>`;
   }
   function topLine() {
     if (!S.round) return '';
@@ -351,6 +343,8 @@
       const sel = new Set(hostSettings.categories);
       return `<div class="grow">${gamePicker()}
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host</span></div>
+          <div class="lbl">Stake each (the top three share the pot)</div><div class="seg">${[0, 20, 50, 100].map(v => `<button data-qstake="${v}" class="${(hostSettings.stake ?? 50) === v ? 'sel' : ''}">${v ? money(v) : 'Free'}</button>`).join('')}</div>
+          <div style="height:12px"></div>
           <div class="lbl">Questions per round</div><div class="seg">${[3, 5, 8, 10].map(n => `<button data-qpr="${n}" class="${hostSettings.questionsPerRound === n ? 'sel' : ''}">${n}</button>`).join('')}</div>
           <div style="height:14px"></div>
           <div class="lbl">Categories ${sel.size ? '' : '(all)'}</div><div class="chips">${(S.categories || []).map(c => `<button data-cat="${esc(c.name)}" class="${sel.has(c.name) ? 'sel' : ''}">${esc(c.name)}</button>`).join('')}</div></div>
@@ -439,6 +433,13 @@
     return `<div class="centre"><div class="huge pop">😅</div><div class="big">Phew!</div><div class="mid">It blew up on <b>${esc(p ? p.name : 'someone')}</b>.</div></div>${hostBar()}${meBar()}`;
   }
 
+  function quizWinnings() {
+    const st2 = S.stakes; if (!st2 || !st2.result) return 'Thanks for playing!';
+    if (st2.result.refunded) return 'Game ended early: everyone gets their stake back.';
+    const mine = st2.result.payouts.find(x => x.id === S.youId);
+    if (!st2.ids.includes(S.youId)) return 'You played for fun this time.';
+    return mine ? `💷 You win <b>${money(mine.amt)}</b> (staked ${money(st2.ante)})!` : `You lose your ${money(st2.ante)} stake. Better luck next time!`;
+  }
   function scoresScreen(over) {
     const rank = S.ranking.indexOf(S.youId) + 1, n = S.ranking.length;
     const ord = r => r + (r === 1 ? 'st' : r === 2 ? 'nd' : r === 3 ? 'rd' : 'th');
@@ -446,7 +447,7 @@
     const host = over && S.isHost ? `<button class="btn go" id="againBtn">Play again</button>` : '';
     const ahead = !over && rank > 1 ? (() => { const a = P(S.ranking[rank - 2]), m = me(); return `<div class="ans-was">${fmt(a.score - m.score)} points behind ${esc(a.name)}</div>`; })() : '';
     return `<div class="centre"><div class="huge pop">${face}</div><div class="big">${over ? (rank === 1 ? 'You win!' : `You came ${ord(rank)}`) : `You're ${ord(rank)} of ${n}`}</div>
-      ${ahead}<div class="mid">${over ? 'Thanks for playing!' : 'Check the scoreboard on the TV'}</div></div>${host}${over ? '' : hostBar()}${meBar()}`;
+      ${ahead}<div class="mid">${over ? quizWinnings() : 'Check the scoreboard on the TV'}</div></div>${host}${over ? '' : hostBar()}${meBar()}`;
   }
 
   function hostBar() {
@@ -457,7 +458,7 @@
   const money = p => (p < 0 ? '−' : '') + (Math.abs(p) < 100 && p !== 0 ? Math.abs(p) + 'p' : '£' + (Math.abs(p) % 100 === 0 ? Math.abs(p) / 100 : (Math.abs(p) / 100).toFixed(2)));
   const pence = p => p < 100 ? p + 'p' : money(p);
   const smoney = p => (p > 0 ? '+' : p < 0 ? '−' : '±') + money(Math.abs(p));
-  const rset = () => { const r = hostSettings.racing = hostSettings.racing || { buyIn: 1000, races: 8, stake: 100 }; if (!r.stake) r.stake = 100; return r; };
+  const rset = () => { const r = hostSettings.racing = hostSettings.racing || { buyIn: 300, races: 6, stake: 50 }; if (!r.stake) r.stake = 50; return r; };
   let slip = { race: 0, horse: null, stake: null };
   const rcloth = h => `<span class="rcloth" style="--silk:${h.silk}">${h.n}</span>`;
   const rstars = n => `<span class="rstars">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
@@ -476,9 +477,9 @@
       const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-rs="${key}:${v}" class="${r[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
       return `<div class="grow">${gamePicker()}
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host (and the bank)</span></div>
-          <div class="lbl">Everyone puts in</div>${seg('buyIn', [500, 1000, 2000], money)}
-          <div style="height:12px"></div><div class="lbl">Races</div>${seg('races', [5, 8, 10, 12], v => v)}
-          <div style="height:12px"></div><div class="lbl">Everyone bets, each race</div>${seg('stake', [50, 100, 200], money)}
+          <div class="lbl">Everyone bets, each race</div>${seg('stake', [20, 50, 100], money)}
+          <div style="height:12px"></div><div class="lbl">Races</div>${seg('races', [5, 6, 8, 10], v => v)}
+          <div style="height:12px"></div><div class="lbl">Betting money each (the most anyone can lose)</div>${seg('buyIn', [200, 300, 500, 1000], money)}
           <div class="mid" style="margin-top:12px;font-size:15px">Collect <b>${money(r.buyIn)}</b> from each player before you start. If nobody backs the winner, the pot rolls over. The game works out what to send everyone back at the end.</div>${pitOn() ? `<div class="mid" style="margin-top:8px;font-size:14px;color:var(--pink)">🍲 Pit night: each player plays with up to ${bmoney(r.buyIn)} of their pit money (or whatever they've got left), and it all goes back into their balance. Nothing to collect.</div>` : ''}</div>
         <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
@@ -549,7 +550,7 @@
   // ================= Eyes Down Bingo =================
   const BCOL = ['#ff4d6d', '#ffd60a', '#2bd9a5', '#1e9bff', '#a855f7', '#ff8a00', '#22e1ff', '#ff5fd2', '#8cff4d'];
   const bcol = n => BCOL[Math.min(8, Math.floor((n - (n === 90 ? 1 : 0)) / 10))];
-  const bset = () => { const b = hostSettings.bingo = hostSettings.bingo || { speed: 4500, price: 20 }; if (b.price == null) b.price = 20; return b; };
+  const bset = () => { const b = hostSettings.bingo = hostSettings.bingo || { speed: 4500, price: 10 }; if (b.price == null) b.price = 10; return b; };
   const bmoney = p => (p < 0 ? '−' : '') + (Math.abs(p) < 100 && p !== 0 ? Math.abs(p) + 'p' : '£' + (Math.abs(p) % 100 === 0 ? Math.abs(p) / 100 : (Math.abs(p) / 100).toFixed(2)));
   const myTally = () => (S.tally || []).find(t => t.id === S.youId);
   let bingoMsg = '';
@@ -562,7 +563,7 @@
       return `<div class="grow">${gamePicker()}
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the caller</span></div>
           <div class="lbl">Calling speed</div>${seg('speed', [6500, 4500, 3000], v => ({ 6500: 'Steady', 4500: 'Normal', 3000: 'Rapid' })[v])}
-          <div style="height:12px"></div><div class="lbl">Price per card</div>${seg('price', [0, 10, 20, 50, 100], v => v ? bmoney(v) : 'Free')}
+          <div style="height:12px"></div><div class="lbl">Price per card</div>${seg('price', [0, 10, 20, 50], v => v ? bmoney(v) : 'Free')}
           <div class="mid" style="margin-top:12px;font-size:15px">${b.price ? `Everyone buys 1 to 3 cards each game. The card money is the prize pot: 20% line, 30% two lines, 50% full house. At the end of the night you'll see who pays and who gets paid.` : 'Free bingo: just for the glory. Everyone can still play up to 3 cards.'}</div></div>
         <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
@@ -649,7 +650,7 @@
   }
 
   // ================= Blackpool Blackjack =================
-  const jset = () => { const c = hostSettings.blackjack = hostSettings.blackjack || { buyIn: 1000, minBet: 50, hands: 15 }; return c; };
+  const jset = () => { const c = hostSettings.blackjack = hostSettings.blackjack || { buyIn: 300, minBet: 20, hands: 12 }; return c; };
   let jbet = { hand: -1, amount: 0, touched: false };
   const jcard = c => c.back ? `<span class="jc back"></span>` : `<span class="jc ${c.s === '♥' || c.s === '♦' ? 'red' : ''}">${c.r}<i>${c.s}</i></span>`;
   const jtot = h => h.bj ? 'Blackjack!' : h.total > 21 ? `Bust (${h.total})` : h.soft && h.total < 21 ? `${h.total - 10} or ${h.total}` : String(h.total);
@@ -660,9 +661,9 @@
       const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-js="${key}:${v}" class="${c[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
       return `<div class="grow">${gamePicker()}
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host (and the bank)</span></div>
-          <div class="lbl">Everyone buys chips for</div>${seg('buyIn', [500, 1000, 2000], bmoney)}
-          <div style="height:12px"></div><div class="lbl">Smallest bet</div>${seg('minBet', [20, 50, 100], bmoney)}
-          <div style="height:12px"></div><div class="lbl">Hands</div>${seg('hands', [10, 15, 25], v => v)}
+          <div class="lbl">Smallest bet</div>${seg('minBet', [20, 50, 100], bmoney)}
+          <div style="height:12px"></div><div class="lbl">Hands</div>${seg('hands', [10, 12, 15, 20], v => v)}
+          <div style="height:12px"></div><div class="lbl">Chips each (the most anyone can lose)</div>${seg('buyIn', [200, 300, 500, 1000], bmoney)}
           <div class="mid" style="margin-top:12px;font-size:15px">Collect <b>${bmoney(c.buyIn)}</b> from everyone. At the end you pay each player back <b>whatever chips they've got left</b>: the bank keeps the difference, or covers it if they've had a lucky night.</div>${pitOn() ? `<div class="mid" style="margin-top:8px;font-size:14px;color:var(--pink)">🍲 Pit night: each player plays with up to ${bmoney(c.buyIn)} of their pit money (or whatever they've got left), and it all goes back into their balance. Nothing to collect.</div>` : ''}</div>
         <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
@@ -718,49 +719,6 @@
     return `<div class="centre">${mine}${!S.isHost && host ? `<div class="mid">${esc(host.name)} will send it over.</div>` : ''}</div>${list}${S.isHost ? `<button class="btn go" id="againBtn">New game</button>` : ''}${meBar()}`;
   }
 
-  // ================= Chippy Link =================
-  const cset = () => { const c = hostSettings.chippy = hostSettings.chippy || { buyIn: 1000, value: 20, perTurn: 3 }; return c; };
-  function cLobbyScreen() {
-    const host = P(S.hostId);
-    const changeBtn = `<button class="btn alt" id="editBtn">✏️ Change name, face, colour or buzzer</button>`;
-    if (S.isHost) {
-      const c = cset();
-      const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-cs="${key}:${v}" class="${c[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
-      return `<div class="grow">${gamePicker()}
-        <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host (and the bank)</span></div>
-          <div class="lbl">Everyone puts in</div>${seg('buyIn', [500, 1000, 2000], bmoney)}
-          <div style="height:12px"></div><div class="lbl">Each spin is worth</div>${seg('value', [10, 20, 50], bmoney)}
-          <div style="height:12px"></div><div class="lbl">Spins per turn</div>${seg('perTurn', [1, 3, 5], v => v)}
-          <div class="mid" style="margin-top:12px;font-size:15px">That's <b>${Math.floor(c.buyIn / c.value)} spins</b> each. Collect ${bmoney(c.buyIn)} from everyone first. Wins come out of the pot; anything left at the end is shared back equally.</div>${pitOn() ? `<div class="mid" style="margin-top:8px;font-size:14px;color:var(--pink)">🍲 Pit night: each player plays with up to ${bmoney(c.buyIn)} of their pit money (or whatever they've got left), and it all goes back into their balance. Nothing to collect.</div>` : ''}</div>
-        <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
-        <div style="height:12px"></div>${changeBtn}</div>
-        <div style="height:12px"></div><button class="btn go" id="cStartBtn">Open the chippy!</button>
-        <button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
-    }
-    return `${gamePicker()}<div class="centre"><div class="huge bob">🍟</div><div class="big">You're in!</div>
-      <div class="mid">${stakeLine(S.settings.buyIn, 'for the pot')} Waiting for them to start…</div>${waitSpin()}</div>
-      ${changeBtn}<button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
-  }
-  function cPlayScreen() {
-    const mine = S.current === S.youId, cur = P(S.current) || { name: '?' }, m = S.me || { won: 0, spins: 0 };
-    let btn;
-    if (mine && S.stage === 'ready') btn = `<button class="spinbtn" id="spinBtn">SPIN</button><div class="mid" style="text-align:center">${S.turnLeft} spin${S.turnLeft === 1 ? '' : 's'} this turn</div>`;
-    else if (mine && S.stage === 'featureReady') btn = `<button class="spinbtn hs" id="spinBtn">RESPIN</button><div class="mid" style="text-align:center">Hold &amp; spin! ${S.feature.respins} respin${S.feature.respins === 1 ? '' : 's'} left</div>`;
-    else if (mine) btn = `<button class="spinbtn" disabled>${S.stage === 'spinning' || S.stage === 'respinning' ? '🎰' : S.stage === 'turnIntro' ? 'GET READY' : '…'}</button><div class="mid" style="text-align:center">${{ spinning: 'Reels spinning… watch the telly!', respinning: 'Come on… scallops!', result: S.win && S.win.pence ? `You won ${bmoney(S.win.pence)}!` : 'Nowt that time.', featureIntro: 'HOLD & SPIN! Get ready to press…', featureEnd: `You collected ${bmoney(S.feature ? S.feature.total : 0)}!`, turnIntro: "It's your turn!" }[S.stage] || ''}</div>`;
-    else btn = `<div class="centre"><div class="huge">${esc(cur.avatar || '🍟')}</div><div class="big">${esc(cur.name)}'s turn</div><div class="mid">Watch the telly. You've got ${m.spins} spin${m.spins === 1 ? '' : 's'} left.</div></div>`;
-    return `<div class="topline"><span class="sticker" style="--bg:var(--pink);--fg:#fff">🍟 Chippy Link</span><span class="sticker" style="--r:2deg">Pot ${bmoney(S.pot)}</span></div>
-      <div class="cstats"><div><small>Your spins</small><b>${m.spins}</b></div><div><small>You've won</small><b>${bmoney(m.won)}</b></div></div>
-      <div class="cbtn">${btn}</div>${hostBar()}${meBar()}`;
-  }
-  function cOverScreen() {
-    const a = S.me, host = P(S.hostId);
-    const rows = (S.bank || []).slice().sort((x, y) => (y.won + y.share) - (x.won + x.share));
-    const mine = a ? `<div class="huge pop">${a.won + a.share > a.paid ? '🤑' : a.won + a.share < a.paid ? '😭' : '😐'}</div><div class="big">You get ${bmoney(a.won + a.share)} back</div>
-      <div class="mid">Won ${bmoney(a.won)}${a.share ? ` + ${bmoney(a.share)} share of the pot` : ''}. You put in ${bmoney(a.paid)}.</div>` : '<div class="big">Game over</div>';
-    const list = S.isHost ? `<div class="card" style="margin-top:12px"><div class="lbl">Who to pay</div><div class="plist">${rows.map(x => `<div>${av(x)}<span>${esc(x.name)}</span><b>${bmoney(x.won + x.share)}</b></div>`).join('')}</div></div>` : '';
-    return `<div class="centre">${mine}${!S.isHost && host ? `<div class="mid">${esc(host.name)} will send it over.</div>` : ''}</div>${list}${S.isHost ? `<button class="btn go" id="againBtn">New game</button>` : ''}${meBar()}`;
-  }
-
   // ---------- render ----------
   function keyFor() {
     if (!S || !S.youId || !me()) return 'join:' + (S ? JSON.stringify(S.players.map(p => [p.colour, p.avatar])) : '') + joinErr + JSON.stringify(prof);
@@ -769,12 +727,6 @@
       let k = ['bj', S.phase, S.handNum, S.dealId, S.msg, JSON.stringify(S.me), JSON.stringify(S.dealer), JSON.stringify(jbet), m.name, m.avatar, m.colour, S.isHost, JSON.stringify(hostSettings.blackjack), JSON.stringify(S.settings)].join('|');
       if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
       if (S.phase === 'gameOver') k += JSON.stringify(S.seats);
-      return k;
-    }
-    if (S.game === 'chippy') {
-      let k = ['chippy', S.phase, S.stage, S.spinId, S.current, S.turnLeft, S.pot, JSON.stringify(S.me), m.name, m.avatar, m.colour, S.isHost, JSON.stringify(hostSettings.chippy), JSON.stringify(S.settings)].join('|');
-      if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
-      if (S.phase === 'gameOver') k += JSON.stringify(S.bank);
       return k;
     }
     if (S.game === 'bingo') {
@@ -798,12 +750,12 @@
     return k;
   }
 
-  // the night's running money, across Derby Day, Bingo and Chippy Link (shown on the main menu)
+  // the night's running money, across every money game (shown on the main menu)
   // the night's money. With a pit (everyone puts in once at the start), every game plays from your balance and
   // the host pays out at the end of the night. Without one, it's just a running total of each game's buy-ins.
   const pitOn = () => !!(S.nightMoney && S.nightMoney.pit);
   function nightCard() {
-    const n = S.nightMoney, me3 = n && n.players.find(p => p.id === S.youId), g = { racing: '🏇', bingo: '🎱', chippy: '🍟', blackjack: '🃏' };
+    const n = S.nightMoney, me3 = n && n.players.find(p => p.id === S.youId), g = { racing: '🏇', bingo: '🎱', blackjack: '🃏' };
     const breakdown = p => Object.entries(p.games).filter(([, v]) => v).map(([k, v]) => `${g[k]} ${smoney(v)}`).join(' · ');
     // nothing yet: offer the pit
     if (!n || (!n.pit && !n.players.length)) return `<div class="card nightcard"><div class="lbl">🍲 Tonight's pit</div>
@@ -858,7 +810,6 @@
     let fn;
     if (S.game === 'bingo' && !S.paused && !document.querySelector('.pauseov') && bPatch()) { bFlash(); return; }
     if (S.game === 'blackjack') fn = S.phase === 'lobby' ? jLobbyScreen : S.phase === 'gameOver' ? jOverScreen : S.phase === 'betting' ? jBetScreen : jPlayScreen;
-    else if (S.game === 'chippy') fn = { lobby: cLobbyScreen, playing: cPlayScreen, gameOver: cOverScreen }[S.phase];
     else
     if (S.game === 'bingo') fn = { lobby: bLobbyScreen, cards: bBuyScreen, playing: bPlayScreen, win: bPlayScreen, gameOver: bOverScreen, settle: bSettleScreen }[S.phase];
     else if (S.game === 'racing') fn = { lobby: rLobbyScreen, betting: rBetScreen, race: rRaceScreen, result: rResultScreen, gameOver: rOverScreen }[S.phase];
@@ -944,7 +895,6 @@
       else { t.classList.remove('nope'); void t.offsetWidth; t.classList.add('nope'); vib([30, 40, 30]); bingoMsg = `${n} hasn't been called yet, you cheeky sod`; const b = document.getElementById('bmsg'); if (b) b.textContent = bingoMsg; }
       return;
     }
-    if (t.dataset.cs) { const [k, v] = t.dataset.cs.split(':'); cset()[k] = Number(v); saveSettings(); return; }
     if (t.dataset.js) { const [k, v] = t.dataset.js.split(':'); jset()[k] = Number(v); saveSettings(); return; }
     if (t.id === 'jStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: jset() }); return; }
     if (t.dataset.jchip && S.me) { jbet.touched = true; jbet.amount = Math.min(S.me.stack, jbet.amount + Number(t.dataset.jchip)); conn.send({ type: 'bjBet', amount: jbet.amount, ready: false }); render(); vib(20); return; }
@@ -954,8 +904,6 @@
     if (t.id === 'jSit') { jbet.touched = true; jbet.amount = 0; conn.send({ type: 'bjBet', amount: 0, ready: true }); return; }
     if (t.id === 'jDealNow') { conn.send({ type: 'bjDeal' }); return; }
     if (t.dataset.jact) { conn.send({ type: 'bjAct', act: t.dataset.jact }); t.disabled = true; vib(40); return; }
-    if (t.id === 'cStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: cset() }); return; }
-    if (t.id === 'spinBtn') { conn.send({ type: 'spin' }); t.disabled = true; vib(90); return; }
     if (t.dataset.buy) { conn.send({ type: 'buy', n: Number(t.dataset.buy) }); vib(20); return; }
     if (t.id === 'buyReady') { conn.send({ type: 'buy', ready: true }); vib(60); SFX.play('pop'); return; }
     if (t.id === 'unready') { conn.send({ type: 'buy', ready: false }); return; }
@@ -970,13 +918,14 @@
     if (t.id === 'placeBet') { conn.send({ type: 'bet', horse: slip.horse }); slip.editing = false; if (navigator.vibrate) navigator.vibrate(30); key = ''; return; }
     if (t.id === 'passBet') { conn.send({ type: 'bet', horse: null }); slip.editing = false; key = ''; return; }
     if (t.id === 'changeBet') { slip.editing = true; key = ''; render(); return; }
+    if ('qstake' in t.dataset) { hostSettings.stake = Number(t.dataset.qstake); saveSettings(); return; }
     if (t.dataset.qpr) { hostSettings.questionsPerRound = Number(t.dataset.qpr); saveSettings(); return; }
     if (t.dataset.cat) { const s = new Set(hostSettings.categories); s.has(t.dataset.cat) ? s.delete(t.dataset.cat) : s.add(t.dataset.cat); hostSettings.categories = [...s]; saveSettings(); return; }
     if (t.dataset.kick) { if (confirm('Remove this player?')) conn.send({ type: 'kick', id: t.dataset.kick }); return; }
     if (t.id === 'startBtn') {
       SFX.unlock();
       const valid = new Set((S.categories || []).map(c => c.name));
-      conn.send({ type: 'start', settings: { questionsPerRound: hostSettings.questionsPerRound, categories: hostSettings.categories.filter(c => valid.has(c)) } });
+      conn.send({ type: 'start', settings: { questionsPerRound: hostSettings.questionsPerRound, categories: hostSettings.categories.filter(c => valid.has(c)), stake: hostSettings.stake ?? 50 } });
       return;
     }
     if (t.id === 'leaveBtn') { if (confirm('Leave the game?')) { conn.send({ type: 'leave' }); token = null; LS.del('qs_token'); key = ''; } return; }

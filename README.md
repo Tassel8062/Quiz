@@ -80,18 +80,6 @@ The third game. Pick it in the lobby on the host's phone (or ◀ ▶ on the remo
 - **You tap off the numbers yourself.** Prizes: one line, two lines, full house. Claim wrongly and you're benched for 10 seconds; two people at once share the prize.
 - **The tally** of cards, spent, won and prizes runs all night. **End the night** (host's phone, or Back on the remote) shows the settle-up: who pays and who gets paid. Every penny of the pot is paid out; a game ended early gives unwon prize money back to the card buyers.
 
-## Chippy Link 🍟 (slots)
-
-A group pull, played in turns. The reels are on the TV and each phone is the SPIN button.
-
-- **Money:** everyone sends the host the buy-in (£5, £10 or £20), and it all goes into one pot. Each spin is worth 10p, 20p or 50p, so with £10 at 20p everyone gets 50 spins.
-- **Turns:** you get 1, 3 or 5 spins, then it moves on to the next person. If you don't press SPIN within 15 seconds, it spins for you.
-- **Wins:** paid out of the pot and kept by whoever won them. Nothing is shared except what's left at the end. Wins pay "all ways" left to right, and 🔥 is wild.
-- **Hold & Spin:** each empty spot spins like its own little reel. Land 6 or more golden scallops 🥔 to trigger it. The scallops lock in place and you get 3 respins, which go back to 3 every time a new scallop lands. Fill all 15 spots for the GRAND. Scallops can carry cash or a MINI, MINOR or MAJOR jackpot.
-- **Music:** easy-listening lounge music for normal spins, upbeat bonus music for Hold & Spin that builds as the board fills, and suspense music for the last respin, when you're close to the Grand, or when the last reel is teasing a trigger.
-- **Jackpots grow with the pot:** Mini 4%, Minor 10%, Major 25% and Grand 50% of everyone's buy-ins (with a minimum so they're never tiny), capped at what's left. Someone can clean the chippy out in one go, and that's part of the game.
-- **End:** the game ends when everyone's spins are used up or the pot runs dry ("the chippy's been cleaned out"). Anything left in the pot is shared equally, then the TV shows who to pay.
-
 ## Blackpool Blackjack 🃏
 
 Casino-style blackjack against a computer dealer, with **the host as the bank**.
@@ -101,14 +89,29 @@ Casino-style blackjack against a computer dealer, with **the host as the bank**.
 - **Rules:** 6-deck shoe, dealer stands on all 17s, blackjack pays 3 to 2, double on any two cards, one split (split aces get one card each), the dealer peeks for blackjack. 10, 15 or 25 hands; the game ends early if everyone's skint.
 - It counts towards tonight's money, and the remote's Back button pauses it like every other game.
 
+## Stakes: making the pit last the night
+
+The defaults are sized so a **£10 pit** lasts a full night (worked out by simulating thousands of nights of 2 quizzes, 2 Derby Days, 2 bingo sessions and 2 blackjack tables):
+
+| Game | Default stake | Most one game can take | Typical swing per game |
+|---|---|---|---|
+| Quiz Showdown | 50p each, top three share the pot 60/30/10 | 50p | ±50p |
+| Derby Day | 50p a race, 6 races | £3 (betting money each) | ±£3 |
+| Eyes Down Bingo | 10p a card (1 to 3 cards) | about 30p a game | ±50p over 4 games |
+| Blackpool Blackjack | 20p smallest bet, 12 hands | £3 (chips each) | ±£2 |
+
+With these, on a £10 pit only about 3 or 4 players in 100 ever drop under £1 during the night, and most people end within about ±£6. With the old settings (£1 races, £10 of blackjack chips) half the table could be skint before the end. If everyone's put in £20, you can roughly double the stakes and caps.
+
+The "most anyone can lose" settings (Derby Day's betting money, Blackjack's chips) are the important ones: they stop one bad game from wiping out someone's night.
+
 ## Pausing, and tonight's money (the pit)
 
 - **Pause:** press **Back** on the remote during any game and pick **Pause** (or the host taps *Pause* on their phone). Everything freezes: countdowns, the race, bingo calls, slot spins, blackjack and the sound. Press **OK** (or *Carry on* on the host's phone) to pick up exactly where you left off; **Back** while paused lets you end the game instead.
 - **The pit (how a game night works):** at the start of the night everyone puts money in once, **£10, £15 or £20**, by tapping it on their phone on the main menu (and sending it to the host). Players can top up later; the host can correct anyone's amount with −£5/+£5.
-  - Every money game (Derby Day, Bingo, Chippy Link, Blackjack) then plays **from each player's pit balance**: a game's buy-in is taken from your balance (or whatever you've got left, if less) and whatever you finish with goes straight back. Nobody pays anything between games.
+  - Every money game (Quiz stakes, Derby Day, Bingo, Blackjack) then plays **from each player's pit balance**: a game's buy-in is taken from your balance (or whatever you've got left, if less) and whatever you finish with goes straight back. Nobody pays anything between games.
   - The TV's main menu and everyone's phone show each balance all night.
   - **End of the night:** the host taps *End the night & pay out*. The TV shows the pay-out table (put in, gets, up/down, and the bank's blackjack result), and the host pays everyone their *Gets*. Then *Paid up: start a new night* clears it all.
-  - Derby Day, Bingo and Chippy Link are player-to-player, so the pit always balances; the only difference is the bank's (the host's) blackjack result.
+  - Quiz, Derby Day and Bingo are player-to-player, so the pit always balances; the only difference is the bank's (the host's) blackjack result.
 - **Without a pit**, the games work as before (each with its own buy-in) and the main menu just shows a running total of everyone's ups and downs.
 - It's all saved on the NAS (`data/night-money.json`), so a restart doesn't lose the night.
 

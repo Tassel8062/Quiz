@@ -70,7 +70,7 @@ class RacingGame {
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir, 'racing-ledger.json');
-    this.settings = { buyIn: 1000, races: 8, stake: 100 };
+    this.settings = { buyIn: 300, races: 6, stake: 50 }; // stakes sized so a £10 pit lasts the night (see README)
     this.timer = null;
     this.usedFile = path.join(dataDir, 'racing-names-used.json');
     try { this.usedNames = JSON.parse(fs.readFileSync(this.usedFile, 'utf8')); } catch { this.usedNames = []; }
@@ -142,9 +142,9 @@ class RacingGame {
     if (!this.humans().length) return;
     const pick = (v, ok, d) => ok.includes(Number(v)) ? Number(v) : d;
     this.settings = {
-      buyIn: pick(s.buyIn, [500, 1000, 2000], this.settings.buyIn),
-      races: pick(s.races, [5, 8, 10, 12], this.settings.races),
-      stake: pick(s.stake, [50, 100, 200], this.settings.stake),
+      buyIn: pick(s.buyIn, [200, 300, 500, 1000], this.settings.buyIn),
+      races: pick(s.races, [5, 6, 8, 10], this.settings.races),
+      stake: pick(s.stake, [20, 50, 100], this.settings.stake),
     };
     this.resetToLobby();
     this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total

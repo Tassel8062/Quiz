@@ -6,14 +6,12 @@ const { Clock } = require('./clock');
 const { Game, COLOURS, AVATARS, SOUNDS } = require('./game');
 const { RacingGame } = require('./racing');
 const { BingoGame } = require('./bingo');
-const { ChippyGame } = require('./chippy');
 const { BlackjackGame } = require('./blackjack');
 
 const GAMES = [
   { id: 'quiz', name: 'Quiz Showdown', emoji: '🎤', tagline: 'Buzz in, beat the bomb, win the crown' },
   { id: 'racing', name: 'Derby Day', emoji: '🏇', tagline: 'Back a horse, share the pot, settle up at the end' },
   { id: 'bingo', name: 'Eyes Down Bingo', emoji: '🎱', tagline: 'Balls on the telly, dab your card, shout house' },
-  { id: 'chippy', name: 'Chippy Link', emoji: '🍟', tagline: 'Hold & spin slots, taking turns on the big screen' },
   { id: 'blackjack', name: 'Blackpool Blackjack', emoji: '🃏', tagline: 'Beat the dealer to 21, the host is the bank' },
 ];
 
@@ -29,16 +27,15 @@ class Hub {
     const clock = this.clock;
     // tonight's pit: what each player can still stake (null when there's no pit, so games use their own buy-ins)
     const funds = id => this.funds(id);
-    this.quiz = new Game({ getQuestions, onChange, registry: this.registry, clock });
+    this.quiz = new Game({ getQuestions, onChange, registry: this.registry, clock, funds });
     this.racing = new RacingGame({ registry: this.registry, onChange, dataDir, clock, funds });
-    this.chippy = new ChippyGame({ registry: this.registry, onChange, dataDir, clock, funds });
     this.bingo = new BingoGame({ registry: this.registry, onChange, dataDir, clock, funds });
     this.blackjack = new BlackjackGame({ registry: this.registry, onChange, dataDir, clock, funds });
     this.mode = 'quiz';
     this.quiz.resetToLobby();
   }
   get players() { return this.registry.list; }
-  get active() { return { racing: this.racing, bingo: this.bingo, chippy: this.chippy, blackjack: this.blackjack }[this.mode] || this.quiz; }
+  get active() { return { racing: this.racing, bingo: this.bingo, blackjack: this.blackjack }[this.mode] || this.quiz; }
   host() { return this.players.find(p => p.connected && !p.bot) || this.players.find(p => !p.bot) || null; }
   isHost(id) { const h = this.host(); return !!h && h.id === id; }
   allowed(who) { return who === 'tv' || this.isHost(who); }
@@ -51,7 +48,7 @@ class Hub {
   resume(who) { if (!this.allowed(who) || !this.paused) return; this.clock.resume(); this.onChange(); }
   unpause() { if (this.paused) this.clock.resume(); }
 
-  // ---------- the night's money: a running total across Derby Day, Bingo and Chippy Link ----------
+  // ---------- the night's money: a running total across every money game ----------
   // Every money game reports what each player has put in and what they'd get back. Each game (or bingo night)
   // is one "session"; the night's total is the sum of every session, saved to disk so a restart keeps it.
   loadLedger() {
@@ -68,7 +65,7 @@ class Hub {
   trackMoney() {
     if (!this.ledger) return;
     let changed = false;
-    for (const [id, g] of [['racing', this.racing], ['bingo', this.bingo], ['chippy', this.chippy], ['blackjack', this.blackjack]]) {
+    for (const [id, g] of [['quiz', this.quiz], ['racing', this.racing], ['bingo', this.bingo], ['blackjack', this.blackjack]]) {
       if (!g || !g.sessionId || this.ledger.cleared.includes(g.sessionId) || !g.money) continue;
       const rows = g.money(); if (!rows.length) continue;
       const players = {}; for (const r of rows) players[r.id] = { name: r.name, avatar: r.avatar, colour: r.colour, paid: r.paid, back: r.back };
@@ -113,12 +110,12 @@ class Hub {
 
   moneyTotals() {
     const by = new Map();
-    for (const [id, w] of Object.entries(this.ledger.wallets)) by.set(id, { id, name: w.name, avatar: w.avatar, colour: w.colour, paid: 0, back: 0, pitIn: w.pitIn, games: { racing: 0, bingo: 0, chippy: 0, blackjack: 0 } });
+    for (const [id, w] of Object.entries(this.ledger.wallets)) by.set(id, { id, name: w.name, avatar: w.avatar, colour: w.colour, paid: 0, back: 0, pitIn: w.pitIn, games: { quiz: 0, racing: 0, bingo: 0, blackjack: 0 } });
     for (const s of Object.values(this.ledger.sessions)) {
       for (const [id, r] of Object.entries(s.players)) {
         const live = this.players.find(p => p.id === id);
         let t = by.get(id);
-        if (!t) { t = { id, name: r.name, avatar: r.avatar, colour: r.colour, paid: 0, back: 0, pitIn: 0, games: { racing: 0, bingo: 0, chippy: 0, blackjack: 0 } }; by.set(id, t); }
+        if (!t) { t = { id, name: r.name, avatar: r.avatar, colour: r.colour, paid: 0, back: 0, pitIn: 0, games: { quiz: 0, racing: 0, bingo: 0, blackjack: 0 } }; by.set(id, t); }
         if (live) { t.name = live.name; t.avatar = live.avatar; t.colour = live.colour; }
         t.paid += r.paid; t.back += r.back; t.games[s.game] = (t.games[s.game] || 0) + r.back - r.paid;
       }
@@ -129,7 +126,7 @@ class Hub {
   // clear tonight's running total (main menu only, so nothing's mid-game)
   resetMoney(who) {
     if (!this.allowed(who) || this.active.phase !== 'lobby') return;
-    for (const g of [this.racing, this.bingo, this.chippy, this.blackjack]) {
+    for (const g of [this.quiz, this.racing, this.bingo, this.blackjack]) {
       if (g.sessionId) this.ledger.cleared.push(g.sessionId);
       g.last = null; try { fs.unlinkSync(g.file); } catch (e) {}
     }

@@ -71,7 +71,7 @@ class BingoGame {
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir || path.join(__dirname, 'data'), 'bingo-ledger.json');
-    this.settings = { speed: 4500, price: 20 };
+    this.settings = { speed: 4500, price: 10 };
     this.timer = null; this.nudgeTimer = null;
     this.last = this.loadLast();
     this.resetToLobby();
@@ -125,7 +125,7 @@ class BingoGame {
     if (!this.allowed(who) || !this.humans().length) return;
     if (this.phase === 'lobby') {
       const pick = (v, ok, d) => ok.includes(Number(v)) ? Number(v) : d;
-      this.settings = { speed: pick(s.speed, [6500, 4500, 3000], this.settings.speed), price: pick(s.price, [0, 10, 20, 50, 100], this.settings.price) };
+      this.settings = { speed: pick(s.speed, [6500, 4500, 3000], this.settings.speed), price: pick(s.price, [0, 10, 20, 50], this.settings.price) };
       this.night = { games: 0, tally: new Map() };
       this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total
       return this.openCards();

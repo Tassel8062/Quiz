@@ -33,7 +33,7 @@ class BlackjackGame {
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir || path.join(__dirname, 'data'), 'blackjack-ledger.json');
-    this.settings = { buyIn: 1000, minBet: 50, hands: 15 };
+    this.settings = { buyIn: 300, minBet: 20, hands: 12 };
     this.timer = null;
     this.last = this.loadLast();
     this.shoe = []; this.shoeSize = DECKS * 52;
@@ -98,7 +98,7 @@ class BlackjackGame {
   start(who, s) {
     if (!this.allowed(who) || this.phase !== 'lobby' || !this.humans().length) return;
     const pick = (v, ok, d) => ok.includes(Number(v)) ? Number(v) : d;
-    this.settings = { buyIn: pick(s.buyIn, [500, 1000, 2000], this.settings.buyIn), minBet: pick(s.minBet, [20, 50, 100], this.settings.minBet), hands: pick(s.hands, [10, 15, 25], this.settings.hands) };
+    this.settings = { buyIn: pick(s.buyIn, [200, 300, 500, 1000], this.settings.buyIn), minBet: pick(s.minBet, [20, 50, 100], this.settings.minBet), hands: pick(s.hands, [10, 12, 15, 20], this.settings.hands) };
     this.resetToLobby();
     this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total
     this.buyInNewcomers();

@@ -116,8 +116,6 @@ window.QS = (function () {
     'Hit me, they said. Not you, Gary. Put the fork down.', 'Card counting is banned. So is counting on Uncle Gary to pay you back.',
     'Stick or twist? Story of this family.', 'The dealer never gets drunk, never gets tired and never lends you a fiver.',
     'Remember: split aces and eights, never split up with the dealer.', 'Las Vegas has nothing on a Tuesday night in Lancashire.'] });
-  Object.assign(MORE, { chippyLobby: ['Welcome to Chippy Link. Salt, vinegar and financial ruin.', 'Every spin\'s a gamble. Like the chippy\'s fish of the day.',
-    'Six golden scallops and you\'re laughing. Five and you\'re crying into your curry sauce.', 'Remember: the house always wins. Except there is no house. Just your nan.'] });
   for (const k of Object.keys(MORE)) QUIPS[k] = (QUIPS[k] || []).concat(MORE[k]);
   function quip(kind, name) {
     const list = QUIPS[kind] || [''];
