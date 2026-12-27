@@ -27,11 +27,13 @@ class Hub {
     this.ledgerFile = path.join(dataDir, 'night-money.json');
     this.ledger = this.loadLedger();
     const clock = this.clock;
+    // tonight's pit: what each player can still stake (null when there's no pit, so games use their own buy-ins)
+    const funds = id => this.funds(id);
     this.quiz = new Game({ getQuestions, onChange, registry: this.registry, clock });
-    this.racing = new RacingGame({ registry: this.registry, onChange, dataDir, clock });
-    this.chippy = new ChippyGame({ registry: this.registry, onChange, dataDir, clock });
-    this.bingo = new BingoGame({ registry: this.registry, onChange, dataDir, clock });
-    this.blackjack = new BlackjackGame({ registry: this.registry, onChange, dataDir, clock });
+    this.racing = new RacingGame({ registry: this.registry, onChange, dataDir, clock, funds });
+    this.chippy = new ChippyGame({ registry: this.registry, onChange, dataDir, clock, funds });
+    this.bingo = new BingoGame({ registry: this.registry, onChange, dataDir, clock, funds });
+    this.blackjack = new BlackjackGame({ registry: this.registry, onChange, dataDir, clock, funds });
     this.mode = 'quiz';
     this.quiz.resetToLobby();
   }
@@ -53,8 +55,8 @@ class Hub {
   // Every money game reports what each player has put in and what they'd get back. Each game (or bingo night)
   // is one "session"; the night's total is the sum of every session, saved to disk so a restart keeps it.
   loadLedger() {
-    try { const d = JSON.parse(fs.readFileSync(this.ledgerFile, 'utf8')); if (d && d.sessions) return { since: d.since, sessions: d.sessions, cleared: d.cleared || [] }; } catch (e) {}
-    return { since: new Date().toISOString(), sessions: {}, cleared: [] };
+    try { const d = JSON.parse(fs.readFileSync(this.ledgerFile, 'utf8')); if (d && d.sessions) return { since: d.since, sessions: d.sessions, cleared: d.cleared || [], wallets: d.wallets || {}, closed: d.closed || null }; } catch (e) {}
+    return { since: new Date().toISOString(), sessions: {}, cleared: [], wallets: {}, closed: null };
   }
   saveLedger() {
     clearTimeout(this.ledgerTimer);
@@ -77,18 +79,52 @@ class Hub {
     }
     if (changed) this.saveLedger();
   }
+  // ---------- the pit: everyone puts money in once, every game plays from it, the host pays out at the end ----------
+  get pitOn() { return Object.keys(this.ledger.wallets).length > 0; }
+  netFor(id) { let n = 0; for (const s of Object.values(this.ledger.sessions)) { const r = s.players[id]; if (r) n += r.back - r.paid; } return n; }
+  funds(id) {
+    if (!this.pitOn) return null;
+    if (this.ledger.closed) return 0;
+    const w = this.ledger.wallets[id]; if (!w) return 0;
+    return Math.max(0, w.pitIn + this.netFor(id));
+  }
+  // a player puts money in the pit (or tops up); the host (or the TV) can correct anyone's amount
+  pit(who, m) {
+    if (this.ledger.closed) return;
+    const target = m.id || who, p = this.players.find(x => x.id === target);
+    const byHost = this.allowed(who);
+    if (!p || p.bot || (!byHost && target !== who)) return;
+    const add = Math.round(Number(m.add) || 0);
+    if (!add || Math.abs(add) > 10000 || (!byHost && add < 0)) return;
+    // money only goes in or out of the pit between games
+    if (!['lobby', 'gameOver', 'settle'].includes(this.active.phase) && !byHost) return;
+    const w = this.ledger.wallets[target] || (this.ledger.wallets[target] = { name: p.name, avatar: p.avatar, colour: p.colour, pitIn: 0, at: new Date().toISOString() });
+    w.pitIn = Math.max(0, w.pitIn + add); w.name = p.name; w.avatar = p.avatar; w.colour = p.colour;
+    if (!w.pitIn && !Object.values(this.ledger.sessions).some(s => s.players[target])) delete this.ledger.wallets[target];
+    this.saveLedger(); this.onChange();
+  }
+  // the end of the night: everyone's balance is frozen and shown as the pay-out
+  endNight(who) {
+    if (!this.allowed(who) || this.active.phase !== 'lobby' || !this.pitOn) return;
+    this.ledger.closed = { at: new Date().toISOString() };
+    this.saveLedger(); this.onChange();
+  }
+  reopenNight(who) { if (!this.allowed(who) || !this.ledger.closed) return; this.ledger.closed = null; this.saveLedger(); this.onChange(); }
+
   moneyTotals() {
     const by = new Map();
+    for (const [id, w] of Object.entries(this.ledger.wallets)) by.set(id, { id, name: w.name, avatar: w.avatar, colour: w.colour, paid: 0, back: 0, pitIn: w.pitIn, games: { racing: 0, bingo: 0, chippy: 0, blackjack: 0 } });
     for (const s of Object.values(this.ledger.sessions)) {
       for (const [id, r] of Object.entries(s.players)) {
         const live = this.players.find(p => p.id === id);
         let t = by.get(id);
-        if (!t) { t = { id, name: r.name, avatar: r.avatar, colour: r.colour, paid: 0, back: 0, games: { racing: 0, bingo: 0, chippy: 0, blackjack: 0 } }; by.set(id, t); }
+        if (!t) { t = { id, name: r.name, avatar: r.avatar, colour: r.colour, paid: 0, back: 0, pitIn: 0, games: { racing: 0, bingo: 0, chippy: 0, blackjack: 0 } }; by.set(id, t); }
         if (live) { t.name = live.name; t.avatar = live.avatar; t.colour = live.colour; }
         t.paid += r.paid; t.back += r.back; t.games[s.game] = (t.games[s.game] || 0) + r.back - r.paid;
       }
     }
-    return [...by.values()].map(t => ({ ...t, net: t.back - t.paid })).sort((a, b) => b.net - a.net || a.name.localeCompare(b.name));
+    for (const t of by.values()) { const live = this.players.find(p => p.id === t.id); if (live) { t.name = live.name; t.avatar = live.avatar; t.colour = live.colour; } }
+    return [...by.values()].map(t => ({ ...t, net: t.back - t.paid, balance: t.pitIn + t.back - t.paid })).sort((a, b) => b.net - a.net || a.name.localeCompare(b.name));
   }
   // clear tonight's running total (main menu only, so nothing's mid-game)
   resetMoney(who) {
@@ -97,7 +133,7 @@ class Hub {
       if (g.sessionId) this.ledger.cleared.push(g.sessionId);
       g.last = null; try { fs.unlinkSync(g.file); } catch (e) {}
     }
-    this.ledger = { since: new Date().toISOString(), sessions: {}, cleared: this.ledger.cleared.slice(-50) };
+    this.ledger = { since: new Date().toISOString(), sessions: {}, cleared: this.ledger.cleared.slice(-50), wallets: {}, closed: null };
     this.saveLedger();
     this.onChange();
   }
@@ -108,7 +144,11 @@ class Hub {
   leave(id) { this.quiz.leave(id); this.racing.onGone(id); }
   updateProfile(id, m) { this.quiz.updateProfile(id, m); }
   addBot(who) { if (this.mode === 'quiz') this.quiz.addBot(who); }
-  start(who, settings) { this.active.start(who, settings || {}); }
+  start(who, settings) {
+    // on a pit night, money games need someone with money left (and not once the night's been ended)
+    if (this.mode !== 'quiz' && this.pitOn && (this.ledger.closed || !this.players.some(p => !p.bot && this.funds(p.id) > 0))) return;
+    this.active.start(who, settings || {});
+  }
 
   pickGame(who, id) {
     if (!this.allowed(who) || !GAMES.some(g => g.id === id) || id === this.mode || !this.idle()) return;
@@ -137,7 +177,9 @@ class Hub {
       : { ...common, game: 'quiz', ...this.quiz.view(forId, null), mode: 'quiz', ...(joinInfo || {}) };
     v.paused = this.paused; v.pausedBy = this.paused ? this.pausedBy : null; v.canPause = this.canPause();
     const totals = this.moneyTotals();
-    v.nightMoney = totals.length ? { since: this.ledger.since, players: totals } : null;
+    v.nightMoney = totals.length ? { since: this.ledger.since, players: totals, pit: this.pitOn, closed: !!this.ledger.closed,
+      pitTotal: totals.reduce((s, t) => s + t.pitIn, 0), payout: totals.reduce((s, t) => s + t.balance, 0) } : null;
+    if (forId && this.pitOn) v.myFunds = this.funds(forId);
     if (forId) {
       v.youId = forId;
       v.isHost = this.isHost(forId);

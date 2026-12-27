@@ -27,8 +27,9 @@ function score(cards) {
 const isBJ = cards => cards.length === 2 && score(cards).total === 21;
 
 class BlackjackGame {
-  constructor({ registry, onChange, dataDir, clock }) {
+  constructor({ registry, onChange, dataDir, clock, funds }) {
     this.clock = clock || new Clock();
+    this.funds = funds || (() => null); // tonight's pit: what a player can still stake (null = no pit)
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir || path.join(__dirname, 'data'), 'blackjack-ledger.json');
@@ -72,13 +73,15 @@ class BlackjackGame {
   account(p) {
     let a = this.bank.get(p.id);
     if (!a) {
-      a = { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: this.settings.buyIn, stack: this.settings.buyIn, bet: 0, hands: [], ready: false, sitOut: false, won: 0, lost: 0, bjs: 0, best: 0, last: null };
+      const f = this.funds(p.id), amt = f == null ? this.settings.buyIn : Math.min(this.settings.buyIn, f);
+      if (amt < this.settings.minBet) return null; // not enough left in the pit for the smallest bet
+      a = { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: amt, stack: amt, bet: 0, hands: [], ready: false, sitOut: false, won: 0, lost: 0, bjs: 0, best: 0, last: null };
       this.bank.set(p.id, a);
     }
     a.name = p.name; a.avatar = p.avatar; a.colour = p.colour;
     return a;
   }
-  buyInNewcomers() { for (const p of this.humans()) this.account(p); }
+  buyInNewcomers() { for (const p of this.humans()) if (!this.bank.has(p.id)) this.account(p); }
   money() {
     // chips in front of you plus anything on the table count as yours until the hand's settled
     return [...this.bank.values()].map(a => ({ id: a.id, name: a.name, avatar: a.avatar, colour: a.colour, paid: a.paid,
@@ -133,7 +136,7 @@ class BlackjackGame {
   placeBet(id, amount, ready) {
     if (this.phase !== 'betting') return;
     const p = this.player(id); if (!p || p.bot) return;
-    const a = this.account(p);
+    const a = this.account(p); if (!a) return;
     amount = Math.max(0, Math.round(Number(amount) || 0));
     if (amount && (amount < this.settings.minBet || amount > a.stack)) return;
     a.bet = amount; a.sitOut = !amount; a.ready = !!ready || !amount;

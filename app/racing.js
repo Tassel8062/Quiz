@@ -64,8 +64,9 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 class RacingGame {
-  constructor({ registry, onChange, dataDir, clock }) {
+  constructor({ registry, onChange, dataDir, clock, funds }) {
     this.clock = clock || new Clock();
+    this.funds = funds || (() => null); // tonight's pit: what a player can still stake (null = no pit)
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir, 'racing-ledger.json');
@@ -103,7 +104,9 @@ class RacingGame {
   account(p) {
     let a = this.bank.get(p.id);
     if (!a) {
-      a = { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: this.settings.buyIn, balance: this.settings.buyIn };
+      const f = this.funds(p.id), amt = f == null ? this.settings.buyIn : Math.min(this.settings.buyIn, f);
+      if (amt < this.settings.stake) return null; // not enough left in the pit for a single bet
+      a = { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: amt, balance: amt };
       this.bank.set(p.id, a);
     }
     a.name = p.name; a.avatar = p.avatar; a.colour = p.colour;
@@ -112,7 +115,7 @@ class RacingGame {
   // anyone who's turned up since the last race buys in now
   buyInNewcomers() {
     this.joinedLate = [];
-    for (const p of this.humans()) if (!this.bank.has(p.id)) { this.account(p); if (this.raceNum > 0) this.joinedLate.push(p.id); }
+    for (const p of this.humans()) if (!this.bank.has(p.id)) { if (this.account(p) && this.raceNum > 0) this.joinedLate.push(p.id); }
   }
   totals() {
     let paid = 0, held = 0;

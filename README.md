@@ -101,11 +101,16 @@ Casino-style blackjack against a computer dealer, with **the host as the bank**.
 - **Rules:** 6-deck shoe, dealer stands on all 17s, blackjack pays 3 to 2, double on any two cards, one split (split aces get one card each), the dealer peeks for blackjack. 10, 15 or 25 hands; the game ends early if everyone's skint.
 - It counts towards tonight's money, and the remote's Back button pauses it like every other game.
 
-## Pausing, and tonight's money
+## Pausing, and tonight's money (the pit)
 
-- **Pause:** press **Back** on the remote during any game and pick **Pause** (or the host taps *Pause* on their phone). Everything freezes: countdowns, the race, bingo calls, slot spins and the sound. Press **OK** (or *Carry on* on the host's phone) to pick up exactly where you left off; **Back** while paused lets you end the game instead.
-- **Tonight's money:** Derby Day, Bingo and Chippy Link all feed one running total per player (money put in, money back, up or down), shown on the TV's main menu and on everyone's phone. It's saved on the NAS (`data/night-money.json`), so a restart doesn't lose it.
-- **Reset:** on the main menu the host's phone has *Reset tonight's money*, which clears the running total and any unfinished-game notes.
+- **Pause:** press **Back** on the remote during any game and pick **Pause** (or the host taps *Pause* on their phone). Everything freezes: countdowns, the race, bingo calls, slot spins, blackjack and the sound. Press **OK** (or *Carry on* on the host's phone) to pick up exactly where you left off; **Back** while paused lets you end the game instead.
+- **The pit (how a game night works):** at the start of the night everyone puts money in once, **£10, £15 or £20**, by tapping it on their phone on the main menu (and sending it to the host). Players can top up later; the host can correct anyone's amount with −£5/+£5.
+  - Every money game (Derby Day, Bingo, Chippy Link, Blackjack) then plays **from each player's pit balance**: a game's buy-in is taken from your balance (or whatever you've got left, if less) and whatever you finish with goes straight back. Nobody pays anything between games.
+  - The TV's main menu and everyone's phone show each balance all night.
+  - **End of the night:** the host taps *End the night & pay out*. The TV shows the pay-out table (put in, gets, up/down, and the bank's blackjack result), and the host pays everyone their *Gets*. Then *Paid up: start a new night* clears it all.
+  - Derby Day, Bingo and Chippy Link are player-to-player, so the pit always balances; the only difference is the bank's (the host's) blackjack result.
+- **Without a pit**, the games work as before (each with its own buy-in) and the main menu just shows a running total of everyone's ups and downs.
+- It's all saved on the NAS (`data/night-money.json`), so a restart doesn't lose the night.
 
 ## Sound on the TV
 The TV plays the main sound; phones only play small effects for your own taps. If the TV is silent, press **OK** once on the remote (a yellow "Sound is off" sign shows until you do). To check what the TV's sound is doing, open `http://192.168.1.22:8899/api/diag` on your phone.

@@ -262,6 +262,9 @@ wss.on('connection', (ws, req) => {
       case 'pause': if (who) hub.pause(who); break;
       case 'resume': if (who) hub.resume(who); break;
       case 'resetMoney': if (who) hub.resetMoney(who); break;
+      case 'pit': if (who) hub.pit(who, m); break;
+      case 'endNight': if (who) hub.endNight(who); break;
+      case 'reopenNight': if (who) hub.reopenNight(who); break;
       case 'kick': {
         if (!c.playerId) return;
         const gone = hub.kick(c.playerId, m.id);

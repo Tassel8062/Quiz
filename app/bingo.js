@@ -65,8 +65,9 @@ function makeTicket() {
 }
 
 class BingoGame {
-  constructor({ registry, onChange, dataDir, clock }) {
+  constructor({ registry, onChange, dataDir, clock, funds }) {
     this.clock = clock || new Clock();
+    this.funds = funds || (() => null); // tonight's pit: what a player can still stake (null = no pit)
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir || path.join(__dirname, 'data'), 'bingo-ledger.json');
@@ -157,7 +158,9 @@ class BingoGame {
     this.clearTimers();
     const price = this.settings.price, cards = new Map();
     for (const p of this.humans()) {
-      const want = (this.cards.get(p.id) || { n: p.connected ? 1 : 0 }).n;
+      let want = (this.cards.get(p.id) || { n: p.connected ? 1 : 0 }).n;
+      const f = this.funds(p.id);
+      if (f != null && price > 0) want = Math.min(want, Math.floor(f / price));
       if (!want) continue;
       cards.set(p.id, { tickets: Array.from({ length: want }, makeTicket), dabs: new Set(), lockedUntil: 0 });
       const t = this.tallyFor(p); t.games++; t.cards += want; t.spent += want * price;

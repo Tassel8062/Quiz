@@ -17,8 +17,9 @@ const JACKPOT_SHARE = { MINI: 0.04, MINOR: 0.10, MAJOR: 0.25, GRAND: 0.5 };
 const JACKPOT_FLOOR = { MINI: 10, MINOR: 25, MAJOR: 60, GRAND: 150 };
 
 class ChippyGame {
-  constructor({ registry, onChange, dataDir, clock }) {
+  constructor({ registry, onChange, dataDir, clock, funds }) {
     this.clock = clock || new Clock();
+    this.funds = funds || (() => null); // tonight's pit: what a player can still stake (null = no pit)
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir || path.join(__dirname, 'data'), 'chippy-ledger.json');
@@ -78,9 +79,12 @@ class ChippyGame {
     this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total
     const spins = Math.floor(this.settings.buyIn / this.settings.value);
     for (const p of this.humans()) {
-      this.bank.set(p.id, { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: this.settings.buyIn, won: 0, spins, biggest: 0, features: 0, jackpots: [], share: 0 });
-      this.pot += this.settings.buyIn;
+      const f = this.funds(p.id), amt = f == null ? this.settings.buyIn : Math.floor(Math.min(this.settings.buyIn, f) / this.settings.value) * this.settings.value;
+      if (amt <= 0) continue; // skint: sits this one out
+      this.bank.set(p.id, { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: amt, won: 0, spins: amt / this.settings.value, biggest: 0, features: 0, jackpots: [], share: 0 });
+      this.pot += amt;
     }
+    if (!this.bank.size) { this.resetToLobby(); return this.changed(); }
     this.order = [...this.bank.keys()];
     this.phase = 'playing';
     this.save(false);
