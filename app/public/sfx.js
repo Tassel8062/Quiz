@@ -115,9 +115,9 @@ window.SFX = (function () {
   }
 
   // ---------- galloping hooves for the horse race ----------
-  function gallop(secs) {
+  function gallop(secs, delay = .4) {
     const a = ready(); if (!a) return;
-    const t0 = a.currentTime + .4, end = t0 + secs;
+    const t0 = a.currentTime + delay, end = t0 + secs;
     const out = a.createGain(); out.gain.value = .55; out.connect(master);
     // a herd: several horses, each a three-beat canter, slightly out of step, building up then fading at the line
     for (let h = 0; h < 4; h++) {
@@ -131,6 +131,87 @@ window.SFX = (function () {
         });
       }
     }
+  }
+
+  // ---------- racecourse: crowd bed, bugle, bell and the stalls ----------
+  // A crowd built from layered, slowly wobbling bands of noise: a low murmur that can swell into a roar.
+  const crowd = (function () {
+    let nodes = null;
+    function start(level) {
+      const a = ready(); if (!a) return;
+      if (nodes) return set(level, .8);
+      const out = a.createGain(); out.gain.value = 0.0001; out.connect(master);
+      const bands = [[260, .9, .55], [620, 1.1, .5], [1250, 1.4, .32], [2600, 2, .14]].map(([f, q, v], i) => {
+        const g = a.createGain(); g.gain.value = v; g.connect(out);
+        const fl = filter(a, 'bandpass', f, q, g);
+        const src = a.createBufferSource();
+        if (!noiseBuf) noise(a, a.currentTime, .01, a.createGain());
+        src.buffer = noiseBuf; src.loop = true; src.loopStart = Math.random(); src.connect(fl); src.start(a.currentTime, Math.random() * 1.5);
+        // slow random wobble so it sounds like people, not a fan heater
+        const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = .3 + i * .17 + Math.random() * .2; lg.gain.value = v * .35;
+        lfo.connect(lg).connect(g.gain); lfo.start();
+        return { src, lfo };
+      });
+      nodes = { out, bands };
+      set(level, 1.2);
+    }
+    function set(level, secs = .6) {
+      if (!nodes || !ac) return;
+      const t = ac.currentTime, g = nodes.out.gain;
+      g.cancelScheduledValues(t); g.setValueAtTime(Math.max(.0001, g.value), t); g.linearRampToValueAtTime(Math.max(.0001, level * .9), t + secs);
+    }
+    function stop(secs = 1.5) {
+      if (!nodes || !ac) return;
+      const n = nodes; nodes = null; const t = ac.currentTime;
+      n.out.gain.cancelScheduledValues(t); n.out.gain.setValueAtTime(Math.max(.0001, n.out.gain.value), t); n.out.gain.linearRampToValueAtTime(.0001, t + secs);
+      setTimeout(() => { n.bands.forEach(b => { try { b.src.stop(); b.lfo.stop(); } catch (e) {} }); n.out.disconnect(); }, secs * 1000 + 200);
+    }
+    return { start, set, stop, get on() { return !!nodes; } };
+  })();
+  // "Call to the post" style bugle fanfare
+  function bugle() {
+    const a = ready(); if (!a) return;
+    const notes = [[392, .14], [523, .14], [659, .14], [784, .32], [659, .14], [784, .14], [659, .14], [523, .14], [659, .14], [784, .55], [0, .12], [523, .14], [523, .14], [784, .7]];
+    const rev = a.createConvolver(); rev.buffer = impulse(a, 1.6, 3); const wet = a.createGain(); wet.gain.value = .25; rev.connect(wet).connect(master);
+    let t = a.currentTime + .05;
+    notes.forEach(([f, d]) => {
+      if (f) {
+        const o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter();
+        o.type = 'sawtooth'; o2.type = 'square'; o.frequency.value = f; o2.frequency.value = f * 1.003;
+        const vib = a.createOscillator(), vg = a.createGain(); vib.frequency.value = 5.5; vg.gain.value = f * .006; vib.connect(vg); vg.connect(o.frequency); vg.connect(o2.frequency);
+        lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.linearRampToValueAtTime(2600, t + .04); lp.Q.value = 2;
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .025); g.gain.setValueAtTime(.16, t + d * .8); g.gain.exponentialRampToValueAtTime(.0001, t + d + .02);
+        o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(master); g.connect(rev);
+        [o, o2, vib].forEach(x => { x.start(t); x.stop(t + d + .05); });
+      }
+      t += d;
+    });
+    return t - a.currentTime;
+  }
+  // the starting bell: a fast-ringing electric bell
+  function bell(secs = 1.1) {
+    const a = ready(); if (!a) return;
+    const t0 = a.currentTime;
+    for (let t = 0; t < secs; t += 1 / 22) {
+      [1180, 2730, 4130].forEach((f, i) => {
+        const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f * (1 + (Math.random() - .5) * .004);
+        g.gain.setValueAtTime(.0001, t0 + t); g.gain.exponentialRampToValueAtTime([.07, .035, .02][i], t0 + t + .003); g.gain.exponentialRampToValueAtTime(.0001, t0 + t + .09);
+        o.connect(g).connect(master); o.start(t0 + t); o.stop(t0 + t + .1);
+      });
+    }
+  }
+  // the stalls crashing open: a metal clang over a thump
+  function gates() {
+    const a = ready(); if (!a) return;
+    const t = a.currentTime;
+    const g = a.createGain(); g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.0001, t + .35); g.connect(master);
+    noise(a, t, .35, filter(a, 'bandpass', 1800, .8, g));
+    const th = a.createOscillator(), tg = a.createGain(); th.frequency.setValueAtTime(120, t); th.frequency.exponentialRampToValueAtTime(40, t + .25);
+    tg.gain.setValueAtTime(.8, t); tg.gain.exponentialRampToValueAtTime(.0001, t + .3); th.connect(tg).connect(master); th.start(t); th.stop(t + .32);
+    [523, 1307, 2211, 3570].forEach((f, i) => {
+      const o = a.createOscillator(), og = a.createGain(); o.type = 'triangle'; o.frequency.value = f;
+      og.gain.setValueAtTime(.12 / (i + 1), t); og.gain.exponentialRampToValueAtTime(.0001, t + .9 - i * .15); o.connect(og).connect(master); o.start(t); o.stop(t + 1);
+    });
   }
 
   // ---------- bomb tension: clock ticking faster, heartbeat, fuse fizz, rising drone ----------
@@ -190,7 +271,7 @@ window.SFX = (function () {
   })();
 
   const api = {
-    BUZZERS, play, buzzer, say, sample, tension, gallop,
+    BUZZERS, play, buzzer, say, sample, tension, gallop, crowd, bugle, bell, gates,
     chime(i) { if (ready()) sample('buzz-bell', { vol: .75, rate: [1, 1.12, 1.26, 1.335, 1.5, 1.68, 1.888, 2][i % 8] }); },
     preload(names) { if (ac) preload(names); else pendingList = pendingList.concat(names); },
     preloadAll() {

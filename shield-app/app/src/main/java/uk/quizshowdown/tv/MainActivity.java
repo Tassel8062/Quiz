@@ -198,21 +198,31 @@ public class MainActivity extends Activity {
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
-        if (web != null && (k == KeyEvent.KEYCODE_BACK || k == KeyEvent.KEYCODE_MENU)) {
-            if (e.getAction() == KeyEvent.ACTION_UP) showMenu();
+        if (web != null && k == KeyEvent.KEYCODE_BACK) {
+            // let the game handle Back first (during a game it offers "End game?"); otherwise show the app menu
+            if (e.getAction() == KeyEvent.ACTION_UP) {
+                web.evaluateJavascript("(window.qsBack && window.qsBack()) ? 'yes' : 'no'", r -> {
+                    if (r == null || !r.contains("yes")) showMenu();
+                });
+            }
             return true; // swallow so Back doesn't quit mid-game
+        }
+        if (web != null && k == KeyEvent.KEYCODE_MENU) {
+            if (e.getAction() == KeyEvent.ACTION_UP) showMenu();
+            return true;
         }
         return super.dispatchKeyEvent(e);
     }
 
     private void showMenu() {
-        String[] items = {"Back to the game", "Reload", "Change server address (now " + currentServer() + ")", "Exit"};
+        String[] items = {"Back to the game", "End the current game", "Reload", "Change server address (now " + currentServer() + ")", "Exit"};
         new AlertDialog.Builder(this)
                 .setTitle("Quiz Showdown " + appVersion())
                 .setItems(items, (d, which) -> {
-                    if (which == 1) web.reload();
-                    else if (which == 2) { web.destroy(); web = null; showSetup(null); }
-                    else if (which == 3) finish();
+                    if (which == 1) web.evaluateJavascript("window.qsEndGame && window.qsEndGame()", null);
+                    else if (which == 2) web.reload();
+                    else if (which == 3) { web.destroy(); web = null; showSetup(null); }
+                    else if (which == 4) finish();
                 })
                 .show();
     }

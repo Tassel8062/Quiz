@@ -67,6 +67,8 @@ A second game in the same app. In the lobby, the host picks **Derby Day** on the
 - **Settle up:** at the end the TV and the host's phone show exactly how much to send each person. Late joiners are bought in from the next race.
 - **Safety net:** the money is saved after every race in `data/racing-ledger.json`. If the NAS restarts mid-game, the lobby shows where the money stood.
 
+**Back button:** on the Shield remote, Back during any game shows "End the game?" (◀ ▶ to choose, OK to confirm). In Derby Day it goes straight to the settle-up, and any bets on a race that's running are handed back.
+
 Private betting like this at home among family and friends is fine under the Gambling Act, as long as nobody takes a cut.
 
 ## Updating to a new version

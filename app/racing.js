@@ -11,18 +11,20 @@ const T = { intro: 7000, betting: 35000, lead: 3500, result: 12000, standings: 9
 if (SCALE !== 1) for (const k of Object.keys(T)) T[k] = Math.round(T[k] * SCALE);
 
 const HORSE_NAMES = [
-  'Ee By Gum', 'Mardy Bum', 'Nowt Taken Out', 'Chippy Tea', 'Ey Up Me Duck', 'Barm Cake Barry', 'Proper Gobshite',
-  'Daft Apeth', 'Wazzock', 'Pie And A Pint', 'Kebab Shop Kev', 'Ginnel Gary', 'Pint Of Mild', 'Clarty Arse',
-  'Mucky Pup', 'Bladdered Barry', 'Arse Over Tit', 'Taking The Piss', 'Pissed As A Fart', 'Off Me Tits',
-  'Kebab Down Me Shirt', 'Stag Do Steve', 'Shit The Bed', 'Who Ate All The Pies', 'Get Thi Coat', 'Flat Cap Fred',
-  'Whippet Fast', 'Hot Pot Harry', 'Black Pudding Bob', 'Eccles Cake Eric', 'Vimto Vera', 'Chips And Scraps',
-  'Gravy Wrestler', 'Ten Pints Tony', 'Wetherspoons Wanda', 'Skint Again', 'Tracksuit Trev', 'Blue WKD',
-  'Bobbins', 'Nesh As Owt', 'Our Kid', 'Champion Lad', 'Tha Knows', 'Gizza Brew', 'Pea Wet', 'Parkin Pete',
-  'Butty Muncher', 'Bin Day Bandit', 'Lager Top Larry', 'Mam\'s Taxi', 'Bog Roll Bandit', 'Fanny About',
-  'Knob On A Stick', 'Pigeon Fancier', 'Big Sue\'s Leggings', 'Dog\'s Bollocks', 'Gobby Gaz', 'Rat Arsed',
-  'Lanky Get', 'Jammy Sod', 'Cheeky Nandos', 'Gravy Boat Gaz', 'Steaming Steve', 'Mithering Mick',
-  'Nobhead Nigel', 'Spanner In The Works', 'Bladder Of Lard', 'Kipper Tie Ken', 'Pork Pie Pauline',
-  'Out On The Lash', 'Last Bus Home', 'Pudding Head', 'Smashed On Stella', 'Up The Ginnel', 'Kettle\'s On',
+  // cheeky double entendres
+  'Mount Me Maureen', 'Pulls Out Early', 'Lasts Two Minutes', 'Hard Ride Home', 'Back Door Barry', 'Firm Grip Gary',
+  'Well Hung Juror', 'Tight Fit Tina', 'Saddle Up Sharon', 'Grab Me Reins', 'Stiff Competition', 'Comes Up Short',
+  'Fondle Me Fetlocks', 'Big Package Pete', 'Whip It Out', 'Ride Me Rodney', 'Finishes First', 'Rear Entry Ronnie',
+  'Length Not Width', 'Gets Off At Edge Hill', 'Spit Or Swallow', 'Blows Hot And Cold', 'Up And Over', 'Rides Bareback',
+  'Fumbling In The Dark', 'Bit Of Rough', 'Stroke Of Luck', 'Mam\'s Toyboy', 'Nibble Me Nuts', 'Saucy Sandra',
+  'Easy Ride Eileen', 'Gagging For It', 'Hung Like Our Kid', 'Long Hard Shift', 'Thrust Fund', 'Loose Woman',
+  // northern self-deprecation
+  'Grim Up North', 'Mustn\'t Grumble', 'Could Be Worse', 'Thick As Pig Muck', 'Me Mam Says I\'m Special',
+  'Never Been Kissed In Bolton', 'Born In A Barn', 'Nowt Worth Having', 'Ugly But Honest', 'Face Like A Slapped Arse',
+  'Rained Off Again', 'Wigan Pier Pressure', 'Skint Since 1984', 'Built For Comfort', 'Last Pick At School',
+  'Peaked At Butlins', 'Twice Divorced Dave', 'Living With Me Mam', 'Stuck In Accrington', 'Chips With Everything',
+  'Dressed By Primark', 'Bald As A Coot', 'Ten Stone Wet Through', 'Sunburnt In Morecambe', 'Hasn\'t Got A Pot To Piss In',
+  'Face For Radio', 'Barred From The Legion', 'Dole Office Darling', 'Second Hand Romeo', 'Brew And A Biscuit',
 ];
 const RACE_NAMES = [
   'The Chippy Tea Stakes', 'The Gravy Gold Cup', 'The Boxing Day Bumper', 'The Pie And Peas Plate', 'The Ginnel Handicap',
@@ -181,8 +183,9 @@ class RacingGame {
     }
     this.race.track = this.runRace();
     this.phase = 'race';
-    this.setDeadline(this.race.track.duration);
-    this.schedule(this.race.track.duration + 1200 * SCALE, () => this.settle());
+    const tr = this.race.track;
+    this.setDeadline(tr.delay + tr.duration);
+    this.schedule(tr.delay + tr.duration + 2500 * SCALE, () => this.settle());
     this.changed();
   }
 
@@ -217,7 +220,8 @@ class RacingGame {
       pos[h.n] = arr;
     }
     const winners = deadHeat ? order.slice(0, 2) : order.slice(0, 1);
-    return { step: step * 1000 * SCALE, frames, pos, order, winners, deadHeat, finish, duration: Math.round(end * 1000 * SCALE) };
+    // delay: the bugle, the stalls and the bell before the gates open
+    return { step: step * 1000 * SCALE, frames, pos, order, winners, deadHeat, finish, delay: Math.round(4500 * SCALE), duration: Math.round(end * 1000 * SCALE) };
   }
 
   settle() {
@@ -292,8 +296,8 @@ class RacingGame {
       };
       if (r.track && this.phase !== 'betting') {
         const tr = r.track;
-        v.race.track = { step: tr.step, frames: tr.frames, pos: tr.pos, duration: tr.duration, deadHeat: tr.deadHeat,
-          elapsedMs: this.phase === 'race' ? tr.duration - (this.deadline - this.now()) : tr.duration };
+        v.race.track = { step: tr.step, frames: tr.frames, pos: tr.pos, duration: tr.duration, delay: tr.delay, deadHeat: tr.deadHeat,
+          elapsedMs: this.phase === 'race' ? tr.delay + tr.duration - (this.deadline - this.now()) : tr.delay + tr.duration };
         if (this.phase !== 'race') { v.race.order = tr.order; v.race.winners = tr.winners; }
       }
       if (r.result && this.phase !== 'race') v.race.result = r.result;
