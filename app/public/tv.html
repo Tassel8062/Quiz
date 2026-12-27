@@ -1215,16 +1215,16 @@
     let msg = null;
     if (el < delay) {
       if (el > delay - 1400 && !said.flag) { said.flag = 1; msg = 'The flag\'s up…'; }
-    } else if (!said.off) { said.off = 1; msg = "AND THEY'RE OFF!"; SFX.gates(); SFX.crowd.set(.55, .4); SFX.say('go'); }
+    } else if (!said.off) { said.off = 1; msg = "AND THEY'RE OFF!"; SFX.gates(); SFX.crowd.set(.55, .4); }
     else if (frac > .22 && !said.q && el - commentAt > 2600) { said.q = 1; msg = pick(BACKMARKER).replace('{h}', last.h.name); }
     else if (frac > .36 && !said.mid && el - commentAt > 2600) { said.mid = 1; msg = `${lead.h.name} setting the pace, ${second.h.name} tucked in behind.`; }
     else if (frac > .5 && !said.half && el - commentAt > 2200) { said.half = 1; msg = `Halfway, and it's ${lead.h.name} from ${second.h.name}!`; SFX.crowd.set(.65, 2); }
     else if (frac > .64 && !said.push && el - commentAt > 2400) { said.push = 1; msg = pick(['The jockeys are getting the whips out!', 'They\'re turning for home!', `${second.h.name} is having a go!`, 'Somebody check on the punters, it\'s getting tense.']); SFX.crowd.set(.75, 2); }
-    else if (frac > .78 && !said.fin && el - commentAt > 1500) { said.fin = 1; msg = `Into the final furlong! ${lead.h.name}! ${second.h.name} coming hard!`; SFX.crowd.set(1, 2.5); SFX.play('ooh'); }
+    else if (frac > .78 && !said.fin && el - commentAt > 1500) { said.fin = 1; msg = `Into the final furlong! ${lead.h.name}! ${second.h.name} coming hard!`; SFX.crowd.set(1, 2.5); SFX.roar(); }
     else if (frac > .92 && !said.close && second.p > lead.p - .02 && frac < 1 && el - commentAt > 800) { said.close = 1; msg = `It's neck and neck!`; }
     else if (lastLeader && lead.h.n !== lastLeader && frac < .95 && frac > .1 && el - commentAt > 2600) msg = `${lead.h.name} takes the lead!`;
     if (frac < 1 && el >= delay) lastLeader = lead.h.n;
-    if (msg) { commentAt = el; caption(msg); }
+    if (msg) { commentAt = el; caption(msg); speak(msg.replace(/…/g, '.').replace(/^AND THEY'RE OFF!$/, "And they're off!")); }
   }
   function winnerMoment(h, ps) {
     if (winShown) return; winShown = true;
@@ -1232,8 +1232,9 @@
     const tr = S.race.track, second = ps.slice().sort((a, b) => b.p - a.p)[1];
     const close = tr.deadHeat || (second && second.p > .985);
     const f = document.createElement('div'); f.className = 'rflash'; scene.appendChild(f); setTimeout(() => f.remove(), 800);
-    SFX.crowd.set(1, .2); SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 });
+    SFX.crowd.set(1, .2); SFX.roar(); SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 });
     setTimeout(() => SFX.crowd.set(.35, 3), 2500);
+    setTimeout(() => speak(tr.deadHeat ? `It's a dead heat!` : `${h.name} wins it${close ? ' by a nose' : ''}!`), 600);
     const wins = (tr.deadHeat ? (S.race.horses.filter(x => ps.find(o => o.h.n === x.n && o.p >= 1))) : [h]).slice(0, 2);
     const b = document.createElement('div'); b.className = 'ov winnerbanner bpanel';
     b.innerHTML = `${silkSVG(h)}<div><div class="w1">${tr.deadHeat ? 'Dead heat' : close ? 'Photo finish · Winner' : 'Winner'}</div><div class="w2">${wins.map(x => `${x.n}. ${esc(x.name)}`).join(' & ')}</div></div>`;

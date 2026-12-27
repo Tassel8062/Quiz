@@ -133,105 +133,61 @@ window.SFX = (function () {
     });
   }
 
-  // ---------- galloping hooves for the horse race ----------
-  function gallop(secs, delay = .4) {
-    const a = ready(); if (!a) return;
-    const t0 = a.currentTime + delay, end = t0 + secs;
-    const out = a.createGain(); out.gain.value = .55; out.connect(master);
-    // a herd: several horses, each a three-beat canter, slightly out of step, building up then fading at the line
-    for (let h = 0; h < 4; h++) {
-      const cycle = .36 + h * .013, off = Math.random() * cycle;
-      for (let t = t0 + off; t < end; t += cycle) {
-        const ramp = Math.min(1, (t - t0) / 2.5) * (t > end - 1.2 ? Math.max(0, (end - t) / 1.2) : 1);
-        [0, .07, .15].forEach((d, i) => {
-          const g = a.createGain(), tt = t + d + Math.random() * .01;
-          g.gain.setValueAtTime(.0001, tt); g.gain.exponentialRampToValueAtTime((.22 + i * .05) * ramp + .0002, tt + .006); g.gain.exponentialRampToValueAtTime(.0001, tt + .09);
-          g.connect(out); noise(a, tt, .1, filter(a, 'lowpass', 300 + h * 60, 1.2, g));
-        });
-      }
+  // ---------- looping recordings (crowd bed, hooves) ----------
+  // Uses the same path as every other recording (Web Audio, or plain <audio> on boxes that block it), so it
+  // plays anywhere the quiz sounds play. Returns a handle: set(volume, secs), stop(secs).
+  function loopSample(name, { vol = 1, fadeIn = 1, at = 0 } = {}) {
+    const h = { vol, stopped: false, node: null, el: null, timer: null };
+    const a = ready();
+    if (a) {
+      const go = () => {
+        if (h.stopped) return;
+        const buf = buffers[name]; if (!buf) { preload([name]); h.timer = setTimeout(go, 300); return; }
+        const s = a.createBufferSource(), g = a.createGain(), t = a.currentTime + (h.node ? 0 : at);
+        s.buffer = buf; s.loop = true; s.loopStart = Math.min(.06, buf.duration / 4); s.loopEnd = buf.duration - Math.min(.06, buf.duration / 4);
+        g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(Math.max(.0001, h.vol), t + fadeIn);
+        s.connect(g).connect(master); s.start(t, s.loopStart); diag.webPlays++;
+        h.node = { s, g };
+      };
+      go();
+      h.set = (v, secs = .6) => { h.vol = v; if (!h.node) return; const t = a.currentTime, g = h.node.g.gain; g.cancelScheduledValues(t); g.setValueAtTime(Math.max(.0001, g.value), t); g.linearRampToValueAtTime(Math.max(.0001, v), t + secs); };
+      h.stop = (secs = 1) => { h.stopped = true; clearTimeout(h.timer); if (!h.node) return; const n = h.node; h.set(0, secs); setTimeout(() => { try { n.s.stop(); } catch (e) {} n.g.disconnect(); }, secs * 1000 + 100); };
+    } else {
+      // <audio> fallback: loop the element and fade the volume by hand
+      let fadeT = null; const el = new Audio(`/sfx/${name}.mp3`); el.loop = true; el.volume = 0; h.el = el;
+      const ramp = (to, secs, done) => { clearInterval(fadeT); const from = el.volume, steps = Math.max(1, Math.round(secs * 20)); let i = 0;
+        fadeT = setInterval(() => { i++; el.volume = Math.max(0, Math.min(1, (from + (to - from) * i / steps) * 1)); if (i >= steps) { clearInterval(fadeT); done && done(); } }, 50); };
+      h.timer = setTimeout(() => { if (h.stopped) return; const p = el.play(); diag.mediaPlays++; if (p && p.catch) p.catch(e => { diag.mediaErrors++; diag.lastError = String(e && e.name || e); }); ramp(Math.min(1, h.vol * volume), fadeIn); }, at * 1000);
+      h.set = (v, secs = .6) => { h.vol = v; if (!h.stopped) ramp(Math.min(1, v * volume), secs); };
+      h.stop = (secs = 1) => { h.stopped = true; clearTimeout(h.timer); ramp(0, secs, () => el.pause()); };
     }
+    return h;
   }
 
-  // ---------- racecourse: crowd bed, bugle, bell and the stalls ----------
-  // A crowd built from layered, slowly wobbling bands of noise: a low murmur that can swell into a roar.
+  // ---------- racecourse: recordings for the crowd, hooves, bugle, bell and stalls ----------
+  // (the hooves are layered gallop recordings; the crowd is built from applause recordings - see CREDITS)
   const crowd = (function () {
-    let nodes = null;
-    function start(level) {
-      const a = ready(); if (!a) return;
-      if (nodes) return set(level, .8);
-      const out = a.createGain(); out.gain.value = 0.0001; out.connect(master);
-      const bands = [[260, .9, .55], [620, 1.1, .5], [1250, 1.4, .32], [2600, 2, .14]].map(([f, q, v], i) => {
-        const g = a.createGain(); g.gain.value = v; g.connect(out);
-        const fl = filter(a, 'bandpass', f, q, g);
-        const src = a.createBufferSource();
-        if (!noiseBuf) noise(a, a.currentTime, .01, a.createGain());
-        src.buffer = noiseBuf; src.loop = true; src.loopStart = Math.random(); src.connect(fl); src.start(a.currentTime, Math.random() * 1.5);
-        // slow random wobble so it sounds like people, not a fan heater
-        const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = .3 + i * .17 + Math.random() * .2; lg.gain.value = v * .35;
-        lfo.connect(lg).connect(g.gain); lfo.start();
-        return { src, lfo };
-      });
-      nodes = { out, bands };
-      set(level, 1.2);
-    }
-    function set(level, secs = .6) {
-      if (!nodes || !ac) return;
-      const t = ac.currentTime, g = nodes.out.gain;
-      g.cancelScheduledValues(t); g.setValueAtTime(Math.max(.0001, g.value), t); g.linearRampToValueAtTime(Math.max(.0001, level * .9), t + secs);
-    }
-    function stop(secs = 1.5) {
-      if (!nodes || !ac) return;
-      const n = nodes; nodes = null; const t = ac.currentTime;
-      n.out.gain.cancelScheduledValues(t); n.out.gain.setValueAtTime(Math.max(.0001, n.out.gain.value), t); n.out.gain.linearRampToValueAtTime(.0001, t + secs);
-      setTimeout(() => { n.bands.forEach(b => { try { b.src.stop(); b.lfo.stop(); } catch (e) {} }); n.out.disconnect(); }, secs * 1000 + 200);
-    }
-    return { start, set, stop, get on() { return !!nodes; } };
+    let h = null;
+    const lvl = x => Math.min(1.2, x * 1.4);
+    return {
+      start(level) { if (h) return h.set(lvl(level), .8); h = loopSample('race-crowd', { vol: lvl(level), fadeIn: 1.5 }); },
+      set(level, secs = .6) { if (h) h.set(lvl(level), secs); },
+      stop(secs = 1.5) { if (h) { h.stop(secs); h = null; } },
+      get on() { return !!h; },
+    };
   })();
-  // "Call to the post" style bugle fanfare
-  function bugle() {
-    const a = ready(); if (!a) return;
-    const notes = [[392, .14], [523, .14], [659, .14], [784, .32], [659, .14], [784, .14], [659, .14], [523, .14], [659, .14], [784, .55], [0, .12], [523, .14], [523, .14], [784, .7]];
-    const rev = a.createConvolver(); rev.buffer = impulse(a, 1.6, 3); const wet = a.createGain(); wet.gain.value = .25; rev.connect(wet).connect(master);
-    let t = a.currentTime + .05;
-    notes.forEach(([f, d]) => {
-      if (f) {
-        const o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter();
-        o.type = 'sawtooth'; o2.type = 'square'; o.frequency.value = f; o2.frequency.value = f * 1.003;
-        const vib = a.createOscillator(), vg = a.createGain(); vib.frequency.value = 5.5; vg.gain.value = f * .006; vib.connect(vg); vg.connect(o.frequency); vg.connect(o2.frequency);
-        lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.linearRampToValueAtTime(2600, t + .04); lp.Q.value = 2;
-        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .025); g.gain.setValueAtTime(.16, t + d * .8); g.gain.exponentialRampToValueAtTime(.0001, t + d + .02);
-        o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(master); g.connect(rev);
-        [o, o2, vib].forEach(x => { x.start(t); x.stop(t + d + .05); });
-      }
-      t += d;
-    });
-    return t - a.currentTime;
+  function gallop(secs, delay = .4) {
+    const h = loopSample('race-gallop', { vol: .05, fadeIn: .1, at: delay });
+    setTimeout(() => h.set(.95, 2.5), delay * 1000 + 100);
+    setTimeout(() => h.set(.0001, 1.4), Math.max(0, (delay + secs - 1.4) * 1000));
+    setTimeout(() => h.stop(.3), (delay + secs) * 1000);
+    return h;
   }
-  // the starting bell: a fast-ringing electric bell
-  function bell(secs = 1.1) {
-    const a = ready(); if (!a) return;
-    const t0 = a.currentTime;
-    for (let t = 0; t < secs; t += 1 / 22) {
-      [1180, 2730, 4130].forEach((f, i) => {
-        const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f * (1 + (Math.random() - .5) * .004);
-        g.gain.setValueAtTime(.0001, t0 + t); g.gain.exponentialRampToValueAtTime([.07, .035, .02][i], t0 + t + .003); g.gain.exponentialRampToValueAtTime(.0001, t0 + t + .09);
-        o.connect(g).connect(master); o.start(t0 + t); o.stop(t0 + t + .1);
-      });
-    }
-  }
-  // the stalls crashing open: a metal clang over a thump
-  function gates() {
-    const a = ready(); if (!a) return;
-    const t = a.currentTime;
-    const g = a.createGain(); g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.0001, t + .35); g.connect(master);
-    noise(a, t, .35, filter(a, 'bandpass', 1800, .8, g));
-    const th = a.createOscillator(), tg = a.createGain(); th.frequency.setValueAtTime(120, t); th.frequency.exponentialRampToValueAtTime(40, t + .25);
-    tg.gain.setValueAtTime(.8, t); tg.gain.exponentialRampToValueAtTime(.0001, t + .3); th.connect(tg).connect(master); th.start(t); th.stop(t + .32);
-    [523, 1307, 2211, 3570].forEach((f, i) => {
-      const o = a.createOscillator(), og = a.createGain(); o.type = 'triangle'; o.frequency.value = f;
-      og.gain.setValueAtTime(.12 / (i + 1), t); og.gain.exponentialRampToValueAtTime(.0001, t + .9 - i * .15); o.connect(og).connect(master); o.start(t); o.stop(t + 1);
-    });
-  }
+  function bugle() { sample('race-bugle', { vol: .85 }); return 4.4; }
+  function bell() { sample('race-bell', { vol: .7 }); }
+  function gates() { sample('race-gates', { vol: .9 }); setTimeout(() => sample('race-neigh', { vol: .55 }), 250); }
+  function roar() { sample('race-roar', { vol: 1 }); }
+
 
   // ---------- slot machine reels: a mechanical whirr ----------
   function reelWhirr(secs) {
@@ -387,11 +343,11 @@ window.SFX = (function () {
   })();
 
   const api = {
-    BUZZERS, play, buzzer, say, sample, tension, music, gallop, crowd, bugle, bell, gates, reelWhirr,
+    BUZZERS, play, buzzer, say, sample, tension, music, gallop, crowd, bugle, bell, gates, roar, loopSample, reelWhirr,
     chime(i) { if (ready()) sample('buzz-bell', { vol: .75, rate: [1, 1.12, 1.26, 1.335, 1.5, 1.68, 1.888, 2][i % 8] }); },
     preload(names) { if (ac) preload(names); else pendingList = pendingList.concat(names); },
     preloadAll() {
-      api.preload(['slam', 'drum-hit', 'whoosh', 'pop', 'bubble', 'tick', 'correct', 'wrong', 'timeup', 'applause-small', 'applause-big', 'fireworks', 'fanfare', 'countup', 'sparkle',
+      api.preload(['race-crowd', 'race-gallop', 'race-bugle', 'race-bell', 'race-gates', 'race-neigh', 'race-roar', 'slam', 'drum-hit', 'whoosh', 'pop', 'bubble', 'tick', 'correct', 'wrong', 'timeup', 'applause-small', 'applause-big', 'fireworks', 'fanfare', 'countup', 'sparkle',
         'clock', 'heartbeat', 'riser', 'boom', 'explosion', 'thunder', 'ooh', 'snore', ...Object.values(BUZZERS).filter(b => b.sample).map(b => b.sample),
         ...['round', 'final-round', '1', '2', '3', '4', '5', 'its-a-tie', 'game-over', 'congratulations', 'hurry-up', 'time-over', 'go', 'ready'].map(w => 'vo-' + w)]);
     },

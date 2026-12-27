@@ -8,3 +8,9 @@ Quiz Showdown sound effects. All CC0 1.0 (public domain), no attribution require
 Converted to mono MP3 and loudness-normalised for the game.
 - "80 CC0 creature SFX", "40 CC0 water / splash / slime SFX", "75 CC0 breaking / falling / hit SFX" by rubberduck
   and "Fantasy sound effects (tinysized)" (opengameart.org, CC0): woof, burp, roar, splash, glass smash, cork pop, ooh, snore
+- Derby Day race sounds:
+  - race-gallop: built from "Gallop" 1 & 2 by Alan McKinney (alanmcki), freesound.org/s/403026, CC BY 3.0
+    (via the AntumMT/mod-sounds collection), layered into a herd
+  - race-neigh: horse neigh by foxen10 (freesound.org), CC0
+  - race-crowd / race-roar: built from the SFX Kit applause recordings (Wyzowl, CC0), slowed and layered
+  - race-bugle / race-bell / race-gates: made for this game
