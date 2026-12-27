@@ -80,6 +80,29 @@
   @keyframes blink { 0%,100% { opacity: .3; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
 
   .seg { display: flex; gap: 6px; }
+  .bhead2 { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+  .bnow { flex: none; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--bc) 50%, #222); box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+  .bnow b { width: 64%; height: 64%; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; font-family: var(--title); font-size: 26px; font-weight: 400; }
+  .bcall { flex: 1; min-width: 0; }
+  .bcall .sm { font-size: 13px; opacity: .8; } .bcall .sm b { color: var(--yellow); }
+  .bcall .cl { font-family: var(--title); font-size: 19px; text-transform: uppercase; line-height: 1.1; margin: 2px 0 5px; }
+  .recent2 { display: flex; gap: 4px; }
+  .recent2 .mb { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: var(--title); font-size: 13px; color: var(--ink); background: radial-gradient(circle at 35% 30%, #fff 0 15%, var(--bc)); opacity: .75; }
+  .recent2 .mb.now { opacity: 1; outline: 3px solid #fff; }
+  .tickets { display: flex; flex-direction: column; gap: 10px; }
+  .ticket { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; background: #fff6d8; border: var(--ol); border-radius: 10px; padding: 5px; box-shadow: 5px 5px 0 var(--ink); }
+  .tc { aspect-ratio: 1 / 1.15; border-radius: 6px; border: 2px solid rgba(10,10,31,.2); background: #fff; color: var(--ink); font-family: var(--title); font-size: 19px; display: grid; place-items: center; position: relative; padding: 0; }
+  .tc.blank { background: repeating-linear-gradient(45deg, #f0e2b8 0 6px, #f7edcf 6px 12px); border-color: transparent; }
+  .tc.dab::after { content: ''; position: absolute; inset: 8%; border-radius: 50%; background: var(--dab, rgba(255,46,136,.72)); mix-blend-mode: multiply; animation: dabin .2s ease-out; }
+  .tc.dab span { position: relative; z-index: 1; color: #fff; text-shadow: 0 1px 2px #000; }
+  @keyframes dabin { from { transform: scale(1.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  .tc.nope { animation: tshake .35s; }
+  @keyframes tshake { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-3px); } }
+  .bmsg { min-height: 20px; text-align: center; font-weight: 900; font-size: 14px; color: var(--yellow); margin: 8px 0 4px; }
+  .btn.claim { background: var(--red); color: #fff; font-size: 34px; padding: 16px; animation: none; }
+  .btn.claim:disabled { opacity: .45; }
+  .claimmsg { text-align: center; font-family: var(--title); font-size: 24px; text-transform: uppercase; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.12); }
+  .claimmsg.good { background: var(--mint); color: var(--ink); }
   .rcloth { flex: none; width: 40px; height: 40px; border-radius: 9px; border: var(--ol); background: var(--silk); display: inline-grid; place-items: center; font-family: var(--title); font-size: 24px; color: var(--ink); text-shadow: 0 0 3px #fff; }
   .rstars { color: #f5a400; font-size: 14px; letter-spacing: .04em; } .rstars i { color: #ccc; font-style: normal; }
   .hlist { display: flex; flex-direction: column; gap: 7px; }
@@ -250,7 +273,7 @@
 
   function meBar() {
     const m = me(); if (!m) return '';
-    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : fmt(m.score)}</div></div>`;
+    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'bingo' ? (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '') : fmt(m.score)}</div></div>`;
   }
   function topLine() {
     if (!S.round) return '';
@@ -460,10 +483,81 @@
       ${S.isHost ? `<button class="btn go" id="againBtn">New Derby Day</button>` : ''}${meBar()}`;
   }
 
+  // ================= Eyes Down Bingo =================
+  const BCOL = ['#ff4d6d', '#ffd60a', '#2bd9a5', '#1e9bff', '#a855f7', '#ff8a00', '#22e1ff', '#ff5fd2', '#8cff4d'];
+  const bcol = n => BCOL[Math.min(8, Math.floor((n - (n === 90 ? 1 : 0)) / 10))];
+  const bset = () => { const b = hostSettings.bingo = hostSettings.bingo || { speed: 4500, tickets: 1 }; return b; };
+  let bingoMsg = '';
+  function bLobbyScreen() {
+    const m = me(), host = P(S.hostId);
+    const changeBtn = `<button class="btn alt" id="editBtn">✏️ Change name, face, colour or buzzer</button>`;
+    if (S.isHost) {
+      const b = bset();
+      const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-bs="${key}:${v}" class="${b[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
+      return `<div class="grow">${gamePicker()}
+        <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the caller</span></div>
+          <div class="lbl">Calling speed</div>${seg('speed', [6500, 4500, 3000], v => ({ 6500: 'Steady', 4500: 'Normal', 3000: 'Rapid' })[v])}
+          <div style="height:12px"></div><div class="lbl">Tickets each</div>${seg('tickets', [1, 2], v => v === 1 ? '1 ticket' : '2 tickets')}</div>
+        <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
+        <div style="height:12px"></div>${changeBtn}</div>
+        <div style="height:12px"></div><button class="btn go" id="bStartBtn">Eyes down! Start</button>
+        <button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+    }
+    return `${gamePicker()}<div class="centre"><div class="huge bob">🎱</div><div class="big">You're in!</div>
+      <div class="mid">Your bingo card will appear here. Waiting for <b>${esc(host ? host.name : 'the host')}</b> to start…</div>${waitSpin()}</div>
+      ${changeBtn}<button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+  }
+  // the card stays put between balls (so taps never get lost); only the header and the claim button are redrawn
+  function bHeadHTML() {
+    const last = S.last;
+    const recent = S.called.slice(-6).reverse().map((n, i) => `<span class="mb ${i === 0 ? 'now' : ''}" style="--bc:${bcol(n)}">${n}</span>`).join('');
+    return `<div class="bnow" style="--bc:${last ? bcol(last) : '#555'}"><b>${last || '…'}</b></div>
+      <div class="bcall"><div class="sm">Playing for <b>${esc(S.prize.name)}</b></div><div class="cl">${S.paused && !last ? 'Eyes down…' : esc(S.call || '')}</div><div class="recent2">${recent}</div></div>`;
+  }
+  function bClaimHTML() {
+    const c = S.myCard, locked = c.lockedFor > 0, mine = S.lastWin && S.lastWin.ids.includes(S.youId);
+    if (S.phase === 'win') return `<div class="claimmsg ${mine ? 'good' : ''}">${mine ? `🎉 You won ${esc(S.lastWin.name.toLowerCase())}!` : `${esc(S.lastWin.ids.map(id => (P(id) || {}).name).join(' & '))} won ${esc(S.lastWin.name.toLowerCase())}`}</div>`;
+    if (locked) return `<button class="btn claim" disabled>🚫 Benched for a false call</button>`;
+    return `<button class="btn claim" id="claimBtn" ${S.paused ? 'disabled' : ''}>${S.prize.id === 'house' ? 'HOUSE!' : S.prize.id === 'two' ? 'Two lines!' : 'Line!'}</button>`;
+  }
+  const ticketSig = () => S.myCard ? JSON.stringify(S.myCard.tickets) : '';
+  function bPlayScreen() {
+    const c = S.myCard;
+    if (!c) return `<div class="centre"><div class="huge">👀</div><div class="big">Watching this one</div><div class="mid">You'll get a card next game.</div></div>${meBar()}`;
+    const dabs = new Set(c.dabs);
+    const tickets = c.tickets.map(g => `<div class="ticket" style="--dab:${pc(me())}cc">${g.map(row => row.map(n => n == null ? '<div class="tc blank"></div>'
+      : `<button class="tc ${dabs.has(n) ? 'dab' : ''}" data-dab="${n}"><span>${n}</span></button>`).join('')).join('')}</div>`).join('');
+    return `<div class="bhead2" id="bhead">${bHeadHTML()}</div>
+      <div class="tickets" id="btix" data-sig="${esc(ticketSig())}">${tickets}</div>
+      <div class="bmsg" id="bmsg">${esc(bingoMsg)}</div>
+      <div id="bclaim">${bClaimHTML()}</div>${hostBar()}${meBar()}`;
+  }
+  function bPatch() {
+    const tix = document.getElementById('btix');
+    if (!tix || tix.dataset.sig !== ticketSig() || !['playing', 'win'].includes(S.phase)) return false;
+    document.getElementById('bhead').innerHTML = bHeadHTML();
+    document.getElementById('bclaim').innerHTML = bClaimHTML();
+    const dabs = new Set(S.myCard.dabs);
+    tix.querySelectorAll('.tc[data-dab]').forEach(el => el.classList.toggle('dab', dabs.has(Number(el.dataset.dab))));
+    document.getElementById('bmsg').textContent = bingoMsg;
+    return true;
+  }
+  function bOverScreen() {
+    const mine = S.winners.filter(w => w.ids.includes(S.youId));
+    return `<div class="centre"><div class="huge pop">${mine.length ? '🏆' : '🎱'}</div><div class="big">${mine.length ? `You won ${mine.map(w => S.prizes.find(p => p.id === w.prize).name.toLowerCase()).join(' and ')}!` : 'Not your night'}</div>
+      <div class="mid">${mine.length ? 'Look at you, bingo royalty.' : 'There\'s always next time. Or not.'}</div></div>
+      ${S.isHost ? `<button class="btn go" id="againBtn">New game</button>` : ''}${meBar()}`;
+  }
+
   // ---------- render ----------
   function keyFor() {
     if (!S || !S.youId || !me()) return 'join:' + (S ? JSON.stringify(S.players.map(p => [p.colour, p.avatar])) : '') + joinErr + JSON.stringify(prof);
     const m = me();
+    if (S.game === 'bingo') {
+      let k = ['bingo', S.phase, S.called && S.called.length, S.paused, m.name, m.avatar, m.colour, S.isHost, JSON.stringify(S.myCard && { d: S.myCard.dabs, l: S.myCard.lockedFor > 0 }), JSON.stringify(S.winners), JSON.stringify(hostSettings.bingo), bingoMsg].join('|');
+      if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
+      return k;
+    }
     if (S.game === 'racing') {
       let k = ['racing', S.phase, S.raceNum, m.name, m.avatar, m.colour, S.isHost, JSON.stringify(S.me), JSON.stringify(S.myBet), S.myPass, JSON.stringify(slip), JSON.stringify(hostSettings.racing), JSON.stringify(S.settings)].join('|');
       if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
@@ -496,7 +590,9 @@
     }
     const numEl = document.getElementById('numIn'), numVal = numEl ? numEl.value : '', numFocus = numEl && document.activeElement === numEl;
     let fn;
-    if (S.game === 'racing') fn = { lobby: rLobbyScreen, betting: rBetScreen, race: rRaceScreen, result: rResultScreen, gameOver: rOverScreen }[S.phase];
+    if (S.game === 'bingo' && bPatch()) return;
+    if (S.game === 'bingo') fn = { lobby: bLobbyScreen, playing: bPlayScreen, win: bPlayScreen, gameOver: bOverScreen }[S.phase];
+    else if (S.game === 'racing') fn = { lobby: rLobbyScreen, betting: rBetScreen, race: rRaceScreen, result: rResultScreen, gameOver: rOverScreen }[S.phase];
     else fn = { lobby: lobbyScreen, roundIntro: introScreen, question: controller, reveal: revealScreen, bombExplode: explodeScreen, roundScores: () => scoresScreen(false), gameOver: () => scoresScreen(true) }[S.phase];
     $app.innerHTML = fn ? fn() : '';
     const n2 = document.getElementById('numIn'); if (n2 && numVal) { n2.value = numVal; } if (n2 && numFocus) n2.focus();
@@ -570,6 +666,15 @@
     }
     if (t.id === 'editBtn') { openSheet(); return; }
     if (t.dataset.game) { conn.send({ type: 'pickGame', game: t.dataset.game }); return; }
+    if (t.dataset.bs) { const [k, v] = t.dataset.bs.split(':'); bset()[k] = Number(v); saveSettings(); return; }
+    if (t.id === 'bStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: bset() }); return; }
+    if (t.dataset.dab) {
+      const n = Number(t.dataset.dab);
+      if (t.classList.contains('dab') || (S.called || []).includes(n)) { conn.send({ type: 'dab', n }); t.classList.toggle('dab'); vib(25); SFX.play('pop'); bingoMsg = ''; }
+      else { t.classList.remove('nope'); void t.offsetWidth; t.classList.add('nope'); vib([30, 40, 30]); bingoMsg = `${n} hasn't been called yet, you cheeky sod`; const b = document.getElementById('bmsg'); if (b) b.textContent = bingoMsg; }
+      return;
+    }
+    if (t.id === 'claimBtn') { conn.send({ type: 'claim' }); vib(150); SFX.buzzer(me().sound); return; }
     if (t.dataset.rs) { const [k, v] = t.dataset.rs.split(':'); rset()[k] = Number(v); saveSettings(); return; }
     if (t.id === 'rStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: rset() }); return; }
     if (t.dataset.horse) { slip.horse = Number(t.dataset.horse); SFX.play && SFX.play('pop'); key = ''; render(); return; }

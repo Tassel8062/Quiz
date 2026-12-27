@@ -73,6 +73,7 @@ QRCode.toString(JOIN_URL, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', c
 
 // ---------- game ----------
 const clients = new Set(); // {ws, role, playerId}
+let tvDiag = null; // the TV's latest sound report
 const hub = new Hub({ getQuestions: allQuestions, onChange: () => broadcast(), dataDir: DATA_DIR });
 
 let pending = false;
@@ -177,6 +178,7 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, { ok: true });
     }
     if (p === '/healthz') return json(res, 200, { ok: true, players: hub.players.length, mode: hub.mode, phase: hub.active.phase });
+    if (p === '/api/diag') return json(res, 200, tvDiag || { note: 'The TV has not reported in yet. Open the game on the TV and wait 10 seconds.' });
     if (p === '/api/racing-ledger') return json(res, 200, hub.racing.last || {});
 
     const file = ROUTES[p] || p.replace(/^\/+/, '');
@@ -219,6 +221,8 @@ wss.on('connection', (ws, req) => {
       case 'leave': if (c.playerId) { hub.leave(c.playerId); c.playerId = null; sendState(c); } break;
       case 'bet': if (c.playerId && hub.mode === 'racing') hub.racing.bet(c.playerId, m.horse); break;
       case 'pickGame': if (who) hub.pickGame(who, m.game); break;
+      case 'dab': if (c.playerId && hub.mode === 'bingo') hub.bingo.dab(c.playerId, m.n); break;
+      case 'claim': if (c.playerId && hub.mode === 'bingo') hub.bingo.claim(c.playerId); break;
       case 'toLobby': if (who) hub.toLobby(who); break;
       case 'answer':
         if (c.playerId && hub.mode === 'quiz') hub.quiz.answer(c.playerId, m.choice);
@@ -237,6 +241,7 @@ wss.on('connection', (ws, req) => {
         break;
       }
       case 'ping': send(c, { type: 'pong', t: m.t }); break;
+      case 'diag': if (c.role === 'tv' && m.diag && typeof m.diag === 'object') tvDiag = { at: new Date().toISOString(), ...m.diag }; break;
     }
   });
 

@@ -37,8 +37,22 @@ window.SFX = (function () {
         .then(buf => { buffers[n] = buf; }).catch(() => { delete loading[n]; });
     });
   }
+  // fallback: play recordings through plain <audio> elements, which Android TV allows when Web Audio is blocked
+  const media = {}; const diag = { mediaPlays: 0, mediaErrors: 0, webPlays: 0, lastError: '' };
+  function mediaSample(name, { vol = 1, rate = 1, at = 0 } = {}) {
+    try {
+      const list = media[name] || (media[name] = []);
+      let el = list.find(x => x.paused || x.ended);
+      if (!el) { if (list.length >= 4) el = list[0]; else { el = new Audio(`/sfx/${name}.mp3`); el.preload = 'auto'; list.push(el); } }
+      const go = () => { el.currentTime = 0; el.volume = Math.max(0, Math.min(1, vol * volume)); el.playbackRate = rate;
+        const p = el.play(); diag.mediaPlays++; if (p && p.catch) p.catch(e => { diag.mediaErrors++; diag.lastError = String(e && e.name || e); }); };
+      at > 0 ? setTimeout(go, at * 1000) : go();
+      return true;
+    } catch (e) { diag.mediaErrors++; diag.lastError = String(e); return false; }
+  }
   function sample(name, { vol = 1, rate = 1, at = 0 } = {}) {
-    const a = ready(); if (!a) return false;
+    const a = ready(); if (!a) return mediaSample(name, { vol, rate, at });
+    diag.webPlays++;
     const buf = buffers[name]; if (!buf) { preload([name]); return false; }
     const s = a.createBufferSource(), g = a.createGain();
     s.buffer = buf; s.playbackRate.value = rate; g.gain.value = vol;
@@ -103,7 +117,12 @@ window.SFX = (function () {
     streak() { sample('sparkle', { vol: .7 }); },
     fanfare() { sample('fanfare', { vol: .9 }); sample('fireworks', { vol: .6, at: .2 }); sample('applause-big', { vol: .7, at: .3 }); },
   };
-  function play(name) { const a = ready(); if (!a) return; if (name === 'drumroll') return drumroll(a); if (FX[name]) FX[name](); }
+  const FALLBACK = { sting: 'whoosh', join: 'pop', tock: 'tick', tickSoft: 'tick', countBeep: 'tick', score: 'countup', streak: 'sparkle', drumroll: 'drum-hit' };
+  function play(name) {
+    const a = ready();
+    if (!a) { const f = ['correct', 'wrong', 'pop', 'whoosh', 'timeup', 'boom', 'fanfare', 'tick', 'ooh', 'slam'].includes(name) ? name : FALLBACK[name]; if (f) mediaSample(f); return; }
+    if (name === 'drumroll') return drumroll(a); if (FX[name]) FX[name]();
+  }
 
   // ---------- announcer ----------
   function say(...words) {
@@ -281,6 +300,7 @@ window.SFX = (function () {
     },
     preloadBuzzers() { api.preload(Object.values(BUZZERS).filter(b => b.sample).map(b => b.sample).concat(['correct', 'wrong', 'pop', 'clock', 'heartbeat', 'explosion', 'boom', 'riser'])); },
     unlock() { const a = ctx(); return !!(a && a.state === 'running'); },
+    diag() { return { webAudio: ac ? ac.state : (window.AudioContext || window.webkitAudioContext ? 'not started' : 'not supported'), sampleRate: ac ? ac.sampleRate : null, loaded: Object.keys(buffers).length, ...diag, ua: navigator.userAgent }; },
     get unlocked() { return !!(ac && ac.state === 'running'); },
     setVolume(v) { volume = v; if (master) master.gain.value = v; },
   };

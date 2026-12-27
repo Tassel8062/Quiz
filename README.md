@@ -71,6 +71,18 @@ A second game in the same app. In the lobby, the host picks **Derby Day** on the
 
 Private betting like this at home among family and friends is fine under the Gambling Act, as long as nobody takes a cut.
 
+## Eyes Down Bingo 🎱
+The third game. Pick it in the lobby on the host's phone (or ◀ ▶ on the remote).
+
+- Proper UK 90-ball bingo: each phone gets a real ticket (3 rows, 15 numbers), or two if the host picks 2 tickets each.
+- The TV draws the balls with the traditional calls ("Legs eleven", "Two fat ladies"), lights up the 1–90 board and shows who's close.
+- **You tap off the numbers yourself.** A number that hasn't been called can't be dabbed.
+- Prizes in order: **one line**, **two lines**, **full house**. Press the big button on your phone to claim. Claim wrongly and you're benched for 10 seconds. If two people have it at once, they share it. Sit on a win without claiming and the TV will tell everyone.
+- The host picks the calling speed (steady, normal or rapid).
+
+## Sound on the TV
+The TV plays the main sound; phones only play small effects for your own taps. If the TV is silent, press **OK** once on the remote (a yellow "Sound is off" sign shows until you do). To check what the TV's sound is doing, open `http://192.168.1.22:8899/api/diag` on your phone.
+
 ## Updating to a new version
 
 **Private repo?** Create a GitHub *fine-grained* access token with read-only **Contents** access to just this repo. Save it on the NAS in `/share/Docker_Config/quiz-showdown/.github-token` and `update.sh` will use it. Each update also saves the latest Shield app to `http://192.168.1.22:8899/shield.apk`, so the Shield's Downloader app can install from your NAS instead of GitHub.

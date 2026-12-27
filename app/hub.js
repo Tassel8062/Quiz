@@ -3,10 +3,12 @@
 const path = require('path');
 const { Game, COLOURS, AVATARS, SOUNDS } = require('./game');
 const { RacingGame } = require('./racing');
+const { BingoGame } = require('./bingo');
 
 const GAMES = [
   { id: 'quiz', name: 'Quiz Showdown', emoji: '🎤', tagline: 'Buzz in, beat the bomb, win the crown' },
   { id: 'racing', name: 'Derby Day', emoji: '🏇', tagline: 'Back a horse, share the pot, settle up at the end' },
+  { id: 'bingo', name: 'Eyes Down Bingo', emoji: '🎱', tagline: 'Balls on the telly, dab your card, shout house' },
 ];
 
 class Hub {
@@ -15,18 +17,19 @@ class Hub {
     this.onChange = onChange;
     this.quiz = new Game({ getQuestions, onChange, registry: this.registry });
     this.racing = new RacingGame({ registry: this.registry, onChange, dataDir: dataDir || path.join(__dirname, 'data') });
+    this.bingo = new BingoGame({ registry: this.registry, onChange });
     this.mode = 'quiz';
     this.quiz.resetToLobby();
   }
   get players() { return this.registry.list; }
-  get active() { return this.mode === 'racing' ? this.racing : this.quiz; }
+  get active() { return { racing: this.racing, bingo: this.bingo }[this.mode] || this.quiz; }
   host() { return this.players.find(p => p.connected && !p.bot) || this.players.find(p => !p.bot) || null; }
   isHost(id) { const h = this.host(); return !!h && h.id === id; }
   allowed(who) { return who === 'tv' || this.isHost(who); }
   idle() { const a = this.active; return a.phase === 'lobby' || a.phase === 'gameOver'; }
 
   join(m) { return this.quiz.join(m); }
-  setConnected(id, v) { this.quiz.setConnected(id, v); if (this.mode === 'racing') this.racing.setConnected(id, v); }
+  setConnected(id, v) { this.quiz.setConnected(id, v); if (this.mode !== 'quiz') this.active.setConnected(id, v); }
   kick(by, id) { const p = this.quiz.kick(by, id); if (p) this.racing.onGone(p.id); return p; }
   leave(id) { this.quiz.leave(id); this.racing.onGone(id); }
   updateProfile(id, m) { this.quiz.updateProfile(id, m); }
@@ -52,8 +55,8 @@ class Hub {
 
   view(forId, joinInfo) {
     const common = { colours: COLOURS, avatars: AVATARS, sounds: SOUNDS, games: GAMES, minPlayers: 1, hostId: this.host() ? this.host().id : null };
-    const v = this.mode === 'racing'
-      ? { ...common, ...this.racing.view(forId), mode: 'racing', ...(joinInfo || {}) }
+    const v = this.mode !== 'quiz'
+      ? { ...common, ...this.active.view(forId), mode: this.mode, ...(joinInfo || {}) }
       : { ...common, game: 'quiz', ...this.quiz.view(forId, null), mode: 'quiz', ...(joinInfo || {}) };
     if (forId) {
       v.youId = forId;

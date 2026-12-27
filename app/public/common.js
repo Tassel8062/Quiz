@@ -104,6 +104,14 @@ window.QS = (function () {
     raceSettle: ['{name} cleans up! {loser}, you might want to sit down.', '{name} is the big winner. {loser} is paying for the taxi home.',
       'Champagne for {name}. Tap water for {loser}.', '{name} takes the bookies to the cleaners. {loser}, there\'s always next Christmas.'],
   });
+  Object.assign(MORE, {
+    bingoLobby: ['Eyes down! Phones out, glasses on, teeth in.', 'Proper bingo, like the Mecca, but with less chain smoking.', 'Get your dabbing finger warmed up. No, not like that.',
+      'Remember: shout too early and we will all laugh at you.'],
+    bingoLine: ['{name} gets the line! Don\'t spend it all at once.', 'A line for {name}. Smug face activated.', 'Line! {name} is now unbearable. Thanks for that.',
+      '{name} with the line. Somebody check their card, I don\'t trust them.'],
+    bingoHouse: ['HOUSE! {name} cleans up! Drinks are on {name}.', 'Full house for {name}! The rest of you were close. Not really.', '{name} takes the house! Your nan would be proud. Jealous, but proud.',
+      'House! {name} has peaked. It\'s all downhill from here.'],
+  });
   for (const k of Object.keys(MORE)) QUIPS[k] = (QUIPS[k] || []).concat(MORE[k]);
   function quip(kind, name) {
     const list = QUIPS[kind] || [''];

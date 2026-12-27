@@ -293,6 +293,55 @@
   #endbox .opt.sel { background: var(--yellow); box-shadow: var(--sh); transform: scale(1.08); }
   #endbox .opt.danger.sel { background: var(--red); color: #fff; }
   #endbox small { display: block; margin-top: calc(var(--u)*1.4); font-size: calc(var(--u)*1.3); opacity: .6; }
+  /* ================= Eyes Down Bingo ================= */
+  body.bingo #stage { background: radial-gradient(ellipse 90% 70% at 30% 0%, #6b1f7a 0%, #3a0f4f 45%, #16052a 100%); }
+  body.bingo .beam, body.bingo .floor { opacity: .35; }
+  .bgtop { display: flex; align-items: center; justify-content: space-between; height: calc(var(--u)*4.4); flex: none; }
+  .prizes { display: flex; gap: calc(var(--u)*.8); }
+  .prz { font-family: var(--title); text-transform: uppercase; font-size: calc(var(--u)*1.7); padding: calc(var(--u)*.35) calc(var(--u)*1.1); border-radius: calc(var(--u)*.7); border: var(--ol); background: rgba(255,255,255,.12); color: rgba(255,255,255,.6); }
+  .prz.now { background: var(--yellow); color: var(--ink); box-shadow: var(--sh); transform: rotate(-2deg) scale(1.08); }
+  .prz.done { background: #2bd9a5; color: var(--ink); }
+  .bgmain { flex: 1; display: grid; grid-template-columns: calc(var(--u)*40) 1fr; gap: calc(var(--u)*2.4); align-items: center; min-height: 0; }
+  .caller { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u)*1.2); }
+  .machine { position: relative; width: calc(var(--u)*30); height: calc(var(--u)*24); }
+  .globe { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: calc(var(--u)*18); height: calc(var(--u)*18); border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), rgba(255,255,255,.08) 40%, rgba(120,180,255,.1) 70%, rgba(255,255,255,.25));
+    border: calc(var(--u)*.35) solid rgba(255,255,255,.65); box-shadow: inset 0 0 calc(var(--u)*2) rgba(255,255,255,.35), 0 0 calc(var(--u)*3) rgba(180,120,255,.5); overflow: hidden; }
+  .globe i { position: absolute; width: calc(var(--u)*2.4); height: calc(var(--u)*2.4); border-radius: 50%; animation: tumble var(--d) ease-in-out infinite alternate; box-shadow: inset calc(var(--u)*-.3) calc(var(--u)*-.3) 0 rgba(0,0,0,.25); }
+  @keyframes tumble { 0% { transform: translate(0,0); } 33% { transform: translate(var(--x1), var(--y1)); } 66% { transform: translate(var(--x2), var(--y2)); } 100% { transform: translate(var(--x3), var(--y3)); } }
+  .chute { position: absolute; left: 50%; top: calc(var(--u)*17); width: calc(var(--u)*4); height: calc(var(--u)*3); margin-left: calc(var(--u)*-2); background: linear-gradient(90deg, #888, #ddd, #888); border-radius: 0 0 calc(var(--u)*1) calc(var(--u)*1); }
+  .bigball { position: absolute; left: 50%; bottom: 0; width: calc(var(--u)*13); height: calc(var(--u)*13); margin-left: calc(var(--u)*-6.5); border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--bc) 45%, color-mix(in srgb, var(--bc) 55%, #000) 100%); box-shadow: 0 calc(var(--u)*.8) calc(var(--u)*2) rgba(0,0,0,.5); animation: ballout .9s cubic-bezier(.2,1.4,.4,1) both; }
+  .bigball b { width: 58%; height: 58%; border-radius: 50%; background: #fff; display: grid; place-items: center; font-family: var(--title); font-weight: 400; font-size: calc(var(--u)*5); color: var(--ink); box-shadow: inset 0 calc(var(--u)*-.3) 0 rgba(0,0,0,.15); }
+  @keyframes ballout { from { transform: translateY(calc(var(--u)*-9)) scale(.25) rotate(-200deg); opacity: 0; } 60% { opacity: 1; } to { transform: none; } }
+  .callline { font-family: var(--title); text-transform: uppercase; font-size: calc(var(--u)*3); text-align: center; line-height: 1.05; min-height: calc(var(--u)*6.4); }
+  .callline small { display: block; color: var(--yellow); font-size: .75em; }
+  .recent { display: flex; gap: calc(var(--u)*.6); align-items: center; }
+  .recent span { font-size: calc(var(--u)*1.2); opacity: .7; text-transform: uppercase; font-weight: 900; }
+  .mball { width: calc(var(--u)*3.6); height: calc(var(--u)*3.6); border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--bc) 50%, color-mix(in srgb, var(--bc) 55%, #000)); font-family: var(--title); font-size: calc(var(--u)*1.5); color: var(--ink); }
+  .mball b { width: 66%; height: 66%; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 400; }
+  .flashboard { display: grid; grid-template-columns: repeat(10, 1fr); gap: calc(var(--u)*.45); background: rgba(10,4,25,.65); border: calc(var(--u)*.25) solid rgba(255,255,255,.25); border-radius: calc(var(--u)*1.2); padding: calc(var(--u)*1); }
+  .fn { height: calc(var(--u)*3.6); border-radius: calc(var(--u)*.5); display: grid; place-items: center; font-family: var(--title); font-size: calc(var(--u)*2); color: rgba(255,255,255,.18); background: rgba(255,255,255,.04); }
+  .fn.on { color: var(--ink); background: radial-gradient(circle at 40% 35%, #fff, var(--bc)); box-shadow: 0 0 calc(var(--u)*1) var(--bc); }
+  .fn.new { animation: fnpop 1s ease-out; }
+  @keyframes fnpop { 0% { transform: scale(1.8); } 100% { transform: none; } }
+  .bgfoot { display: flex; gap: calc(var(--u)*1); justify-content: center; flex-wrap: wrap; padding: calc(var(--u)*.8) 0 calc(var(--u)*1); flex: none; }
+  .need { display: flex; align-items: center; gap: calc(var(--u)*.6); background: #fff; color: var(--ink); border: var(--ol); box-shadow: var(--sh); border-radius: calc(var(--u)*3); padding: calc(var(--u)*.2) calc(var(--u)*1.1) calc(var(--u)*.2) calc(var(--u)*.3); font-weight: 900; font-size: calc(var(--u)*1.5); }
+  .need .head { width: calc(var(--u)*3.2); height: calc(var(--u)*3.2); font-size: calc(var(--u)*1.9); }
+  .need.hot { background: var(--yellow); animation: sweat .5s ease-in-out infinite alternate; }
+  .need.hot1 { background: var(--red); color: #fff; animation: sweat .3s ease-in-out infinite alternate; }
+  @keyframes sweat { from { transform: rotate(-2deg); } to { transform: rotate(2deg) scale(1.05); } }
+  .bgover { position: absolute; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(10,4,25,.55); }
+  .bgover .card2 { text-align: center; animation: pop .5s cubic-bezier(.2,1.6,.4,1) both; }
+  .bgover .big { font-family: var(--title); font-size: calc(var(--u)*13); color: var(--yellow); -webkit-text-stroke: calc(var(--u)*.4) var(--ink); paint-order: stroke fill; text-shadow: calc(var(--u)*.5) calc(var(--u)*.7) 0 var(--ink); text-transform: uppercase; line-height: 1; }
+  .bgover .who { display: flex; gap: calc(var(--u)*1.4); justify-content: center; margin-top: calc(var(--u)*1.4); }
+  .bgover .who .chip { font-size: calc(var(--u)*2.4); }
+  .bgover .who .head { width: calc(var(--u)*5); height: calc(var(--u)*5); font-size: calc(var(--u)*3); }
+  .banner2 { position: absolute; left: 50%; top: calc(var(--u)*5.5); transform: translateX(-50%); z-index: 70; }
+  .bgres { margin: calc(var(--u)*1.4) auto 0; display: flex; flex-direction: column; gap: calc(var(--u)*1); width: calc(var(--u)*64); }
+  .bgres .row { display: grid; grid-template-columns: calc(var(--u)*20) 1fr; align-items: center; background: #fff; color: var(--ink); border: var(--ol); box-shadow: var(--sh); border-radius: calc(var(--u)*1.2); padding: calc(var(--u)*.8) calc(var(--u)*1.6); font-weight: 900; font-size: calc(var(--u)*2.2); }
+  .bgres .row b { font-family: var(--title); font-weight: 400; text-transform: uppercase; color: #8a1fa0; }
+  .bgres .row .head { width: calc(var(--u)*3.6); height: calc(var(--u)*3.6); font-size: calc(var(--u)*2.2); display: inline-grid; vertical-align: middle; margin-right: calc(var(--u)*.6); }
   .pod.off { opacity: .35; }
   .ans.dim.isjoke { opacity: .75; filter: none; }
   .ans .stamp.joke { --bg: #fff; --fg: var(--ink); --r: -8deg; opacity: 1; }
@@ -447,6 +496,8 @@
   function soundHint() { const ok = SFX.unlock(); document.getElementById('soundhint').hidden = ok; }
   setTimeout(soundHint, 800);
   setInterval(() => { if (!SFX.unlocked) soundHint(); else document.getElementById('soundhint').hidden = true; }, 2500);
+  // report how sound is doing, so the host can check it at /api/diag
+  setInterval(() => { try { conn.send({ type: 'diag', diag: SFX.diag() }); } catch (e) {} }, 10000);
 
   const conn = QS.connect('tv', msg => { if (msg.type === 'state') { if (msg.build) { if (window.__build && window.__build !== msg.build) return location.reload(); window.__build = msg.build; } prev = S; S = msg.state; onState(); } },
     ok => { document.getElementById('conn').textContent = ok ? '' : 'Reconnecting to game server…'; });
@@ -672,6 +723,12 @@
 
   // ---------- render ----------
   function keyFor(s) {
+    if (s.game === 'bingo') {
+      let k = 'bingo:' + s.phase + ':' + s.called.length + ':' + s.paused + ':' + JSON.stringify(s.winners) + ':' + (s.falseCall ? s.falseCall.at : '') + ':' + s.sleeper;
+      k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected, p.needs]));
+      if (s.phase === 'lobby') k += s.hostId + (s.qrSvg ? 1 : 0);
+      return k;
+    }
     if (s.game === 'racing') {
       let k = 'racing:' + s.phase + ':' + s.raceNum;
       if (s.phase === 'lobby') k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected])) + s.hostId + (s.qrSvg ? 1 : 0) + JSON.stringify(s.settings) + !!s.last;
@@ -692,11 +749,13 @@
     const k = keyFor(S);
     if (k !== screenKey) {
       screenKey = k;
-      const lp = S.game + ':' + S.phase + ':' + (S.raceNum || '') + ':' + S.roundIndex + ':' + S.qNum + ':' + (S.bomb ? S.bomb.number : '') + ':' + (S.caseNum || '') + ':' + (S.taskNum || '');
-      if (lp !== linePhase) { linePhase = lp; line = S.game === 'racing' ? racingLine() : pickLine(); }
+      const lp = S.game + ':' + S.phase + ':' + (S.raceNum || '') + ':' + (S.lastWin ? S.lastWin.prize : '') + ':' + S.roundIndex + ':' + S.qNum + ':' + (S.bomb ? S.bomb.number : '') + ':' + (S.caseNum || '') + ':' + (S.taskNum || '');
+      if (lp !== linePhase) { linePhase = lp; line = S.game === 'racing' ? racingLine() : S.game === 'bingo' ? bingoLine() : pickLine(); }
       document.body.classList.toggle('racing', S.game === 'racing');
+      document.body.classList.toggle('bingo', S.game === 'bingo');
       let fn;
       if (S.game === 'racing') fn = { lobby: rLobby, betting: rBetting, race: rRace, result: rResult, gameOver: rGameOver }[S.phase];
+      else if (S.game === 'bingo') fn = { lobby: bLobby, playing: bPlay, win: bPlay, gameOver: bOver }[S.phase];
       else fn = { lobby, roundIntro, question: questionScreen, reveal: revealScreen, bombExplode: explodeScreen, roundScores: scoresScreen, gameOver: gameOverScreen }[S.phase];
       towerFrom = null;
       if (isFC()) {
@@ -715,7 +774,7 @@
       requestAnimationFrame(() => requestAnimationFrame(() => {
         document.querySelectorAll('.lane .bar[data-h]').forEach(el => { el.style.height = `calc(var(--u)*${(1 + el.dataset.h * 17).toFixed(2)})`; });
       }));
-      if (S.phase === 'gameOver' && S.game !== 'racing') confetti(); else $fx.innerHTML = '';
+      if ((S.phase === 'gameOver' && S.game !== 'racing') || (S.phase === 'win' && S.game === 'bingo')) confetti(); else $fx.innerHTML = '';
     } else {
       const pods = document.getElementById('podiums');
       if (pods) pods.outerHTML = podiumsHTML();
@@ -1186,10 +1245,96 @@
     return true;
   }
 
+  // ================= Eyes Down Bingo =================
+  const BCOL = ['#ff4d6d', '#ffd60a', '#2bd9a5', '#1e9bff', '#a855f7', '#ff8a00', '#22e1ff', '#ff5fd2', '#8cff4d'];
+  const bcol = n => BCOL[Math.min(8, Math.floor((n - (n === 90 ? 1 : 0)) / 10))];
+  const ball = (n, cls = 'mball') => `<div class="${cls}" style="--bc:${bcol(n)}"><b>${n}</b></div>`;
+  function bLobby() {
+    const host = P(S.hostId);
+    const chips = S.players.map(p => `<div class="chip">${head(p)}${esc(p.name)}${p.id === S.hostId ? ' ★' : ''}</div>`).join('');
+    return `<div class="lobby rlobby">
+      <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
+      <div class="lright">${gameTabs()}<div class="title y" style="font-size:calc(var(--u)*8)">Eyes<br><span style="color:#fff">Down!</span> 🎱</div>
+        <div class="bubble rules">Proper 90-ball bingo. The balls come out on the telly and your <b>card is on your phone</b>. <b>Tap off</b> each number yourself, no help!
+          First to call a <b>line</b>, then <b>two lines</b>, then a <b>full house</b> wins. Call it wrong and you're <b>benched</b>.</div>
+        <div class="money" style="justify-content:flex-start">${chips || '<span class="hint">Nobody here yet…</span>'}</div>
+        <div class="hint">${host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : 'Scan the code with your phone camera to join.'}</div></div></div>`;
+  }
+  function prizeBar() {
+    const done = new Set(S.winners.map(w => w.prize));
+    return `<div class="prizes">${S.prizes.map(p => `<span class="prz ${done.has(p.id) ? 'done' : p.id === S.prize.id ? 'now' : ''}">${done.has(p.id) ? '✓ ' : ''}${esc(p.name)}</span>`).join('')}</div>`;
+  }
+  function globe() {
+    let h = '';
+    for (let i = 0; i < 16; i++) {
+      const R = () => `calc(var(--u)*${(Math.random() * 12 - 6).toFixed(1)})`;
+      h += `<i style="left:${20 + Math.random() * 50}%;top:${25 + Math.random() * 45}%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,${BCOL[i % 9]} 55%);--d:${(.35 + Math.random() * .5).toFixed(2)}s;--x1:${R()};--y1:${R()};--x2:${R()};--y2:${R()};--x3:${R()};--y3:${R()}"></i>`;
+    }
+    return `<div class="globe">${h}</div><div class="chute"></div>`;
+  }
+  function bPlay() {
+    const called = new Set(S.called), last = S.last;
+    const live = S.players.filter(p => p.connected);
+    const needs = live.slice().sort((a, b) => (a.needs ?? 99) - (b.needs ?? 99)).map(p => {
+      const n = p.needs, cls = n === 1 ? 'hot1' : n === 2 ? 'hot' : '';
+      return `<div class="need ${cls}">${head(p)}${esc(p.name)} · ${n === 0 ? 'got it!' : n === 1 ? 'needs 1!' : `${n} to go`}${p.wins.length ? ' ' + p.wins.map(w => '🏆').join('') : ''}</div>`;
+    }).join('');
+    const flash = Array.from({ length: 90 }, (_, i) => i + 1).map(n => `<div class="fn ${called.has(n) ? 'on' : ''} ${n === last ? 'new' : ''}" style="--bc:${bcol(n)}">${n}</div>`).join('');
+    const recent = S.called.slice(-6, -1).reverse().map(n => ball(n)).join('');
+    let mid;
+    if (S.paused && !last) mid = `<div class="callline">Eyes down…<small>Look in for the first ball</small></div>`;
+    else mid = `<div class="callline">${esc(S.call || '')}…<small>Number ${last}</small></div>`;
+    let over = '';
+    if (S.phase === 'win' && S.lastWin) {
+      const ws = S.lastWin.ids.map(id => P(id)).filter(Boolean);
+      over = `<div class="bgover"><div class="card2"><div class="big">${S.lastWin.prize === 'house' ? 'House!' : S.lastWin.prize === 'two' ? 'Two lines!' : 'Line!'}</div>
+        <div class="who">${ws.map(p => `<div class="chip">${head(p)}${esc(p.name)}</div>`).join('')}</div>
+        <div style="margin-top:calc(var(--u)*1.6)"><span class="bubble" style="display:inline-block">${esc(line)}</span></div></div></div>`;
+    }
+    const fc = S.falseCall && P(S.falseCall.id), sl = S.sleeper && P(S.sleeper);
+    const banner = S.phase === 'playing' && fc ? `<div class="banner2"><span class="sticker" style="--bg:var(--red);--fg:#fff;font-size:calc(var(--u)*2.4)">🚫 False call! ${esc(fc.name)} is benched</span></div>`
+      : S.phase === 'playing' && sl ? `<div class="banner2"><span class="sticker" style="font-size:calc(var(--u)*2.2)">😴 Oi ${esc(sl.name)}! Check your card, you've got it!</span></div>` : '';
+    return `<div class="bgtop">${prizeBar()}<span class="sticker" style="--bg:#fff;--r:2deg">Ball ${S.called.length} of 90</span></div>
+      <div class="bgmain"><div class="caller"><div class="machine">${globe()}${last ? `<div class="bigball" style="--bc:${bcol(last)}"><b>${last}</b></div>` : ''}</div>${mid}
+        <div class="recent">${recent ? '<span>Before that</span>' + recent : ''}</div></div>
+        <div class="flashboard">${flash}</div></div>
+      <div class="bgfoot">${needs}</div>${banner}${over}`;
+  }
+  function bOver() {
+    const rows = S.prizes.map(pr => {
+      const w = S.winners.find(x => x.prize === pr.id);
+      const who = w ? w.ids.map(id => P(id)).filter(Boolean).map(p => `${head(p)}${esc(p.name)}`).join(' & ') : '<span style="opacity:.5">Nobody</span>';
+      return `<div class="row"><b>${esc(pr.name)}</b><div>${who}${w ? ` <small style="opacity:.6;font-size:.65em">on ball ${w.ball}</small>` : ''}</div></div>`;
+    }).join('');
+    return `<div style="text-align:center;margin-top:calc(var(--u)*1)"><div class="title y" style="font-size:calc(var(--u)*7)">That's the game! 🎱</div>
+      <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1.2)">${esc(line)}</span></div>
+      <div class="bgres">${rows}</div>
+      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.6)">Press <b>OK</b> for another game, or <b>Back</b> for the main menu.</div>`;
+  }
+  function bingoLine() {
+    const s = S, nm = id => ((P(id) || {}).name || 'someone');
+    if (s.phase === 'lobby') return quip('bingoLobby');
+    if (s.phase === 'win' && s.lastWin) return quip(s.lastWin.prize === 'house' ? 'bingoHouse' : 'bingoLine', s.lastWin.ids.map(nm).join(' and '));
+    if (s.phase === 'gameOver') { const h = s.winners.find(w => w.prize === 'house'); return h ? quip('bingoHouse', h.ids.map(nm).join(' and ')) : quip('bingoLobby'); }
+    return '';
+  }
+  function bingoSounds() {
+    if (!prev || prev.game !== 'bingo') return;
+    const s = S, p = prev;
+    if (s.phase === 'lobby') for (const x of s.players) { const b = p.players.find(y => y.id === x.id); if (!b || b.sound !== x.sound) { SFX.buzzer(x.sound); break; } }
+    if (s.called.length > p.called.length) { SFX.play('whoosh'); setTimeout(() => SFX.sample('bubble', { vol: .9 }), 350); setTimeout(() => SFX.play('pop'), 700); }
+    if (s.phase === 'win' && p.phase !== 'win') { const w = s.lastWin && P(s.lastWin.ids[0]); if (w) SFX.buzzer(w.sound); setTimeout(() => { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 }); }, 400); }
+    if (s.falseCall && (!p.falseCall || p.falseCall.at !== s.falseCall.at)) { SFX.play('wrong'); setTimeout(() => SFX.play('ooh'), 300); }
+    if (s.sleeper && !p.sleeper) SFX.sample('snore');
+    if (s.phase === 'gameOver' && p.phase !== 'gameOver') { SFX.play('drumroll'); setTimeout(() => { SFX.play('fanfare'); SFX.say('congratulations'); }, 1500); }
+    if (s.phase === 'playing' && p.phase === 'lobby') SFX.play('sting');
+  }
+
   // ---------- sounds ----------
   function sounds() {
     if (!prev) return;
     if (S.game !== 'racing' && SFX.crowd.on) SFX.crowd.stop(1);
+    if (S.game === 'bingo') { if (SFX.tension.running) SFX.tension.stop(); bingoSounds(); return; }
     if (S.game === 'racing' || prev.game === 'racing') { if (SFX.tension.running) SFX.tension.stop(); if (S.game === 'racing') racingSounds(); return; }
     const s = S, p = prev;
     const before = id => p.players.find(x => x.id === id);
