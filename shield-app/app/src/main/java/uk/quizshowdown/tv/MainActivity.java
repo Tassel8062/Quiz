@@ -18,6 +18,8 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
+import android.speech.tts.TextToSpeech;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -37,6 +39,7 @@ import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.URL;
 import java.util.Collections;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -59,11 +62,31 @@ public class MainActivity extends Activity {
     private TextView setupStatus;
     private EditText setupInput;
     private boolean loadFailed = false;
+    private TextToSpeech tts;
+    private volatile boolean ttsReady = false;
+
+    /** Lets the game speak out loud with the Shield's own voice (window.ShieldTTS.speak). */
+    public class TtsBridge {
+        @JavascriptInterface public boolean ready() { return ttsReady; }
+        @JavascriptInterface public boolean speak(String text) {
+            if (!ttsReady || text == null) return false;
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "qs");
+            return true;
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        tts = new TextToSpeech(this, status -> {
+            if (status == TextToSpeech.SUCCESS) {
+                int r = tts.setLanguage(Locale.UK);
+                if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) tts.setLanguage(Locale.ENGLISH);
+                tts.setSpeechRate(0.92f);
+                ttsReady = true;
+            }
+        });
         showGame(currentServer());
     }
 
@@ -107,6 +130,7 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         web.setWebChromeClient(new WebChromeClient());
+        web.addJavascriptInterface(new TtsBridge(), "ShieldTTS");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
@@ -415,6 +439,7 @@ public class MainActivity extends Activity {
         stopScan();
         ui.removeCallbacks(retryTick);
         if (web != null) web.destroy();
+        if (tts != null) tts.shutdown();
         super.onDestroy();
     }
 }

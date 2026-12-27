@@ -1251,6 +1251,16 @@
     return true;
   }
 
+  // the bingo caller's voice: the Shield's own text-to-speech, or the browser's voice elsewhere
+  function speak(text) {
+    try { if (window.ShieldTTS && window.ShieldTTS.speak(text)) return true; } catch (e) {}
+    try {
+      if (!window.speechSynthesis) return false;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text), v = speechSynthesis.getVoices().find(x => /en.GB/i.test(x.lang));
+      if (v) u.voice = v; u.lang = 'en-GB'; u.rate = .92; speechSynthesis.speak(u); return true;
+    } catch (e) { return false; }
+  }
   // ================= Eyes Down Bingo =================
   const BCOL = ['#ff4d6d', '#ffd60a', '#2bd9a5', '#1e9bff', '#a855f7', '#ff8a00', '#22e1ff', '#ff5fd2', '#8cff4d'];
   const bcol = n => BCOL[Math.min(8, Math.floor((n - (n === 90 ? 1 : 0)) / 10))];
@@ -1328,7 +1338,13 @@
     if (!prev || prev.game !== 'bingo') return;
     const s = S, p = prev;
     if (s.phase === 'lobby') for (const x of s.players) { const b = p.players.find(y => y.id === x.id); if (!b || b.sound !== x.sound) { SFX.buzzer(x.sound); break; } }
-    if (s.called.length > p.called.length) { SFX.play('whoosh'); setTimeout(() => SFX.sample('bubble', { vol: .9 }), 350); setTimeout(() => SFX.play('pop'), 700); }
+    if (s.called.length > p.called.length) {
+      SFX.play('whoosh'); setTimeout(() => SFX.sample('bubble', { vol: .9 }), 350); setTimeout(() => SFX.play('pop'), 700);
+      setTimeout(() => speak(`${s.call}. Number ${s.last}.`), 900);
+    }
+    if (s.phase === 'playing' && p.phase === 'lobby') setTimeout(() => speak('Eyes down, look in!'), 1200);
+    if (s.phase === 'win' && p.phase !== 'win' && s.lastWin) setTimeout(() => speak(`${s.lastWin.name}! Congratulations ${s.lastWin.ids.map(id => (P(id) || {}).name).join(' and ')}.`), 1800);
+    if (s.falseCall && (!p.falseCall || p.falseCall.at !== s.falseCall.at)) setTimeout(() => speak(`False call! ${(P(s.falseCall.id) || {}).name}, sit down.`), 900);
     if (s.phase === 'win' && p.phase !== 'win') { const w = s.lastWin && P(s.lastWin.ids[0]); if (w) SFX.buzzer(w.sound); setTimeout(() => { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 }); }, 400); }
     if (s.falseCall && (!p.falseCall || p.falseCall.at !== s.falseCall.at)) { SFX.play('wrong'); setTimeout(() => SFX.play('ooh'), 300); }
     if (s.sleeper && !p.sleeper) SFX.sample('snore');
