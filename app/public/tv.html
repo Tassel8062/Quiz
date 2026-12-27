@@ -168,10 +168,42 @@
   @keyframes gallop { from { transform: scaleX(-1) translateY(0) rotate(-3deg); } to { transform: scaleX(-1) translateY(calc(var(--u)*-.7)) rotate(3deg); } }
   .runner .cloth { width: calc(var(--u)*2.8); height: calc(var(--u)*2.8); font-size: calc(var(--u)*1.7); margin-left: calc(var(--u)*-1.4); z-index: 2; }
   .lname { position: absolute; left: calc(var(--u)*.4); font-weight: 900; font-size: calc(var(--u)*1.25); color: #fff; text-shadow: 0 calc(var(--u)*.15) 0 var(--ink); top: calc(var(--u)*.2); }
-  .commentary { margin: calc(var(--u)*1.4) auto 0; font-size: calc(var(--u)*2.4); min-height: calc(var(--u)*4.6); display: flex; align-items: center; }
-  .order { display: flex; gap: calc(var(--u)*.6); justify-content: center; margin-top: calc(var(--u)*1.2); align-items: center; }
+  .commentary { margin: calc(var(--u)*.6) auto 0; font-size: calc(var(--u)*2.4); min-height: calc(var(--u)*4.6); display: flex; align-items: center; }
+  .order { display: flex; gap: calc(var(--u)*.6); justify-content: center; margin-top: calc(var(--u)*.9); align-items: center; }
   .order .cloth { width: calc(var(--u)*3.6); height: calc(var(--u)*3.6); font-size: calc(var(--u)*2.1); transition: transform .3s; }
   .order span { font-family: var(--title); font-size: calc(var(--u)*1.6); margin-right: calc(var(--u)*.4); }
+  .scene { position: relative; margin: calc(var(--u)*1) calc(var(--u)*-2.4) 0; height: calc(var(--u)*37); flex: none; overflow: hidden; border-top: calc(var(--u)*.3) solid var(--ink); border-bottom: calc(var(--u)*.3) solid var(--ink); }
+  .scene .layer { position: absolute; left: 0; right: 0; background-repeat: repeat-x; }
+  .scene .sky { top: 0; bottom: 0; background: linear-gradient(#7cc8ff, #c9ecff 45%, #e8f7ff); }
+  .scene .hills { top: calc(var(--u)*1); height: calc(var(--u)*9); }
+  .scene .stand { top: calc(var(--u)*3.2); height: calc(var(--u)*12); }
+  .scene .rail { top: calc(var(--u)*14.4); height: calc(var(--u)*2.6); z-index: 2; }
+  .scene .turf { top: calc(var(--u)*16.4); bottom: 0; z-index: 1; box-shadow: inset 0 calc(var(--u)*.8) calc(var(--u)*.8) rgba(0,0,0,.2); }
+  .scene .front { bottom: calc(var(--u)*-1.2); height: calc(var(--u)*5.2); z-index: 40; }
+  .scene .world { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; z-index: 5; will-change: transform; }
+  .runner2 { position: absolute; left: 0; top: calc(var(--u)*(13.4 + var(--lane) * 2.25)); width: calc(var(--u)*(8.6 + var(--lane) * .5)); will-change: transform; }
+  .hsvg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*.2) rgba(0,0,0,.3)); }
+  .hsvg .leg { animation: legswing .44s ease-in-out infinite alternate; }
+  .hsvg .bob { animation: hbob .22s ease-in-out infinite alternate; }
+  .hsvg .tail { transform-origin: 30px 46px; animation: tailf .44s ease-in-out infinite alternate; }
+  @keyframes legswing { from { transform: rotate(-36deg); } to { transform: rotate(30deg); } }
+  @keyframes hbob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+  @keyframes tailf { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+  .runner2.stopped .leg { animation-duration: .8s; } .runner2.stopped .bob { animation-duration: .4s; }
+  .postlabel2 { position: absolute; left: 30%; top: calc(var(--u)*-1.4); font-family: var(--title); font-size: calc(var(--u)*2); color: #fff; -webkit-text-stroke: calc(var(--u)*.22) var(--ink); paint-order: stroke fill; white-space: nowrap; }
+  .fpole { position: absolute; top: calc(var(--u)*9.6); width: calc(var(--u)*.6); height: calc(var(--u)*6.4); background: repeating-linear-gradient(#e11d48 0 calc(var(--u)*1), #fff calc(var(--u)*1) calc(var(--u)*2)); border: calc(var(--u)*.15) solid var(--ink); z-index: 3; }
+  .fpole span { position: absolute; top: calc(var(--u)*-2.4); left: 50%; transform: translateX(-50%); background: #fff; color: var(--ink); border: calc(var(--u)*.2) solid var(--ink); border-radius: calc(var(--u)*.4); padding: 0 calc(var(--u)*.4); font-family: var(--title); font-size: calc(var(--u)*1.4); }
+  .fpole span:empty { display: none; }
+  .fline { position: absolute; top: calc(var(--u)*16.4); bottom: 0; width: calc(var(--u)*1.2); background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / calc(var(--u)*1.2) calc(var(--u)*1.2); z-index: 4; opacity: .9; }
+  .fpost { position: absolute; top: calc(var(--u)*7.4); height: calc(var(--u)*9.6); width: calc(var(--u)*1); margin-left: calc(var(--u)*.1); background: repeating-linear-gradient(#e11d48 0 calc(var(--u)*1.2), #fff calc(var(--u)*1.2) calc(var(--u)*2.4)); border: calc(var(--u)*.2) solid var(--ink); z-index: 3; }
+  .fpost span { position: absolute; top: calc(var(--u)*-2.8); left: 50%; transform: translateX(-50%) rotate(-3deg); background: var(--yellow); border: var(--ol); border-radius: calc(var(--u)*.6); padding: calc(var(--u)*.1) calc(var(--u)*.8); font-family: var(--title); font-size: calc(var(--u)*1.8); color: var(--ink); }
+  .minimap { position: absolute; left: 22%; right: 22%; top: calc(var(--u)*1); height: calc(var(--u)*3); z-index: 50; }
+  .mmbar { position: absolute; left: 0; right: 0; top: 50%; height: calc(var(--u)*.9); margin-top: calc(var(--u)*-.45); background: rgba(10,10,31,.55); border: calc(var(--u)*.2) solid #fff; border-radius: 9px; }
+  .mmflag { position: absolute; right: calc(var(--u)*-2.6); top: 0; font-size: calc(var(--u)*2.2); }
+  .mmh { position: absolute; top: 0; transform: translateX(-50%); }
+  .mmh .cloth { width: calc(var(--u)*2.6); height: calc(var(--u)*2.6); font-size: calc(var(--u)*1.5); }
+  .togo { position: absolute; right: calc(var(--u)*1.4); top: calc(var(--u)*1); z-index: 50; font-family: var(--title); text-transform: uppercase; font-size: calc(var(--u)*1.7); background: #fff; color: var(--ink); border: var(--ol); border-radius: calc(var(--u)*.6); padding: calc(var(--u)*.1) calc(var(--u)*.8); }
+  .togo:empty { display: none; }
   /* results */
   .winhorse { display: flex; align-items: center; gap: calc(var(--u)*2); justify-content: center; margin-top: calc(var(--u)*.6); }
   .winhorse .cloth { width: calc(var(--u)*8); height: calc(var(--u)*8); font-size: calc(var(--u)*5); animation: pop .5s cubic-bezier(.2,1.6,.4,1) both; }
@@ -721,15 +753,86 @@
         <span class="bubble" style="font-size:calc(var(--u)*1.5)">${esc(line)}</span></div>`;
   }
 
-  // the race itself: horses are positioned every frame from the shared track data
-  let raceStart = 0, commentAt = 0, lastLeader = null, said = {};
+  // ---------- the race: a side-on camera that follows the field past the grandstand ----------
+  const COATS = [['#7a4a22', '#2a1608'], ['#a4562a', '#4a2310'], ['#2e231c', '#0d0907'], ['#a7a7a7', '#5a5a5a'], ['#d9a54e', '#f4e7c4'], ['#5b3418', '#1d0f06']];
+  function horseSVG(h) {
+    const [coat, mane] = COATS[(h.n * 5 + h.name.length) % COATS.length], ink = '#0a0a1f';
+    const leg = (x, y, d, far) => `<g transform="translate(${x} ${y})"><g class="leg" style="animation-delay:${d}s"><path d="M0 0 L3 17 L0 33" stroke="${far ? mane : coat}" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 33 L6 34" stroke="${ink}" stroke-width="5" stroke-linecap="round"/></g></g>`;
+    return `<svg viewBox="0 0 140 100" class="hsvg"><g class="bob">
+      ${leg(98, 56, -.13, 1)}${leg(36, 55, -.33, 1)}
+      <path class="tail" d="M30 44 C16 44 9 58 4 72 C14 66 22 60 32 52Z" fill="${mane}" stroke="${ink}" stroke-width="2"/>
+      <ellipse cx="64" cy="50" rx="36" ry="15" fill="${coat}" stroke="${ink}" stroke-width="2.5"/>
+      <path d="M86 44 L101 21 L114 25 L100 56Z" fill="${coat}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M101 17 L126 26 L128 34 L119 36 L104 31Z" fill="${coat}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M104 19 L107 9 L111 19Z" fill="${coat}" stroke="${ink}" stroke-width="2"/><circle cx="114" cy="25" r="1.8" fill="${ink}"/>
+      <path d="M88 41 L102 18 L106 20 L92 46Z" fill="${mane}"/>
+      ${leg(92, 57, 0)}${leg(42, 56, -.22)}
+      <rect x="40" y="38" width="24" height="19" rx="3" fill="${h.silk}" stroke="${ink}" stroke-width="2"/>
+      <text x="52" y="53" text-anchor="middle" font-family="Lilita One, Impact, sans-serif" font-size="15" fill="${ink}">${h.n}</text>
+      <path d="M66 38 L76 46 L70 52" stroke="#f7f7f7" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M69 52 L74 52" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M58 37 L77 18 L87 23 L69 41Z" fill="${h.silk}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M80 23 L99 30" stroke="${h.silk}" stroke-width="6" stroke-linecap="round"/><path d="M99 30 L104 26" stroke="#7a4a22" stroke-width="2"/>
+      <circle cx="84" cy="14" r="7.5" fill="#f2c9a0" stroke="${ink}" stroke-width="2"/>
+      <path d="M76.5 13 A7.5 7.5 0 0 1 91.5 12 L96 13.5 L76.5 14.5Z" fill="${h.silk}" stroke="${ink}" stroke-width="2"/>
+    </g></svg>`;
+  }
+  // painted scenery tiles (drawn once on a canvas, then scrolled as backgrounds)
+  const tiles = {};
+  function tile(kind, w, h) {
+    const k = kind + w + 'x' + h; if (tiles[k]) return tiles[k];
+    const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); const g = c.getContext('2d');
+    const R = (a, b) => a + Math.random() * (b - a);
+    if (kind === 'hills') {
+      g.fillStyle = '#5fae55'; g.beginPath(); g.moveTo(0, h);
+      for (let x = 0; x <= w; x += w / 8) g.quadraticCurveTo(x + w / 16, h * R(.05, .35), x + w / 8, h * R(.35, .55));
+      g.lineTo(w, h); g.fill();
+      g.fillStyle = '#3f8a3e'; for (let i = 0; i < 14; i++) { const x = R(0, w), r = R(h * .08, h * .16); g.beginPath(); g.arc(x, h * .72, r, 0, 7); g.fill(); g.fillRect(x - r * .12, h * .72, r * .24, h); }
+    } else if (kind === 'stand') {
+      g.fillStyle = '#2a2f5a'; g.fillRect(0, h * .08, w, h * .1); // roof
+      g.fillStyle = '#e94b6b'; for (let x = 0; x < w; x += h * .3) { g.beginPath(); g.moveTo(x, h * .18); g.lineTo(x + h * .15, h * .18); g.lineTo(x + h * .075, h * .27); g.fill(); g.fillStyle = g.fillStyle === '#e94b6b' ? '#ffffff' : '#e94b6b'; }
+      g.fillStyle = '#c9ccd8'; g.fillRect(0, h * .2, w, h * .8);
+      for (let x = 0; x < w; x += w / 5) { g.fillStyle = '#8a8fa8'; g.fillRect(x, h * .18, h * .05, h * .82); }
+      const tops = ['#ff2d55', '#1e9bff', '#ffd60a', '#2bd9a5', '#a855f7', '#ff8a00', '#ffffff', '#14b8a6', '#222', '#e11d48'], skin = ['#f2c9a0', '#d9a06b', '#8a5a36', '#f6d7b8', '#5b3a22'];
+      for (let row = 0; row < 6; row++) {
+        const y = h * (.32 + row * .115), sz = h * .05;
+        g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(0, y + sz * 1.6, w, h * .02);
+        for (let x = R(0, sz); x < w; x += sz * R(2.1, 2.9)) {
+          g.fillStyle = tops[Math.floor(R(0, tops.length))]; g.fillRect(x - sz, y + sz * .7, sz * 2, sz * 1.5);
+          g.fillStyle = skin[Math.floor(R(0, skin.length))]; g.beginPath(); g.arc(x, y + sz * .2, sz * .75, 0, 7); g.fill();
+          if (Math.random() < .12) { g.strokeStyle = g.fillStyle; g.lineWidth = sz * .4; g.beginPath(); g.moveTo(x + sz * .6, y + sz); g.lineTo(x + sz * 1.3, y - sz * .8); g.stroke(); }
+        }
+      }
+    } else if (kind === 'rail' || kind === 'front') {
+      const gap = kind === 'front' ? w / 4 : w / 6;
+      if (kind === 'front') { g.fillStyle = '#2f7a34'; g.fillRect(0, h * .45, w, h * .55); g.fillStyle = '#286b2d'; for (let x = 0; x < w; x += h * .3) { g.beginPath(); g.arc(x, h * .5, h * .22, 0, 7); g.fill(); } }
+      g.fillStyle = '#ffffff'; g.strokeStyle = '#0a0a1f'; g.lineWidth = Math.max(1, h * .04);
+      for (let x = gap / 2; x < w; x += gap) { g.fillRect(x, h * .18, h * .12, h * .7); g.strokeRect(x, h * .18, h * .12, h * .7); }
+      g.fillRect(0, h * .1, w, h * .16); g.strokeRect(-2, h * .1, w + 4, h * .16);
+    } else if (kind === 'turf') {
+      const sw = w / 8;
+      for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#3d9a45' : '#45a84d'; g.fillRect(i * sw, 0, sw, h); }
+      g.fillStyle = 'rgba(0,0,0,.08)'; for (let i = 0; i < 160; i++) g.fillRect(R(0, w), R(0, h), R(2, 6), 2);
+    }
+    return (tiles[k] = c.toDataURL());
+  }
+
+  let raceStart = 0, commentAt = 0, lastLeader = null, said = {}, cam = 0, lastNow = 0, finishAt = {};
   function rRace() {
     const r = S.race, hs = r.horses;
-    raceStart = performance.now() - (r.track.elapsedMs || 0); commentAt = 0; lastLeader = null; said = {};
+    raceStart = performance.now() - (r.track.elapsedMs || 0); commentAt = 0; lastLeader = null; said = {}; cam = 0; lastNow = 0;
+    finishAt = {}; for (const h of hs) { const i = r.track.pos[h.n].indexOf(1); finishAt[h.n] = i < 0 ? Infinity : i * r.track.step; }
     return `${rTop(`<span class="potbig">💰 Pot: <b>${money(r.pot)}</b></span>`)}
-      <div class="track" id="track"><div class="gate"></div><div class="finish"></div>
-        ${hs.map((h, i) => `<div class="lane" style="top:calc(100% / 6 * ${i})"><span class="lname">${h.n}. ${esc(h.name)}</span><span class="postlabel" id="pl${h.n}" style="top:20%"></span></div>`).join('')}
-        ${hs.map((h, i) => `<div class="runner" id="rn${h.n}" style="top:calc(100% / 6 * ${i})"><span class="horse">🏇</span>${cloth(h)}</div>`).join('')}
+      <div class="scene" id="scene">
+        <div class="layer sky"></div><div class="layer hills" id="ly-hills"></div><div class="layer stand" id="ly-stand"></div>
+        <div class="layer rail" id="ly-rail"></div><div class="layer turf" id="ly-turf"></div>
+        <div class="world" id="world">
+          ${[1, 2, 3, 4].map(f => `<div class="fpole" data-f="${f}"><span>${5 - f}F</span></div>`).join('')}
+          <div class="fline" id="fline"></div><div class="fpost" id="fpost"><span>FINISH</span></div>
+          ${hs.map((h, i) => `<div class="runner2" id="rn${h.n}" style="--lane:${i};z-index:${10 + i}">${horseSVG(h)}<span class="postlabel2" id="pl${h.n}"></span></div>`).join('')}
+        </div>
+        <div class="layer front" id="ly-front"></div>
+        <div class="minimap"><div class="mmbar"></div><span class="mmflag">🏁</span>${hs.map(h => `<div class="mmh" id="mm${h.n}">${cloth(h)}</div>`).join('')}</div>
+        <div class="togo" id="togo"></div>
       </div>
       <div class="order" id="order"></div>
       <div class="commentary"><span class="bubble" id="comm" style="margin:0 auto">And they're under starter's orders…</span></div>`;
@@ -739,27 +842,55 @@
     if (i >= a.length - 1) return 1;
     return a[i] + (a[i + 1] - a[i]) * (f - i);
   }
+  function setupScene(scene) {
+    if (scene.dataset.ready) return;
+    // each layer is one tile wider than the screen and slides with a GPU transform, wrapping every tile
+    const W = scene.clientWidth, H = scene.clientHeight, set = (id, kind, w) => { const el = document.getElementById(id); el.style.backgroundImage = `url(${tile(kind, w, el.clientHeight)})`; el.style.backgroundSize = `${w}px 100%`; el.style.right = 'auto'; el.style.width = (Math.ceil(W / w) + 1) * w + 'px'; el.style.willChange = 'transform'; el.dataset.tw = w; };
+    set('ly-hills', 'hills', W * 1.2); set('ly-stand', 'stand', W * 1.1); set('ly-rail', 'rail', W * .6); set('ly-turf', 'turf', W * .5); set('ly-front', 'front', W * .7);
+    scene.dataset.ready = 1;
+  }
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const BACKMARKER = ['{h} has stopped at the chippy at the back.', '{h} is going nowhere. Like our kid on a Monday morning.',
     '{h} at the back, absolutely bladdered.', '{h} has had a mardy and sat down.', '{h} is trailing like a wet weekend in Morecambe.',
     '{h} is walking it. Somebody tell it there\'s money on this.'];
   const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
   function raceFrame(now) {
-    const track = document.getElementById('track'); if (!track || !S.race || !S.race.track) return;
-    const el = now - raceStart, W = track.clientWidth, u = W / 100 * (100 / (100 + 4.8));
-    const x0 = W * 0.09, x1 = W - W * 0.07 - u * 4.4;
+    const scene = document.getElementById('scene'); if (!scene || !S.race || !S.race.track) return;
+    setupScene(scene);
+    const el = now - raceStart, dt = lastNow ? Math.min(.1, (now - lastNow) / 1000) : 0; lastNow = now;
+    const W = scene.clientWidth, H = scene.clientHeight, L = W * 5.5, x0 = W * .14, fx = x0 + L;
+    const dur = S.race.track.duration, vFin = L / (dur / 1000) * 1.05;
     const hs = S.race.horses, ps = hs.map(h => ({ h, p: trackPos(h.n, el) }));
+    // where each horse is in the world (finished horses ease up past the line)
+    const wx = {};
+    for (const { h, p } of ps) {
+      let x = x0 + L * p;
+      if (p >= 1 && finishAt[h.n] < Infinity) { const t = Math.max(0, (el - finishAt[h.n]) / 1000); x = fx + vFin * 1.1 * (1 - Math.exp(-t / 1.1)); }
+      wx[h.n] = x;
+    }
+    const leadP = Math.max(...ps.map(o => o.p));
+    const leaderX = Math.max(...Object.values(wx));
+    const target = leadP >= 1 ? fx - W * .7 : Math.max(0, leaderX - W * .62);
+    cam = dt ? cam + (target - cam) * Math.min(1, dt * 3) : target;
+    const bg = (id, f) => { const e = document.getElementById(id); if (e) { const tw = Number(e.dataset.tw) || 1; e.style.transform = `translate3d(${(-((cam * f) % tw)).toFixed(1)}px,0,0)`; } };
+    bg('ly-hills', .08); bg('ly-stand', .35); bg('ly-rail', 1); bg('ly-turf', 1); bg('ly-front', 1.35);
+    const world = document.getElementById('world'); if (world) world.style.transform = `translateX(${(-cam).toFixed(1)}px)`;
+    const fl = document.getElementById('fline'), fp = document.getElementById('fpost');
+    if (fl && !fl.dataset.x) { fl.style.left = fp.style.left = fx + 'px'; fl.dataset.x = 1; document.querySelectorAll('.fpole').forEach(e => { e.style.left = (x0 + L * Number(e.dataset.f) / 5) + 'px'; }); }
+    const hw = H * .3; // horse width at the front lane
     for (const { h, p } of ps) {
       const rn = document.getElementById('rn' + h.n); if (!rn) continue;
-      rn.style.transform = `translateX(${(x0 + (x1 - x0) * p - u * 4).toFixed(1)}px)`;
+      rn.style.transform = `translateX(${(wx[h.n] - hw * .92).toFixed(1)}px)`;
+      const mm = document.getElementById('mm' + h.n); if (mm) mm.style.left = (p * 100).toFixed(2) + '%';
       if (p >= 1 && !rn.classList.contains('stopped')) {
         rn.classList.add('stopped');
-        const done = ps.filter(o => o.p >= 1).length; // finishing place (ties share it)
+        const done = ps.filter(o => o.p >= 1).length;
         const lab = document.getElementById('pl' + h.n);
         if (lab) lab.textContent = S.race.track.deadHeat && done <= 2 ? 'Dead heat!' : ORD[done - 1];
         if (done === 1) { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .7 }); }
       }
     }
+    const tg = document.getElementById('togo'); if (tg) { const f = Math.ceil((1 - leadP) * 5); tg.textContent = leadP >= 1 ? '' : f >= 5 ? '5 furlongs to go' : f > 1 ? `${f} furlongs to go` : 'Final furlong!'; }
     const sorted = ps.slice().sort((a, b) => b.p - a.p);
     const ord = document.getElementById('order');
     if (ord) { const html = '<span>Running order</span>' + sorted.map(o => cloth(o.h)).join(''); if (ord.dataset.k !== sorted.map(o => o.h.n).join()) { ord.innerHTML = html; ord.dataset.k = sorted.map(o => o.h.n).join(); } }
