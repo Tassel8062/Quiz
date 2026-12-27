@@ -330,7 +330,8 @@ class BingoGame {
       const c = this.cards.get(forId);
       if (c && c.tickets) v.myCard = { tickets: c.tickets, dabs: [...c.dabs], lockedFor: Math.max(0, c.lockedUntil - this.now()),
         // you've got it (whether or not you've tapped it off yet): the claim button flashes once
-        canWin: this.phase === 'playing' && this.prize < PRIZES.length && this.best(c, new Set(this.called)) >= PRIZES[this.prize].rows };
+        // only once they've actually marked the numbers off
+        canWin: this.phase === 'playing' && this.prize < PRIZES.length && this.best(c, new Set([...c.dabs].filter(n => this.called.includes(n)))) >= PRIZES[this.prize].rows };
       if (c && !c.tickets) v.myBuy = { n: c.n, ready: c.ready };
     }
     return v;

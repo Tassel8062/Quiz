@@ -532,10 +532,11 @@
   function bHeadHTML() {
     const last = S.last;
     const recent = S.called.slice(-6).reverse().map((n, i) => `<span class="mb ${i === 0 ? 'now' : ''}" style="--bc:${bcol(n)}">${n}</span>`).join('');
-    const m = me(), w = S.phase === 'playing' && m && m.waiting && m.waiting.length ? m.waiting : null;
+    // other people's sweating status (not your own: you can see your card)
+    const others = S.phase === 'playing' ? S.players.filter(p => p.id !== S.youId && p.waiting && p.waiting.length) : [];
     return `<div class="bnow" style="--bc:${last ? bcol(last) : '#555'}"><b>${last || '…'}</b></div>
       <div class="bcall"><div class="sm">Playing for <b>${esc(S.prize.name)}</b></div><div class="cl">${S.paused && !last ? 'Eyes down…' : esc(S.call || '')}</div><div class="recent2">${recent}</div></div>
-      ${w ? `<div class="sweatbub">😰 You're sweating on <b>${w.join('</b> or <b>')}</b>!</div>` : ''}`;
+      ${others.length ? `<div class="sweatbub">😰 ${others.map(p => `${esc(p.name)}'s sweating on <b>${p.waiting.slice(0, 4).join('</b> or <b>')}</b>${p.waiting.length > 4 ? '…' : ''}`).join(' · ')}</div>` : ''}`;
   }
   function bClaimHTML() {
     const c = S.myCard, locked = c.lockedFor > 0, mine = S.lastWin && S.lastWin.ids.includes(S.youId);
@@ -656,7 +657,7 @@
       return k;
     }
     if (S.game === 'bingo') {
-      let k = ['bingo', S.phase, S.gameNum, S.myCard && S.myCard.canWin, JSON.stringify((S.players.find(p => p.id === S.youId) || {}).waiting), JSON.stringify(S.myBuy), JSON.stringify(S.tally), S.called && S.called.length, S.paused, m.name, m.avatar, m.colour, S.isHost, JSON.stringify(S.myCard && { d: S.myCard.dabs, l: S.myCard.lockedFor > 0 }), JSON.stringify(S.winners), JSON.stringify(hostSettings.bingo), bingoMsg].join('|');
+      let k = ['bingo', S.phase, S.gameNum, S.myCard && S.myCard.canWin, JSON.stringify(S.players.filter(p => p.id !== S.youId).map(p => p.waiting)), JSON.stringify(S.myBuy), JSON.stringify(S.tally), S.called && S.called.length, S.paused, m.name, m.avatar, m.colour, S.isHost, JSON.stringify(S.myCard && { d: S.myCard.dabs, l: S.myCard.lockedFor > 0 }), JSON.stringify(S.winners), JSON.stringify(hostSettings.bingo), bingoMsg].join('|');
       if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
       return k;
     }

@@ -1481,10 +1481,6 @@
     }
     if (s.phase === 'playing' && p.phase === 'cards') setTimeout(() => speak(`Game ${s.gameNum}. Eyes down, look in!`), 1200);
     if (s.phase === 'win' && p.phase !== 'win' && s.lastWin) setTimeout(() => speak(`${s.lastWin.name}! Congratulations ${s.lastWin.ids.map(id => (P(id) || {}).name).join(' and ')}.`), 1800);
-    if (s.phase === 'playing' && p.phase === 'playing') {
-      const sweaters = s.players.filter(x => x.waiting && x.waiting.length && !((p.players.find(y => y.id === x.id) || {}).waiting || []).length);
-      if (sweaters.length) setTimeout(() => speak(`${sweaters.map(x => x.name).join(' and ')} ${sweaters.length > 1 ? 'are' : 'is'} sweating!`), 3800);
-    }
     if (s.falseCall && (!p.falseCall || p.falseCall.at !== s.falseCall.at)) setTimeout(() => speak(`False call! ${(P(s.falseCall.id) || {}).name}, sit down.`), 900);
     if (s.phase === 'win' && p.phase !== 'win') { const w = s.lastWin && P(s.lastWin.ids[0]); if (w) SFX.buzzer(w.sound); setTimeout(() => { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 }); }, 400); }
     if (s.falseCall && (!p.falseCall || p.falseCall.at !== s.falseCall.at)) { SFX.play('wrong'); setTimeout(() => SFX.play('ooh'), 300); }

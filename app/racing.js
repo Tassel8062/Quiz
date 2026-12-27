@@ -230,18 +230,37 @@ class RacingGame {
       if (i > 0) t += deadHeat && i === 1 ? 0 : i === 1 ? rnd(0.15, 0.8) : rnd(0.3, 1.5);
       finish[n] = t;
     });
-    // each horse gets a random-shaped run (bursts and fades), stretched so it crosses the line at exactly
-    // its finish time. Sampled every 0.1s, so the order on screen always matches the result.
+    // The field runs as a bunch and splits up in the closing stages. Every horse follows the same pace
+    // (a jump out of the stalls, a steady gallop, a kick for home); early on they all keep the winner's
+    // pace and each one drifts to its own finishing time from about a third of the way. On top of that there's a little
+    // jostling that fades to nothing at the line. Rarely (~1 race in 12) a horse bolts clear and gets
+    // reeled in, and sometimes the winner is held up at the back and comes through late.
+    // Sampled every 0.1s, so the order on screen always matches the result.
     const step = 0.1, end = Math.max(...Object.values(finish)) + 0.6, frames = Math.ceil(end / step) + 1;
+    const G = 200, cum = [0];
+    for (let i = 0; i < G; i++) { const f = (i + .5) / G; cum.push(cum[i] + (0.5 + 0.5 * Math.min(1, f / 0.08)) * (f > 0.8 ? 1.07 : 1)); }
+    const pace = f => { if (f >= 1) return 1; const x = Math.max(0, f) * G, i = Math.floor(x); return (cum[i] + (cum[i + 1] - cum[i]) * (x - i)) / cum[G]; };
+    const bolter = Math.random() < 0.08 ? order[1 + Math.floor(Math.random() * Math.min(4, order.length - 1))] : null;
+    const heldUp = Math.random() < 0.25 ? order[0] : null;
     const pos = {};
     for (const h of this.race.horses) {
-      const K = 20, sp = []; let v = rnd(0.7, 1.3);
-      for (let i = 0; i < K; i++) { v = Math.min(1.7, Math.max(0.45, v + rnd(-0.4, 0.4))); sp.push(i === 0 ? v * 0.55 : v); }
-      const tot = sp.reduce((a, b) => a + b, 0), cum = [0];
-      sp.forEach(x => cum.push(cum[cum.length - 1] + x / tot));
-      const shape = f => { const x = f * K, i = Math.min(K - 1, Math.floor(x)); return cum[i] + (cum[i + 1] - cum[i]) * (x - i); };
       const ft = finish[h.n], arr = [];
-      for (let i = 0; i < frames; i++) { const tt = i * step; arr.push(tt >= ft ? 1 : +Math.min(0.9999, shape(tt / ft)).toFixed(4)); }
+      // smooth jostling: a few slow random waves
+      const waves = Array.from({ length: 3 }, () => [rnd(0.004, 0.009), rnd(1, 4), rnd(0, 6.28)]);
+      const bolt = h.n === bolter ? rnd(0.05, 0.08) : 0, held = h.n === heldUp ? rnd(0.015, 0.03) : 0;
+      let prev = 0;
+      for (let i = 0; i < frames; i++) {
+        const tt = i * step;
+        if (tt >= ft) { arr.push(1); prev = 1; continue; }
+        const f = tt / ft, w = Math.min(1, Math.max(0, (f - 0.3) / 0.7)) ** 1.4;
+        let p = (1 - w) * pace(tt / winT) + w * pace(f);
+        const fade = Math.sin(Math.PI * Math.min(1, f));
+        p += fade * waves.reduce((a, [amp, fr, ph]) => a + amp * Math.sin(fr * Math.PI * f + ph), 0) * Math.min(1, f / 0.1);
+        if (bolt) p += bolt * Math.sin(Math.PI * Math.min(1, f / 0.85)) ** 1.5;
+        if (held) p -= held * Math.sin(Math.PI * Math.min(1, f / 0.9));
+        p = Math.max(prev, Math.min(0.9999, p));
+        arr.push(+p.toFixed(4)); prev = p;
+      }
       pos[h.n] = arr;
     }
     const winners = deadHeat ? order.slice(0, 2) : order.slice(0, 1);
