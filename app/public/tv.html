@@ -1277,7 +1277,7 @@
     return `<div class="lobby rlobby">
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
       <div class="lright">${gameTabs()}<div class="title y" style="font-size:calc(var(--u)*8)">Eyes<br><span style="color:#fff">Down!</span> 🎱</div>
-        <div class="bubble rules">Proper 90-ball bingo. The balls come out on the telly and your <b>cards are on your phone</b> (buy up to 6 a game). <b>Tap off</b> each number yourself, no help!
+        <div class="bubble rules">Proper 90-ball bingo. The balls come out on the telly and your <b>cards are on your phone</b> (up to 3 a game). <b>Tap off</b> each number yourself, no help!
           Prizes for a <b>line</b>, <b>two lines</b> and a <b>full house</b>, paid from the card money. Call it wrong and you're <b>benched</b>. We keep a tally all night, then settle up.</div>
         ${S.lastNight ? `<div class="warnbox">⚠️ Last bingo night wasn't settled up (${S.lastNight.games} games). Where it stood: ${S.lastNight.tally.map(t => `<b>${esc(t.name)} ${smoney(t.net)}</b>`).join(' · ')}</div>` : ''}
         <div class="money" style="justify-content:flex-start">${chips || '<span class="hint">Nobody here yet…</span>'}</div>
@@ -1363,7 +1363,7 @@
     return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="title y" style="font-size:calc(var(--u)*6.4)">${S.settings.price ? 'Settle up! 💷' : 'Bingo night over! 🎱'}</div>
       <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
       ${tallyTable(true)}
-      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">${S.settings.price ? 'Host: collect from the people who <b>pay</b> and send the people who <b>get</b>. ' : ''}Press <b>OK</b> for a new bingo night, <b>Back</b> for the main menu.</div>`;
+      <div class="hint" style="text-align:center;margin:calc(var(--u)*1.2) calc(var(--u)*6) 0">${S.settings.price ? 'Host: collect from the people who <b>pay</b> and send the people who <b>get</b>. ' : ''}Press <b>OK</b> for a new bingo night, <b>Back</b> for the main menu.</div>`;
   }
   function bingoLine() {
     const s = S, nm = id => ((P(id) || {}).name || 'someone');

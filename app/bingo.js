@@ -16,7 +16,7 @@ const PRIZES = [
   { id: 'two', name: 'Two lines', rows: 2, share: 30 },
   { id: 'house', name: 'Full house', rows: 3, share: 50 },
 ];
-const MAX_CARDS = 6;
+const MAX_CARDS = 3;
 const splitEvenly = (n, k) => { const b = Math.floor(n / k), out = Array(k).fill(b); for (let i = 0; i < n - b * k; i++) out[i]++; return out; };
 // traditional calls, with a few cheekier northern ones
 const CALLS = {

@@ -308,7 +308,7 @@ window.SFX = (function () {
       if (kind === 'voice') { say('congratulations'); return 'voice sent'; }
       return '?';
     },
-    diag() { return { webAudio: ac ? ac.state : (window.AudioContext || window.webkitAudioContext ? 'not started' : 'not supported'), sampleRate: ac ? ac.sampleRate : null, loaded: Object.keys(buffers).length, ...diag, ua: navigator.userAgent }; },
+    diag() { return { webAudio: ac ? ac.state : (window.AudioContext || window.webkitAudioContext ? 'not started' : 'not supported'), sampleRate: ac ? ac.sampleRate : null, loaded: Object.keys(buffers).length, callerVoice: !!window.ShieldTTS, ...diag, ua: navigator.userAgent }; },
     get unlocked() { return !!(ac && ac.state === 'running'); },
     setVolume(v) { volume = v; if (master) master.gain.value = v; },
   };

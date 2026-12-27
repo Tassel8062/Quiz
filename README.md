@@ -75,7 +75,7 @@ Private betting like this at home among family and friends is fine under the Gam
 The third game. Pick it in the lobby on the host's phone (or ◀ ▶ on the remote).
 
 - **A bingo night** is as many games as you like. The host sets the card price (Free, 10p, 20p, 50p or £1) and the calling speed.
-- **Before each game** everyone picks 1–6 cards on their phone and presses ready. The card money is the pot: **20% line, 30% two lines, 50% full house**.
+- **Before each game** everyone picks 1–3 cards on their phone and presses ready. The card money is the pot: **20% line, 30% two lines, 50% full house**.
 - The TV draws the balls, **calls them out loud** (with the Shield app 1.6 or later), lights up the 1–90 board and shows who's close. Your phone shows the current number at the top and your cards below.
 - **You tap off the numbers yourself.** Prizes: one line, two lines, full house. Claim wrongly and you're benched for 10 seconds; two people at once share the prize.
 - **The tally** of cards, spent, won and prizes runs all night. **End the night** (host's phone, or Back on the remote) shows the settle-up: who pays and who gets paid. Every penny of the pot is paid out; a game ended early gives unwon prize money back to the card buyers.

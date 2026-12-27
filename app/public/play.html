@@ -501,7 +501,7 @@
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the caller</span></div>
           <div class="lbl">Calling speed</div>${seg('speed', [6500, 4500, 3000], v => ({ 6500: 'Steady', 4500: 'Normal', 3000: 'Rapid' })[v])}
           <div style="height:12px"></div><div class="lbl">Price per card</div>${seg('price', [0, 10, 20, 50, 100], v => v ? bmoney(v) : 'Free')}
-          <div class="mid" style="margin-top:12px;font-size:15px">${b.price ? `Everyone buys 1 to 6 cards each game. The card money is the prize pot: 20% line, 30% two lines, 50% full house. At the end of the night you'll see who pays and who gets paid.` : 'Free bingo: just for the glory. Everyone can still play up to 6 cards.'}</div></div>
+          <div class="mid" style="margin-top:12px;font-size:15px">${b.price ? `Everyone buys 1 to 3 cards each game. The card money is the prize pot: 20% line, 30% two lines, 50% full house. At the end of the night you'll see who pays and who gets paid.` : 'Free bingo: just for the glory. Everyone can still play up to 3 cards.'}</div></div>
         <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
         <div style="height:12px"></div><button class="btn go" id="bStartBtn">Start bingo night</button>
@@ -550,7 +550,7 @@
     const b = S.myBuy || { n: 1, ready: false }, price = S.settings.price;
     return `<div class="topline"><span class="sticker" style="--bg:var(--pink);--fg:#fff">Game ${S.gameNum + 1}</span><span class="sticker" style="--r:2deg">Get your cards</span></div>
       <div class="centre"><div class="big">How many cards?</div><div class="mid">${price ? `${bmoney(price)} each. More cards, more chances.` : 'Free game. More cards, more chances!'} <span id="cnt"></span></div>
-        <div class="seg" style="width:100%;margin:14px 0">${[1, 2, 3, 4, 5, 6].map(n => `<button data-buy="${n}" class="${b.n === n ? 'sel' : ''}" ${b.ready ? 'disabled' : ''}>${n}</button>`).join('')}</div>
+        <div class="seg" style="width:100%;margin:14px 0">${[1, 2, 3].map(n => `<button data-buy="${n}" class="${b.n === n ? 'sel' : ''}" ${b.ready ? 'disabled' : ''}>${n}</button>`).join('')}</div>
         ${price ? `<div class="big" style="font-size:30px">${bmoney(b.n * price)}</div>` : ''}</div>
       ${b.ready ? `<button class="btn alt" id="unready">Change my mind</button>` : `<button class="btn go" id="buyReady">${b.n} card${b.n === 1 ? '' : 's'}: I'm ready!</button>`}
       ${S.isHost ? `<button class="link" id="goNow">Host: start the game now</button>` : ''}
