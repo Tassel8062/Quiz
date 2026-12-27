@@ -299,8 +299,95 @@ window.SFX = (function () {
     };
   })();
 
+
+  // ---------- music: little synth band, three moods (lounge, bonus, suspense) ----------
+  const music = (function () {
+    const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+    let theme = null, bus = null, timer = null, step = 0, nextT = 0, intensity = 0, level = 1, duckUntil = 0, pad = null, melody = null;
+    const VOL = { lounge: .5, bonus: .62, suspense: .6 };
+    function out(a) {
+      if (!bus) { bus = a.createGain(); bus.gain.value = 0; bus.connect(master); }
+      return bus;
+    }
+    function env(a, t, peak, att, dec, into) { const g = a.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + att); g.gain.exponentialRampToValueAtTime(.0001, t + att + dec); g.connect(into); return g; }
+    function tone(a, t, type, f, peak, att, dec, cutoff) {
+      const g = env(a, t, peak, att, dec, out(a)); let dest = g;
+      if (cutoff) dest = filter(a, 'lowpass', cutoff, 1, g);
+      const o = a.createOscillator(); o.type = type; o.frequency.value = f; o.connect(dest); o.start(t); o.stop(t + att + dec + .05); return o;
+    }
+    function keys(a, t, m, v, len) { tone(a, t, 'triangle', mf(m), .09 * v, .006, len, 2600); tone(a, t, 'sine', mf(m + 12), .03 * v, .004, len * .6); }
+    function bass(a, t, m, v, len, bright) { tone(a, t, 'sawtooth', mf(m), .16 * v, .008, len, bright || 420); tone(a, t, 'sine', mf(m), .14 * v, .005, len); }
+    function kick(a, t, v) { const g = env(a, t, .55 * v, .003, .28, out(a)); const o = a.createOscillator(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + .2); o.connect(g); o.start(t); o.stop(t + .32); }
+    function hat(a, t, v, open) { noise(a, t, open ? .18 : .05, filter(a, 'highpass', 7500, .7, env(a, t, .07 * v, .002, open ? .16 : .04, out(a)))); }
+    function snare(a, t, v) { noise(a, t, .2, filter(a, 'bandpass', 1900, .8, env(a, t, .2 * v, .002, .16, out(a)))); tone(a, t, 'triangle', 190, .08 * v, .002, .08); }
+    function lead(a, t, m, v, len) { const o = tone(a, t, 'square', mf(m), .045 * v, .01, len, 1800 + intensity * 2500); const l = a.createOscillator(), lg = a.createGain(); l.frequency.value = 5.5; lg.gain.value = 4; l.connect(lg).connect(o.frequency); l.start(t); l.stop(t + len + .05); }
+
+    // lounge: easy swing in C, Cmaj7 Am7 Dm7 G7 | Em7 A7 Dm7 G7
+    const LCH = [[48, [52, 55, 59, 62]], [45, [52, 55, 57, 60]], [50, [53, 57, 60, 64]], [43, [53, 55, 59, 62]], [52, [55, 59, 62, 64]], [45, [55, 57, 61, 64]], [50, [53, 57, 60, 64]], [43, [53, 55, 59, 65]]];
+    const PENT = [72, 74, 76, 79, 81, 84];
+    function lounge(a, t, s, beat) {
+      const bar = Math.floor(s / 8) % 8, e = s % 8, [root, ch] = LCH[bar], q = beat * 2;
+      if (e % 2 === 0) { const walk = [root, root + 4, root + 7, (LCH[(bar + 1) % 8][0]) - 1][e / 2]; bass(a, t, walk, .8, q * .9); }
+      if (e === 0 || e === 4) hat(a, t, .8); if (e === 3 || e === 7) hat(a, t, .55);
+      if (e === 3 || e === 6) ch.forEach(m => keys(a, t, m, .7, q * .8));
+      const n = melody[Math.floor(s) % 64]; if (n) keys(a, t, n, 1, q * 1.2);
+    }
+    // bonus: driving Am F C G, four on the floor, arps
+    const BCH = [[45, [69, 72, 76]], [41, [69, 72, 77]], [48, [67, 72, 76]], [43, [67, 71, 74]]];
+    const HOOK = [81, 0, 81, 84, 0, 83, 81, 0, 79, 0, 76, 0, 77, 79, 0, 0];
+    function bonus(a, t, s, beat) {
+      const bar = Math.floor(s / 16) % 4, e = s % 16, [root, ch] = BCH[bar], six = beat / 4;
+      if (e % 4 === 0) kick(a, t, 1); if (e === 4 || e === 12) snare(a, t, .9);
+      if (e % 4 === 2) { hat(a, t, 1, true); bass(a, t, root + 12, .9, six * 1.6, 600 + intensity * 900); } else if (e % 2) hat(a, t, .5);
+      if (e % 4 === 0) bass(a, t, root, .7, six * 1.6, 500);
+      keys(a, t, ch[[0, 1, 2, 1][e % 4]] + (e >= 8 ? 12 : 0), .55 + intensity * .4, six * 1.4);
+      if (intensity > .35 || Math.floor(s / 32) % 2) { const n = HOOK[e]; if (n) lead(a, t, n - (bar === 1 ? 0 : bar === 3 ? 2 : 0), .8 + intensity * .4, six * 1.8); }
+    }
+    // suspense: low pulse pedal, ticking, ostinato climbing a semitone every bar, heartbeat
+    function suspense(a, t, s, beat) {
+      const bar = Math.floor(s / 16), e = s % 16, up = Math.min(bar, 6), six = beat / 4;
+      if (e % 2 === 0) bass(a, t, 33 + (up >= 4 ? 1 : 0), .7 + intensity * .3, six * 1.5, 300 + intensity * 600);
+      hat(a, t, e % 4 === 0 ? .9 : .45);
+      if (e === 0 || e === 3) kick(a, t, e ? .6 : .9);
+      if (e % 2 === 0) keys(a, t, [57, 60, 64, 65][(e / 2) % 4] + up, .5 + intensity * .5, six * 1.8);
+      if (e === 0 && bar % 2 === 1) tone(a, t, 'sawtooth', mf(81 + up), .03 + intensity * .03, .5, beat * 3, 1500);
+    }
+    const THEMES = { lounge: { bpm: 96, sub: 2, fn: lounge, swing: true }, bonus: { bpm: 132, sub: 4, fn: bonus }, suspense: { bpm: 118, sub: 4, fn: suspense } };
+
+    function loop() {
+      timer = setTimeout(loop, 30);
+      const a = ready(); if (!a || !theme) return;
+      out(a); if (!melody) melody = Array.from({ length: 64 }, (_, i) => (i % 8 === 0 || Math.random() < .28) && i % 16 < 12 ? PENT[Math.floor(Math.random() * PENT.length)] : 0);
+      const th = THEMES[theme], bpm = th.bpm * (theme === 'suspense' ? 1 + intensity * .25 : 1), beat = 60 / bpm, dur = beat / th.sub;
+      if (nextT < a.currentTime) nextT = a.currentTime + .05;
+      const target = (VOL[theme] * level) * (a.currentTime < duckUntil ? .35 : 1);
+      if (Math.abs(bus.gain.value - target) > .01) bus.gain.setTargetAtTime(target, a.currentTime, .25);
+      while (nextT < a.currentTime + .15) {
+        let t = nextT; if (th.swing && step % 2 === 1) t += dur * .32;
+        try { th.fn(a, t, step, beat); } catch (e) { if (!music.err) { music.err = 1; console.error("music", e); } }
+        step++; nextT += dur;
+      }
+    }
+    return {
+      play(name, opts = {}) {
+        if (opts.intensity != null) intensity = opts.intensity;
+        if (name === theme) return;
+        const a = ready(); if (!a) { theme = name; step = 0; if (!timer) loop(); return; }
+        out(a);
+        bus.gain.cancelScheduledValues(a.currentTime); bus.gain.setTargetAtTime(0, a.currentTime, .08);
+        const go = () => { theme = name; step = 0; nextT = a.currentTime + .05; if (!timer) loop(); };
+        theme ? setTimeout(go, 250) : go();
+      },
+      set intensity(v) { intensity = Math.max(0, Math.min(1, v)); },
+      stop(fade = .6) { theme = null; clearTimeout(timer); timer = null; const a = ready(); if (a && bus) { bus.gain.cancelScheduledValues(a.currentTime); bus.gain.setTargetAtTime(0, a.currentTime, fade / 3); } },
+      duck(secs = 2) { const a = ready(); if (a) duckUntil = a.currentTime + secs; },
+      volume(v) { level = v; },
+      get theme() { return theme; },
+    };
+  })();
+
   const api = {
-    BUZZERS, play, buzzer, say, sample, tension, gallop, crowd, bugle, bell, gates, reelWhirr,
+    BUZZERS, play, buzzer, say, sample, tension, music, gallop, crowd, bugle, bell, gates, reelWhirr,
     chime(i) { if (ready()) sample('buzz-bell', { vol: .75, rate: [1, 1.12, 1.26, 1.335, 1.5, 1.68, 1.888, 2][i % 8] }); },
     preload(names) { if (ac) preload(names); else pendingList = pendingList.concat(names); },
     preloadAll() {

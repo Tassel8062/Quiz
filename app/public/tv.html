@@ -382,6 +382,10 @@
   @keyframes symhit { to { transform: scale(1.12); filter: drop-shadow(0 0 calc(var(--u)*1) #ffd84d); } }
   /* hold & spin board */
   .reels.hs { background: #3d0610; box-shadow: inset 0 0 calc(var(--u)*3) #e0101e; }
+  .teasecap { opacity: 0; animation: fadein .3s 2.1s forwards; color: #ffd84d; }
+  @keyframes fadein { to { opacity: 1; } }
+  .reel.teasing { animation: teaseglow .45s ease-in-out 2.1s infinite alternate; }
+  @keyframes teaseglow { from { box-shadow: 0 0 0 calc(var(--u)*.3) #ffd84d, 0 0 calc(var(--u)*2) #ffd84d; } to { box-shadow: 0 0 0 calc(var(--u)*.5) #fff, 0 0 calc(var(--u)*5) #ff9a1a; } }
   .reels.hs .reel { background: radial-gradient(circle, #5a0a14, #23030a); }
   .hscell { height: calc(var(--u)*10.5); display: grid; place-items: center; position: relative; }
   .hscell.empty::after { content: ''; width: 60%; height: 60%; border-radius: 50%; border: calc(var(--u)*.3) dashed rgba(255,216,77,.25); }
@@ -1338,6 +1342,7 @@
 
   // the bingo caller's voice: the Shield's own text-to-speech, or the browser's voice elsewhere
   function speak(text) {
+    try { SFX.music && SFX.music.duck(Math.min(6, 1 + String(text).length / 14)); } catch (e) {}
     try { if (window.ShieldTTS && window.ShieldTTS.speak(text)) return true; } catch (e) {}
     try {
       if (!window.speechSynthesis) return false;
@@ -1512,8 +1517,8 @@
     return `<div class="reels ${showWins ? 'result' : ''}">${g.map((col, r) => {
       const finals = col.map((c, row) => symHTML(c, showWins ? (winCells.has(r * 3 + row) ? 'hitc' : 'dim') : ''));
       if (!animate) return `<div class="reel"><div class="strip">${finals.join('')}</div></div>`;
-      const n = 14 + r * 4, rands = Array.from({ length: n }, () => { const s = RANDS[Math.floor(Math.random() * RANDS.length)]; return symHTML(s === 'scallop' ? { s, v: [1, 2, 3, 5][Math.floor(Math.random() * 4)] } : { s }); });
-      return `<div class="reel"><div class="strip go" style="--from:calc(var(--u)*-${(n * 10.5).toFixed(1)});--dur:${(1.1 + r * .33).toFixed(2)}s">${finals.join('')}${rands.join('')}</div></div>`;
+      const tz = S.tease && r === 4, n = 14 + r * 4 + (tz ? 22 : 0), rands = Array.from({ length: n }, () => { const s = RANDS[Math.floor(Math.random() * RANDS.length)]; return symHTML(s === 'scallop' ? { s, v: [1, 2, 3, 5][Math.floor(Math.random() * 4)] } : { s }); });
+      return `<div class="reel${tz ? ' teasing' : ''}"><div class="strip go" style="--from:calc(var(--u)*-${(n * 10.5).toFixed(1)});--dur:${(1.1 + r * .33 + (tz ? 2.2 : 0)).toFixed(2)}s">${finals.join('')}${rands.join('')}</div></div>`;
     }).join('')}</div>`;
   }
   function holdHTML() {
@@ -1556,7 +1561,7 @@
     if (S.stage === 'turnIntro') overlay = `<div class="ckover"><div class="card2"><div style="font-size:calc(var(--u)*10)">${esc(cur.avatar || '🍟')}</div><div class="big">${esc(cur.name)}'s turn!</div>
       <div class="hint" style="margin-top:calc(var(--u)*1);font-size:calc(var(--u)*2.2)">${S.turnLeft} spin${S.turnLeft === 1 ? '' : 's'} · press <b>SPIN</b> on your phone</div></div></div>`;
     const status = isHS ? `<div class="hsbar">Respins <div class="dots">${[0, 1, 2].map(i => `<i class="${i < S.feature.respins ? 'on' : ''}"></i>`).join('')}</div>${S.stage === 'featureReady' ? `· ${esc(cur.name)}, press RESPIN!` : ''}</div>`
-      : `<div class="hsbar" style="color:#fff">${S.stage === 'ready' ? `${esc(cur.name)}, press <span style="color:#ffd84d">SPIN</span> on your phone!` : S.stage === 'spinning' ? 'Good luck…' : '&nbsp;'}</div>`;
+      : `<div class="hsbar" style="color:#fff">${S.stage === 'ready' ? `${esc(cur.name)}, press <span style="color:#ffd84d">SPIN</span> on your phone!` : S.stage === 'spinning' ? (S.tease ? '<span class="teasecap">🥔 Come on… scallops on the last reel! 🥔</span>' : 'Good luck…') : '&nbsp;'}</div>`;
     return `<div class="ck">${jpBar()}
       <div class="ck-mid"><div class="side"><div class="who">${head(cur)}<b>${esc(cur.name)}</b></div><div><div class="lab">Spins left</div><div class="val">${me2.spins}</div></div><div><div class="lab">Won so far</div><div class="val">${money(me2.won)}</div></div></div>
         <div><div class="cabinet">${board}${banner}</div>${status}</div>
@@ -1581,7 +1586,26 @@
     return '';
   }
   // the reels' whirr and stops, coins landing, wins and jackpots
+  let teaseFor = -1;
+  function chippyMusic() {
+    const M = SFX.music; if (!M) return;
+    const s = S, f = s.feature;
+    if (s.phase !== 'playing') return M.play('lounge');
+    if (f && ['featureIntro', 'featureReady', 'respinning'].includes(s.stage)) {
+      const locked = f.locked.filter(Boolean).length, heat = locked / 15;
+      if (s.stage === 'featureIntro') return M.play('bonus', { intensity: heat });
+      if (f.respins <= 1 || locked >= 12) return M.play('suspense', { intensity: Math.max(heat, f.respins <= 1 ? .5 : 0) });
+      return M.play('bonus', { intensity: heat });
+    }
+    if (s.stage === 'featureEnd') return M.stop(.4);
+    if (s.stage === 'spinning' && s.tease) {
+      if (teaseFor !== s.spinId) { teaseFor = s.spinId; const id = s.spinId; setTimeout(() => { if (S.spinId === id && S.stage === 'spinning') { M.play('suspense', { intensity: .8 }); SFX.sample('riser', { vol: .7 }); } }, 2000); }
+      return;
+    }
+    M.play('lounge');
+  }
   function chippySounds() {
+    chippyMusic();
     if (!prev || prev.game !== 'chippy') return;
     const s = S, p = prev, cur = P(s.current) || {};
     if (s.phase === 'lobby') for (const x of s.players) { const b = p.players.find(y => y.id === x.id); if (!b || b.sound !== x.sound) { SFX.buzzer(x.sound); break; } }
@@ -1591,7 +1615,7 @@
       SFX.reelWhirr && SFX.reelWhirr(2.4);
       s.grid.forEach((col, r) => setTimeout(() => { SFX.play('tick'); if (col.some(c => c.s === 'scallop')) SFX.sample('sparkle', { vol: .7 }); }, (1.1 + r * .33) * 1000));
     }
-    if (s.stage === 'result' && s.win && s.win.pence) { s.win.big ? (SFX.play('fanfare'), SFX.sample('applause-big', { vol: .8 })) : SFX.sample('countup', { vol: .8 }); }
+    if (s.stage === 'result' && s.win && s.win.pence) { SFX.music.duck(s.win.big ? 4 : 1.5); s.win.big ? (SFX.play('fanfare'), SFX.sample('applause-big', { vol: .8 })) : SFX.sample('countup', { vol: .8 }); }
     if (s.stage === 'featureIntro') { SFX.sample('riser', { vol: .9 }); setTimeout(() => { SFX.play('fanfare'); speak('Hold and spin!'); }, 900); }
     if (s.stage === 'respinning') { SFX.reelWhirr && SFX.reelWhirr(1.2); if (s.feature.fresh.length) setTimeout(() => { SFX.sample('sparkle'); SFX.play('pop'); }, 1100); }
     if (s.stage === 'featureEnd') {
@@ -1607,6 +1631,7 @@
     if (S.game !== 'racing' && SFX.crowd.on) SFX.crowd.stop(1);
     if (S.game === 'bingo') { if (SFX.tension.running) SFX.tension.stop(); bingoSounds(); return; }
     if (S.game === 'chippy') { if (SFX.tension.running) SFX.tension.stop(); chippySounds(); return; }
+    if (SFX.music && SFX.music.theme) SFX.music.stop();
     if (S.game === 'racing' || prev.game === 'racing') { if (SFX.tension.running) SFX.tension.stop(); if (S.game === 'racing') racingSounds(); return; }
     const s = S, p = prev;
     const before = id => p.players.find(x => x.id === id);

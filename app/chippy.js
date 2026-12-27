@@ -8,7 +8,7 @@ const path = require('path');
 const M = require('./chippy-maths');
 
 const SCALE = Number(process.env.TIME_SCALE || 1);
-const T = { turnIntro: 2600, spin: 2700, noWin: 900, win: 2600, bigWin: 4200, featureIntro: 3500, respin: 1700, respinGap: 700, featureEnd: 5000, idle: 15000, respinIdle: 6000 };
+const T = { turnIntro: 2600, spin: 2700, tease: 2200, noWin: 900, win: 2600, bigWin: 4200, featureIntro: 3500, respin: 1700, respinGap: 700, featureEnd: 5000, idle: 15000, respinIdle: 6000 };
 if (SCALE !== 1) for (const k of Object.keys(T)) T[k] = Math.round(T[k] * SCALE);
 const JACKPOT_BETS = { MINI: 10, MINOR: 25, MAJOR: 60 };
 
@@ -113,7 +113,9 @@ class ChippyGame {
     this.spinId++;
     this.win = null; this.feature = null;
     this.stage = 'spinning';
-    this.schedule(T.spin, () => this.settleSpin());
+    // tease: 4+ scallops on the first four reels, so the last reel could trigger Hold & Spin - it spins longer
+    this.tease = this.grid.slice(0, 4).flat().filter(c => c.s === 'scallop').length >= 4;
+    this.schedule(T.spin + (this.tease ? T.tease : 0), () => this.settleSpin());
     this.changed();
   }
 
@@ -210,7 +212,7 @@ class ChippyGame {
 
   view(forId) {
     const v = {
-      game: 'chippy', phase: this.phase, stage: this.stage, settings: this.settings, spinId: this.spinId,
+      game: 'chippy', phase: this.phase, stage: this.stage, settings: this.settings, spinId: this.spinId, tease: !!this.tease,
       symbols: M.SYMBOLS, grid: this.grid, win: this.stage === 'spinning' ? null : this.win, feature: this.feature,
       current: this.current, turnLeft: this.turnLeft, pot: this.pot, kitty: [...this.bank.values()].reduce((a, x) => a + x.paid, 0),
       jackpots: this.jackpots(), ticker: this.ticker, endReason: this.endReason, leftover: this.leftover,
