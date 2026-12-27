@@ -178,6 +178,23 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, { ok: true });
     }
     if (p === '/healthz') return json(res, 200, { ok: true, players: hub.players.length, mode: hub.mode, phase: hub.active.phase });
+    if (p === '/soundtest') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>TV sound test</title>
+<style>body{font-family:system-ui,sans-serif;background:#141c63;color:#fff;padding:18px}button{display:block;width:100%;margin:10px 0;padding:16px;font-size:18px;font-weight:800;border-radius:12px;border:0;background:#ffe14d}pre{white-space:pre-wrap;background:#0b0f3a;padding:10px;border-radius:8px;font-size:12px}</style>
+<h2>TV sound test</h2><p>Tap a button and listen to the TV. The TV will also show which test it's playing.</p>
+<button onclick="t('beep')">1. Beep (made by the browser)</button>
+<button onclick="t('sample')">2. Fanfare recording (Web Audio)</button>
+<button onclick="t('media')">3. Fanfare recording (plain audio player)</button>
+<button onclick="t('voice')">4. Announcer voice</button>
+<pre id="o"></pre>
+<script>async function t(k){await fetch('/api/soundtest?kind='+k);setTimeout(async()=>{document.getElementById('o').textContent=JSON.stringify(await (await fetch('/api/diag')).json(),null,1)},2500)}</script>`);
+    }
+    if (p === '/api/soundtest') {
+      const kind = String(url.searchParams.get('kind') || 'beep').slice(0, 10);
+      let n = 0; for (const c of clients) if (c.role === 'tv') { send(c, { type: 'soundtest', kind }); n++; }
+      return json(res, 200, { sent: n });
+    }
     if (p === '/api/diag') return json(res, 200, tvDiag || { note: 'The TV has not reported in yet. Open the game on the TV and wait 10 seconds.' });
     if (p === '/api/racing-ledger') return json(res, 200, hub.racing.last || {});
 

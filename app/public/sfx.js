@@ -300,6 +300,14 @@ window.SFX = (function () {
     },
     preloadBuzzers() { api.preload(Object.values(BUZZERS).filter(b => b.sample).map(b => b.sample).concat(['correct', 'wrong', 'pop', 'clock', 'heartbeat', 'explosion', 'boom', 'riser'])); },
     unlock() { const a = ctx(); return !!(a && a.state === 'running'); },
+    test(kind) {
+      const a = ctx();
+      if (kind === 'beep') { if (!a) return 'no audio context'; const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 660; g.gain.setValueAtTime(.4, a.currentTime); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + 1.2); o.connect(g).connect(master); o.start(); o.stop(a.currentTime + 1.3); diag.webPlays++; return 'beep sent, context ' + a.state; }
+      if (kind === 'sample') return sample('fanfare') ? 'fanfare sent, context ' + (a && a.state) : 'fanfare not loaded';
+      if (kind === 'media') return mediaSample('fanfare') ? 'audio element started' : 'audio element failed';
+      if (kind === 'voice') { say('congratulations'); return 'voice sent'; }
+      return '?';
+    },
     diag() { return { webAudio: ac ? ac.state : (window.AudioContext || window.webkitAudioContext ? 'not started' : 'not supported'), sampleRate: ac ? ac.sampleRate : null, loaded: Object.keys(buffers).length, ...diag, ua: navigator.userAgent }; },
     get unlocked() { return !!(ac && ac.state === 'running'); },
     setVolume(v) { volume = v; if (master) master.gain.value = v; },

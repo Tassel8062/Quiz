@@ -499,7 +499,13 @@
   // report how sound is doing, so the host can check it at /api/diag
   setInterval(() => { try { conn.send({ type: 'diag', diag: SFX.diag() }); } catch (e) {} }, 10000);
 
-  const conn = QS.connect('tv', msg => { if (msg.type === 'state') { if (msg.build) { if (window.__build && window.__build !== msg.build) return location.reload(); window.__build = msg.build; } prev = S; S = msg.state; onState(); } },
+  function soundTest(kind) {
+    const r = SFX.test(kind);
+    const d = document.createElement('div'); d.className = 'soundhint'; d.style.bottom = 'calc(var(--u)*16)'; d.textContent = `🔊 Sound test: ${kind} · ${r}`;
+    document.getElementById('stage').appendChild(d); setTimeout(() => d.remove(), 4000);
+    setTimeout(() => { try { conn.send({ type: 'diag', diag: { ...SFX.diag(), test: kind, result: r } }); } catch (e) {} }, 1500);
+  }
+  const conn = QS.connect('tv', msg => { if (msg.type === 'soundtest') return soundTest(msg.kind); if (msg.type === 'state') { if (msg.build) { if (window.__build && window.__build !== msg.build) return location.reload(); window.__build = msg.build; } prev = S; S = msg.state; onState(); } },
     ok => { document.getElementById('conn').textContent = ok ? '' : 'Reconnecting to game server…'; });
 
   document.addEventListener('keydown', e => {
