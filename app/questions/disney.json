@@ -9,7 +9,8 @@
     "Clarabelle Cow",
     "Molly Mouse"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Mickey's ex, who got the house"
   },
   {
    "q": "In 'The Little Mermaid', what is the name of Ariel's crab friend?",
@@ -19,7 +20,8 @@
     "Scuttle",
     "Ursula"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A prawn with anger issues"
   },
   {
    "q": "In 'Aladdin', what is the name of the evil royal adviser?",
@@ -29,7 +31,8 @@
     "Gaston",
     "Hades"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Simon Cowell"
   },
   {
    "q": "What is the name of Aladdin's monkey?",
@@ -39,7 +42,8 @@
     "Iago",
     "Momo"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dad, after one pint"
   },
   {
    "q": "In 'Beauty and the Beast', what is the talking candlestick called?",
@@ -49,7 +53,8 @@
     "Chip",
     "Babette"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A candle from B&M with ideas above its station"
   },
   {
    "q": "In 'Beauty and the Beast', what is the talking clock called?",
@@ -59,7 +64,8 @@
     "Mrs Potts",
     "Maurice"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Big Ben's little cousin"
   },
   {
    "q": "In 'Frozen', what is the name of Elsa's younger sister?",
@@ -69,7 +75,8 @@
     "Aurora",
     "Belle"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Elsa's sister from another mister"
   },
   {
    "q": "In 'Frozen', what is the name of Kristoff's reindeer?",
@@ -79,7 +86,8 @@
     "Rudolph",
     "Hans"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Rudolph, moonlighting"
   },
   {
    "q": "In 'The Lion King', what kind of animal is Pumbaa?",
@@ -89,7 +97,8 @@
     "A hyena",
     "A baboon"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Uncle Gary in a onesie"
   },
   {
    "q": "In 'The Lion King', who is Simba's wicked uncle?",
@@ -99,7 +108,8 @@
     "Rafiki",
     "Zazu"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Uncle Gary, after the will was read"
   },
   {
    "q": "In 'Snow White', which dwarf wears glasses and leads the others?",
@@ -109,7 +119,8 @@
     "Happy",
     "Bashful"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dopey's dad, Dave"
   },
   {
    "q": "What does the Fairy Godmother turn into Cinderella's carriage?",
@@ -119,7 +130,8 @@
     "A shoe",
     "A turnip"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A turnip from the Co-op"
   },
   {
    "q": "What is Sleeping Beauty's name?",
@@ -129,7 +141,8 @@
     "Ariel",
     "Jasmine"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Snoring Beauty"
   },
   {
    "q": "Who is the villain in 'Sleeping Beauty'?",
@@ -139,7 +152,8 @@
     "The Evil Queen",
     "Mother Gothel"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Mum on a Monday morning"
   },
   {
    "q": "Who is the puppy-snatching villain in '101 Dalmatians'?",
@@ -149,7 +163,8 @@
     "Ursula",
     "Lady Tremaine"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Nan, when you track mud on her carpet"
   },
   {
    "q": "Which studio, owned by Disney, made 'Toy Story'?",
@@ -159,7 +174,8 @@
     "Illumination",
     "Aardman"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Disney's dodgy mate from the pub"
   },
   {
    "q": "In 'Up', what lifts Carl's house into the sky?",
@@ -169,7 +185,8 @@
     "A rocket",
     "Kites"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dad's wind"
   },
   {
    "q": "In 'Moana', which demigod is voiced by Dwayne Johnson?",
@@ -179,7 +196,8 @@
     "Hercules",
     "Kanaloa"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Rock's stunt double from Skem"
   },
   {
    "q": "In 'Encanto', who do 'we not talk about'?",
@@ -189,7 +207,8 @@
     "Camilo",
     "Félix"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Gary (we definitely talk about Gary)"
   },
   {
    "q": "Which Disney princess has very long magic hair?",
@@ -199,7 +218,8 @@
     "Belle",
     "Tiana"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Rapunzel's bald cousin, Kevin"
   },
   {
    "q": "In 'Mulan', what is the name of the little red dragon?",
@@ -209,7 +229,8 @@
     "Khan",
     "Shan Yu"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A Chinese takeaway menu with legs"
   },
   {
    "q": "Who acts as Pinocchio's conscience?",
@@ -219,7 +240,8 @@
     "Figaro",
     "Honest John"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A talking Jacob's Cracker"
   },
   {
    "q": "In 'The Jungle Book', what kind of animal is Baloo?",
@@ -229,7 +251,8 @@
     "A tiger",
     "An orangutan"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A very hairy Uncle Gary"
   },
   {
    "q": "In 'Bambi', what is the name of the thumping rabbit?",
@@ -239,7 +262,8 @@
     "Friend Owl",
     "Hopper"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Bugs Bunny's agent"
   },
   {
    "q": "What does Dumbo believe helps him fly?",
@@ -249,7 +273,8 @@
     "Peanuts",
     "A circus hat"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A Tesco Clubcard"
   },
   {
    "q": "Which dish do Lady and the Tramp famously share?",
@@ -259,7 +284,8 @@
     "Pizza",
     "Steak"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A Pot Noodle, one fork"
   },
   {
    "q": "What is 'Zootopia' called in the UK?",
@@ -269,7 +295,8 @@
     "Zooland",
     "Mammalopolis"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Zoo-Leeds"
   },
   {
    "q": "'Coco' is set during which festival?",
@@ -279,7 +306,8 @@
     "Carnival",
     "Halloween"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pancake Tuesday"
   },
   {
    "q": "In 'Finding Nemo', which forgetful fish helps Marlin?",
@@ -289,7 +317,8 @@
     "Bruce",
     "Squirt"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dory's mate who remembers everything"
   },
   {
    "q": "In 'Monsters, Inc.', what is the big blue furry monster called?",
@@ -299,7 +328,8 @@
     "Randall",
     "Boo"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Big Blue Barry"
   },
   {
    "q": "What is the name of the racing car star of 'Cars'?",
@@ -309,7 +339,8 @@
     "Doc Hudson",
     "Chick Hicks"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Speedy Gonzales"
   },
   {
    "q": "In 'Inside Out', which emotion is blue?",
@@ -319,7 +350,8 @@
     "Disgust",
     "Anger"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Hangry"
   },
   {
    "q": "In 'Ratatouille', what is the name of the rat who wants to cook?",
@@ -329,7 +361,8 @@
     "Linguini",
     "Gusteau"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Ratty Ratterson"
   },
   {
    "q": "What is the surname of the family in 'The Incredibles'?",
@@ -339,7 +372,8 @@
     "Best",
     "Strong"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Incredibly Average Smiths"
   },
   {
    "q": "Which park at Walt Disney World is home to Cinderella Castle?",
@@ -349,7 +383,8 @@
     "Hollywood Studios",
     "Animal Kingdom"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Wigan Pier"
   },
   {
    "q": "What is the giant silver ball at Epcot called?",
@@ -359,7 +394,8 @@
     "Space Mountain",
     "The Orb"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A massive disco ball for Nan's 80th"
   },
   {
    "q": "In which year did the first Disneyland open in California?",
@@ -369,7 +405,8 @@
     "1971",
     "1948"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "1066, the year of the first queue"
   },
   {
    "q": "Who played Bert the chimney sweep in 'Mary Poppins' (1964)?",
@@ -379,7 +416,8 @@
     "Danny Kaye",
     "Bing Crosby"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A cockney who's never been to London"
   },
   {
    "q": "In 'Alice in Wonderland', who is always late?",
@@ -389,7 +427,8 @@
     "The Cheshire Cat",
     "The March Hare"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dad, late for everything"
   },
   {
    "q": "In 'Hercules', what is the name of his winged horse?",
@@ -399,7 +438,8 @@
     "Zeus",
     "Spirit"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Red Rum"
   },
   {
    "q": "Which Englishman does Pocahontas fall for?",
@@ -409,7 +449,8 @@
     "Ratcliffe",
     "Thomas"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Mr Bean"
   },
   {
    "q": "In 'Wreck-It Ralph', which racer girl does Ralph befriend?",
@@ -419,7 +460,8 @@
     "Taffyta",
     "Felix"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Lewis Hamilton"
   },
   {
    "q": "In which year was Disney's 'Snow White and the Seven Dwarfs' released?",
@@ -429,7 +471,8 @@
     "1950",
     "1944"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Before colour was invented"
   },
   {
    "q": "Which of the Seven Dwarfs never speaks?",
@@ -439,7 +482,8 @@
     "Sleepy",
     "Sneezy"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dozy"
   },
   {
    "q": "Which song do the Seven Dwarfs sing on their way home from work?",
@@ -449,7 +493,8 @@
     "Zip-a-Dee-Doo-Dah",
     "Hakuna Matata"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Off to the Pub We Go"
   },
   {
    "q": "Walt Disney's special Oscar for 'Snow White' came with how many miniature statuettes?",
@@ -459,7 +504,8 @@
     "Five",
     "Twelve"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Enough to start a five-a-side team"
   },
   {
    "q": "Who voiced Mufasa in 'The Lion King' (1994)?",
@@ -469,7 +515,8 @@
     "Samuel L. Jackson",
     "Denzel Washington"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Darth Vader on his day off"
   },
   {
    "q": "Who voiced Scar in 'The Lion King' (1994)?",
@@ -479,7 +526,8 @@
     "Tim Curry",
     "Anthony Hopkins"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Gary Lineker"
   },
   {
    "q": "Which British comedian voiced Zazu the hornbill in 'The Lion King'?",
@@ -489,7 +537,8 @@
     "Eddie Izzard",
     "Ricky Gervais"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Mr Bean in a beak"
   },
   {
    "q": "Who wrote the music for the songs in 'The Lion King' (1994)?",
@@ -499,7 +548,8 @@
     "Alan Menken",
     "Lin-Manuel Miranda"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Black Lace"
   },
   {
    "q": "Which of these is one of the three hyenas in 'The Lion King'?",
@@ -509,7 +559,8 @@
     "Sarabi",
     "Kiara"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Shenzi's mate, Bazza"
   },
   {
    "q": "'The Lion King' borrows heavily from which Shakespeare play?",
@@ -519,7 +570,8 @@
     "King Lear",
     "Othello"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Only Fools and Horses"
   },
   {
    "q": "Who voices Elsa in 'Frozen'?",
@@ -529,7 +581,8 @@
     "Mandy Moore",
     "Kristin Chenoweth"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Nan doing \"Let It Go\" at karaoke"
   },
   {
    "q": "Who voices Olaf in 'Frozen'?",
@@ -539,7 +592,8 @@
     "Josh Groban",
     "Jack Black"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Peter Kay"
   },
   {
    "q": "What is the name of the kingdom in 'Frozen'?",
@@ -549,7 +603,8 @@
     "Agrabah",
     "DunBroch"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Frostyshire"
   },
   {
    "q": "'Frozen' is loosely based on which Hans Christian Andersen tale?",
@@ -559,7 +614,8 @@
     "The Little Match Girl",
     "The Steadfast Tin Soldier"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Ice Cream Van"
   },
   {
    "q": "Which charming prince turns out to be the villain in 'Frozen'?",
@@ -569,7 +625,8 @@
     "Prince Phillip",
     "Prince Naveen"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Kristoff's reindeer, in a crown"
   },
   {
    "q": "What is Pixar's hopping desk lamp mascot called?",
@@ -579,7 +636,8 @@
     "Wall-E",
     "Pixie"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A wonky lamp from IKEA"
   },
   {
    "q": "Which tech boss owned Pixar before Disney bought it?",
@@ -589,7 +647,8 @@
     "Jeff Bezos",
     "Elon Musk"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Del Boy"
   },
   {
    "q": "In which year did Disney buy Pixar?",
@@ -599,7 +658,8 @@
     "2001",
     "2012"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Two thousand and ages ago"
   },
   {
    "q": "Who voiced Ariel in 'The Little Mermaid' (1989)?",
@@ -609,7 +669,8 @@
     "Linda Larkin",
     "Idina Menzel"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Ariel from the washing powder advert"
   },
   {
    "q": "What are the names of Ursula's two eels?",
@@ -619,7 +680,8 @@
     "Fluke and Flounder",
     "Bubbles and Squeak"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Two eels from Aldi"
   },
   {
    "q": "What is the name of Ariel's father in 'The Little Mermaid'?",
@@ -629,7 +691,8 @@
     "King Poseidon",
     "King Atlas"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Captain Birdseye"
   },
   {
    "q": "What does Ariel give Ursula in exchange for legs?",
@@ -639,7 +702,8 @@
     "Her tail",
     "Her crown"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Her Netflix password"
   },
   {
    "q": "Which song from 'The Little Mermaid' won the Oscar?",
@@ -649,7 +713,8 @@
     "Kiss the Girl",
     "Poor Unfortunate Souls"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Under the Patio"
   },
   {
    "q": "Which was the first animated film nominated for the Best Picture Oscar?",
@@ -659,7 +724,8 @@
     "Snow White and the Seven Dwarfs",
     "Toy Story"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Bob the Builder"
   },
   {
    "q": "What is the name of Gaston's bumbling sidekick?",
@@ -669,7 +735,8 @@
     "Maurice",
     "Cogsworth"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "LeFool"
   },
   {
    "q": "What is the name of Belle's inventor father?",
@@ -679,7 +746,8 @@
     "Geppetto",
     "Philippe"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Gaston's dad, Big Gary"
   },
   {
    "q": "Who voiced Mrs Potts in 'Beauty and the Beast' (1991)?",
@@ -689,7 +757,8 @@
     "Maggie Smith",
     "Judi Dench"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Mrs Brown"
   },
   {
    "q": "In 'Beauty and the Beast', what counts down the time left to break the spell?",
@@ -699,7 +768,8 @@
     "A candle",
     "An hourglass"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "An egg timer from the pound shop"
   },
   {
    "q": "Who voiced the Genie in 'Aladdin' (1992)?",
@@ -709,7 +779,8 @@
     "Eddie Murphy",
     "Jim Carrey"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Mrs Doubtfire's stunt double"
   },
   {
    "q": "What is the name of Jafar's parrot?",
@@ -719,7 +790,8 @@
     "Rajah",
     "Zazu"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Polly the Parrot"
   },
   {
    "q": "What is the name of Princess Jasmine's tiger?",
@@ -729,7 +801,8 @@
     "Abu",
     "Raja"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Tony the Tiger"
   },
   {
    "q": "What is the name of the city in 'Aladdin'?",
@@ -739,7 +812,8 @@
     "Baghdad",
     "Corona"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Agra-blah-blah"
   },
   {
    "q": "What does Aladdin use his last wish for?",
@@ -749,7 +823,8 @@
     "To marry Jasmine",
     "To defeat Jafar"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A Greggs meal deal"
   },
   {
    "q": "Who voices Woody in 'Toy Story'?",
@@ -759,7 +834,8 @@
     "Billy Crystal",
     "Robin Williams"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Woody Woodpecker"
   },
   {
    "q": "Who voices Buzz Lightyear in 'Toy Story'?",
@@ -769,7 +845,8 @@
     "Chris Evans",
     "Jim Carrey"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Buzz Aldrin"
   },
   {
    "q": "In 'Toy Story', what is the restaurant with the claw machine aliens?",
@@ -779,7 +856,8 @@
     "Taco Rocket",
     "Space Diner"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Burger King"
   },
   {
    "q": "What is the name of the toy-wrecking boy next door in 'Toy Story'?",
@@ -789,7 +867,8 @@
     "Al",
     "Bonnie"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Sid from the chippy"
   },
   {
    "q": "In which city was Walt Disney born?",
@@ -799,7 +878,8 @@
     "New York",
     "Kansas City"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Chorley"
   },
   {
    "q": "Which brother co-founded the Disney company with Walt?",
@@ -809,7 +889,8 @@
     "Robert",
     "Richard"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Royston Vasey"
   },
   {
    "q": "Who was the first voice of Mickey Mouse?",
@@ -819,7 +900,8 @@
     "Roy Disney",
     "Clarence Nash"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Minnie Mouse doing an impression"
   },
   {
    "q": "In which year did Walt Disney World in Florida open?",
@@ -829,7 +911,8 @@
     "1966",
     "1982"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "1066 BC (Before Castles)"
   },
   {
    "q": "Which character did Walt Disney create, and lose the rights to, before Mickey Mouse?",
@@ -839,7 +922,8 @@
     "Bugs Bunny",
     "Peter Rabbit"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Bugs Bunny's cousin, Brian"
   },
   {
    "q": "What is the name of Moana's dim-witted rooster?",
@@ -849,7 +933,8 @@
     "Tamatoa",
     "Kakamora"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Heihei's smarter brother, Hoho"
   },
   {
    "q": "What is the name of Moana's home island?",
@@ -859,7 +944,8 @@
     "Hawaii",
     "Lalotai"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Motorway Services Island"
   },
   {
    "q": "In which country is 'Encanto' set?",
@@ -869,7 +955,8 @@
     "Peru",
     "Brazil"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Columbo"
   },
   {
    "q": "In 'Encanto', what is Luisa's magical gift?",
@@ -879,7 +966,8 @@
     "Super hearing",
     "Shape-shifting"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Carrying the shopping in one trip"
   },
   {
    "q": "Who wrote the songs for 'Moana' and 'Encanto'?",
@@ -889,7 +977,8 @@
     "Elton John",
     "Robert Lopez"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Andrew Lloyd Webber's milkman"
   },
   {
    "q": "In 'Encanto', what is Bruno's gift?",
@@ -899,7 +988,8 @@
     "Talking to animals",
     "Healing with food"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Finding the TV remote"
   },
   {
    "q": "What is the name of Donald Duck's girlfriend?",
@@ -909,7 +999,8 @@
     "Clarabelle",
     "Scrooge"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Nan's budgie, Joey"
   },
   {
    "q": "What is the name of Donald Duck's rich uncle?",
@@ -919,7 +1010,8 @@
     "Gyro Gearloose",
     "Gladstone Gander"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Ebenezer McDonald"
   },
   {
    "q": "What are the names of Donald Duck's three nephews?",
@@ -929,7 +1021,8 @@
     "Tick, Tock and Tack",
     "Larry, Moe and Curly"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Larry, Barry and Gary"
   },
   {
    "q": "What kind of animal is Goofy?",
@@ -939,7 +1032,8 @@
     "A horse",
     "A goat"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A very confused horse"
   },
   {
    "q": "What are the two chipmunks in Disney cartoons called?",
@@ -949,7 +1043,8 @@
     "Pip and Squeak",
     "Tic and Tac"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Chipped Chips and Cheese"
   },
   {
    "q": "What is the name of the fairy in 'Pinocchio' who brings him to life?",
@@ -959,7 +1054,8 @@
     "Flora",
     "The Fairy Godmother"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Tinker Bell's agent"
   },
   {
    "q": "In 'Cinderella', what are the names of the two mice?",
@@ -969,7 +1065,8 @@
     "Timothy and Tom",
     "Remy and Emile"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Gus and Jaq's cousins, Kev and Gaz"
   },
   {
    "q": "What is the name of Cinderella's stepmother?",
@@ -979,7 +1076,8 @@
     "Madame Medusa",
     "Lady Bane"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Wicked Stepmother Sharon"
   },
   {
    "q": "In 'Sleeping Beauty', what are the names of the three good fairies?",
@@ -989,7 +1087,8 @@
     "Faith, Hope and Charity",
     "Tinker, Silver and Iridessa"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Margarine, Lurpak and Stork"
   },
   {
    "q": "What is Peter Pan's home called?",
@@ -999,7 +1098,8 @@
     "Narnia",
     "Atlantis"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Never-Never Land Leisure Centre"
   },
   {
    "q": "Which animal follows Captain Hook around in 'Peter Pan'?",
@@ -1009,7 +1109,8 @@
     "A parrot",
     "An octopus"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A tick-tocking accountant"
   },
   {
    "q": "In 'The Jungle Book', what is the name of the tiger?",
@@ -1019,7 +1120,8 @@
     "Scar",
     "Bagheera"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Tony the Tiger"
   },
   {
    "q": "In 'The Jungle Book', what kind of animal is Kaa?",
@@ -1029,7 +1131,8 @@
     "A tiger",
     "A monkey"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A pool noodle"
   },
   {
    "q": "In 'Tangled', what is the name of Rapunzel's chameleon?",
@@ -1039,7 +1142,8 @@
     "Flynn",
     "Meeko"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pascal's Triangle"
   },
   {
    "q": "In 'Tangled', what is the name of the horse?",
@@ -1049,7 +1153,8 @@
     "Philippe",
     "Khan"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Max Branning"
   },
   {
    "q": "What is the name of Pocahontas's raccoon friend?",
@@ -1059,7 +1164,8 @@
     "Percy",
     "Rocket"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Meeko's nan"
   },
   {
    "q": "In 'Brave', where is Merida from?",
@@ -1069,7 +1175,8 @@
     "Wales",
     "Norway"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Skegness"
   },
   {
    "q": "In 'Ratatouille', in which city does Remy cook?",
@@ -1079,7 +1186,8 @@
     "London",
     "New York"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Blackpool"
   },
   {
    "q": "In 'Coco', what instrument does Miguel want to play?",
@@ -1089,7 +1197,8 @@
     "The violin",
     "The drums"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The kazoo"
   },
   {
    "q": "In 'Up', what is the name of the talking dog?",
@@ -1099,7 +1208,8 @@
     "Kevin",
     "Muntz"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dog, but spelt backwards"
   },
   {
    "q": "In 'Up', what is Kevin?",
@@ -1109,7 +1219,8 @@
     "A boy scout",
     "A balloon"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Kevin from Accounts"
   },
   {
    "q": "What is the robot's name in the Pixar film about a lonely rubbish collector?",
@@ -1119,7 +1230,8 @@
     "R2-D2",
     "Baymax"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Robo-Binman 3000"
   },
   {
    "q": "What is the name of the inflatable healthcare robot in 'Big Hero 6'?",
@@ -1129,7 +1241,8 @@
     "Hiro",
     "Bolt"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A big inflatable from Argos"
   },
   {
    "q": "In 'Lilo & Stitch', on which island does Lilo live?",
@@ -1139,7 +1252,8 @@
     "Fiji",
     "Bali"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Skegness, near the donkeys"
   },
   {
    "q": "What number is Stitch, as an experiment?",
@@ -1149,7 +1263,8 @@
     "101",
     "42"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A big number on a bingo card"
   },
   {
    "q": "In 'Monsters, Inc.', what is the little girl called?",
@@ -1159,7 +1274,8 @@
     "Ellie",
     "Lucy"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Boo-urns"
   },
   {
    "q": "What is the name of Mike Wazowski's university in the Monsters prequel?",
@@ -1169,7 +1285,8 @@
     "Monster Academy",
     "Fright Hall"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Scare College, Accrington"
   },
   {
    "q": "In 'Inside Out', which emotion is the main character's leader?",
@@ -1179,7 +1296,8 @@
     "Fear",
     "Sadness"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Gin"
   },
   {
    "q": "In 'Zootropolis', what kind of animal is Judy Hopps?",
@@ -1189,7 +1307,8 @@
     "A sloth",
     "A sheep"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "An Uber driver with a badge"
   },
   {
    "q": "In 'Zootropolis', what is the sloth at the DMV called?",
@@ -1199,7 +1318,8 @@
     "Speedy",
     "Slow Joe"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dad at the post office"
   }
  ]
 }

@@ -368,7 +368,7 @@ class Game {
     // swap one wrong answer for a comedy one
     let joke = null;
     const wrongs = [0, 1, 2, 3].filter(i => i !== correct && i < options.length);
-    const jt = wrongs.length ? jokeFor(pick.category, correctText, options) : null;
+    const jt = wrongs.length ? (pick.joke || jokeFor(pick.category, correctText, options)) : null;
     if (jt) { joke = wrongs[Math.floor(Math.random() * wrongs.length)]; options[joke] = jt; }
     return { text: pick.q, options, correct, joke, category: pick.category };
   }

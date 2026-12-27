@@ -9,7 +9,8 @@
     "Cucumber",
     "Lime"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Mushy peas, for the posh"
   },
   {
    "q": "Which country does Parmesan cheese originally come from?",
@@ -19,7 +20,8 @@
     "Switzerland",
     "Spain"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Kirkham"
   },
   {
    "q": "What is the main ingredient of a traditional Yorkshire pudding batter (besides eggs and milk)?",
@@ -29,7 +31,8 @@
     "Oats",
     "Cornflour"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dad's dandruff"
   },
   {
    "q": "Which nut is used to make marzipan?",
@@ -39,7 +42,8 @@
     "Walnut",
     "Cashew"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A Ferrero Rocher, melted down"
   },
   {
    "q": "What type of pastry is used to make profiteroles?",
@@ -49,7 +53,8 @@
     "Filo",
     "Shortcrust"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Puff, the Magic Pastry"
   },
   {
    "q": "What is sushi traditionally wrapped in?",
@@ -59,7 +64,8 @@
     "Lettuce",
     "Banana leaf"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Yesterday's Metro"
   },
   {
    "q": "Which spirit is the base of a mojito?",
@@ -69,7 +75,8 @@
     "Gin",
     "Tequila"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Lambrini"
   },
   {
    "q": "Haggis is the national dish of which country?",
@@ -79,7 +86,8 @@
     "Wales",
     "Iceland"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Wigan"
   },
   {
    "q": "Which fruit is used to make cider?",
@@ -89,7 +97,8 @@
     "Grape",
     "Plum"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Turnips (scrumpy-ish)"
   },
   {
    "q": "What is the most expensive spice in the world by weight?",
@@ -99,7 +108,8 @@
     "Cardamom",
     "Cinnamon"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Cheese and onion crisp dust"
   },
   {
    "q": "Which British city is famous for the balti curry?",
@@ -109,7 +119,8 @@
     "Leicester",
     "Manchester"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Bolton"
   },
   {
    "q": "What are the two main ingredients of a Bloody Mary?",
@@ -119,7 +130,8 @@
     "Rum and cranberry",
     "Vodka and orange"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Lambrini and a Pot Noodle"
   },
   {
    "q": "Which cheese is traditionally used on a classic Margherita pizza?",
@@ -129,7 +141,8 @@
     "Parmesan",
     "Feta"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dairylea Triangles"
   },
   {
    "q": "Which county is the pasty most famously from?",
@@ -139,7 +152,8 @@
     "Somerset",
     "Dorset"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Greggs HQ"
   },
   {
    "q": "What is the name of the Spanish dish of rice, saffron and seafood?",
@@ -149,7 +163,8 @@
     "Tapas",
     "Gazpacho"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pot Noodle Royale"
   },
   {
    "q": "Which drink is made from fermented honey?",
@@ -159,7 +174,8 @@
     "Sake",
     "Kefir"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Bee juice that's gone off a bit"
   },
   {
    "q": "What gives a Bakewell tart its distinctive flavour?",
@@ -169,7 +185,8 @@
     "Coconut",
     "Cherry"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A Bakewell's dodgy secret"
   },
   {
    "q": "Which country is the origin of the croissant's ancestor, the kipferl?",
@@ -179,7 +196,8 @@
     "Belgium",
     "Germany"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Kirkby Lonsdale"
   },
   {
    "q": "Prosecco comes from which country?",
@@ -189,7 +207,8 @@
     "Spain",
     "Portugal"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Lambrini Land (Liverpool)"
   },
   {
    "q": "What colour is the liqueur Crème de Menthe usually?",
@@ -199,7 +218,8 @@
     "Red",
     "Clear only"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The colour of Dad after a kebab"
   },
   {
    "q": "What is the main ingredient of hummus?",
@@ -209,7 +229,8 @@
     "Kidney beans",
     "Butter beans"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Chickens' peas (the poor chickens)"
   },
   {
    "q": "Which vegetable is the main ingredient of borscht?",
@@ -219,7 +240,8 @@
     "Carrot",
     "Turnip"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Purple Pringles"
   },
   {
    "q": "Which type of pasta's name means 'little tongues'?",
@@ -229,7 +251,8 @@
     "Penne",
     "Farfalle"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Little Tongues, a Bolton tribute band"
   },
   {
    "q": "What is a 'Sunday roast' traditionally served with in Yorkshire?",
@@ -239,7 +262,8 @@
     "Bread sauce",
     "Mushy peas"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Gravy and an argument"
   },
   {
    "q": "Which chocolate bar was originally called 'Marathon' in the UK?",
@@ -249,7 +273,8 @@
     "Mars",
     "Bounty"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Twix (left bar only)"
   },
   {
    "q": "Which country does feta cheese come from?",
@@ -259,7 +284,8 @@
     "Turkey",
     "Bulgaria"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Turkey (the country, not the bird)"
   },
   {
    "q": "Prunes are dried what?",
@@ -269,7 +295,8 @@
     "Dates",
     "Figs"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dried-up old Uncle Gary"
   },
   {
    "q": "Raisins are dried what?",
@@ -279,7 +306,8 @@
     "Cherries",
     "Figs"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Shrivelled sultanas' cousins"
   },
   {
    "q": "Japanese sake is brewed from what?",
@@ -289,7 +317,8 @@
     "Potatoes",
     "Wheat"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Nan's homemade wine"
   },
   {
    "q": "Which spirit is made from the agave plant?",
@@ -299,7 +328,8 @@
     "Gin",
     "Vodka"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Agave Nice Day Lager"
   },
   {
    "q": "Which berry gives gin its main flavour?",
@@ -309,7 +339,8 @@
     "Blackcurrant",
     "Sloe"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Blueberry (it's a Gordon's, mate)"
   },
   {
    "q": "What is Stilton?",
@@ -319,7 +350,8 @@
     "A sausage",
     "A beer"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A Stoke City player"
   },
   {
    "q": "Which meat goes in a traditional Lancashire hotpot?",
@@ -329,7 +361,8 @@
     "Pork",
     "Chicken"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Chicken nuggets"
   },
   {
    "q": "Bubble and squeak is mainly potato and what?",
@@ -339,7 +372,8 @@
     "Onion",
     "Peas"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Sprouts, sadly"
   },
   {
    "q": "Toad in the hole is sausages baked in what?",
@@ -349,7 +383,8 @@
     "Gravy",
     "Mashed potato"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A sleeping bag"
   },
   {
    "q": "Which vegetable is baba ganoush made from?",
@@ -359,7 +394,8 @@
     "Red pepper",
     "Chickpeas"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Mushy peas"
   },
   {
    "q": "What is pak choi?",
@@ -369,7 +405,8 @@
     "A type of mushroom",
     "A type of fish"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A Pokémon"
   },
   {
    "q": "What does 'al dente' mean in Italian?",
@@ -379,7 +416,8 @@
     "With butter",
     "Well done"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "To the dentist"
   },
   {
    "q": "Which ingredient makes bread rise?",
@@ -389,7 +427,8 @@
     "Sugar",
     "Vinegar"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Hot air from Dad's speeches"
   },
   {
    "q": "Champagne comes from which country?",
@@ -399,7 +438,8 @@
     "Spain",
     "Germany"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Blackpool"
   },
   {
    "q": "Tzatziki is cucumber mixed with what?",
@@ -409,7 +449,8 @@
     "Mayonnaise",
     "Sour cream"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Salad cream"
   },
   {
    "q": "Which fruit goes into a Piña Colada along with coconut?",
@@ -419,7 +460,8 @@
     "Banana",
     "Lime"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A Bounty bar"
   },
   {
    "q": "Sherry originally comes from which country?",
@@ -429,7 +471,8 @@
     "Italy",
     "France"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Skegness"
   },
   {
    "q": "Which herb is the main ingredient of pesto?",
@@ -439,7 +482,8 @@
     "Mint",
     "Coriander"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Parsley and a prayer"
   },
   {
    "q": "Eton mess is cream, meringue and which fruit?",
@@ -449,7 +493,8 @@
     "Peaches",
     "Blueberries"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dad's tears"
   },
   {
    "q": "Which tea is flavoured with bergamot?",
@@ -459,7 +504,8 @@
     "Assam",
     "English Breakfast"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Lady Beige"
   },
   {
    "q": "Which nut goes in a Waldorf salad?",
@@ -469,7 +515,8 @@
     "Cashews",
     "Hazelnuts"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Monkey Nuts"
   },
   {
    "q": "Gouda cheese comes from which country?",
@@ -479,7 +526,8 @@
     "Denmark",
     "Switzerland"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Gouda-bye, it's from Narnia"
   },
   {
    "q": "What is the main ingredient of dhal?",
@@ -489,7 +537,8 @@
     "Potatoes",
     "Chicken"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Smarties"
   },
   {
    "q": "What is calamari?",
@@ -499,7 +548,8 @@
     "Prawns",
     "Mussels"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Squidgy pasta"
   },
   {
    "q": "What does IPA stand for on a beer?",
@@ -509,7 +559,8 @@
     "Imperial Porter Ale",
     "Iced Pilsner Ale"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "I Prefer Alcohol"
   },
   {
    "q": "Which part of the ginger plant do we eat?",
@@ -519,7 +570,8 @@
     "The bark",
     "The flower"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The bit that falls on the floor"
   },
   {
    "q": "Which Scottish soup is made with smoked haddock?",
@@ -529,7 +581,8 @@
     "Scotch broth",
     "Partan bree"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Haddock Hotpot à la Nan"
   },
   {
    "q": "What flavour is the jelly in a Jaffa Cake?",
@@ -539,7 +592,8 @@
     "Strawberry",
     "Raspberry"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Lime (they lied to us)"
   },
   {
    "q": "Pierogi dumplings come from which country?",
@@ -549,7 +603,8 @@
     "Germany",
     "Russia"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pierogi-land, Poland's twin town"
   },
   {
    "q": "Which Indian bread is cooked in a tandoor oven?",
@@ -559,7 +614,8 @@
     "Tortilla",
     "Focaccia"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Garlic bread"
   },
   {
    "q": "What is the main ingredient of a traditional Welsh rarebit?",
@@ -569,7 +625,8 @@
     "Leeks",
     "Eggs"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A Welsh rabbit"
   },
   {
    "q": "Which Lancashire town is famous for its Eccles cakes?",
@@ -579,7 +636,8 @@
     "Chorley",
     "Wigan"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Bakewell (wrong county, wrong cake)"
   },
   {
    "q": "What is the white of an egg called in cooking terms?",
@@ -589,7 +647,8 @@
     "Shell",
     "Chalaza"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Eggy McEggface"
   },
   {
    "q": "Which sauce is made from egg yolks, butter and lemon juice?",
@@ -599,7 +658,8 @@
     "Tartare",
     "Bolognese"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Ketchup and lemon"
   },
   {
    "q": "What is the main ingredient of a traditional black pudding?",
@@ -609,7 +669,8 @@
     "Liquorice",
     "Chocolate"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Black treacle and regret"
   },
   {
    "q": "Which county is famous for its cream tea with clotted cream?",
@@ -619,7 +680,8 @@
     "Norfolk",
     "Lancashire"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Isle of Man"
   },
   {
    "q": "Which Italian dessert's name means 'pick me up'?",
@@ -629,7 +691,8 @@
     "Cannoli",
     "Zabaglione"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Bring-me-a-brew"
   },
   {
    "q": "Which fish is traditionally used in kedgeree?",
@@ -639,7 +702,8 @@
     "Cod",
     "Mackerel"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Fish fingers"
   },
   {
    "q": "What is the main ingredient of a Spanish omelette besides eggs?",
@@ -649,7 +713,8 @@
     "Chorizo",
     "Rice"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Doritos"
   },
   {
    "q": "What is 'mushy peas' made from?",
@@ -659,7 +724,8 @@
     "Chickpeas",
     "Split lentils"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Bullets"
   },
   {
    "q": "What drink is made by fermenting pears?",
@@ -669,7 +735,8 @@
     "Mead",
     "Kombucha"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Perrier (the pear one, obviously)"
   },
   {
    "q": "What is the Japanese spicy green paste served with sushi?",
@@ -679,7 +746,8 @@
     "Teriyaki",
     "Tempura"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Green Fairy Liquid"
   },
   {
    "q": "Which herb is used in a classic Mojito?",
@@ -689,7 +757,8 @@
     "Coriander",
     "Rosemary"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Coriander, to annoy everyone"
   },
   {
    "q": "Pimm's No.1 is based on which spirit?",
@@ -699,7 +768,8 @@
     "Vodka",
     "Whisky"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pimm's No.2 (rum)"
   },
   {
    "q": "Which nuts are in a Ferrero Rocher?",
@@ -709,7 +779,8 @@
     "Peanuts",
     "Walnuts"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Monkey nuts"
   },
   {
    "q": "What kind of pastry is used in a traditional baklava?",
@@ -719,7 +790,8 @@
     "Shortcrust",
     "Choux"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Fill-it-up-yourself pastry"
   },
   {
    "q": "Which two vegetables star in a classic ratatouille?",
@@ -729,7 +801,8 @@
     "Cabbage and bacon",
     "Carrot and swede"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Potato and chips"
   },
   {
    "q": "What is the name of the large Italian sausage often sliced in sandwiches?",
@@ -739,7 +812,8 @@
     "Bratwurst",
     "Kielbasa"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Wafer-thin ham, à la Monty Python"
   },
   {
    "q": "Which country does the Pavlova dessert come from (disputed between two)?",
@@ -749,7 +823,8 @@
     "USA or Canada",
     "Russia or Ukraine"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Wigan, it's disputed"
   },
   {
    "q": "Which Scottish fizzy drink is famously 'made in Scotland from girders'?",
@@ -759,7 +834,8 @@
     "Tizer",
     "Lucozade"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Girders juice (it really is just girders)"
   },
   {
    "q": "Vimto was first made in which city?",
@@ -769,7 +845,8 @@
     "Glasgow",
     "Liverpool"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Vimtoville, Wigan"
   },
   {
    "q": "Which famous Lancashire dish is a meat and potato stew baked in a pot?",
@@ -779,7 +856,8 @@
     "Cawl",
     "Stovies"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pot Noodle"
   },
   {
    "q": "'Scouse' is a stew associated with which city?",
@@ -789,7 +867,8 @@
     "Newcastle",
     "Leeds"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Scouseland (it's in Wales)"
   },
   {
    "q": "What type of cheese is Wensleydale?",
@@ -799,7 +878,8 @@
     "A soft French cheese",
     "A Dutch hard cheese"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A very squeaky Wensleydale Mouse"
   },
   {
    "q": "Which fruit is used to make guacamole?",
@@ -809,7 +889,8 @@
     "Mango",
     "Kiwi"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A green tennis ball"
   },
   {
    "q": "What is the main ingredient of a Yorkshire curd tart?",
@@ -819,7 +900,8 @@
     "Lemon",
     "Treacle"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Custard (the ex)"
   },
   {
    "q": "Which pudding is made from rice, milk and sugar, often with jam?",
@@ -829,7 +911,8 @@
     "Tapioca",
     "Bread and butter pudding"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Ambrosia from the tin"
   },
   {
    "q": "What is 'fondue' traditionally made with?",
@@ -839,7 +922,8 @@
     "Hot oil only",
     "Gravy"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Nan's old chip fat"
   },
   {
    "q": "Which spirit is used in a Moscow Mule?",
@@ -849,7 +933,8 @@
     "Rum",
     "Tequila"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Moscow-mule-ade"
   },
   {
    "q": "What does a sommelier specialise in?",
@@ -859,7 +944,8 @@
     "Bread",
     "Coffee"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Tasting cans of Stella"
   },
   {
    "q": "Which grain is used to make most Scotch whisky?",
@@ -869,7 +955,8 @@
     "Corn",
     "Rye"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Shredded Wheat"
   },
   {
    "q": "What colour is the flesh of a cantaloupe melon?",
@@ -879,7 +966,8 @@
     "White",
     "Red"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Green, like the Hulk"
   }
  ]
 }

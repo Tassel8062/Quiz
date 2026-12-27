@@ -9,7 +9,8 @@
     "River Trent",
     "River Tay"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The queue for the Big One at Blackpool"
   },
   {
    "q": "What is the capital of Canada?",
@@ -19,7 +20,8 @@
     "Vancouver",
     "Montreal"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Moose Jaw (real place, wrong answer)"
   },
   {
    "q": "Which is the largest ocean on Earth?",
@@ -29,7 +31,8 @@
     "Indian",
     "Arctic"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Leeds-Liverpool Canal"
   },
   {
    "q": "What is the highest mountain in the UK?",
@@ -39,7 +42,8 @@
     "Scafell Pike",
     "Ben Macdui"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pendle Hill (it's a big hill, to be fair)"
   },
   {
    "q": "Which country has the largest population in Africa?",
@@ -49,7 +53,8 @@
     "Ethiopia",
     "South Africa"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Nigella Lawson"
   },
   {
    "q": "In which country would you find Machu Picchu?",
@@ -59,7 +64,8 @@
     "Chile",
     "Bolivia"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pikachu's holiday home"
   },
   {
    "q": "What is the smallest country in the world?",
@@ -69,7 +75,8 @@
     "San Marino",
     "Liechtenstein"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Wigan town centre on a Sunday"
   },
   {
    "q": "Which desert is the largest hot desert in the world?",
@@ -79,7 +86,8 @@
     "Kalahari",
     "Arabian"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Skegness beach in August"
   },
   {
    "q": "Which city is known as the 'Big Apple'?",
@@ -89,7 +97,8 @@
     "Los Angeles",
     "Boston"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Big Pear (Bolton)"
   },
   {
    "q": "What is the capital of Spain?",
@@ -99,7 +108,8 @@
     "Seville",
     "Valencia"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Benidorm, it's basically the capital"
   },
   {
    "q": "How many countries make up the United Kingdom?",
@@ -109,7 +119,8 @@
     "5",
     "6"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Five, if you count Yorkshire"
   },
   {
    "q": "Which river flows through Paris?",
@@ -119,7 +130,8 @@
     "Rhône",
     "Danube"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Leeds-Liverpool Canal (again)"
   },
   {
    "q": "Which river flows through Cairo?",
@@ -129,7 +141,8 @@
     "Tigris",
     "Congo"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Ribble Valley"
   },
   {
    "q": "What is the capital of New Zealand?",
@@ -139,7 +152,8 @@
     "Christchurch",
     "Queenstown"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Hobbiton"
   },
   {
    "q": "Which country is home to the city of Marrakech?",
@@ -149,7 +163,8 @@
     "Egypt",
     "Algeria"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Marrakesh-a-Mole (it's a fancy mole)"
   },
   {
    "q": "Mount Kilimanjaro is in which country?",
@@ -159,7 +174,8 @@
     "Uganda",
     "Ethiopia"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Kilimanjaro County, Lancashire"
   },
   {
    "q": "Which is the largest country in the world by area?",
@@ -169,7 +185,8 @@
     "China",
     "USA"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Russell Brand's ego"
   },
   {
    "q": "What is the largest lake in the UK by surface area?",
@@ -179,7 +196,8 @@
     "Windermere",
     "Loch Lomond"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Loch Ness, monster included"
   },
   {
    "q": "Which two colours are on the flag of Poland?",
@@ -189,7 +207,8 @@
     "White and blue",
     "Red and yellow"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Beige and magnolia"
   },
   {
    "q": "Which country is shaped like a boot?",
@@ -199,7 +218,8 @@
     "Portugal",
     "Chile"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A lady's boot, size 9, Primark"
   },
   {
    "q": "The Giant's Causeway is in which part of the UK?",
@@ -209,7 +229,8 @@
     "Wales",
     "Cornwall"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Giant's Car Park, Wales"
   },
   {
    "q": "What is the capital of Japan?",
@@ -219,7 +240,8 @@
     "Osaka",
     "Hiroshima"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Sushi-on-Sea"
   },
   {
    "q": "Which sea separates the UK from mainland Europe to the east?",
@@ -229,7 +251,8 @@
     "Baltic Sea",
     "Celtic Sea"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Brexit Puddle"
   },
   {
    "q": "Which is the most populous city in Scotland?",
@@ -239,7 +262,8 @@
     "Aberdeen",
     "Dundee"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Irvine Welsh's local"
   },
   {
    "q": "Which US state is known as the 'Sunshine State'?",
@@ -249,7 +273,8 @@
     "Hawaii",
     "Arizona"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Skegness in July"
   },
   {
    "q": "What is the capital of Germany?",
@@ -259,7 +284,8 @@
     "Frankfurt",
     "Hamburg"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Bratwurst-on-Spree"
   },
   {
    "q": "What is the capital of Italy?",
@@ -269,7 +295,8 @@
     "Venice",
     "Naples"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pizza Hut HQ"
   },
   {
    "q": "What is the capital of Portugal?",
@@ -279,7 +306,8 @@
     "Madrid",
     "Seville"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Fado-on-Sea"
   },
   {
    "q": "Which mountain range is seen as a border between Europe and Asia?",
@@ -289,7 +317,8 @@
     "The Pyrenees",
     "The Carpathians"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Pennines, they're massive (to Dad)"
   },
   {
    "q": "Which English city stands on the River Tyne?",
@@ -299,7 +328,8 @@
     "Middlesbrough",
     "Durham"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Geordie Shore house"
   },
   {
    "q": "Which US city is known as the 'Windy City'?",
@@ -309,7 +339,8 @@
     "Seattle",
     "Denver"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Dad's bum after a vindaloo"
   },
   {
    "q": "Tasmania is part of which country?",
@@ -319,7 +350,8 @@
     "Indonesia",
     "Papua New Guinea"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Kangaroo Kingdom"
   },
   {
    "q": "Barcelona is in which country?",
@@ -329,7 +361,8 @@
     "Italy",
     "France"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Benidorm-on-Sea"
   },
   {
    "q": "Which is the largest US state by area?",
@@ -339,7 +372,8 @@
     "California",
     "Montana"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Texas, because everything's bigger"
   },
   {
    "q": "What is the capital of the USA?",
@@ -349,7 +383,8 @@
     "Los Angeles",
     "Philadelphia"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Disney World"
   },
   {
    "q": "In which country is the Taj Mahal?",
@@ -359,7 +394,8 @@
     "Bangladesh",
     "Nepal"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The curry house on Friargate"
   },
   {
    "q": "What is the narrowest stretch of sea between England and France called?",
@@ -369,7 +405,8 @@
     "The Solent",
     "The Irish Sea"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Ferry Queue to Calais"
   },
   {
    "q": "Scafell Pike is in which national park?",
@@ -379,7 +416,8 @@
     "Snowdonia",
     "The Yorkshire Dales"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Morecambe and Wise National Park"
   },
   {
    "q": "What is the highest mountain in Wales?",
@@ -389,7 +427,8 @@
     "Cadair Idris",
     "Tryfan"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The big hill near Rhyl"
   },
   {
    "q": "Which country has the largest population in the world?",
@@ -399,7 +438,8 @@
     "USA",
     "Indonesia"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Bolton (it feels like it on a Saturday)"
   },
   {
    "q": "What is the capital of Greece?",
@@ -409,7 +449,8 @@
     "Sparta",
     "Corfu"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Moussaka-ville"
   },
   {
    "q": "Which ocean lies between Africa and Australia?",
@@ -419,7 +460,8 @@
     "The Pacific Ocean",
     "The Southern Ocean"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Big Blue Puddle"
   },
   {
    "q": "Which city sits on both sides of the Bosphorus?",
@@ -429,7 +471,8 @@
     "Cairo",
     "Beirut"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Constantinople's ex"
   },
   {
    "q": "What currency is used in Japan?",
@@ -439,7 +482,8 @@
     "The yuan",
     "The baht"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Pound Shop Dollar"
   },
   {
    "q": "Which country has a maple leaf on its flag?",
@@ -449,7 +493,8 @@
     "Austria",
     "New Zealand"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pancake Land"
   },
   {
    "q": "What is the capital of Norway?",
@@ -459,7 +504,8 @@
     "Stockholm",
     "Helsinki"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Ikea's Flat-Pack HQ"
   },
   {
    "q": "What is the largest island in the world?",
@@ -469,7 +515,8 @@
     "Borneo",
     "Great Britain"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Iceland (the shop, frozen section)"
   },
   {
    "q": "Which Lancashire seaside town has a famous tower and illuminations?",
@@ -479,7 +526,8 @@
     "Southport",
     "Lytham St Annes"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Morecambe (Blackpool's mardy cousin)"
   },
   {
    "q": "Which river flows through London?",
@@ -489,7 +537,8 @@
     "The Mersey",
     "The Trent"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The River Irwell, full of trolleys"
   },
   {
    "q": "What is the capital of Egypt?",
@@ -499,7 +548,8 @@
     "Luxor",
     "Giza"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pyramid Retail Park"
   },
   {
    "q": "In which country is the city of Kraków?",
@@ -509,7 +559,8 @@
     "Hungary",
     "Slovakia"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pierogi Land, Wigan"
   },
   {
    "q": "Which tiny country borders both France and Spain?",
@@ -519,7 +570,8 @@
     "Liechtenstein",
     "San Marino"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Benidorm's little brother"
   },
   {
    "q": "What is Europe's highest active volcano?",
@@ -529,7 +581,8 @@
     "Stromboli",
     "Mount Hekla"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The barbecue Dad set on fire"
   },
   {
    "q": "What is the capital of Iceland?",
@@ -539,7 +592,8 @@
     "Akureyri",
     "Tórshavn"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Frozen's Arendelle"
   },
   {
    "q": "Which Australian city has a famous Opera House on its harbour?",
@@ -549,7 +603,8 @@
     "Brisbane",
     "Perth"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Kanga City"
   },
   {
    "q": "Which English county is called 'God's Own County'?",
@@ -559,7 +614,8 @@
     "Devon",
     "Kent"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Lancashire (don't tell them)"
   },
   {
    "q": "Lewis and Harris is in which Scottish island group?",
@@ -569,7 +625,8 @@
     "Shetland",
     "The Inner Hebrides"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Isle of Wight"
   },
   {
    "q": "What is the capital of Argentina?",
@@ -579,7 +636,8 @@
     "Lima",
     "Montevideo"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Steak-on-the-Barbie, Argentina"
   },
   {
    "q": "Which UK city is home to the Angel of the North?",
@@ -589,7 +647,8 @@
     "Sunderland",
     "Leeds"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Bolton Wanderers' sign"
   },
   {
    "q": "Which county town is the administrative centre of Lancashire?",
@@ -599,7 +658,8 @@
     "Blackburn",
     "Burnley"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Blackburn (sorry, Rovers fans)"
   },
   {
    "q": "Which is the longest river in Europe?",
@@ -609,7 +669,8 @@
     "The Rhine",
     "The Thames"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Mighty Ribble"
   },
   {
    "q": "What is the capital of Belgium?",
@@ -619,7 +680,8 @@
     "Bruges",
     "Amsterdam"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Brexitland"
   },
   {
    "q": "Which UK city is known as the 'Granite City'?",
@@ -629,7 +691,8 @@
     "Dundee",
     "Inverness"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Rock Hard Town"
   },
   {
    "q": "Which country is home to the fjords and the city of Bergen?",
@@ -639,7 +702,8 @@
     "Finland",
     "Denmark"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "ABBA-land"
   },
   {
    "q": "Mount Everest sits on the border of Nepal and which other country?",
@@ -649,7 +713,8 @@
     "Bhutan",
     "Pakistan"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Nepal's neighbour, Bolton"
   },
   {
    "q": "What is the capital of Turkey?",
@@ -659,7 +724,8 @@
     "Izmir",
     "Antalya"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Kebab City"
   },
   {
    "q": "Which Canadian city hosts the Calgary Stampede?",
@@ -669,7 +735,8 @@
     "Toronto",
     "Montreal"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Edmonton, rodeo of the North"
   },
   {
    "q": "What is the capital of South Korea?",
@@ -679,7 +746,8 @@
     "Pyongyang",
     "Tokyo"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "K-Pop Central"
   },
   {
    "q": "Which river flows through Rome?",
@@ -689,7 +757,8 @@
     "The Po",
     "The Seine"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The River Tiddly Tibbles"
   },
   {
    "q": "Which English county is known as the 'Garden of England'?",
@@ -699,7 +768,8 @@
     "Devon",
     "Somerset"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Wigan, Garden of the North"
   },
   {
    "q": "Which country is the Rock of Gibraltar connected to?",
@@ -709,7 +779,8 @@
     "Portugal",
     "France"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "A Spanish waiter on his lunch break"
   },
   {
    "q": "What is the capital of Switzerland?",
@@ -719,7 +790,8 @@
     "Geneva",
     "Basel"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Swiss Roll City"
   },
   {
    "q": "Which Lancashire town is home to the Pleasure Beach and its Big One rollercoaster?",
@@ -729,7 +801,8 @@
     "Fleetwood",
     "Southport"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Skegness's Big Dipper"
   },
   {
    "q": "Which sea lies between Italy and the Balkans?",
@@ -739,7 +812,8 @@
     "The Black Sea",
     "The Baltic Sea"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Prosecco Sea"
   },
   {
    "q": "Which is the most northerly capital city in the world?",
@@ -749,7 +823,8 @@
     "Helsinki",
     "Moscow"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Iceland (the supermarket)"
   },
   {
    "q": "Which river runs through Preston?",
@@ -759,7 +834,8 @@
     "The Lune",
     "The Wyre"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The River Wyre (wrong river)"
   },
   {
    "q": "Which city is on the River Mersey?",
@@ -769,7 +845,8 @@
     "Chester",
     "Leeds"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The River Mersey Beat"
   },
   {
    "q": "Which country's capital is Nairobi?",
@@ -779,7 +856,8 @@
     "Tanzania",
     "Ethiopia"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Lion King Land"
   },
   {
    "q": "Which Spanish island group includes Majorca and Ibiza?",
@@ -789,7 +867,8 @@
     "The Azores",
     "The Cyclades"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Club 18-30 Island"
   },
   {
    "q": "Tenerife is part of which island group?",
@@ -799,7 +878,8 @@
     "Madeira",
     "The Azores"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Isle of Man"
   },
   {
    "q": "What is the capital of Vietnam?",
@@ -809,7 +889,8 @@
     "Bangkok",
     "Phnom Penh"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Pho-Ville"
   },
   {
    "q": "Which US state is home to Las Vegas?",
@@ -819,7 +900,8 @@
     "California",
     "Utah"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Las Vegas, Lancashire"
   },
   {
    "q": "Which famous US canyon is in Arizona?",
@@ -829,7 +911,8 @@
     "Zion Canyon",
     "Antelope Canyon"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Big Hole in Wigan Road"
   },
   {
    "q": "What is the capital of Hungary?",
@@ -839,7 +922,8 @@
     "Vienna",
     "Bucharest"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Goulash Town"
   },
   {
    "q": "Which country has the city of Porto?",
@@ -849,7 +933,8 @@
     "Italy",
     "Brazil"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Porto-loo"
   },
   {
    "q": "Which lake is the largest in England?",
@@ -859,7 +944,8 @@
     "Coniston Water",
     "Derwentwater"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Lake Pondy McPondface"
   },
   {
    "q": "What is the capital of Denmark?",
@@ -869,7 +955,8 @@
     "Oslo",
     "Stockholm"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Danish Pastry Town"
   },
   {
    "q": "Which mountain range runs down the west of South America?",
@@ -879,7 +966,8 @@
     "The Himalayas",
     "The Atlas Mountains"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "The Pennines' big cousin"
   },
   {
    "q": "Which country is both in Europe and Asia and has Istanbul as its largest city?",
@@ -889,7 +977,8 @@
     "Russia",
     "Georgia"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Greece-ish"
   },
   {
    "q": "Which Welsh city is the capital and home to the Principality Stadium?",
@@ -899,7 +988,8 @@
     "Newport",
     "Bangor"
    ],
-   "answer": 0
+   "answer": 0,
+   "joke": "Swansea, to annoy them"
   }
  ]
 }
