@@ -114,7 +114,6 @@ class ChippyGame {
     const a = this.bank.get(id);
     a.spins--; this.turnLeft--;
     this.grid = M.spinGrid();
-    if (process.env.CHIPPY_TEST_FEATURE && this.spinId === 0) [0, 2, 4, 6, 8, 10, 13].forEach((i, k) => { this.grid[Math.floor(i / 3)][i % 3] = { s: 'scallop', v: [2, 5, 'MINI', 1, 3, 8, 2][k] }; }); // TESTHOOK
     this.spinId++;
     this.win = null; this.feature = null;
     this.stage = 'spinning';
