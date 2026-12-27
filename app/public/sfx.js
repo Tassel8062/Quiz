@@ -306,6 +306,10 @@ window.SFX = (function () {
       if (kind === 'sample') return sample('fanfare') ? 'fanfare sent, context ' + (a && a.state) : 'fanfare not loaded';
       if (kind === 'media') return mediaSample('fanfare') ? 'audio element started' : 'audio element failed';
       if (kind === 'voice') { say('congratulations'); return 'voice sent'; }
+      if (kind === 'caller') {
+        try { if (window.ShieldTTS && window.ShieldTTS.speak('Two fat ladies, wobble wobble. Number eighty eight.')) return 'Shield voice speaking'; } catch (e) {}
+        return window.ShieldTTS ? 'Shield voice not ready: check Text-to-speech in the Shield settings' : 'no Shield voice: install Shield app 1.6';
+      }
       return '?';
     },
     diag() { return { webAudio: ac ? ac.state : (window.AudioContext || window.webkitAudioContext ? 'not started' : 'not supported'), sampleRate: ac ? ac.sampleRate : null, loaded: Object.keys(buffers).length, callerVoice: !!window.ShieldTTS, ...diag, ua: navigator.userAgent }; },

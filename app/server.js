@@ -187,6 +187,7 @@ const server = http.createServer(async (req, res) => {
 <button onclick="t('sample')">2. Fanfare recording (Web Audio)</button>
 <button onclick="t('media')">3. Fanfare recording (plain audio player)</button>
 <button onclick="t('voice')">4. Announcer voice</button>
+<button onclick="t('caller')">5. Bingo caller (needs Shield app 1.6)</button>
 <pre id="o"></pre>
 <script>async function t(k){await fetch('/api/soundtest?kind='+k);setTimeout(async()=>{document.getElementById('o').textContent=JSON.stringify(await (await fetch('/api/diag')).json(),null,1)},2500)}</script>`);
     }

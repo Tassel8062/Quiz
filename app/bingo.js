@@ -2,7 +2,7 @@
 // Eyes Down: UK 90-ball bingo. The TV draws the balls and calls them; each phone has real 90-ball tickets
 // (3 rows x 9 columns, 15 numbers, 5 per row) that you dab yourself. Prizes: one line, two lines, full house.
 // A claim only counts if you've dabbed the numbers yourself: call it wrong and you're benched for a bit.
-// A "bingo night" is several games. Everyone buys 1-6 cards a game at the host's price; the card money makes
+// A "bingo night" is several games. Everyone buys 1-3 cards a game at the host's price; the card money makes
 // the pot (20% line, 30% two lines, 50% house). A tally of who spent and won what runs all night, and at the
 // end the settle-up says who gets paid and who owes. Every penny of the pot is always paid out.
 const fs = require('fs');

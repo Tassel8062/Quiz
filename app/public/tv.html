@@ -1363,7 +1363,7 @@
     return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="title y" style="font-size:calc(var(--u)*6.4)">${S.settings.price ? 'Settle up! 💷' : 'Bingo night over! 🎱'}</div>
       <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
       ${tallyTable(true)}
-      <div class="hint" style="text-align:center;margin:calc(var(--u)*1.2) calc(var(--u)*6) 0">${S.settings.price ? 'Host: collect from the people who <b>pay</b> and send the people who <b>get</b>. ' : ''}Press <b>OK</b> for a new bingo night, <b>Back</b> for the main menu.</div>`;
+      <div class="hint" style="text-align:center;margin:calc(var(--u)*1.2) calc(var(--u)*6) 0">${S.settings.price ? 'Collect from whoever <b>pays</b>, send whoever <b>gets</b>.<br>' : ''}<b>OK</b>: new bingo night · <b>Back</b>: main menu</div>`;
   }
   function bingoLine() {
     const s = S, nm = id => ((P(id) || {}).name || 'someone');
