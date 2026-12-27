@@ -337,7 +337,10 @@
   .bgover .who { display: flex; gap: calc(var(--u)*1.4); justify-content: center; margin-top: calc(var(--u)*1.4); }
   .bgover .who .chip { font-size: calc(var(--u)*2.4); }
   .bgover .who .head { width: calc(var(--u)*5); height: calc(var(--u)*5); font-size: calc(var(--u)*3); }
-  .banner2 { position: absolute; left: 50%; top: calc(var(--u)*5.5); transform: translateX(-50%); z-index: 70; }
+  .banner2 { position: absolute; left: 50%; top: calc(var(--u)*5.5); transform: translateX(-50%); z-index: 70; max-width: 94%; }
+  .banner2 .sticker { white-space: normal; text-align: center; }
+  .banner2 .sweat { animation: sweatb 1.1s ease-in-out infinite; }
+  @keyframes sweatb { 50% { transform: rotate(-2deg) scale(1.05); } }
   .bgres { margin: calc(var(--u)*1.4) auto 0; display: flex; flex-direction: column; gap: calc(var(--u)*1); width: calc(var(--u)*64); }
   .bgres .row { display: grid; grid-template-columns: calc(var(--u)*20) 1fr; align-items: center; background: #fff; color: var(--ink); border: var(--ol); box-shadow: var(--sh); border-radius: calc(var(--u)*1.2); padding: calc(var(--u)*.8) calc(var(--u)*1.6); font-weight: 900; font-size: calc(var(--u)*2.2); }
   .bgres .row b { font-family: var(--title); font-weight: 400; text-transform: uppercase; color: #8a1fa0; }
@@ -732,7 +735,7 @@
   function keyFor(s) {
     if (s.game === 'bingo') {
       let k = 'bingo:' + s.phase + ':' + s.called.length + ':' + s.paused + ':' + JSON.stringify(s.winners) + ':' + (s.falseCall ? s.falseCall.at : '') + ':' + s.sleeper;
-      k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected, p.needs, p.cards, p.ready])) + JSON.stringify(s.tally) + s.gameNum;
+      k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected, p.needs, p.cards, p.ready, p.waiting])) + JSON.stringify(s.tally) + s.gameNum;
       if (s.phase === 'lobby') k += s.hostId + (s.qrSvg ? 1 : 0);
       return k;
     }
@@ -1301,7 +1304,8 @@
     const needs = live.slice().sort((a, b) => (a.needs ?? 99) - (b.needs ?? 99)).map(p => {
       const n = p.needs, cls = n === 1 ? 'hot1' : n === 2 ? 'hot' : '';
       if (n == null) return '';
-      return `<div class="need ${cls}">${head(p)}${esc(p.name)} · ${n === 0 ? 'got it!' : n === 1 ? 'needs 1!' : `${n} to go`}${p.wins.length ? ' ' + p.wins.map(w => '🏆').join('') : ''}</div>`;
+      const sweat = n === 1 && p.waiting && p.waiting.length ? `😰 sweating on ${p.waiting.slice(0, 4).join(', ')}${p.waiting.length > 4 ? '…' : ''}` : '';
+      return `<div class="need ${cls}">${head(p)}${esc(p.name)} · ${n === 0 ? 'got it!' : sweat || (n === 1 ? 'needs 1!' : `${n} to go`)}${p.wins.length ? ' ' + p.wins.map(w => '🏆').join('') : ''}</div>`;
     }).join('');
     const flash = Array.from({ length: 90 }, (_, i) => i + 1).map(n => `<div class="fn ${called.has(n) ? 'on' : ''} ${n === last ? 'new' : ''}" style="--bc:${bcol(n)}">${n}</div>`).join('');
     const recent = S.called.slice(-6, -1).reverse().map(n => ball(n)).join('');
@@ -1316,8 +1320,10 @@
         <div style="margin-top:calc(var(--u)*1.6)"><span class="bubble" style="display:inline-block">${esc(line)}</span></div></div></div>`;
     }
     const fc = S.falseCall && P(S.falseCall.id), sl = S.sleeper && P(S.sleeper);
+    const sweaters = S.players.filter(p => p.connected && p.waiting && p.waiting.length);
     const banner = S.phase === 'playing' && fc ? `<div class="banner2"><span class="sticker" style="--bg:var(--red);--fg:#fff;font-size:calc(var(--u)*2.4)">🚫 False call! ${esc(fc.name)} is benched</span></div>`
-      : S.phase === 'playing' && sl ? `<div class="banner2"><span class="sticker" style="font-size:calc(var(--u)*2.2)">😴 Oi ${esc(sl.name)}! Check your card, you've got it!</span></div>` : '';
+      : S.phase === 'playing' && sl ? `<div class="banner2"><span class="sticker" style="font-size:calc(var(--u)*2.2)">😴 Oi ${esc(sl.name)}! Check your card, you've got it!</span></div>`
+      : S.phase === 'playing' && sweaters.length ? `<div class="banner2"><span class="sticker sweat" style="--bg:var(--red);--fg:#fff;font-size:calc(var(--u)*2.1)">😰 ${sweaters.map(p => `${esc(p.name)}'s sweating on ${p.waiting.slice(0, 4).join(' or ')}`).join(' · ')}</span></div>` : '';
     return `<div class="bgtop">${prizeBar()}<span class="sticker" style="--bg:#fff;--r:2deg">Game ${S.gameNum} · Ball ${S.called.length} of 90${S.settings.price ? ` · Pot ${money(S.pot)}` : ''}</span></div>
       <div class="bgmain"><div class="caller"><div class="machine">${globe()}${last ? `<div class="bigball" style="--bc:${bcol(last)}"><b>${last}</b></div>` : ''}</div>${mid}
         <div class="recent">${recent ? '<span>Before that</span>' + recent : ''}</div></div>
@@ -1387,10 +1393,15 @@
     }
     if (s.phase === 'playing' && p.phase === 'cards') setTimeout(() => speak(`Game ${s.gameNum}. Eyes down, look in!`), 1200);
     if (s.phase === 'win' && p.phase !== 'win' && s.lastWin) setTimeout(() => speak(`${s.lastWin.name}! Congratulations ${s.lastWin.ids.map(id => (P(id) || {}).name).join(' and ')}.`), 1800);
+    if (s.phase === 'playing' && p.phase === 'playing') {
+      const sweaters = s.players.filter(x => x.waiting && x.waiting.length && !((p.players.find(y => y.id === x.id) || {}).waiting || []).length);
+      if (sweaters.length) setTimeout(() => speak(`${sweaters.map(x => x.name).join(' and ')} ${sweaters.length > 1 ? 'are' : 'is'} sweating!`), 3800);
+    }
     if (s.falseCall && (!p.falseCall || p.falseCall.at !== s.falseCall.at)) setTimeout(() => speak(`False call! ${(P(s.falseCall.id) || {}).name}, sit down.`), 900);
     if (s.phase === 'win' && p.phase !== 'win') { const w = s.lastWin && P(s.lastWin.ids[0]); if (w) SFX.buzzer(w.sound); setTimeout(() => { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 }); }, 400); }
     if (s.falseCall && (!p.falseCall || p.falseCall.at !== s.falseCall.at)) { SFX.play('wrong'); setTimeout(() => SFX.play('ooh'), 300); }
     if (s.sleeper && !p.sleeper) SFX.sample('snore');
+    if (s.phase === 'playing' && p.phase === 'playing' && s.players.some(x => x.waiting && x.waiting.length && !((p.players.find(y => y.id === x.id) || {}).waiting || []).length)) setTimeout(() => SFX.sample('heartbeat', { vol: .9 }), 1200);
     if (s.phase === 'gameOver' && p.phase !== 'gameOver') SFX.play('score');
     if (s.phase === 'playing' && p.phase === 'cards') SFX.play('sting');
     if (s.phase === 'cards' && p.phase !== 'cards') SFX.play('sting');

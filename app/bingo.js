@@ -201,6 +201,19 @@ class BingoGame {
     return best;
   }
 
+  // the numbers that would win the current prize for this player with one more ball (they're "sweating")
+  waitingOn(c) {
+    if (this.prize >= PRIZES.length || !c.tickets) return [];
+    const want = PRIZES[this.prize].rows, called = new Set(this.called), out = new Set();
+    for (const g of c.tickets) {
+      const left = g.map(row => row.filter(n => n != null && !called.has(n)));
+      const done = left.filter(r => !r.length).length;
+      if (done >= want) continue; // already has it
+      if (done === want - 1) left.filter(r => r.length === 1).forEach(r => out.add(r[0]));
+    }
+    return [...out].sort((a, b) => a - b);
+  }
+
   dab(id, n) {
     const c = this.cards.get(id); n = Number(n);
     if (!c || !c.tickets || !['playing', 'win'].includes(this.phase) || !c.tickets.some(g => g.some(r => r.includes(n)))) return;
@@ -309,12 +322,15 @@ class BingoGame {
         return { id: p.id, name: p.name, colour: p.colour, avatar: p.avatar, sound: p.sound, connected: p.connected, score: 0,
           cards: c ? (c.tickets ? c.tickets.length : c.n) : 0, ready: !!(c && c.ready),
           needs: c && c.tickets && ['playing', 'win'].includes(this.phase) ? this.needs(c) : null,
+          waiting: c && c.tickets && this.phase === 'playing' ? this.waitingOn(c) : [],
           wins: this.winners.filter(w => w.ids.includes(p.id)).map(w => w.prize) };
       }),
     };
     if (forId) {
       const c = this.cards.get(forId);
-      if (c && c.tickets) v.myCard = { tickets: c.tickets, dabs: [...c.dabs], lockedFor: Math.max(0, c.lockedUntil - this.now()) };
+      if (c && c.tickets) v.myCard = { tickets: c.tickets, dabs: [...c.dabs], lockedFor: Math.max(0, c.lockedUntil - this.now()),
+        // you've got it (whether or not you've tapped it off yet): the claim button flashes once
+        canWin: this.phase === 'playing' && this.prize < PRIZES.length && this.best(c, new Set(this.called)) >= PRIZES[this.prize].rows };
       if (c && !c.tickets) v.myBuy = { n: c.n, ready: c.ready };
     }
     return v;
