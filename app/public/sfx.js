@@ -114,6 +114,25 @@ window.SFX = (function () {
     });
   }
 
+  // ---------- galloping hooves for the horse race ----------
+  function gallop(secs) {
+    const a = ready(); if (!a) return;
+    const t0 = a.currentTime + .4, end = t0 + secs;
+    const out = a.createGain(); out.gain.value = .55; out.connect(master);
+    // a herd: several horses, each a three-beat canter, slightly out of step, building up then fading at the line
+    for (let h = 0; h < 4; h++) {
+      const cycle = .36 + h * .013, off = Math.random() * cycle;
+      for (let t = t0 + off; t < end; t += cycle) {
+        const ramp = Math.min(1, (t - t0) / 2.5) * (t > end - 1.2 ? Math.max(0, (end - t) / 1.2) : 1);
+        [0, .07, .15].forEach((d, i) => {
+          const g = a.createGain(), tt = t + d + Math.random() * .01;
+          g.gain.setValueAtTime(.0001, tt); g.gain.exponentialRampToValueAtTime((.22 + i * .05) * ramp + .0002, tt + .006); g.gain.exponentialRampToValueAtTime(.0001, tt + .09);
+          g.connect(out); noise(a, tt, .1, filter(a, 'lowpass', 300 + h * 60, 1.2, g));
+        });
+      }
+    }
+  }
+
   // ---------- bomb tension: clock ticking faster, heartbeat, fuse fizz, rising drone ----------
   const tension = (function () {
     let on = false, heat = 0, nextTick = 0, beat = 0, timer = null, nodes = null, riserDone = false, quiet = false, onBeat = null;
@@ -171,7 +190,7 @@ window.SFX = (function () {
   })();
 
   const api = {
-    BUZZERS, play, buzzer, say, sample, tension,
+    BUZZERS, play, buzzer, say, sample, tension, gallop,
     chime(i) { if (ready()) sample('buzz-bell', { vol: .75, rate: [1, 1.12, 1.26, 1.335, 1.5, 1.68, 1.888, 2][i % 8] }); },
     preload(names) { if (ac) preload(names); else pendingList = pendingList.concat(names); },
     preloadAll() {

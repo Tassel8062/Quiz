@@ -85,6 +85,23 @@ window.QS = (function () {
     fcFirst: ['{name} got there first and shoots up! Look at them, smug on a stick.', '{name} rockets up. Showing off again.',
       'Fastest right answer from {name}. Up you go, you clever little sod.'],
   };
+  Object.assign(MORE, {
+    raceLobby: ['Get your money out. The bookies of this family are open for business.', 'Ten quid in. Whether you get any back depends on your horse sense. And you have none.',
+      'Welcome to Derby Day. Dress code: whatever you fell asleep in.', 'Remember: when the fun stops, stop. It won\'t stop. It\'s Christmas.'],
+    raceBetting: ['Place your bets! Pick with your head, not your heart. Or with your nan\'s birthday. Whatever.', 'The more people back a horse, the less it pays. Think about it. Or don\'t, it\'s you.',
+      'Get your money down! The horses won\'t lose themselves.', 'Five stars means it\'s good. One star means it\'s basically a donkey in a wig.',
+      'Who\'s going to back the outsider? Go on. Live a little. Lose a little.'],
+    raceWinner: ['{name} is quids in! Somebody check their sleeves for a racing paper.', '{name} picked a winner. First time for everything.',
+      'Look at {name}, swaggering about like they own a stable.', '{name} wins! Put the drinks on {name}\'s tab.'],
+    raceOutsider: ['An outsider wins and {name} cashes in! Absolute scenes!', 'Nobody saw that coming. Except {name}, the jammy so-and-so.',
+      '{name} backed the donkey and the donkey delivered. Unbelievable.'],
+    raceLoser: ['{name} has just watched their money gallop off into the sunset.', 'Unlucky, {name}. Actually no, that was just a terrible pick.',
+      '{name}, your horse is currently being turned into glue.', 'The money\'s gone, {name}. Wave it goodbye.'],
+    raceRefund: ['Nobody backed {name}, so everyone gets their stake back. Useless, the lot of you.', '{name} won and not one of you had a penny on it. Money back, you clowns.'],
+    raceNoBets: ['Not one bet. Are you all skint, or just scared?', 'No bets on that race. Tighter than a turkey\'s backside, this family.'],
+    raceSettle: ['{name} cleans up! {loser}, you might want to sit down.', '{name} is the big winner. {loser} is paying for the taxi home.',
+      'Champagne for {name}. Tap water for {loser}.', '{name} takes the bookies to the cleaners. {loser}, there\'s always next Christmas.'],
+  });
   for (const k of Object.keys(MORE)) QUIPS[k] = (QUIPS[k] || []).concat(MORE[k]);
   function quip(kind, name) {
     const list = QUIPS[kind] || [''];

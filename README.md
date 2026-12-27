@@ -57,6 +57,18 @@ The game has 6 rounds: Point Builder, Fastest Finger, Buzz In, two Pass the Bomb
 
 Every question has one comedy answer in place of a wrong one. Pick it and the TV will let everyone know.
 
+## Derby Day 🏇 (horse racing)
+A second game in the same app. In the lobby, the host picks **Derby Day** on their phone (or press ◀ ▶ on the remote).
+
+- **Before you start:** the host chooses the buy-in (£5/£10/£20), the number of races and the biggest bet per race, then collects the buy-in from everyone.
+- **Each race:** six horses, rated 1–5 stars (more stars means more likely to win). Everyone picks a horse and a stake on their phone, or sits it out.
+- **Pool betting (the Tote):** all the bets go into one pot, and the people who backed the winner share it in proportion to their stakes. The TV shows live odds as bets come in. If nobody backed the winner, everyone gets their stake back. In a dead heat, the pot is split between the two horses.
+- **The host never wins or loses money:** what's paid in always equals what's paid out, to the penny.
+- **Settle up:** at the end the TV and the host's phone show exactly how much to send each person. Late joiners are bought in from the next race.
+- **Safety net:** the money is saved after every race in `data/racing-ledger.json`. If the NAS restarts mid-game, the lobby shows where the money stood.
+
+Private betting like this at home among family and friends is fine under the Gambling Act, as long as nobody takes a cut.
+
 ## Updating to a new version
 
 **Private repo?** Create a GitHub *fine-grained* access token with read-only **Contents** access to just this repo. Save it on the NAS in `/share/Docker_Config/quiz-showdown/.github-token` and `update.sh` will use it. Each update also saves the latest Shield app to `http://192.168.1.22:8899/shield.apk`, so the Shield's Downloader app can install from your NAS instead of GitHub.

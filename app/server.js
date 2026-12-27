@@ -73,7 +73,7 @@ QRCode.toString(JOIN_URL, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', c
 
 // ---------- game ----------
 const clients = new Set(); // {ws, role, playerId}
-const hub = new Hub({ getQuestions: allQuestions, onChange: () => broadcast() });
+const hub = new Hub({ getQuestions: allQuestions, onChange: () => broadcast(), dataDir: DATA_DIR });
 
 let pending = false;
 // changes whenever the app is updated, so open phones and the TV reload themselves onto the new version
@@ -176,7 +176,8 @@ const server = http.createServer(async (req, res) => {
       custom.splice(i, 1); saveCustom(custom); broadcast();
       return json(res, 200, { ok: true });
     }
-    if (p === '/healthz') return json(res, 200, { ok: true, players: hub.players.length, phase: hub.quiz.phase });
+    if (p === '/healthz') return json(res, 200, { ok: true, players: hub.players.length, mode: hub.mode, phase: hub.active.phase });
+    if (p === '/api/racing-ledger') return json(res, 200, hub.racing.last || {});
 
     const file = ROUTES[p] || p.replace(/^\/+/, '');
     const full = path.normalize(path.join(PUBLIC_DIR, file));
@@ -216,8 +217,10 @@ wss.on('connection', (ws, req) => {
         break;
       }
       case 'leave': if (c.playerId) { hub.leave(c.playerId); c.playerId = null; sendState(c); } break;
+      case 'bet': if (c.playerId && hub.mode === 'racing') hub.racing.bet(c.playerId, m.horse, m.stake); break;
+      case 'pickGame': if (who) hub.pickGame(who, m.game); break;
       case 'answer':
-        if (c.playerId) hub.quiz.answer(c.playerId, m.choice);
+        if (c.playerId && hub.mode === 'quiz') hub.quiz.answer(c.playerId, m.choice);
         break;
       case 'passTo': if (c.playerId && hub.quiz.passBombTo) hub.quiz.passBombTo(c.playerId, m.to); break;
       case 'buzz': if (c.playerId) hub.quiz.buzzIn(c.playerId); break;

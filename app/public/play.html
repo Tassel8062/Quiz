@@ -80,6 +80,15 @@
   @keyframes blink { 0%,100% { opacity: .3; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
 
   .seg { display: flex; gap: 6px; }
+  .rcloth { flex: none; width: 40px; height: 40px; border-radius: 9px; border: var(--ol); background: var(--silk); display: inline-grid; place-items: center; font-family: var(--title); font-size: 24px; color: var(--ink); text-shadow: 0 0 3px #fff; }
+  .rstars { color: #f5a400; font-size: 14px; letter-spacing: .04em; } .rstars i { color: #ccc; font-style: normal; }
+  .hlist { display: flex; flex-direction: column; gap: 7px; }
+  .hbtn { display: flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border: var(--ol); border-radius: 14px; padding: 6px 12px 6px 6px; text-align: left; box-shadow: 4px 4px 0 var(--ink); font-family: var(--body); }
+  .hbtn .hn { flex: 1; font-weight: 900; font-size: 16px; line-height: 1.15; }
+  .hbtn .hp { font-family: var(--title); font-size: 20px; color: #128a3e; }
+  .hbtn.sel { background: var(--yellow); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink), 0 0 0 4px #fff; }
+  .stakes button { font-size: 17px; }
+  .slip { display: flex; align-items: center; gap: 12px; background: #fff; color: var(--ink); border: var(--ol); border-radius: 14px; padding: 10px 14px; text-align: left; margin: 10px auto; box-shadow: 5px 5px 0 var(--ink); font-size: 15px; }
   .seg button { flex: 1; padding: 10px 0; border-radius: 10px; border: var(--ol); background: #fff; color: var(--ink); font-family: var(--title); font-size: 20px; }
   .seg button.sel { background: var(--pink); color: #fff; box-shadow: 3px 3px 0 var(--ink); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -241,7 +250,7 @@
 
   function meBar() {
     const m = me(); if (!m) return '';
-    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${fmt(m.score)}</div></div>`;
+    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : fmt(m.score)}</div></div>`;
   }
   function topLine() {
     if (!S.round) return '';
@@ -254,7 +263,7 @@
     const changeBtn = `<button class="btn alt" id="editBtn">✏️ Change name, face, colour or buzzer</button>`;
     if (S.isHost) {
       const sel = new Set(hostSettings.categories);
-      return `<div class="grow">
+      return `<div class="grow">${gamePicker()}
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host</span></div>
           <div class="lbl">Questions per round</div><div class="seg">${[3, 5, 8, 10].map(n => `<button data-qpr="${n}" class="${hostSettings.questionsPerRound === n ? 'sel' : ''}">${n}</button>`).join('')}</div>
           <div style="height:14px"></div>
@@ -267,7 +276,7 @@
         <button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
     }
     const host = P(S.hostId);
-    return `<div class="centre"><div class="huge bob">${esc(m.avatar)}</div><div class="big">You're in!</div>
+    return `${gamePicker()}<div class="centre"><div class="huge bob">${esc(m.avatar)}</div><div class="big">You're in!</div>
       <div class="mid">See your name on the TV? Waiting for <b>${esc(host ? host.name : 'the host')}</b> to start…</div>${waitSpin()}</div>
       ${changeBtn}<button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
   }
@@ -358,10 +367,112 @@
     return S.isHost && S.phase !== 'lobby' && S.phase !== 'gameOver' ? `<button class="link" id="endBtn">Host: end game</button>` : '';
   }
 
+  // ================= Derby Day (horse racing) =================
+  const money = p => (p < 0 ? '−' : '') + (Math.abs(p) < 100 && p !== 0 ? Math.abs(p) + 'p' : '£' + (Math.abs(p) % 100 === 0 ? Math.abs(p) / 100 : (Math.abs(p) / 100).toFixed(2)));
+  const pence = p => p < 100 ? p + 'p' : money(p);
+  const smoney = p => (p > 0 ? '+' : p < 0 ? '−' : '±') + money(Math.abs(p));
+  const rset = () => (hostSettings.racing = hostSettings.racing || { buyIn: 1000, races: 8, maxStake: 200 });
+  let slip = { race: 0, horse: null, stake: null };
+  const rcloth = h => `<span class="rcloth" style="--silk:${h.silk}">${h.n}</span>`;
+  const rstars = n => `<span class="rstars">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
+
+  function gamePicker() {
+    if (!S.games || S.games.length < 2) return '';
+    if (!S.isHost) { const g = S.games.find(x => x.id === S.game); return g ? `<div class="mid" style="margin-bottom:8px">Game: <b>${g.emoji} ${esc(g.name)}</b></div>` : ''; }
+    return `<div class="card"><div class="lbl">Which game?</div><div class="seg">${S.games.map(g => `<button data-game="${g.id}" class="${g.id === S.game ? 'sel' : ''}" style="font-size:17px">${g.emoji} ${esc(g.name)}</button>`).join('')}</div></div><div style="height:12px"></div>`;
+  }
+
+  function rLobbyScreen() {
+    const m = me(), host = P(S.hostId), st = S.settings;
+    const changeBtn = `<button class="btn alt" id="editBtn">✏️ Change name, face, colour or buzzer</button>`;
+    if (S.isHost) {
+      const r = rset();
+      const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-rs="${key}:${v}" class="${r[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
+      return `<div class="grow">${gamePicker()}
+        <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host (and the bank)</span></div>
+          <div class="lbl">Everyone puts in</div>${seg('buyIn', [500, 1000, 2000], money)}
+          <div style="height:12px"></div><div class="lbl">Races</div>${seg('races', [5, 8, 10, 12], v => v)}
+          <div style="height:12px"></div><div class="lbl">Biggest bet per race</div>${seg('maxStake', [100, 200, 500], money)}
+          <div class="mid" style="margin-top:12px;font-size:15px">Collect <b>${money(r.buyIn)}</b> from each player before you start. The game works out what to send everyone back at the end.</div></div>
+        <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
+        <div style="height:12px"></div>${changeBtn}</div>
+        <div style="height:12px"></div><button class="btn go" id="rStartBtn">They're off! Start</button>
+        <button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+    }
+    return `${gamePicker()}<div class="centre"><div class="huge bob">🏇</div><div class="big">You're in!</div>
+      <div class="mid">Send <b>${esc(host ? host.name : 'the host')}</b> <b>${money(st.buyIn)}</b> for the kitty. Waiting for them to start…</div>${waitSpin()}</div>
+      ${changeBtn}<button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+  }
+
+  function rTopLine() { return `<div class="topline"><span class="sticker" style="--bg:var(--pink);--fg:#fff">Race ${S.raceNum}/${S.raceCount}</span><span class="sticker" style="--r:2deg">${esc(S.race.name)}</span></div>`; }
+
+  function rBetScreen() {
+    const r = S.race, bal = S.me ? S.me.balance : 0, max = S.settings.maxStake;
+    if (slip.race !== S.raceNum) slip = { race: S.raceNum, horse: S.myBet ? S.myBet.horse : null, stake: S.myBet ? S.myBet.stake : null };
+    if (!S.me) return `${rTopLine()}<div class="centre"><div class="huge">👀</div><div class="big">Watching this one</div><div class="mid">You'll be bought in from the next race.</div></div>${meBar()}`;
+    if (bal < 10 && !S.myBet) return `${rTopLine()}<div class="centre"><div class="huge">🪹</div><div class="big">You're skint!</div><div class="mid">No money left to bet. Cheer on everyone else (or heckle them).</div></div>${hostBar()}${meBar()}`;
+    if (S.myBet && !slip.editing) {
+      const h = r.horses.find(x => x.n === S.myBet.horse);
+      return `${rTopLine()}<div class="centre"><div class="huge pop">🎟️</div><div class="big">Bet placed!</div>
+        <div class="slip">${rcloth(h)}<div><b>${esc(h.name)}</b><br>${money(S.myBet.stake)} to win · pays ×${h.pays ? h.pays.toFixed(2) : '?'} right now</div></div>
+        <div class="mid">The odds change as other people bet. <span id="cnt"></span></div></div>
+        <button class="btn alt" id="changeBet">Change my bet</button>${hostBar()}${meBar()}`;
+    }
+    if (S.myPass && !slip.editing) return `${rTopLine()}<div class="centre"><div class="huge">🙅</div><div class="big">Sitting this one out</div><div class="mid"><span id="cnt"></span></div></div><button class="btn alt" id="changeBet">Actually, I'll have a bet</button>${hostBar()}${meBar()}`;
+    const stakes = [10, 20, 50, 100, 200, 500].filter(v => v <= max && v <= bal);
+    if (slip.stake && !stakes.includes(slip.stake)) slip.stake = null;
+    const h = r.horses.find(x => x.n === slip.horse);
+    return `${rTopLine()}<div class="info" style="margin:6px 0 8px">Pick a horse and a stake <span id="cnt"></span></div>
+      <div class="hlist">${r.horses.map(x => `<button class="hbtn ${slip.horse === x.n ? 'sel' : ''}" data-horse="${x.n}">${rcloth(x)}<span class="hn">${esc(x.name)}<br>${rstars(x.stars)}</span><span class="hp">${x.pays ? '×' + x.pays.toFixed(2) : '—'}</span></button>`).join('')}</div>
+      <div class="lbl" style="margin-top:10px;color:#fff">Stake (you've got ${money(bal)})</div>
+      <div class="seg stakes">${stakes.map(v => `<button data-stake="${v}" class="${slip.stake === v ? 'sel' : ''}">${pence(v)}</button>`).join('')}</div>
+      <div style="height:10px"></div>
+      <button class="btn go" id="placeBet" ${h && slip.stake ? '' : 'disabled'}>${h && slip.stake ? `Bet ${pence(slip.stake)} on ${h.n}. ${esc(h.name)}` : 'Pick a horse and a stake'}</button>
+      <button class="link" id="passBet">No bet this race</button>${hostBar()}${meBar()}`;
+  }
+
+  function rRaceScreen() {
+    const b = S.myBet, h = b && S.race.horses.find(x => x.n === b.horse);
+    return `${rTopLine()}<div class="centre"><div class="huge" style="transform:scaleX(-1)">🏇</div><div class="big">They're off!</div>
+      ${h ? `<div class="slip">${rcloth(h)}<div><b>${esc(h.name)}</b><br>${money(b.stake)} riding on it</div></div><div class="mid">Watch the TV and shout at it! 📣</div>` : `<div class="mid">No money on this one. Enjoy the show.</div>`}</div>${hostBar()}${meBar()}`;
+  }
+
+  function rResultScreen() {
+    const res = S.race.result, mine = res.payouts.find(p => p.id === S.youId), win = S.race.horses.find(x => x.n === S.race.winners[0]);
+    let face = '🍿', title = 'You sat that out', sub = `${esc(win.name)} won.`, mood = '';
+    if (mine) {
+      if (res.refund) { face = '↩️'; title = 'Stake back'; sub = `Nobody backed ${esc(win.name)}, so everyone gets their money back.`; }
+      else if (mine.net > 0) { face = '🤑'; title = `You won ${money(mine.back)}!`; sub = `That's ${smoney(mine.net)} on the race.`; mood = 'good'; }
+      else if (mine.back > 0) { face = '😅'; title = `Got ${money(mine.back)} back`; sub = `${smoney(mine.net)} on the race.`; }
+      else { face = '😭'; title = `Lost ${money(mine.stake)}`; sub = `${esc(win.name)} won. Yours is probably still running.`; mood = 'bad'; }
+    }
+    document.body.classList.toggle('good', mood === 'good'); document.body.classList.toggle('bad', mood === 'bad');
+    return `${rTopLine()}<div class="centre"><div class="huge pop">${face}</div><div class="big">${title}</div><div class="mid">${sub}</div>
+      <div class="ans-was">You've got ${money(S.me ? S.me.balance : 0)}</div></div>${hostBar()}${meBar()}`;
+  }
+
+  function rOverScreen() {
+    const a = S.me, host = P(S.hostId);
+    const rows = (S.bank || []).slice().sort((x, y) => y.balance - x.balance);
+    const mine = a ? `<div class="huge pop">${a.balance > a.paid ? '🤑' : a.balance < a.paid ? '😭' : '😐'}</div><div class="big">You get ${money(a.balance)} back</div>
+      <div class="mid">You put in ${money(a.paid)}, so you're <b>${smoney(a.balance - a.paid)}</b>.</div>` : '<div class="big">Game over</div>';
+    const hostList = S.isHost ? `<div class="card" style="margin-top:12px"><div class="lbl">Who to pay</div><div class="plist">${rows.map(x => `<div>${av(x)}<span>${esc(x.name)}</span><b>${money(x.balance)}</b></div>`).join('')}</div>
+      <div class="mid" style="font-size:14px;margin-top:8px">Total ${money(S.held)} out of ${money(S.kitty)} in ${S.held === S.kitty ? '✅' : '⚠️'}</div></div>` : '';
+    return `<div class="centre">${mine}${!S.isHost && host ? `<div class="mid">${esc(host.name)} will send it over.</div>` : ''}</div>${hostList}
+      ${S.isHost ? `<button class="btn go" id="againBtn">New Derby Day</button>` : ''}${meBar()}`;
+  }
+
   // ---------- render ----------
   function keyFor() {
     if (!S || !S.youId || !me()) return 'join:' + (S ? JSON.stringify(S.players.map(p => [p.colour, p.avatar])) : '') + joinErr + JSON.stringify(prof);
     const m = me();
+    if (S.game === 'racing') {
+      let k = ['racing', S.phase, S.raceNum, m.name, m.avatar, m.colour, S.isHost, JSON.stringify(S.me), JSON.stringify(S.myBet), S.myPass, JSON.stringify(slip), JSON.stringify(hostSettings.racing), JSON.stringify(S.settings)].join('|');
+      if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
+      if (S.phase === 'betting') k += JSON.stringify(S.race.horses.map(h => h.pays));
+      if (S.phase === 'gameOver') k += JSON.stringify(S.bank);
+      return k;
+    }
     let k = [S.game, S.phase, S.roundIndex, S.qNum, m.score, m.name, m.avatar, m.colour, S.isHost, S.caseNum, S.taskNum, S.isFaker, S.prompt, S.myVote, S.myInput].join('|');
     if (S.result) k += JSON.stringify(S.result.outcome);
     if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + JSON.stringify(S.categories) + JSON.stringify(hostSettings);
@@ -387,7 +498,8 @@
     }
     const numEl = document.getElementById('numIn'), numVal = numEl ? numEl.value : '', numFocus = numEl && document.activeElement === numEl;
     let fn;
-    fn = { lobby: lobbyScreen, roundIntro: introScreen, question: controller, reveal: revealScreen, bombExplode: explodeScreen, roundScores: () => scoresScreen(false), gameOver: () => scoresScreen(true) }[S.phase];
+    if (S.game === 'racing') fn = { lobby: rLobbyScreen, betting: rBetScreen, race: rRaceScreen, result: rResultScreen, gameOver: rOverScreen }[S.phase];
+    else fn = { lobby: lobbyScreen, roundIntro: introScreen, question: controller, reveal: revealScreen, bombExplode: explodeScreen, roundScores: () => scoresScreen(false), gameOver: () => scoresScreen(true) }[S.phase];
     $app.innerHTML = fn ? fn() : '';
     const n2 = document.getElementById('numIn'); if (n2 && numVal) { n2.value = numVal; } if (n2 && numFocus) n2.focus();
     if (editing && S.phase !== 'lobby' && S.phase !== 'menu') closeSheet();
@@ -459,6 +571,14 @@
       return;
     }
     if (t.id === 'editBtn') { openSheet(); return; }
+    if (t.dataset.game) { conn.send({ type: 'pickGame', game: t.dataset.game }); return; }
+    if (t.dataset.rs) { const [k, v] = t.dataset.rs.split(':'); rset()[k] = Number(v); saveSettings(); return; }
+    if (t.id === 'rStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: rset() }); return; }
+    if (t.dataset.horse) { slip.horse = Number(t.dataset.horse); SFX.play && SFX.play('pop'); key = ''; render(); return; }
+    if (t.dataset.stake) { slip.stake = Number(t.dataset.stake); key = ''; render(); return; }
+    if (t.id === 'placeBet') { conn.send({ type: 'bet', horse: slip.horse, stake: slip.stake }); slip.editing = false; if (navigator.vibrate) navigator.vibrate(30); key = ''; return; }
+    if (t.id === 'passBet') { conn.send({ type: 'bet', horse: null }); slip.editing = false; key = ''; return; }
+    if (t.id === 'changeBet') { slip.editing = true; key = ''; render(); return; }
     if (t.dataset.qpr) { hostSettings.questionsPerRound = Number(t.dataset.qpr); saveSettings(); return; }
     if (t.dataset.cat) { const s = new Set(hostSettings.categories); s.has(t.dataset.cat) ? s.delete(t.dataset.cat) : s.add(t.dataset.cat); hostSettings.categories = [...s]; saveSettings(); return; }
     if (t.dataset.kick) { if (confirm('Remove this player?')) conn.send({ type: 'kick', id: t.dataset.kick }); return; }

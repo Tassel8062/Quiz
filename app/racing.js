@@ -1,0 +1,318 @@
+'use strict';
+// Derby Day: a horse racing game with Tote-style pool betting.
+// Everyone puts the same buy-in into the kitty. Each race, bets on all the horses go into one pot and the
+// backers of the winner share it in proportion to their stakes. Money in always equals money out: the host
+// never makes or loses a penny. All money is kept in whole pence.
+const fs = require('fs');
+const path = require('path');
+
+const SCALE = Number(process.env.TIME_SCALE || 1);
+const T = { intro: 7000, betting: 35000, lead: 3500, result: 12000, standings: 9000 };
+if (SCALE !== 1) for (const k of Object.keys(T)) T[k] = Math.round(T[k] * SCALE);
+
+const HORSE_NAMES = [
+  'Ee By Gum', 'Mardy Bum', 'Nowt Taken Out', 'Chippy Tea', 'Ey Up Me Duck', 'Barm Cake Barry', 'Proper Gobshite',
+  'Daft Apeth', 'Wazzock', 'Pie And A Pint', 'Kebab Shop Kev', 'Ginnel Gary', 'Pint Of Mild', 'Clarty Arse',
+  'Mucky Pup', 'Bladdered Barry', 'Arse Over Tit', 'Taking The Piss', 'Pissed As A Fart', 'Off Me Tits',
+  'Kebab Down Me Shirt', 'Stag Do Steve', 'Shit The Bed', 'Who Ate All The Pies', 'Get Thi Coat', 'Flat Cap Fred',
+  'Whippet Fast', 'Hot Pot Harry', 'Black Pudding Bob', 'Eccles Cake Eric', 'Vimto Vera', 'Chips And Scraps',
+  'Gravy Wrestler', 'Ten Pints Tony', 'Wetherspoons Wanda', 'Skint Again', 'Tracksuit Trev', 'Blue WKD',
+  'Bobbins', 'Nesh As Owt', 'Our Kid', 'Champion Lad', 'Tha Knows', 'Gizza Brew', 'Pea Wet', 'Parkin Pete',
+  'Butty Muncher', 'Bin Day Bandit', 'Lager Top Larry', 'Mam\'s Taxi', 'Bog Roll Bandit', 'Fanny About',
+  'Knob On A Stick', 'Pigeon Fancier', 'Big Sue\'s Leggings', 'Dog\'s Bollocks', 'Gobby Gaz', 'Rat Arsed',
+  'Lanky Get', 'Jammy Sod', 'Cheeky Nandos', 'Gravy Boat Gaz', 'Steaming Steve', 'Mithering Mick',
+  'Nobhead Nigel', 'Spanner In The Works', 'Bladder Of Lard', 'Kipper Tie Ken', 'Pork Pie Pauline',
+  'Out On The Lash', 'Last Bus Home', 'Pudding Head', 'Smashed On Stella', 'Up The Ginnel', 'Kettle\'s On',
+];
+const RACE_NAMES = [
+  'The Chippy Tea Stakes', 'The Gravy Gold Cup', 'The Boxing Day Bumper', 'The Pie And Peas Plate', 'The Ginnel Handicap',
+  'The Black Pudding Sprint', 'The Last Orders Derby', 'The Mardy Mile', 'The Lager Top Trophy', 'The Eccles Cake Classic',
+  'The Barm Cake Chase', 'The Hot Pot Hurdle', 'The Whippet Novice', 'The Pint Of Mild Maiden', 'The Ee By Gum Gallop',
+  'The Grand Northern National',
+];
+const SILKS = ['#ff2d55', '#1e9bff', '#ffd60a', '#2bd9a5', '#a855f7', '#ff8a00', '#f5f5f5', '#14b8a6'];
+const STAR_WEIGHT = [0, 1, 1.5, 2.2, 3.1, 4.3]; // win chance weight by stars (1–5)
+const HORSES_PER_RACE = 6;
+
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+class RacingGame {
+  constructor({ registry, onChange, dataDir }) {
+    this.registry = registry;
+    this.onChange = onChange;
+    this.file = path.join(dataDir, 'racing-ledger.json');
+    this.settings = { buyIn: 1000, races: 8, maxStake: 200 };
+    this.timer = null;
+    this.usedNames = [];
+    this.last = this.loadLast();
+    this.resetToLobby();
+  }
+  get players() { return this.registry.list; }
+  now() { return Date.now(); }
+  changed() { this.onChange(); }
+  player(id) { return this.players.find(p => p.id === id); }
+  humans() { return this.players.filter(p => !p.bot); }
+  host() { return this.players.find(p => p.connected && !p.bot) || this.players.find(p => !p.bot) || null; }
+  isHost(id) { const h = this.host(); return !!h && h.id === id; }
+  allowed(who) { return who === 'tv' || this.isHost(who); }
+  schedule(ms, fn) { clearTimeout(this.timer); this.timer = setTimeout(() => { this.timer = null; fn(); }, ms); }
+  setDeadline(ms) { this.deadline = ms ? this.now() + ms : null; this.deadlineTotal = ms || null; }
+
+  resetToLobby() {
+    clearTimeout(this.timer); this.timer = null;
+    this.phase = 'lobby';
+    this.raceNum = 0;
+    this.race = null;
+    this.bank = new Map(); // id -> { id, name, avatar, colour, paid, balance }
+    this.joinedLate = [];
+    this.setDeadline(0);
+  }
+
+  // ---------- money ----------
+  account(p) {
+    let a = this.bank.get(p.id);
+    if (!a) {
+      a = { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: this.settings.buyIn, balance: this.settings.buyIn };
+      this.bank.set(p.id, a);
+    }
+    a.name = p.name; a.avatar = p.avatar; a.colour = p.colour;
+    return a;
+  }
+  // anyone who's turned up since the last race buys in now
+  buyInNewcomers() {
+    this.joinedLate = [];
+    for (const p of this.humans()) if (!this.bank.has(p.id)) { this.account(p); if (this.raceNum > 0) this.joinedLate.push(p.id); }
+  }
+  totals() {
+    let paid = 0, held = 0;
+    for (const a of this.bank.values()) { paid += a.paid; held += a.balance; }
+    return { paid, held };
+  }
+  save(final) {
+    const t = this.totals();
+    const data = {
+      at: new Date().toISOString(), finished: !!final, racesRun: this.raceNum, raceCount: this.settings.races, ...t,
+      accounts: [...this.bank.values()].map(a => ({ name: a.name, avatar: a.avatar, paid: a.paid, balance: a.balance })),
+    };
+    try {
+      fs.writeFileSync(this.file + '.tmp', JSON.stringify(data, null, 2));
+      fs.renameSync(this.file + '.tmp', this.file);
+    } catch (e) { console.error('Could not save racing ledger:', e.message); }
+    this.last = data;
+  }
+  loadLast() { try { return JSON.parse(fs.readFileSync(this.file, 'utf8')); } catch { return null; } }
+
+  // ---------- game flow ----------
+  start(who, s) {
+    if (!this.allowed(who) || this.phase !== 'lobby') return;
+    if (!this.humans().length) return;
+    const pick = (v, ok, d) => ok.includes(Number(v)) ? Number(v) : d;
+    this.settings = {
+      buyIn: pick(s.buyIn, [500, 1000, 2000], this.settings.buyIn),
+      races: pick(s.races, [5, 8, 10, 12], this.settings.races),
+      maxStake: pick(s.maxStake, [100, 200, 500], this.settings.maxStake),
+    };
+    this.resetToLobby();
+    this.buyInNewcomers();
+    this.save(false);
+    this.nextRace();
+  }
+
+  nextRace() {
+    if (this.raceNum >= this.settings.races) return this.gameOver();
+    this.raceNum++;
+    this.buyInNewcomers();
+    let pool = HORSE_NAMES.filter(n => !this.usedNames.includes(n));
+    if (pool.length < HORSES_PER_RACE) { this.usedNames = []; pool = HORSE_NAMES.slice(); }
+    const names = shuffle(pool).slice(0, HORSES_PER_RACE);
+    this.usedNames.push(...names);
+    // star ratings: always a mix, with one clear favourite and a rank outsider
+    const stars = shuffle([5, 4, 3, 3, 2, 1]);
+    const silks = shuffle(SILKS);
+    this.race = {
+      name: RACE_NAMES[(this.raceNum - 1) % RACE_NAMES.length],
+      horses: names.map((name, i) => ({ n: i + 1, name, stars: stars[i], silk: silks[i] })),
+      bets: new Map(), // id -> { horse, stake }
+      done: new Set(), // players who chose not to bet
+      track: null, result: null,
+    };
+    this.phase = 'betting';
+    this.setDeadline(T.betting);
+    this.schedule(T.betting, () => this.closeBetting());
+    this.changed();
+  }
+
+  bettors() { return this.humans().filter(p => p.connected && this.bank.has(p.id) && this.bank.get(p.id).balance > 0); }
+
+  bet(id, horse, stake) {
+    if (this.phase !== 'betting') return;
+    const p = this.player(id); if (!p || p.bot || !this.bank.has(id)) return;
+    const a = this.bank.get(id);
+    if (horse == null) { this.race.bets.delete(id); this.race.done.add(id); this.checkAllIn(); return this.changed(); }
+    horse = Number(horse); stake = Math.round(Number(stake));
+    if (!this.race.horses.some(h => h.n === horse)) return;
+    if (!(stake >= 10) || stake > this.settings.maxStake || stake > a.balance) return;
+    this.race.bets.set(id, { horse, stake });
+    this.race.done.delete(id);
+    this.checkAllIn();
+    this.changed();
+  }
+  checkAllIn() {
+    const live = this.bettors();
+    if (live.length && live.every(p => this.race.bets.has(p.id) || this.race.done.has(p.id))) {
+      if (this.deadline - this.now() > T.lead) { this.setDeadline(T.lead); this.schedule(T.lead, () => this.closeBetting()); }
+    }
+  }
+  pools() {
+    const pools = {}; let pot = 0;
+    for (const h of this.race.horses) pools[h.n] = 0;
+    for (const b of this.race.bets.values()) { pools[b.horse] += b.stake; pot += b.stake; }
+    return { pools, pot };
+  }
+
+  closeBetting() {
+    if (this.phase !== 'betting') return;
+    // take the stakes out of everyone's balance (a bet can't be more than you've got)
+    for (const [id, b] of [...this.race.bets]) {
+      const a = this.bank.get(id);
+      if (!a || b.stake > a.balance) { this.race.bets.delete(id); continue; }
+      a.balance -= b.stake;
+    }
+    this.race.track = this.runRace();
+    this.phase = 'race';
+    this.setDeadline(this.race.track.duration);
+    this.schedule(this.race.track.duration + 1200 * SCALE, () => this.settle());
+    this.changed();
+  }
+
+  // decide the finishing order (weighted by stars) and build the animation everyone sees
+  runRace() {
+    const left = this.race.horses.slice(), order = [];
+    while (left.length) {
+      const w = left.map(h => STAR_WEIGHT[h.stars]), tot = w.reduce((a, b) => a + b, 0);
+      let r = Math.random() * tot, i = 0;
+      while (r > w[i]) { r -= w[i]; i++; }
+      order.push(left.splice(Math.min(i, left.length - 1), 1)[0].n);
+    }
+    const deadHeat = Math.random() < 0.04;
+    const winT = rnd(17, 19); // seconds for the winner
+    const finish = {}; let t = winT;
+    order.forEach((n, i) => {
+      if (i > 0) t += deadHeat && i === 1 ? 0 : i === 1 ? rnd(0.15, 0.7) : rnd(0.2, 1.1);
+      finish[n] = t;
+    });
+    // each horse gets a random-shaped run (bursts and fades), stretched so it crosses the line at exactly
+    // its finish time. Sampled every 0.1s, so the order on screen always matches the result.
+    const step = 0.1, end = Math.max(...Object.values(finish)) + 0.6, frames = Math.ceil(end / step) + 1;
+    const pos = {};
+    for (const h of this.race.horses) {
+      const K = 14, sp = []; let v = rnd(0.7, 1.3);
+      for (let i = 0; i < K; i++) { v = Math.min(1.7, Math.max(0.45, v + rnd(-0.4, 0.4))); sp.push(i === 0 ? v * 0.55 : v); }
+      const tot = sp.reduce((a, b) => a + b, 0), cum = [0];
+      sp.forEach(x => cum.push(cum[cum.length - 1] + x / tot));
+      const shape = f => { const x = f * K, i = Math.min(K - 1, Math.floor(x)); return cum[i] + (cum[i + 1] - cum[i]) * (x - i); };
+      const ft = finish[h.n], arr = [];
+      for (let i = 0; i < frames; i++) { const tt = i * step; arr.push(tt >= ft ? 1 : +Math.min(0.9999, shape(tt / ft)).toFixed(4)); }
+      pos[h.n] = arr;
+    }
+    const winners = deadHeat ? order.slice(0, 2) : order.slice(0, 1);
+    return { step: step * 1000 * SCALE, frames, pos, order, winners, deadHeat, finish, duration: Math.round(end * 1000 * SCALE) };
+  }
+
+  settle() {
+    const r = this.race, { pools, pot } = this.pools();
+    const winners = r.track.winners;
+    const backed = winners.filter(n => pools[n] > 0);
+    const pay = new Map(); // id -> amount returned
+    let refund = false;
+    if (pot > 0 && !backed.length) {
+      // nobody backed the winner: everyone gets their stake back
+      refund = true;
+      for (const [id, b] of r.bets) pay.set(id, b.stake);
+    } else if (pot > 0) {
+      // split the pot equally between the winning horses that were backed (only matters in a dead heat),
+      // then between each horse's backers in proportion to their stakes. Spare pennies go to the biggest stakes.
+      const shares = splitEvenly(pot, backed.length);
+      backed.forEach((n, i) => {
+        const bs = [...r.bets].filter(([, b]) => b.horse === n).sort((x, y) => y[1].stake - x[1].stake);
+        const amounts = splitByStake(shares[i], bs.map(([, b]) => b.stake));
+        bs.forEach(([id], j) => pay.set(id, (pay.get(id) || 0) + amounts[j]));
+      });
+    }
+    for (const [id, amt] of pay) { const a = this.bank.get(id); if (a) a.balance += amt; }
+    r.result = {
+      pot, refund, winners,
+      payouts: [...r.bets].map(([id, b]) => ({ id, horse: b.horse, stake: b.stake, back: pay.get(id) || 0, net: (pay.get(id) || 0) - b.stake })),
+      pays: Object.fromEntries(backed.map(n => [n, pools[n] ? +(pot / backed.length / pools[n]).toFixed(2) : 0])),
+    };
+    this.save(false);
+    this.phase = 'result';
+    this.setDeadline(T.result);
+    this.schedule(T.result, () => this.nextRace());
+    this.changed();
+  }
+
+  gameOver() {
+    clearTimeout(this.timer); this.timer = null;
+    // a race that's mid-way through gets its stakes handed back
+    if (this.race && ['race'].includes(this.phase) && !this.race.result) {
+      for (const [id, b] of this.race.bets) { const a = this.bank.get(id); if (a) a.balance += b.stake; }
+    }
+    this.phase = 'gameOver';
+    this.setDeadline(0);
+    this.save(true);
+    this.changed();
+  }
+  endGame(who) { if (this.allowed(who) && !['lobby', 'gameOver'].includes(this.phase)) this.gameOver(); }
+  playAgain(who) { if (this.allowed(who) && this.phase === 'gameOver') { this.resetToLobby(); this.changed(); } }
+
+  // registry changes from the hub
+  setConnected(id, v) { const p = this.player(id); if (p) p.connected = v; if (this.phase === 'betting') this.checkAllIn(); this.changed(); }
+  onGone(id) { if (this.race && this.phase === 'betting') { this.race.bets.delete(id); this.checkAllIn(); } }
+
+  view(forId) {
+    const t = this.totals();
+    const v = {
+      game: 'racing', phase: this.phase, settings: this.settings,
+      raceNum: this.raceNum, raceCount: this.settings.races,
+      remainingMs: this.deadline ? Math.max(0, this.deadline - this.now()) : null, totalMs: this.deadlineTotal,
+      players: this.players.filter(p => !p.bot).map(p => ({ id: p.id, name: p.name, colour: p.colour, avatar: p.avatar, sound: p.sound, connected: p.connected, score: 0 })),
+      bank: [...this.bank.values()].map(a => ({ ...a, present: !!this.player(a.id) })),
+      kitty: t.paid, held: t.held, joinedLate: this.joinedLate,
+      last: this.phase === 'lobby' && this.last ? this.last : null,
+    };
+    if (this.race && this.phase !== 'lobby') {
+      const r = this.race, { pools, pot } = this.pools();
+      v.race = {
+        name: r.name, pot,
+        horses: r.horses.map(h => ({ ...h, pool: pools[h.n], pays: pools[h.n] ? +(pot / pools[h.n]).toFixed(2) : null,
+          backers: [...r.bets].filter(([, b]) => b.horse === h.n).map(([id]) => id) })),
+        betsIn: [...r.bets.keys()].concat([...r.done]),
+      };
+      if (r.track && this.phase !== 'betting') {
+        const tr = r.track;
+        v.race.track = { step: tr.step, frames: tr.frames, pos: tr.pos, duration: tr.duration, deadHeat: tr.deadHeat,
+          elapsedMs: this.phase === 'race' ? tr.duration - (this.deadline - this.now()) : tr.duration };
+        if (this.phase !== 'race') { v.race.order = tr.order; v.race.winners = tr.winners; }
+      }
+      if (r.result && this.phase !== 'race') v.race.result = r.result;
+      if (forId) { const b = r.bets.get(forId); v.myBet = b ? { ...b } : null; v.myPass = r.done.has(forId); }
+    }
+    if (forId) { const a = this.bank.get(forId); v.me = a ? { balance: a.balance, paid: a.paid } : null; }
+    return v;
+  }
+}
+
+// split n pence into k near-equal parts
+function splitEvenly(n, k) { const base = Math.floor(n / k), out = Array(k).fill(base); for (let i = 0; i < n - base * k; i++) out[i]++; return out; }
+// split n pence by stake weights (stakes sorted biggest first); leftover pennies go to the biggest stakes
+function splitByStake(n, stakes) {
+  const tot = stakes.reduce((a, b) => a + b, 0);
+  const out = stakes.map(s => Math.floor(n * s / tot));
+  let left = n - out.reduce((a, b) => a + b, 0);
+  for (let i = 0; left > 0; i = (i + 1) % out.length, left--) out[i]++;
+  return out;
+}
+
+module.exports = { RacingGame, splitByStake, splitEvenly };

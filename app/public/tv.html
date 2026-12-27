@@ -117,6 +117,81 @@
     background: radial-gradient(circle at 35% 30%, #ff9a9a, #7a0b14 70%); filter: brightness(.55); transition: filter .2s, box-shadow .2s; }
   .pod.lit .light { filter: none; background: radial-gradient(circle at 35% 30%, #fff 0 10%, #ff6b6b 25%, var(--red) 60%, #a30010); box-shadow: 0 0 calc(var(--u)*2) var(--red); }
   .pod.lock .light { filter: grayscale(1) brightness(.4); }
+  /* ================= Derby Day (horse racing) ================= */
+  .gtabs { display: flex; gap: calc(var(--u)*1); align-items: center; }
+  .gtab { font-family: var(--title); text-transform: uppercase; font-size: calc(var(--u)*1.6); padding: calc(var(--u)*.35) calc(var(--u)*1.1); border-radius: calc(var(--u)*.7);
+    border: var(--ol); background: rgba(255,255,255,.14); color: rgba(255,255,255,.7); }
+  .gtab.on { background: var(--yellow); color: var(--ink); box-shadow: var(--sh); transform: rotate(-2deg); }
+  .gtabs small { font-size: calc(var(--u)*1.3); opacity: .75; margin-left: calc(var(--u)*.6); }
+  body.racing #stage { background: radial-gradient(ellipse 80% 55% at 50% 0%, #3a9a4a 0%, #1d6b31 45%, #0c3a1c 85%); }
+  body.racing .beam, body.racing .floor { display: none; }
+  .money { display: flex; gap: calc(var(--u)*1); flex-wrap: wrap; justify-content: center; }
+  .chip { display: flex; align-items: center; gap: calc(var(--u)*.6); background: #fff; color: var(--ink); border: var(--ol); box-shadow: var(--sh); border-radius: calc(var(--u)*3);
+    padding: calc(var(--u)*.25) calc(var(--u)*1.2) calc(var(--u)*.25) calc(var(--u)*.3); font-weight: 900; font-size: calc(var(--u)*1.6); position: relative; }
+  .chip .head { width: calc(var(--u)*3.4); height: calc(var(--u)*3.4); font-size: calc(var(--u)*2); }
+  .chip.off { opacity: .45; }
+  .chip .dl { position: absolute; top: calc(var(--u)*-2.6); right: calc(var(--u)*-1.2); font-size: calc(var(--u)*1.25); padding: calc(var(--u)*.15) calc(var(--u)*.7); }
+  .rlobby .rules { font-size: calc(var(--u)*1.75); text-align: left; line-height: 1.3; }
+  .rlobby .rules b { color: #c2185b; }
+  .warnbox { background: #fff3cd; color: var(--ink); border: var(--ol); border-radius: calc(var(--u)*1); padding: calc(var(--u)*.6) calc(var(--u)*1.2); font-size: calc(var(--u)*1.35); }
+  .rtop { display: flex; justify-content: space-between; align-items: center; flex: none; height: calc(var(--u)*4); }
+  .rclock { position: relative; right: auto; top: auto; margin: 0; width: calc(var(--u)*7); height: calc(var(--u)*7); }
+  .rclock b { font-size: calc(var(--u)*3.2); }
+  .card { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u)*1.1) calc(var(--u)*1.6); margin: calc(var(--u)*1.2) auto 0; width: calc(var(--u)*92); flex: none; }
+  .hcard { display: grid; grid-template-columns: calc(var(--u)*5.4) 1fr auto; align-items: center; gap: calc(var(--u)*1); background: #fff; color: var(--ink);
+    border: var(--ol); box-shadow: var(--sh); border-radius: calc(var(--u)*1.2); padding: calc(var(--u)*.6) calc(var(--u)*1.2) calc(var(--u)*.6) calc(var(--u)*.6); position: relative; min-height: calc(var(--u)*8.2); }
+  .cloth { width: calc(var(--u)*5.2); height: calc(var(--u)*5.2); border-radius: calc(var(--u)*.8); border: var(--ol); background: var(--silk); display: grid; place-items: center;
+    font-family: var(--title); font-size: calc(var(--u)*3.2); color: var(--ink); text-shadow: 0 0 calc(var(--u)*.4) #fff; }
+  .hname { font-family: var(--title); text-transform: uppercase; font-size: calc(var(--u)*2.3); line-height: 1; }
+  .stars { color: #f5a400; font-size: calc(var(--u)*1.7); letter-spacing: .05em; -webkit-text-stroke: calc(var(--u)*.06) var(--ink); }
+  .stars i { color: #d9d9d9; font-style: normal; }
+  .hpays { text-align: right; }
+  .hpays b { display: block; font-family: var(--title); font-size: calc(var(--u)*2.6); color: #128a3e; line-height: 1; }
+  .hpays small { font-size: calc(var(--u)*1.2); opacity: .7; }
+  .backers { position: absolute; left: calc(var(--u)*6.6); bottom: calc(var(--u)*-1.4); display: flex; gap: calc(var(--u)*.3); }
+  .backers .head { width: calc(var(--u)*2.8); height: calc(var(--u)*2.8); font-size: calc(var(--u)*1.6); animation: pop .35s cubic-bezier(.2,1.6,.4,1) both; }
+  .rfoot { display: flex; justify-content: center; align-items: center; gap: calc(var(--u)*2); margin-top: auto; padding-bottom: calc(var(--u)*1.2); }
+  .potbig { font-family: var(--title); font-size: calc(var(--u)*3); }
+  .potbig b { color: var(--yellow); }
+  /* the track */
+  .track { position: relative; margin: calc(var(--u)*1.4) calc(var(--u)*-2.4) 0; height: calc(var(--u)*33); flex: none;
+    background: repeating-linear-gradient(90deg, #2f8f3e 0 calc(var(--u)*6), #34983f calc(var(--u)*6) calc(var(--u)*12));
+    border-top: calc(var(--u)*.8) solid #fff; border-bottom: calc(var(--u)*.8) solid #fff; box-shadow: inset 0 calc(var(--u)*.6) 0 rgba(0,0,0,.25); overflow: hidden; }
+  .lane { position: absolute; left: 0; right: 0; height: calc(100% / 6); border-bottom: calc(var(--u)*.15) dashed rgba(255,255,255,.35); }
+  .gate { position: absolute; left: calc(var(--u)*9); top: 0; bottom: 0; width: calc(var(--u)*.5); background: rgba(255,255,255,.6); }
+  .finish { position: absolute; right: calc(var(--u)*7); top: 0; bottom: 0; width: calc(var(--u)*1.4);
+    background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / calc(var(--u)*1.4) calc(var(--u)*1.4); }
+  .postlabel { position: absolute; right: calc(var(--u)*.5); font-family: var(--title); font-size: calc(var(--u)*2.2); color: #fff; -webkit-text-stroke: calc(var(--u)*.2) var(--ink); paint-order: stroke fill; }
+  .runner { position: absolute; left: 0; top: 0; height: calc(100% / 6); display: flex; align-items: center; will-change: transform; }
+  .runner .horse { font-size: calc(var(--u)*4.4); transform: scaleX(-1); display: inline-block; animation: gallop .32s ease-in-out infinite alternate; filter: drop-shadow(0 calc(var(--u)*.3) 0 rgba(0,0,0,.35)); }
+  .runner.stopped .horse { animation: none; }
+  @keyframes gallop { from { transform: scaleX(-1) translateY(0) rotate(-3deg); } to { transform: scaleX(-1) translateY(calc(var(--u)*-.7)) rotate(3deg); } }
+  .runner .cloth { width: calc(var(--u)*2.8); height: calc(var(--u)*2.8); font-size: calc(var(--u)*1.7); margin-left: calc(var(--u)*-1.4); z-index: 2; }
+  .lname { position: absolute; left: calc(var(--u)*.4); font-weight: 900; font-size: calc(var(--u)*1.25); color: #fff; text-shadow: 0 calc(var(--u)*.15) 0 var(--ink); top: calc(var(--u)*.2); }
+  .commentary { margin: calc(var(--u)*1.4) auto 0; font-size: calc(var(--u)*2.4); min-height: calc(var(--u)*4.6); display: flex; align-items: center; }
+  .order { display: flex; gap: calc(var(--u)*.6); justify-content: center; margin-top: calc(var(--u)*1.2); align-items: center; }
+  .order .cloth { width: calc(var(--u)*3.6); height: calc(var(--u)*3.6); font-size: calc(var(--u)*2.1); transition: transform .3s; }
+  .order span { font-family: var(--title); font-size: calc(var(--u)*1.6); margin-right: calc(var(--u)*.4); }
+  /* results */
+  .winhorse { display: flex; align-items: center; gap: calc(var(--u)*2); justify-content: center; margin-top: calc(var(--u)*.6); }
+  .winhorse .cloth { width: calc(var(--u)*8); height: calc(var(--u)*8); font-size: calc(var(--u)*5); animation: pop .5s cubic-bezier(.2,1.6,.4,1) both; }
+  .bigh { font-size: calc(var(--u)*7); transform: scaleX(-1); display: inline-block; }
+  .payouts { display: flex; flex-wrap: wrap; gap: calc(var(--u)*1.2); justify-content: center; margin-top: calc(var(--u)*1.4); }
+  .pcard { background: #fff; color: var(--ink); border: var(--ol); box-shadow: var(--sh); border-radius: calc(var(--u)*1); padding: calc(var(--u)*.5) calc(var(--u)*1.1);
+    display: flex; align-items: center; gap: calc(var(--u)*.8); font-size: calc(var(--u)*1.5); font-weight: 900; animation: pop .4s cubic-bezier(.2,1.6,.4,1) both; }
+  .pcard .head { width: calc(var(--u)*3.4); height: calc(var(--u)*3.4); font-size: calc(var(--u)*2); }
+  .pcard .net { font-family: var(--title); font-size: calc(var(--u)*2.4); }
+  .pcard.win { background: #d7ffe6; } .pcard.win .net { color: #128a3e; } .pcard.lose .net { color: #c4142a; }
+  .pcard .cloth { width: calc(var(--u)*2.6); height: calc(var(--u)*2.6); font-size: calc(var(--u)*1.5); }
+  .settle { margin: calc(var(--u)*1) auto 0; background: #fff; color: var(--ink); border: var(--ol); box-shadow: var(--sh); border-radius: calc(var(--u)*1.4); width: calc(var(--u)*70);
+    border-collapse: separate; border-spacing: 0; overflow: hidden; font-size: calc(var(--u)*1.9); font-weight: 900; }
+  .settle th { background: var(--ink); color: #fff; font-family: var(--title); font-weight: 400; text-transform: uppercase; font-size: calc(var(--u)*1.5); padding: calc(var(--u)*.5) calc(var(--u)*1.2); text-align: left; }
+  .settle td { padding: calc(var(--u)*.35) calc(var(--u)*1.2); border-top: calc(var(--u)*.12) solid #ddd; }
+  .settle td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .settle td.big { font-family: var(--title); font-size: calc(var(--u)*2.4); }
+  .settle .up { color: #128a3e; } .settle .down { color: #c4142a; }
+  .settle .head { width: calc(var(--u)*3); height: calc(var(--u)*3); font-size: calc(var(--u)*1.8); display: inline-grid; vertical-align: middle; margin-right: calc(var(--u)*.6); }
+  .settle tfoot td { background: #f1f1f1; font-size: calc(var(--u)*1.6); }
   .pod.off { opacity: .35; }
   .ans.dim.isjoke { opacity: .75; filter: none; }
   .ans .stamp.joke { --bg: #fff; --fg: var(--ink); --r: -8deg; opacity: 1; }
@@ -274,6 +349,11 @@
     soundHint();
     if (!S) return;
     const ok = e.key === 'Enter' || e.key === ' ' || e.key === 'MediaPlayPause' || e.keyCode === 23;
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (S.phase === 'lobby' || S.phase === 'gameOver') && S.games && S.games.length > 1) {
+      const i = S.games.findIndex(g => g.id === S.game), n = S.games.length;
+      conn.send({ type: 'pickGame', game: S.games[(i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n].id });
+      return;
+    }
     if (ok) {
       if (S.phase === 'lobby') conn.send({ type: 'start' });
       else if (S.phase === 'gameOver') conn.send({ type: 'playAgain' });
@@ -360,7 +440,7 @@
     for (let i = S.players.length; i < 8; i++) pods += `<div class="pod empty" style="--pc:#1b2470"><span class="light"></span><div class="head">?</div><div class="desk"><div class="plate">Player ${i + 1}</div></div></div>`;
     return `<div class="lobby">
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
-      <div class="lright"><div class="title y" style="font-size:calc(var(--u)*8.4)">Quiz<br><span style="color:#fff">Showdown!</span></div>
+      <div class="lright">${gameTabs()}<div class="title y" style="font-size:calc(var(--u)*8.4)">Quiz<br><span style="color:#fff">Showdown!</span></div>
         <div><span class="bubble" style="display:inline-block">${esc(line)}</span></div>
         <div class="podiums" style="--n:${Math.max(S.players.length + 1, S.minPlayers)}">${pods}</div>
         <div class="hint">${host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : 'Scan the code with your phone camera to join. Up to 8 players!'}</div></div></div>`;
@@ -481,6 +561,13 @@
 
   // ---------- render ----------
   function keyFor(s) {
+    if (s.game === 'racing') {
+      let k = 'racing:' + s.phase + ':' + s.raceNum;
+      if (s.phase === 'lobby') k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected])) + s.hostId + (s.qrSvg ? 1 : 0) + JSON.stringify(s.settings) + !!s.last;
+      if (s.phase === 'betting') k += JSON.stringify(s.race.horses.map(h => [h.pool, h.backers.length])) + s.race.betsIn.length + s.players.filter(p => p.connected).length;
+      if (s.phase === 'gameOver') k += JSON.stringify(s.bank);
+      return k;
+    }
     let k = s.game + ':' + s.phase + ':' + s.roundIndex + ':' + s.qNum + ':' + (s.caseNum || '') + ':' + (s.taskNum || '');
     if (s.question) k += ':' + s.question.text;
     if (s.phase === 'lobby') k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected])) + s.hostId + (s.qrSvg ? 1 : 0);
@@ -494,10 +581,12 @@
     const k = keyFor(S);
     if (k !== screenKey) {
       screenKey = k;
-      const lp = S.game + ':' + S.phase + ':' + S.roundIndex + ':' + S.qNum + ':' + (S.bomb ? S.bomb.number : '') + ':' + (S.caseNum || '') + ':' + (S.taskNum || '');
-      if (lp !== linePhase) { linePhase = lp; line = pickLine(); }
+      const lp = S.game + ':' + S.phase + ':' + (S.raceNum || '') + ':' + S.roundIndex + ':' + S.qNum + ':' + (S.bomb ? S.bomb.number : '') + ':' + (S.caseNum || '') + ':' + (S.taskNum || '');
+      if (lp !== linePhase) { linePhase = lp; line = S.game === 'racing' ? racingLine() : pickLine(); }
+      document.body.classList.toggle('racing', S.game === 'racing');
       let fn;
-      fn = { lobby, roundIntro, question: questionScreen, reveal: revealScreen, bombExplode: explodeScreen, roundScores: scoresScreen, gameOver: gameOverScreen }[S.phase];
+      if (S.game === 'racing') fn = { lobby: rLobby, betting: rBetting, race: rRace, result: rResult, gameOver: rGameOver }[S.phase];
+      else fn = { lobby, roundIntro, question: questionScreen, reveal: revealScreen, bombExplode: explodeScreen, roundScores: scoresScreen, gameOver: gameOverScreen }[S.phase];
       towerFrom = null;
       if (isFC()) {
         if (S.phase === 'roundIntro') towerFrom = Object.fromEntries(S.players.map(p => [p.id, 0]));
@@ -515,7 +604,7 @@
       requestAnimationFrame(() => requestAnimationFrame(() => {
         document.querySelectorAll('.lane .bar[data-h]').forEach(el => { el.style.height = `calc(var(--u)*${(1 + el.dataset.h * 17).toFixed(2)})`; });
       }));
-      if (S.phase === 'gameOver') confetti(); else $fx.innerHTML = '';
+      if (S.phase === 'gameOver' && S.game !== 'racing') confetti(); else $fx.innerHTML = '';
     } else {
       const pods = document.getElementById('podiums');
       if (pods) pods.outerHTML = podiumsHTML();
@@ -580,9 +669,180 @@
     $fx.innerHTML = h;
   }
 
+  // ================= Derby Day (horse racing) =================
+  const money = p => (p < 0 ? '−' : '') + (Math.abs(p) < 100 && p !== 0 ? Math.abs(p) + 'p' : '£' + (Math.abs(p) % 100 === 0 ? Math.abs(p) / 100 : (Math.abs(p) / 100).toFixed(2)));
+  const smoney = p => (p > 0 ? '+' : p < 0 ? '−' : '±') + money(Math.abs(p)).replace('−', '');
+  const H = n => S.race.horses.find(h => h.n === n);
+  const cloth = (h, cls = '') => `<div class="cloth ${cls}" style="--silk:${h.silk}">${h.n}</div>`;
+  const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
+  const acct = id => (S.bank || []).find(a => a.id === id);
+  function gameTabs() {
+    if (!S.games || S.games.length < 2) return '';
+    return `<div class="gtabs">${S.games.map(g => `<span class="gtab ${g.id === S.game ? 'on' : ''}">${g.emoji} ${esc(g.name)}</span>`).join('')}<small>◀ ▶ on the remote, or the host's phone, to switch</small></div>`;
+  }
+  function moneyRow(deltas) {
+    return `<div class="money">${(S.bank || []).map(a => {
+      const d = deltas && deltas[a.id];
+      return `<div class="chip ${a.present ? '' : 'off'}">${head(a)}${esc(a.name)} · ${money(a.balance)}${d ? `<span class="sticker dl" style="--bg:${d > 0 ? '#2bd9a5' : 'var(--red)'};--fg:${d > 0 ? 'var(--ink)' : '#fff'}">${smoney(d)}</span>` : ''}</div>`;
+    }).join('')}</div>`;
+  }
+  function rClock() {
+    return `<div class="clock rclock" id="timer"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="rgba(10,10,31,.15)" stroke-width="3"/><circle id="tarc" cx="18" cy="18" r="16" fill="none" stroke="#0a0a1f" stroke-width="3" stroke-dasharray="100.5" stroke-dashoffset="0"/></svg><b id="tnum"></b></div>`;
+  }
+  function rTop(right) {
+    return `<div class="rtop"><span class="sticker" style="--bg:var(--pink);--fg:#fff;--r:-2deg;font-size:calc(var(--u)*2.1)">🏇 Race ${S.raceNum} of ${S.raceCount}: ${esc(S.race.name)}</span>${right || ''}</div>`;
+  }
+
+  function rLobby() {
+    const host = P(S.hostId), st = S.settings;
+    const chips = S.players.map(p => `<div class="chip">${head(p)}${esc(p.name)}${p.id === S.hostId ? ' ★' : ''}</div>`).join('');
+    const last = S.last && !S.last.finished && S.last.accounts && S.last.accounts.length
+      ? `<div class="warnbox">⚠️ The last Derby Day didn't finish (${S.last.racesRun} of ${S.last.raceCount} races). Where the money stood: ${S.last.accounts.map(a => `<b>${esc(a.name)} ${money(a.balance)}</b>`).join(' · ')}</div>` : '';
+    return `<div class="lobby rlobby">
+      <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
+      <div class="lright">${gameTabs()}<div class="title y" style="font-size:calc(var(--u)*8)">Derby<br><span style="color:#fff">Day!</span> 🏇</div>
+        <div class="bubble rules">Everyone puts <b>${money(st.buyIn)}</b> in the kitty. Each race, bet up to <b>${money(st.maxStake)}</b> on a horse.
+          All the bets go into <b>one pot</b>, and whoever backed the winner <b>shares it</b>. ${st.races} races, then we settle up!</div>
+        <div class="money" style="justify-content:flex-start">${chips || '<span class="hint">Nobody here yet…</span>'}</div>
+        ${last}
+        <div class="hint">${host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : 'Scan the code with your phone camera to join.'}</div></div></div>`;
+  }
+
+  function rBetting() {
+    const r = S.race, live = S.players.filter(p => p.connected).length, inn = r.betsIn.length;
+    const late = (S.joinedLate || []).map(id => (acct(id) || {}).name).filter(Boolean);
+    return `${rTop(rClock())}
+      <div class="card">${r.horses.map(h => `<div class="hcard">${cloth(h)}<div><div class="hname">${esc(h.name)}</div>${starsHTML(h.stars)}</div>
+        <div class="hpays">${h.pays ? `<b>×${h.pays.toFixed(2)}</b><small>${money(h.pool)} on it</small>` : `<b style="color:#999">—</b><small>no bets yet</small>`}</div>
+        <div class="backers">${h.backers.map(id => head(P(id) || acct(id))).join('')}</div></div>`).join('')}</div>
+      <div class="rfoot"><span class="potbig">💰 Pot: <b>${money(r.pot)}</b></span>
+        <span class="sticker" style="--bg:#fff" id="betsin">${inn} of ${live} bets in</span>
+        ${late.length ? `<span class="sticker" style="--bg:var(--cyan)">👋 ${esc(late.join(', '))} bought in for ${money(S.settings.buyIn)}</span>` : ''}
+        <span class="bubble" style="font-size:calc(var(--u)*1.5)">${esc(line)}</span></div>`;
+  }
+
+  // the race itself: horses are positioned every frame from the shared track data
+  let raceStart = 0, commentAt = 0, lastLeader = null, said = {};
+  function rRace() {
+    const r = S.race, hs = r.horses;
+    raceStart = performance.now() - (r.track.elapsedMs || 0); commentAt = 0; lastLeader = null; said = {};
+    return `${rTop(`<span class="potbig">💰 Pot: <b>${money(r.pot)}</b></span>`)}
+      <div class="track" id="track"><div class="gate"></div><div class="finish"></div>
+        ${hs.map((h, i) => `<div class="lane" style="top:calc(100% / 6 * ${i})"><span class="lname">${h.n}. ${esc(h.name)}</span><span class="postlabel" id="pl${h.n}" style="top:20%"></span></div>`).join('')}
+        ${hs.map((h, i) => `<div class="runner" id="rn${h.n}" style="top:calc(100% / 6 * ${i})"><span class="horse">🏇</span>${cloth(h)}</div>`).join('')}
+      </div>
+      <div class="order" id="order"></div>
+      <div class="commentary"><span class="bubble" id="comm" style="margin:0 auto">And they're under starter's orders…</span></div>`;
+  }
+  function trackPos(n, el) {
+    const t = S.race.track, f = el / t.step, i = Math.floor(f), a = t.pos[n];
+    if (i >= a.length - 1) return 1;
+    return a[i] + (a[i + 1] - a[i]) * (f - i);
+  }
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const BACKMARKER = ['{h} has stopped at the chippy at the back.', '{h} is going nowhere. Like our kid on a Monday morning.',
+    '{h} at the back, absolutely bladdered.', '{h} has had a mardy and sat down.', '{h} is trailing like a wet weekend in Morecambe.',
+    '{h} is walking it. Somebody tell it there\'s money on this.'];
+  const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
+  function raceFrame(now) {
+    const track = document.getElementById('track'); if (!track || !S.race || !S.race.track) return;
+    const el = now - raceStart, W = track.clientWidth, u = W / 100 * (100 / (100 + 4.8));
+    const x0 = W * 0.09, x1 = W - W * 0.07 - u * 4.4;
+    const hs = S.race.horses, ps = hs.map(h => ({ h, p: trackPos(h.n, el) }));
+    for (const { h, p } of ps) {
+      const rn = document.getElementById('rn' + h.n); if (!rn) continue;
+      rn.style.transform = `translateX(${(x0 + (x1 - x0) * p - u * 4).toFixed(1)}px)`;
+      if (p >= 1 && !rn.classList.contains('stopped')) {
+        rn.classList.add('stopped');
+        const done = ps.filter(o => o.p >= 1).length; // finishing place (ties share it)
+        const lab = document.getElementById('pl' + h.n);
+        if (lab) lab.textContent = S.race.track.deadHeat && done <= 2 ? 'Dead heat!' : ORD[done - 1];
+        if (done === 1) { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .7 }); }
+      }
+    }
+    const sorted = ps.slice().sort((a, b) => b.p - a.p);
+    const ord = document.getElementById('order');
+    if (ord) { const html = '<span>Running order</span>' + sorted.map(o => cloth(o.h)).join(''); if (ord.dataset.k !== sorted.map(o => o.h.n).join()) { ord.innerHTML = html; ord.dataset.k = sorted.map(o => o.h.n).join(); } }
+    // live commentary
+    const lead = sorted[0], second = sorted[1], last = sorted[sorted.length - 1], frac = lead.p;
+    let msg = null;
+    if (el > 300 && !said.off) { said.off = 1; msg = "AND THEY'RE OFF!"; SFX.say('go'); }
+    else if (frac > .25 && !said.q && el - commentAt > 2200) { said.q = 1; msg = pick(BACKMARKER).replace('{h}', last.h.name); }
+    else if (frac > .5 && !said.half && el - commentAt > 2200) { said.half = 1; msg = `Halfway, and it's ${lead.h.name} from ${second.h.name}!`; }
+    else if (frac > .78 && !said.fin && el - commentAt > 1500) { said.fin = 1; msg = `Into the final furlong! ${lead.h.name}! ${second.h.name} coming hard!`; SFX.play('ooh'); }
+    else if (frac > .92 && !said.close && second.p > lead.p - .02 && el - commentAt > 800) { said.close = 1; msg = `It's neck and neck! Photo finish!`; }
+    else if (frac >= 1 && !said.won) { said.won = 1; msg = S.race.track.deadHeat ? `DEAD HEAT! Can't split them!` : `${lead.h.name} WINS IT!`; }
+    else if (lastLeader && lead.h.n !== lastLeader && frac < .95 && frac > .1 && el - commentAt > 2600) msg = `${lead.h.name} takes the lead!`;
+    if (frac < 1) lastLeader = lead.h.n;
+    if (msg) { commentAt = el; const c = document.getElementById('comm'); if (c) { c.textContent = msg; c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; } }
+  }
+
+  function rResult() {
+    const r = S.race, res = r.result, wins = r.winners.map(H);
+    const deltas = {}; res.payouts.forEach(p => { deltas[p.id] = p.net; });
+    const pays = r.winners.map(n => res.pays[n]).filter(Boolean);
+    const cards = res.payouts.slice().sort((a, b) => b.net - a.net).map(p => {
+      const who = P(p.id) || acct(p.id) || { name: '?' }, h = H(p.horse);
+      return `<div class="pcard ${p.net > 0 ? 'win' : p.net < 0 ? 'lose' : ''}">${head(who)}<div>${esc(who.name)}<br><small>${money(p.stake)} on</small></div>${cloth(h)}<span class="net">${res.refund ? 'Refund' : smoney(p.net)}</span></div>`;
+    }).join('');
+    return `${rTop(`<span class="potbig">💰 Pot was <b>${money(res.pot)}</b></span>`)}
+      <div class="winhorse"><span class="bigh">🏇</span>${wins.map(h => cloth(h)).join('')}<div><div class="title y" style="font-size:calc(var(--u)*5.2)">${wins.map(h => esc(h.name)).join(' & ')}</div>
+        <div class="sticker" style="font-size:calc(var(--u)*2)">${r.track && r.track.deadHeat ? 'Dead heat! ' : ''}${'★'.repeat(wins[0].stars)} ${res.refund ? 'Nobody backed it: stakes back!' : pays.length ? `Paid ×${pays[0].toFixed(2)}` : ''}</div></div></div>
+      <div class="order" style="margin-top:calc(var(--u)*1)"><span>Result</span>${r.order.map((n, i) => `<span style="margin:0">${ORD[i]}</span>${cloth(H(n))}`).join('')}</div>
+      <div class="payouts">${cards || `<span class="bubble">No bets on that one. Cowards.</span>`}</div>
+      <div style="margin-top:auto;padding-bottom:calc(var(--u)*1.2)"><div style="text-align:center;margin-bottom:calc(var(--u)*3.4)"><span class="bubble" style="display:inline-block">${esc(line)}</span></div>${moneyRow(deltas)}</div>`;
+  }
+
+  function rGameOver() {
+    const rows = (S.bank || []).slice().sort((a, b) => b.balance - a.balance);
+    const best = rows[0];
+    return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="title y" style="font-size:calc(var(--u)*6.4)">Settle up! 💷</div>
+      <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
+      <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Put in</th><th style="text-align:right">Gets back</th><th style="text-align:right">Up / down</th></tr></thead>
+      <tbody>${rows.map((a, i) => { const d = a.balance - a.paid; return `<tr><td>${i === 0 && d > 0 ? '👑 ' : ''}${head(a)}${esc(a.name)}</td><td class="n">${money(a.paid)}</td><td class="n big">${money(a.balance)}</td><td class="n ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${smoney(d)}</td></tr>`; }).join('')}</tbody>
+      <tfoot><tr><td>Totals ${S.kitty === S.held ? '✅ it all adds up' : '⚠️'}</td><td class="n">${money(S.kitty)}</td><td class="n">${money(S.held)}</td><td></td></tr></tfoot></table>
+      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">Host: send everyone the amount in <b>Gets back</b>. Press <b>OK</b> for a new Derby Day.</div>`;
+  }
+
+  function racingLine() {
+    const s = S;
+    if (s.phase === 'lobby') return quip('raceLobby');
+    if (s.phase === 'betting') return quip('raceBetting');
+    if (s.phase === 'result') {
+      const res = s.race.result, win = s.race.winners.map(n => s.race.horses.find(h => h.n === n))[0];
+      if (!res.payouts.length) return quip('raceNoBets');
+      if (res.refund) return quip('raceRefund', win.name);
+      const best = res.payouts.slice().sort((a, b) => b.net - a.net)[0], worst = res.payouts.slice().sort((a, b) => a.net - b.net)[0];
+      const nm = id => ((P(id) || acct(id) || {}).name);
+      if (win.stars <= 2 && best.net > 0) return quip('raceOutsider', nm(best.id));
+      if (worst.net < 0 && Math.random() < .5) return quip('raceLoser', nm(worst.id));
+      return quip('raceWinner', nm(best.id));
+    }
+    if (s.phase === 'gameOver') {
+      const rows = (s.bank || []).slice().sort((a, b) => (b.balance - b.paid) - (a.balance - a.paid));
+      return rows.length ? quip('raceSettle', rows[0].name).replace('{loser}', rows[rows.length - 1].name) : '';
+    }
+    return '';
+  }
+  function racingSounds() {
+    if (!prev || prev.game !== 'racing') return;
+    const s = S, p = prev;
+    if (s.phase === 'lobby') for (const x of s.players) { const b = p.players.find(y => y.id === x.id); if (!b || b.sound !== x.sound) { SFX.buzzer(x.sound); break; } }
+    if (s.phase === 'betting' && p.phase === 'betting' && s.race.betsIn.length > p.race.betsIn.length) {
+      const nb = s.race.betsIn.find(id => !p.race.betsIn.includes(id)); const x = P(nb); if (x) SFX.buzzer(x.sound, { quiet: true });
+    }
+    if (s.phase !== p.phase) {
+      if (s.phase === 'betting') { SFX.play('sting'); }
+      if (s.phase === 'race') { SFX.say('ready'); SFX.gallop && SFX.gallop(s.race.track.duration / 1000); }
+      if (s.phase === 'result') { SFX.play(s.race.result.refund ? 'wrong' : 'correct'); setTimeout(() => SFX.sample('applause-small', { vol: .8 }), 300); }
+      if (s.phase === 'gameOver') { SFX.play('drumroll'); setTimeout(() => SFX.play('fanfare'), 1500); }
+    }
+  }
+
   // ---------- sounds ----------
   function sounds() {
     if (!prev) return;
+    if (S.game === 'racing' || prev.game === 'racing') { if (SFX.tension.running) SFX.tension.stop(); if (S.game === 'racing') racingSounds(); return; }
     const s = S, p = prev;
     const before = id => p.players.find(x => x.id === id);
     if (s.phase === 'lobby') {
@@ -653,8 +913,10 @@
       num.textContent = sec;
       box.classList.toggle('urgent', sec <= 5);
       if (sec !== lastSec && S.phase === 'question' && sec > 0) SFX.play(sec <= 5 ? 'tick' : 'tock');
+      if (sec !== lastSec && S.phase === 'betting' && sec > 0 && sec <= 5) SFX.play('tick');
       lastSec = sec;
     }
+    if (S.game === 'racing' && S.phase === 'race') raceFrame(t);
     if (S.phase === 'question' && isFC()) {
       for (const p of S.players) {
         const el = document.querySelector(`.pod[data-id="${p.id}"]`); if (!el) continue;
