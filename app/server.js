@@ -242,6 +242,7 @@ wss.on('connection', (ws, req) => {
       case 'dab': if (c.playerId && hub.mode === 'bingo') hub.bingo.dab(c.playerId, m.n); break;
       case 'claim': if (c.playerId && hub.mode === 'bingo') hub.bingo.claim(c.playerId); break;
       case 'buy': if (c.playerId && hub.mode === 'bingo') hub.bingo.buy(c.playerId, m.n, m.ready); break;
+      case 'spin': if (c.playerId && hub.mode === 'chippy') hub.chippy.spin(c.playerId); break;
       case 'toLobby': if (who) hub.toLobby(who); break;
       case 'answer':
         if (c.playerId && hub.mode === 'quiz') hub.quiz.answer(c.playerId, m.choice);

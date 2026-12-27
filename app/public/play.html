@@ -80,6 +80,17 @@
   @keyframes blink { 0%,100% { opacity: .3; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
 
   .seg { display: flex; gap: 6px; }
+  .cstats { display: flex; gap: 10px; margin: 10px 0; }
+  .cstats div { flex: 1; background: rgba(255,255,255,.1); border-radius: 14px; padding: 10px; text-align: center; }
+  .cstats small { display: block; font-size: 12px; opacity: .75; text-transform: uppercase; letter-spacing: .06em; }
+  .cstats b { font-family: var(--title); font-size: 28px; color: var(--yellow); font-weight: 400; }
+  .cbtn { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .spinbtn { display: block; width: 74vw; max-width: 300px; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; border: 6px solid #5a0a00; font-family: var(--title); font-size: 54px; color: #fff;
+    background: radial-gradient(circle at 35% 30%, #ff8a8a 0 8%, #e0101e 45%, #7a0010 100%); box-shadow: 0 10px 0 #5a0a00, 0 0 40px rgba(255,60,60,.6); text-shadow: 0 3px 0 #5a0a00; animation: spinpulse 1.2s ease-in-out infinite; }
+  .spinbtn.hs { background: radial-gradient(circle at 35% 30%, #fff6c2 0 8%, #ffd84d 45%, #b07800 100%); color: #5a0a00; text-shadow: none; font-size: 44px; }
+  .spinbtn:active:not(:disabled) { transform: translateY(8px); box-shadow: 0 2px 0 #5a0a00; }
+  .spinbtn:disabled { animation: none; opacity: .45; font-size: 40px; }
+  @keyframes spinpulse { 50% { transform: scale(1.04); } }
   .bhead2 { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: -6px -6px 10px; padding: 8px 6px; position: sticky; top: 0; z-index: 5; background: linear-gradient(#141c63 85%, rgba(20,28,99,0)); }
   #bclaim { position: sticky; bottom: 6px; z-index: 5; }
   .bnow { flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--bc) 50%, #222); box-shadow: 0 4px 10px rgba(0,0,0,.4); }
@@ -280,7 +291,7 @@
 
   function meBar() {
     const m = me(); if (!m) return '';
-    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'bingo' ? (myTally() && S.settings.price ? (myTally().net >= 0 ? '+' : '') + bmoney(myTally().net) : (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '')) : fmt(m.score)}</div></div>`;
+    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'chippy' ? (S.me ? bmoney(S.me.won) : '') : S.game === 'bingo' ? (myTally() && S.settings.price ? (myTally().net >= 0 ? '+' : '') + bmoney(myTally().net) : (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '')) : fmt(m.score)}</div></div>`;
   }
   function topLine() {
     if (!S.round) return '';
@@ -591,10 +602,59 @@
       ${S.isHost ? `<button class="btn go" id="againBtn">Next game</button><button class="btn alt" id="endNight" style="margin-top:10px">End the night${price ? ' & settle up' : ''}</button>` : '<div class="mid" style="text-align:center">Waiting for the host to start the next game…</div>'}${meBar()}`;
   }
 
+  // ================= Chippy Link =================
+  const cset = () => { const c = hostSettings.chippy = hostSettings.chippy || { buyIn: 1000, value: 20, perTurn: 3 }; return c; };
+  function cLobbyScreen() {
+    const host = P(S.hostId);
+    const changeBtn = `<button class="btn alt" id="editBtn">✏️ Change name, face, colour or buzzer</button>`;
+    if (S.isHost) {
+      const c = cset();
+      const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-cs="${key}:${v}" class="${c[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
+      return `<div class="grow">${gamePicker()}
+        <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host (and the bank)</span></div>
+          <div class="lbl">Everyone puts in</div>${seg('buyIn', [500, 1000, 2000], bmoney)}
+          <div style="height:12px"></div><div class="lbl">Each spin is worth</div>${seg('value', [10, 20, 50], bmoney)}
+          <div style="height:12px"></div><div class="lbl">Spins per turn</div>${seg('perTurn', [1, 3, 5], v => v)}
+          <div class="mid" style="margin-top:12px;font-size:15px">That's <b>${Math.floor(c.buyIn / c.value)} spins</b> each. Collect ${bmoney(c.buyIn)} from everyone first. Wins come out of the pot; anything left at the end is shared back equally.</div></div>
+        <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
+        <div style="height:12px"></div>${changeBtn}</div>
+        <div style="height:12px"></div><button class="btn go" id="cStartBtn">Open the chippy!</button>
+        <button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+    }
+    return `${gamePicker()}<div class="centre"><div class="huge bob">🍟</div><div class="big">You're in!</div>
+      <div class="mid">Send <b>${esc(host ? host.name : 'the host')}</b> ${bmoney(S.settings.buyIn)} for the pot. Waiting for them to start…</div>${waitSpin()}</div>
+      ${changeBtn}<button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+  }
+  function cPlayScreen() {
+    const mine = S.current === S.youId, cur = P(S.current) || { name: '?' }, m = S.me || { won: 0, spins: 0 };
+    let btn;
+    if (mine && S.stage === 'ready') btn = `<button class="spinbtn" id="spinBtn">SPIN</button><div class="mid" style="text-align:center">${S.turnLeft} spin${S.turnLeft === 1 ? '' : 's'} this turn</div>`;
+    else if (mine && S.stage === 'featureReady') btn = `<button class="spinbtn hs" id="spinBtn">RESPIN</button><div class="mid" style="text-align:center">Hold &amp; spin! ${S.feature.respins} respin${S.feature.respins === 1 ? '' : 's'} left</div>`;
+    else if (mine) btn = `<button class="spinbtn" disabled>${S.stage === 'spinning' || S.stage === 'respinning' ? '🎰' : S.stage === 'turnIntro' ? 'GET READY' : '…'}</button><div class="mid" style="text-align:center">${{ spinning: 'Reels spinning… watch the telly!', respinning: 'Come on… scallops!', result: S.win && S.win.pence ? `You won ${bmoney(S.win.pence)}!` : 'Nowt that time.', featureIntro: 'HOLD & SPIN! Get ready to press…', featureEnd: `You collected ${bmoney(S.feature ? S.feature.total : 0)}!`, turnIntro: "It's your turn!" }[S.stage] || ''}</div>`;
+    else btn = `<div class="centre"><div class="huge">${esc(cur.avatar || '🍟')}</div><div class="big">${esc(cur.name)}'s turn</div><div class="mid">Watch the telly. You've got ${m.spins} spin${m.spins === 1 ? '' : 's'} left.</div></div>`;
+    return `<div class="topline"><span class="sticker" style="--bg:var(--pink);--fg:#fff">🍟 Chippy Link</span><span class="sticker" style="--r:2deg">Pot ${bmoney(S.pot)}</span></div>
+      <div class="cstats"><div><small>Your spins</small><b>${m.spins}</b></div><div><small>You've won</small><b>${bmoney(m.won)}</b></div></div>
+      <div class="cbtn">${btn}</div>${hostBar()}${meBar()}`;
+  }
+  function cOverScreen() {
+    const a = S.me, host = P(S.hostId);
+    const rows = (S.bank || []).slice().sort((x, y) => (y.won + y.share) - (x.won + x.share));
+    const mine = a ? `<div class="huge pop">${a.won + a.share > a.paid ? '🤑' : a.won + a.share < a.paid ? '😭' : '😐'}</div><div class="big">You get ${bmoney(a.won + a.share)} back</div>
+      <div class="mid">Won ${bmoney(a.won)}${a.share ? ` + ${bmoney(a.share)} share of the pot` : ''}. You put in ${bmoney(a.paid)}.</div>` : '<div class="big">Game over</div>';
+    const list = S.isHost ? `<div class="card" style="margin-top:12px"><div class="lbl">Who to pay</div><div class="plist">${rows.map(x => `<div>${av(x)}<span>${esc(x.name)}</span><b>${bmoney(x.won + x.share)}</b></div>`).join('')}</div></div>` : '';
+    return `<div class="centre">${mine}${!S.isHost && host ? `<div class="mid">${esc(host.name)} will send it over.</div>` : ''}</div>${list}${S.isHost ? `<button class="btn go" id="againBtn">New game</button>` : ''}${meBar()}`;
+  }
+
   // ---------- render ----------
   function keyFor() {
     if (!S || !S.youId || !me()) return 'join:' + (S ? JSON.stringify(S.players.map(p => [p.colour, p.avatar])) : '') + joinErr + JSON.stringify(prof);
     const m = me();
+    if (S.game === 'chippy') {
+      let k = ['chippy', S.phase, S.stage, S.spinId, S.current, S.turnLeft, S.pot, JSON.stringify(S.me), m.name, m.avatar, m.colour, S.isHost, JSON.stringify(hostSettings.chippy), JSON.stringify(S.settings)].join('|');
+      if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
+      if (S.phase === 'gameOver') k += JSON.stringify(S.bank);
+      return k;
+    }
     if (S.game === 'bingo') {
       let k = ['bingo', S.phase, S.gameNum, S.myCard && S.myCard.canWin, JSON.stringify((S.players.find(p => p.id === S.youId) || {}).waiting), JSON.stringify(S.myBuy), JSON.stringify(S.tally), S.called && S.called.length, S.paused, m.name, m.avatar, m.colour, S.isHost, JSON.stringify(S.myCard && { d: S.myCard.dabs, l: S.myCard.lockedFor > 0 }), JSON.stringify(S.winners), JSON.stringify(hostSettings.bingo), bingoMsg].join('|');
       if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
@@ -633,6 +693,8 @@
     const numEl = document.getElementById('numIn'), numVal = numEl ? numEl.value : '', numFocus = numEl && document.activeElement === numEl;
     let fn;
     if (S.game === 'bingo' && bPatch()) { bFlash(); return; }
+    if (S.game === 'chippy') fn = { lobby: cLobbyScreen, playing: cPlayScreen, gameOver: cOverScreen }[S.phase];
+    else
     if (S.game === 'bingo') fn = { lobby: bLobbyScreen, cards: bBuyScreen, playing: bPlayScreen, win: bPlayScreen, gameOver: bOverScreen, settle: bSettleScreen }[S.phase];
     else if (S.game === 'racing') fn = { lobby: rLobbyScreen, betting: rBetScreen, race: rRaceScreen, result: rResultScreen, gameOver: rOverScreen }[S.phase];
     else fn = { lobby: lobbyScreen, roundIntro: introScreen, question: controller, reveal: revealScreen, bombExplode: explodeScreen, roundScores: () => scoresScreen(false), gameOver: () => scoresScreen(true) }[S.phase];
@@ -717,6 +779,9 @@
       else { t.classList.remove('nope'); void t.offsetWidth; t.classList.add('nope'); vib([30, 40, 30]); bingoMsg = `${n} hasn't been called yet, you cheeky sod`; const b = document.getElementById('bmsg'); if (b) b.textContent = bingoMsg; }
       return;
     }
+    if (t.dataset.cs) { const [k, v] = t.dataset.cs.split(':'); cset()[k] = Number(v); saveSettings(); return; }
+    if (t.id === 'cStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: cset() }); return; }
+    if (t.id === 'spinBtn') { conn.send({ type: 'spin' }); t.disabled = true; vib(90); return; }
     if (t.dataset.buy) { conn.send({ type: 'buy', n: Number(t.dataset.buy) }); vib(20); return; }
     if (t.id === 'buyReady') { conn.send({ type: 'buy', ready: true }); vib(60); SFX.play('pop'); return; }
     if (t.id === 'unready') { conn.send({ type: 'buy', ready: false }); return; }

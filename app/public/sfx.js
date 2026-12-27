@@ -233,6 +233,16 @@ window.SFX = (function () {
     });
   }
 
+  // ---------- slot machine reels: a mechanical whirr ----------
+  function reelWhirr(secs) {
+    const a = ready(); if (!a) return;
+    const t = a.currentTime, g = a.createGain();
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .1); g.gain.setValueAtTime(.12, t + secs * .6); g.gain.exponentialRampToValueAtTime(.0001, t + secs);
+    g.connect(master);
+    const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = 18; lg.gain.value = .06; lfo.connect(lg).connect(g.gain); lfo.start(t); lfo.stop(t + secs);
+    noise(a, t, secs, filter(a, 'bandpass', 900, 1.5, g));
+  }
+
   // ---------- bomb tension: clock ticking faster, heartbeat, fuse fizz, rising drone ----------
   const tension = (function () {
     let on = false, heat = 0, nextTick = 0, beat = 0, timer = null, nodes = null, riserDone = false, quiet = false, onBeat = null;
@@ -290,7 +300,7 @@ window.SFX = (function () {
   })();
 
   const api = {
-    BUZZERS, play, buzzer, say, sample, tension, gallop, crowd, bugle, bell, gates,
+    BUZZERS, play, buzzer, say, sample, tension, gallop, crowd, bugle, bell, gates, reelWhirr,
     chime(i) { if (ready()) sample('buzz-bell', { vol: .75, rate: [1, 1.12, 1.26, 1.335, 1.5, 1.68, 1.888, 2][i % 8] }); },
     preload(names) { if (ac) preload(names); else pendingList = pendingList.concat(names); },
     preloadAll() {

@@ -112,6 +112,8 @@ window.QS = (function () {
     bingoHouse: ['HOUSE! {name} cleans up! Drinks are on {name}.', 'Full house for {name}! The rest of you were close. Not really.', '{name} takes the house! Your nan would be proud. Jealous, but proud.',
       'House! {name} has peaked. It\'s all downhill from here.'],
   });
+  Object.assign(MORE, { chippyLobby: ['Welcome to Chippy Link. Salt, vinegar and financial ruin.', 'Every spin\'s a gamble. Like the chippy\'s fish of the day.',
+    'Six golden scallops and you\'re laughing. Five and you\'re crying into your curry sauce.', 'Remember: the house always wins. Except there is no house. Just your nan.'] });
   for (const k of Object.keys(MORE)) QUIPS[k] = (QUIPS[k] || []).concat(MORE[k]);
   function quip(kind, name) {
     const list = QUIPS[kind] || [''];

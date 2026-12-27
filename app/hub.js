@@ -4,11 +4,13 @@ const path = require('path');
 const { Game, COLOURS, AVATARS, SOUNDS } = require('./game');
 const { RacingGame } = require('./racing');
 const { BingoGame } = require('./bingo');
+const { ChippyGame } = require('./chippy');
 
 const GAMES = [
   { id: 'quiz', name: 'Quiz Showdown', emoji: '🎤', tagline: 'Buzz in, beat the bomb, win the crown' },
   { id: 'racing', name: 'Derby Day', emoji: '🏇', tagline: 'Back a horse, share the pot, settle up at the end' },
   { id: 'bingo', name: 'Eyes Down Bingo', emoji: '🎱', tagline: 'Balls on the telly, dab your card, shout house' },
+  { id: 'chippy', name: 'Chippy Link', emoji: '🍟', tagline: 'Hold & spin slots, taking turns on the big screen' },
 ];
 
 class Hub {
@@ -17,12 +19,13 @@ class Hub {
     this.onChange = onChange;
     this.quiz = new Game({ getQuestions, onChange, registry: this.registry });
     this.racing = new RacingGame({ registry: this.registry, onChange, dataDir: dataDir || path.join(__dirname, 'data') });
+    this.chippy = new ChippyGame({ registry: this.registry, onChange, dataDir: dataDir || path.join(__dirname, 'data') });
     this.bingo = new BingoGame({ registry: this.registry, onChange, dataDir: dataDir || path.join(__dirname, 'data') });
     this.mode = 'quiz';
     this.quiz.resetToLobby();
   }
   get players() { return this.registry.list; }
-  get active() { return { racing: this.racing, bingo: this.bingo }[this.mode] || this.quiz; }
+  get active() { return { racing: this.racing, bingo: this.bingo, chippy: this.chippy }[this.mode] || this.quiz; }
   host() { return this.players.find(p => p.connected && !p.bot) || this.players.find(p => !p.bot) || null; }
   isHost(id) { const h = this.host(); return !!h && h.id === id; }
   allowed(who) { return who === 'tv' || this.isHost(who); }
