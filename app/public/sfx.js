@@ -16,10 +16,18 @@ window.SFX = (function () {
         const p = pendingList; pendingList = []; preload(p);
       } catch (e) { return null; }
     }
-    if (ac.state === 'suspended') ac.resume();
+    if (ac.state === 'suspended' && !held) ac.resume();
     return ac;
   }
-  function ready() { const a = ctx(); return a && a.state === 'running' ? a : null; }
+  let held = false; // the game's paused: everything goes quiet until it carries on
+  const mediaLoops = new Set();
+  function ready() { if (held) return null; const a = ctx(); return a && a.state === 'running' ? a : null; }
+  function hold(on) {
+    held = !!on;
+    if (ac) { try { held ? ac.suspend() : ac.resume(); } catch (e) {} }
+    for (const el of mediaLoops) { try { held ? el.pause() : el.play(); } catch (e) {} }
+    if (held) stopGallop();
+  }
   function impulse(a, secs, decay) {
     const len = Math.floor(a.sampleRate * secs), b = a.createBuffer(2, len, a.sampleRate);
     for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
@@ -40,6 +48,7 @@ window.SFX = (function () {
   // fallback: play recordings through plain <audio> elements, which Android TV allows when Web Audio is blocked
   const media = {}; const diag = { mediaPlays: 0, mediaErrors: 0, webPlays: 0, lastError: '' };
   function mediaSample(name, { vol = 1, rate = 1, at = 0 } = {}) {
+    if (held) return false;
     try {
       const list = media[name] || (media[name] = []);
       let el = list.find(x => x.paused || x.ended);
@@ -154,12 +163,13 @@ window.SFX = (function () {
       h.stop = (secs = 1) => { h.stopped = true; clearTimeout(h.timer); if (!h.node) return; const n = h.node; h.set(0, secs); setTimeout(() => { try { n.s.stop(); } catch (e) {} n.g.disconnect(); }, secs * 1000 + 100); };
     } else {
       // <audio> fallback: loop the element and fade the volume by hand
-      let fadeT = null; const el = new Audio(`/sfx/${name}.mp3`); el.loop = true; el.volume = 0; h.el = el;
+      if (held) { h.set = () => {}; h.stop = () => {}; return h; }
+      let fadeT = null; const el = new Audio(`/sfx/${name}.mp3`); el.loop = true; el.volume = 0; h.el = el; mediaLoops.add(el);
       const ramp = (to, secs, done) => { clearInterval(fadeT); const from = el.volume, steps = Math.max(1, Math.round(secs * 20)); let i = 0;
         fadeT = setInterval(() => { i++; el.volume = Math.max(0, Math.min(1, (from + (to - from) * i / steps) * 1)); if (i >= steps) { clearInterval(fadeT); done && done(); } }, 50); };
       h.timer = setTimeout(() => { if (h.stopped) return; const p = el.play(); diag.mediaPlays++; if (p && p.catch) p.catch(e => { diag.mediaErrors++; diag.lastError = String(e && e.name || e); }); ramp(Math.min(1, h.vol * volume), fadeIn); }, at * 1000);
       h.set = (v, secs = .6) => { h.vol = v; if (!h.stopped) ramp(Math.min(1, v * volume), secs); };
-      h.stop = (secs = 1) => { h.stopped = true; clearTimeout(h.timer); ramp(0, secs, () => el.pause()); };
+      h.stop = (secs = 1) => { h.stopped = true; clearTimeout(h.timer); mediaLoops.delete(el); ramp(0, secs, () => el.pause()); };
     }
     return h;
   }
@@ -176,11 +186,15 @@ window.SFX = (function () {
       get on() { return !!h; },
     };
   })();
-  function gallop(secs, delay = .4) {
-    const h = loopSample('race-gallop', { vol: .05, fadeIn: .1, at: delay });
-    setTimeout(() => h.set(.95, 2.5), delay * 1000 + 100);
-    setTimeout(() => h.set(.0001, 1.4), Math.max(0, (delay + secs - 1.4) * 1000));
-    setTimeout(() => h.stop(.3), (delay + secs) * 1000);
+  let gal = null;
+  function stopGallop() { if (!gal) return; gal.timers.forEach(clearTimeout); gal.h.stop(.2); gal = null; }
+  function gallop(secs, delay = .4, from = .05) {
+    stopGallop();
+    const h = loopSample('race-gallop', { vol: from, fadeIn: .1, at: delay });
+    gal = { h, timers: [
+      setTimeout(() => h.set(.95, from > .5 ? .3 : 2.5), delay * 1000 + 100),
+      setTimeout(() => h.set(.0001, 1.4), Math.max(0, (delay + secs - 1.4) * 1000)),
+      setTimeout(() => { h.stop(.3); gal = null; }, (delay + secs) * 1000)] };
     return h;
   }
   function bugle() { sample('race-bugle', { vol: .85 }); return 4.4; }
@@ -343,7 +357,7 @@ window.SFX = (function () {
   })();
 
   const api = {
-    BUZZERS, play, buzzer, say, sample, tension, music, gallop, crowd, bugle, bell, gates, roar, loopSample, reelWhirr,
+    BUZZERS, play, buzzer, say, sample, tension, music, gallop, stopGallop, hold, crowd, bugle, bell, gates, roar, loopSample, reelWhirr,
     chime(i) { if (ready()) sample('buzz-bell', { vol: .75, rate: [1, 1.12, 1.26, 1.335, 1.5, 1.68, 1.888, 2][i % 8] }); },
     preload(names) { if (ac) preload(names); else pendingList = pendingList.concat(names); },
     preloadAll() {

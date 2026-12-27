@@ -1,4 +1,5 @@
 'use strict';
+const { Clock } = require('./clock');
 const fs = require('fs');
 const path = require('path');
 const Bots = require('./bots');
@@ -88,7 +89,8 @@ function randId(n = 8) {
 }
 
 class Game {
-  constructor({ getQuestions, onChange, registry }) {
+  constructor({ getQuestions, onChange, registry, clock }) {
+    this.clock = clock || new Clock();
     this.getQuestions = getQuestions; // () => [{q, options[], answer, category}]
     this.onChange = onChange; // called whenever state changes
     this.registry = registry || { list: [] }; // players, shared with the other game
@@ -113,12 +115,12 @@ class Game {
   set players(v) { this.registry.list = v; }
 
   // ---------- helpers ----------
-  now() { return Date.now(); }
+  now() { return this.clock.now(); }
   changed() { this.onChange(); }
   // ---------- computer players ----------
   bots() { return this.players.filter(p => p.bot && p.connected); }
-  later(ms, fn) { this.botTimers = this.botTimers || []; this.botTimers.push(setTimeout(fn, ms)); }
-  clearBots() { (this.botTimers || []).forEach(clearTimeout); this.botTimers = []; }
+  later(ms, fn) { this.botTimers = this.botTimers || []; this.botTimers.push(this.clock.setTimeout(fn, ms)); }
+  clearBots() { (this.botTimers || []).forEach(t => this.clock.clearTimeout(t)); this.botTimers = []; }
   botsPlayQuestion() {
     this.clearBots();
     const t = this.roundType, q = this.q;
@@ -171,13 +173,13 @@ class Game {
 
   clearTimers() {
     this.clearBots();
-    clearTimeout(this.timer); this.timer = null;
-    clearTimeout(this.fuseTimer); this.fuseTimer = null;
+    this.clock.clearTimeout(this.timer); this.timer = null;
+    this.clock.clearTimeout(this.fuseTimer); this.fuseTimer = null;
     clearInterval(this.heatTimer); this.heatTimer = null;
   }
   schedule(ms, fn) {
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => { this.timer = null; fn(); }, ms);
+    this.clock.clearTimeout(this.timer);
+    this.timer = this.clock.setTimeout(() => { this.timer = null; fn(); }, ms);
   }
   setDeadline(ms) { this.deadline = ms ? this.now() + ms : null; this.deadlineTotal = ms || null; }
   connected() { return this.players.filter(p => p.connected); }
@@ -326,7 +328,7 @@ class Game {
 
   // ---------- questions ----------
   saveUsed() {
-    clearTimeout(this.usedSave);
+    clearTimeout(this.usedSave); // real timer: just a file save
     this.usedSave = setTimeout(() => {
       try { fs.mkdirSync(path.dirname(this.usedFile), { recursive: true }); fs.writeFileSync(this.usedFile, JSON.stringify({ used: [...this.used], recent: this.recentAnswers })); } catch (e) {}
     }, 2000);
@@ -472,7 +474,7 @@ class Game {
     let live = this.connected();
     if (this.roundType === 'final') live = live.filter(p => !this.fc.out.has(p.id) && this.liveTower(p) > 0);
     if (live.length && live.every(p => this.q.answers.has(p.id))) {
-      clearTimeout(this.timer);
+      this.clock.clearTimeout(this.timer);
       this.schedule(T.questionLead, () => this.doReveal());
     }
   }
@@ -599,7 +601,7 @@ class Game {
       p.score += 750;
       p.streak = (p.streak || 0) + 1;
       b.currentId = null;
-      clearTimeout(this.timer);
+      this.clock.clearTimeout(this.timer);
       this.doReveal();
     } else {
       this.buzzWrong(p, false);
@@ -617,7 +619,7 @@ class Game {
     b.currentId = null;
     const remaining = this.connected().filter(x => !b.locked.has(x.id));
     if (!remaining.length) {
-      clearTimeout(this.timer);
+      this.clock.clearTimeout(this.timer);
       return this.doReveal();
     }
     b.open = true;
@@ -649,12 +651,12 @@ class Game {
     // real one) and wobbles about, so the sights and sounds never give away when it'll actually go bang
     b.decoy = fuse * (0.55 + Math.random() * 0.9);
     b.wobble = 0;
-    clearTimeout(this.fuseTimer);
-    this.fuseTimer = setTimeout(() => this.explode(), fuse);
+    this.clock.clearTimeout(this.fuseTimer);
+    this.fuseTimer = this.clock.setTimeout(() => this.explode(), fuse);
     // keep screens updated as the fuse burns down, so the tension builds smoothly
     clearInterval(this.heatTimer);
     this.heatTimer = setInterval(() => {
-      if (this.phase !== 'question' || !this.bomb || this.bomb.exploded) return;
+      if (this.clock.paused || this.phase !== 'question' || !this.bomb || this.bomb.exploded) return;
       const bb = this.bomb;
       bb.wobble = Math.max(-.15, Math.min(.15, bb.wobble + (Math.random() - .5) * .14));
       this.changed();
@@ -733,7 +735,7 @@ class Game {
   }
 
   explode() {
-    clearTimeout(this.timer);
+    this.clock.clearTimeout(this.timer);
     clearInterval(this.heatTimer); this.heatTimer = null;
     const b = this.bomb;
     if (!b) return;

@@ -80,6 +80,16 @@
   @keyframes blink { 0%,100% { opacity: .3; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
 
   .seg { display: flex; gap: 6px; }
+  .pauseov { position: fixed; inset: 0; z-index: 80; background: rgba(10,10,31,.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
+  .pauseov .pi { font-size: 90px; line-height: 1; }
+  .pauseov .btn { max-width: 320px; }
+  .nightcard .ntab { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .nightcard th { font-size: 11px; text-transform: uppercase; opacity: .7; text-align: right; font-weight: 700; padding: 4px; }
+  .nightcard td { padding: 6px 4px; text-align: right; border-top: 1px solid rgba(255,255,255,.12); white-space: nowrap; }
+  .nightcard td:first-child { text-align: left; white-space: normal; font-weight: 800; }
+  .nightcard tr.mine td:first-child { color: var(--pink); }
+  .nightcard .ng { font-size: 11px; font-weight: 600; opacity: .75; }
+  .nightcard .up { color: #2bd9a5; font-weight: 900; } .nightcard .down { color: #ff6b81; font-weight: 900; }
   .cstats { display: flex; gap: 10px; margin: 10px 0; }
   .cstats div { flex: 1; background: rgba(255,255,255,.1); border-radius: 14px; padding: 10px; text-align: center; }
   .cstats small { display: block; font-size: 12px; opacity: .75; text-transform: uppercase; letter-spacing: .06em; }
@@ -289,8 +299,10 @@
         <button class="btn go" id="joinBtn" ${full ? 'disabled' : ''}>Let's go!</button></div></div>`;
   }
 
+  const myNight = () => S.nightMoney && S.nightMoney.players.find(p => p.id === S.youId);
   function meBar() {
     const m = me(); if (!m) return '';
+    if (S.phase === 'lobby' && myNight()) return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc"><small style="font-size:12px;opacity:.7">Tonight </small>${smoney(myNight().net)}</div></div>`;
     return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'chippy' ? (S.me ? bmoney(S.me.won) : '') : S.game === 'bingo' ? (myTally() && S.settings.price ? (myTally().net >= 0 ? '+' : '') + bmoney(myTally().net) : (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '')) : fmt(m.score)}</div></div>`;
   }
   function topLine() {
@@ -405,7 +417,7 @@
   }
 
   function hostBar() {
-    return S.isHost && S.phase !== 'lobby' && S.phase !== 'gameOver' ? `<button class="link" id="endBtn">Host: end game</button>` : '';
+    return S.isHost && S.phase !== 'lobby' && S.phase !== 'gameOver' ? `${S.canPause ? `<button class="link" id="pauseBtn">⏸ Host: pause</button>` : ''}<button class="link" id="endBtn">Host: end game</button>` : '';
   }
 
   // ================= Derby Day (horse racing) =================
@@ -677,8 +689,21 @@
     return k;
   }
 
+  // the night's running money, across Derby Day, Bingo and Chippy Link (shown on the main menu)
+  function nightCard() {
+    const n = S.nightMoney; if (!n) return '';
+    const g = { racing: '🏇', bingo: '🎱', chippy: '🍟' };
+    return `<div class="card nightcard"><div class="lbl">💷 Tonight's money, all games</div>
+      <table class="ntab"><tr><th></th><th>Put in</th><th>Gets back</th><th>Up/down</th></tr>
+      ${n.players.map(p => `<tr class="${p.id === S.youId ? 'mine' : ''}"><td>${esc(p.avatar || '')} ${esc(p.name)}<div class="ng">${Object.entries(p.games).filter(([, v]) => v).map(([k, v]) => `${g[k]} ${smoney(v)}`).join(' · ')}</div></td><td>${money(p.paid)}</td><td>${money(p.back)}</td><td class="${p.net > 0 ? 'up' : p.net < 0 ? 'down' : ''}">${smoney(p.net)}</td></tr>`).join('')}</table>
+      ${S.isHost ? `<button class="btn alt" id="resetMoneyBtn" style="margin-top:10px">🧹 Reset tonight's money</button>` : ''}</div>`;
+  }
+  function pausedOverlay() {
+    return `<div class="pauseov"><div class="pi">⏸</div><div class="big">Paused</div>
+      ${S.isHost ? `<button class="btn go" id="resumeBtn">▶ Carry on</button><button class="link" id="endBtn">End the game</button>` : `<div class="mid">${S.pausedBy === 'tv' ? 'Paused on the telly.' : 'The host has paused the game.'} Hang fire…</div>`}</div>`;
+  }
   function render() {
-    const k = keyFor();
+    const k = keyFor() + '|' + (S && S.paused) + '|' + (S && S.phase === 'lobby' ? JSON.stringify(S.nightMoney) : '');
     if (k === key) return;
     const nmEl = document.getElementById('nm');
     if (nmEl) prof.name = nmEl.value;
@@ -693,13 +718,13 @@
     }
     const numEl = document.getElementById('numIn'), numVal = numEl ? numEl.value : '', numFocus = numEl && document.activeElement === numEl;
     let fn;
-    if (S.game === 'bingo' && bPatch()) { bFlash(); return; }
+    if (S.game === 'bingo' && !S.paused && !document.querySelector('.pauseov') && bPatch()) { bFlash(); return; }
     if (S.game === 'chippy') fn = { lobby: cLobbyScreen, playing: cPlayScreen, gameOver: cOverScreen }[S.phase];
     else
     if (S.game === 'bingo') fn = { lobby: bLobbyScreen, cards: bBuyScreen, playing: bPlayScreen, win: bPlayScreen, gameOver: bOverScreen, settle: bSettleScreen }[S.phase];
     else if (S.game === 'racing') fn = { lobby: rLobbyScreen, betting: rBetScreen, race: rRaceScreen, result: rResultScreen, gameOver: rOverScreen }[S.phase];
     else fn = { lobby: lobbyScreen, roundIntro: introScreen, question: controller, reveal: revealScreen, bombExplode: explodeScreen, roundScores: () => scoresScreen(false), gameOver: () => scoresScreen(true) }[S.phase];
-    $app.innerHTML = fn ? fn() : '';
+    $app.innerHTML = (fn ? fn() : '') + (S.phase === 'lobby' ? nightCard() : '') + (S.paused && S.phase !== 'lobby' ? pausedOverlay() : '');
     if (S.game === 'bingo' && ['playing', 'win'].includes(S.phase)) { const cl = document.getElementById('bclaim'); if (cl) cl.dataset.h = bClaimHTML(); bFlash(); }
     const n2 = document.getElementById('numIn'); if (n2 && numVal) { n2.value = numVal; } if (n2 && numFocus) n2.focus();
     if (editing && S.phase !== 'lobby' && S.phase !== 'menu') closeSheet();
@@ -810,6 +835,9 @@
     if (t.id === 'againBtn') { conn.send({ type: 'playAgain' }); return; }
     if (t.id === 'lobbyBtn') { conn.send({ type: 'endGame' }); return; }
     if (t.id === 'addBot') { conn.send({ type: 'addBot' }); SFX.play('pop'); return; }
+    if (t.id === 'pauseBtn') { conn.send({ type: 'pause' }); return; }
+    if (t.id === 'resumeBtn') { conn.send({ type: 'resume' }); return; }
+    if (t.id === 'resetMoneyBtn') { if (confirm("Reset tonight's money for everyone? The running total across all games goes back to zero.")) conn.send({ type: 'resetMoney' }); return; }
     if (t.id === 'endBtn') { if (confirm('End the game for everyone?')) conn.send({ type: 'endGame' }); return; }
   });
   $app.addEventListener('keydown', e => {

@@ -224,6 +224,8 @@ wss.on('connection', (ws, req) => {
   ws.on('message', raw => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     const who = c.role === 'tv' ? 'tv' : c.playerId;
+    // while the game's paused, nobody can play a move
+    if (hub.paused && ['bet', 'dab', 'claim', 'buy', 'spin', 'answer', 'passTo', 'buzz', 'start', 'playAgain', 'pickGame', 'addBot'].includes(m.type)) return;
     switch (m.type) {
       case 'join': {
         if (c.role !== 'player') return;
@@ -253,7 +255,10 @@ wss.on('connection', (ws, req) => {
       case 'addBot': if (who) hub.addBot(who); break;
       case 'start': if (who) hub.start(who, m.settings || {}); break;
       case 'playAgain': if (who && hub.active) hub.active.playAgain(who); break;
-      case 'endGame': if (who && hub.active) hub.active.endGame(who); break;
+      case 'endGame': if (who && hub.active) { if (hub.allowed(who)) hub.unpause(); hub.active.endGame(who); } break;
+      case 'pause': if (who) hub.pause(who); break;
+      case 'resume': if (who) hub.resume(who); break;
+      case 'resetMoney': if (who) hub.resetMoney(who); break;
       case 'kick': {
         if (!c.playerId) return;
         const gone = hub.kick(c.playerId, m.id);

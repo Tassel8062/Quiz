@@ -283,6 +283,25 @@
   .settle .head { width: calc(var(--u)*3); height: calc(var(--u)*3); font-size: calc(var(--u)*1.8); display: inline-grid; vertical-align: middle; margin-right: calc(var(--u)*.6); }
   .settle tfoot td { background: #f1f1f1; font-size: calc(var(--u)*1.6); }
   /* "End the game?" box for the remote's Back button */
+  #nightpanel { position: absolute; left: calc(var(--u)*3.2); bottom: calc(var(--u)*1.2); width: calc(var(--u)*30); z-index: 50; background: rgba(10,10,31,.88); color: #fff; border: calc(var(--u)*.22) solid var(--yellow); border-radius: calc(var(--u)*1.2); padding: calc(var(--u)*.7) calc(var(--u)*1.1); }
+  #nightpanel[hidden] { display: none; }
+  body.hasnight .join { transform: scale(.76); transform-origin: top center; }
+  #nightpanel h3 { font-family: var(--title); font-weight: 400; text-transform: uppercase; color: var(--yellow); font-size: calc(var(--u)*1.5); margin-bottom: calc(var(--u)*.3); }
+  #nightpanel .grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--u)*1.4); }
+  #nightpanel .nr { display: flex; align-items: center; gap: calc(var(--u)*.5); font-size: calc(var(--u)*1.3); font-weight: 800; padding: calc(var(--u)*.12) 0; min-width: 0; }
+  #nightpanel .nr .head { width: calc(var(--u)*2.2); height: calc(var(--u)*2.2); font-size: calc(var(--u)*1.3); }
+  #nightpanel .nr .n { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #nightpanel .nr b { font-family: var(--title); font-weight: 400; font-size: calc(var(--u)*1.5); }
+  #nightpanel .up { color: #2bd9a5; } #nightpanel .down { color: #ff6b81; }
+  #pausebox { position: absolute; inset: 0; z-index: 190; display: grid; place-items: center; background: rgba(5,7,31,.82); backdrop-filter: blur(6px); }
+  #pausebox[hidden] { display: none; }
+  #pausebox .pb { text-align: center; color: #fff; }
+  #pausebox .pi { font-size: calc(var(--u)*12); line-height: 1; animation: pausepulse 1.6s ease-in-out infinite; animation-play-state: running !important; }
+  #pausebox h2 { font-family: var(--title); font-weight: 400; font-size: calc(var(--u)*8); text-transform: uppercase; color: var(--yellow); text-shadow: 0 calc(var(--u)*.5) 0 #0a0a1f; }
+  #pausebox p { font-size: calc(var(--u)*2.2); margin-top: calc(var(--u)*1); }
+  #pausebox small { display: block; margin-top: calc(var(--u)*1); font-size: calc(var(--u)*1.5); opacity: .6; }
+  @keyframes pausepulse { 50% { transform: scale(1.08); opacity: .8; } }
+  body.paused #screen *, body.paused #screen *::before, body.paused #screen *::after, body.paused #fx * { animation-play-state: paused !important; }
   #endbox { position: absolute; inset: 0; z-index: 200; display: grid; place-items: center; background: rgba(5,7,31,.7); }
   #endbox[hidden] { display: none; }
   #endbox .eb { background: #fff; color: var(--ink); border: var(--ol); box-shadow: var(--sh); border-radius: calc(var(--u)*2); padding: calc(var(--u)*2.4) calc(var(--u)*3.4); text-align: center; animation: pop .3s cubic-bezier(.2,1.6,.4,1) both; }
@@ -560,6 +579,8 @@
   <div id="screen"></div>
   <div id="danger"></div>
   <div id="fx"></div>
+  <div id="nightpanel" hidden></div>
+  <div id="pausebox" hidden></div>
   <div id="endbox" hidden></div>
   <div class="conn" id="conn">Connecting…</div>
   <div class="soundhint" id="soundhint" hidden>🔇 Sound is off · press OK on the remote to turn it on 🔊</div>
@@ -600,6 +621,8 @@
     if (endKeys(e)) return;
     if (e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack') { window.qsBack(); return; }
     const ok = e.key === 'Enter' || e.key === ' ' || e.key === 'MediaPlayPause' || e.keyCode === 23;
+    if (S.paused) { if (ok) conn.send({ type: 'resume' }); return; }
+    if (e.key === 'MediaPlayPause' && S.canPause) { conn.send({ type: 'pause' }); return; }
     if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && S.phase === 'lobby' && S.games && S.games.length > 1) {
       const i = S.games.findIndex(g => g.id === S.game), n = S.games.length;
       conn.send({ type: 'pickGame', game: S.games[(i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n].id });
@@ -1319,19 +1342,29 @@
   const $end = document.getElementById('endbox');
   let endSel = 0;
   const inGame = () => S && !['lobby', 'gameOver'].includes(S.phase);
-  function drawEnd() {
+  // the menu's choices depend on where we are: [label, action, style]
+  let endOpts = [];
+  function endChoices() {
     const over = S.phase === 'gameOver' || S.phase === 'settle';
-    if (S.game === 'bingo' && S.phase === 'gameOver') {
-      $end.innerHTML = `<div class="eb"><h2>End the bingo night?</h2><p>We'll show the final tally${S.settings.price ? ' and who pays who' : ''}.</p>
-        <div class="opts"><span class="opt ${endSel === 0 ? 'sel' : ''}">Keep playing</span><span class="opt danger ${endSel === 1 ? 'sel' : ''}">${S.settings.price ? 'Settle up' : 'Final tally'}</span></div><small>◀ ▶ to choose · OK to confirm · Back to cancel</small></div>`;
-      return;
-    }
-    $end.innerHTML = `<div class="eb"><h2>${over ? 'Back to the main menu?' : 'End the game?'}</h2>
-      <p>${over ? 'Pick a new game, change the settings or let more people join.' : S.game === 'racing' ? 'Bets on a race that\'s running go back to their owners, then it\'s straight to the settle-up.' : 'Everyone goes back to the main menu and the scores are wiped.'}</p>
-      <div class="opts"><span class="opt ${endSel === 0 ? 'sel' : ''}">${over ? 'Stay here' : 'Keep playing'}</span><span class="opt danger ${endSel === 1 ? 'sel' : ''}">${over ? 'Main menu' : S.game === 'racing' ? 'End & settle up' : 'End & main menu'}</span></div>
+    const endLabel = S.game === 'racing' ? 'End & settle up' : S.game === 'chippy' ? 'End & settle up' : 'End & main menu';
+    if (S.game === 'bingo' && S.phase === 'gameOver')
+      return { h: 'End the bingo night?', p: `We'll show the final tally${S.settings.price ? ' and who pays who' : ''}.`,
+        o: [['Keep playing', closeEnd], [S.settings.price ? 'Settle up' : 'Final tally', () => window.qsEndGame(), 'danger']], sel: 0 };
+    if (over) return { h: 'Back to the main menu?', p: 'Pick a new game, change the settings or let more people join.', o: [['Stay here', closeEnd], ['Main menu', () => window.qsEndGame(), 'danger']], sel: 0 };
+    const endP = S.game === 'racing' ? 'Bets on a race that\'s running go back to their owners, then it\'s straight to the settle-up.'
+      : S.game === 'chippy' ? 'Anything left in the pot is shared out, then it\'s the settle-up.'
+      : S.game === 'bingo' ? 'Unclaimed prize money goes back, then it\'s the final tally.' : 'Everyone goes back to the main menu and the scores are wiped.';
+    if (S.paused) return { h: 'Game paused', p: 'Carry on where you left off, or end the game. ' + endP, o: [['▶ Carry on', () => { closeEnd(); conn.send({ type: 'resume' }); }], [endLabel, () => window.qsEndGame(), 'danger']], sel: 0 };
+    return { h: 'Pause or end?', p: 'Pause freezes everything (timers, races, spins) until you carry on. ' + endP,
+      o: [['Keep playing', closeEnd], ['⏸ Pause', () => { closeEnd(); conn.send({ type: 'pause' }); }], [endLabel, () => window.qsEndGame(), 'danger']], sel: 1 };
+  }
+  function drawEnd() {
+    const c = endChoices(); endOpts = c.o; endSel = Math.max(0, Math.min(endOpts.length - 1, endSel));
+    $end.innerHTML = `<div class="eb"><h2>${c.h}</h2><p>${c.p}</p>
+      <div class="opts">${endOpts.map(([l, , st], i) => `<span class="opt ${st || ''} ${i === endSel ? 'sel' : ''}">${l}</span>`).join('')}</div>
       <small>◀ ▶ to choose · OK to confirm · Back to cancel</small></div>`;
   }
-  function openEnd() { endSel = 0; drawEnd(); $end.hidden = false; SFX.play('pop'); }
+  function openEnd() { endSel = endChoices().sel; drawEnd(); $end.hidden = false; SFX.play('pop'); }
   function closeEnd() { $end.hidden = true; }
   window.qsBack = function () {
     if (!$end.hidden) { closeEnd(); return true; }
@@ -1341,11 +1374,46 @@
   window.qsEndGame = function () { closeEnd(); conn.send({ type: S && (S.phase === 'gameOver' || S.phase === 'settle') ? 'toLobby' : 'endGame' }); };
   function endKeys(e) {
     if ($end.hidden) return false;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { endSel = 1 - endSel; drawEnd(); }
-    else if (e.key === 'Enter' || e.key === ' ' || e.keyCode === 23) { if (endSel === 1) window.qsEndGame(); else closeEnd(); }
+    if (e.key === 'ArrowLeft') { endSel = (endSel + endOpts.length - 1) % endOpts.length; drawEnd(); }
+    else if (e.key === 'ArrowRight') { endSel = (endSel + 1) % endOpts.length; drawEnd(); }
+    else if (e.key === 'Enter' || e.key === ' ' || e.keyCode === 23) { const o = endOpts[endSel]; if (o) o[1](); }
     else if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'GoBack' || e.key === 'BrowserBack') closeEnd();
     e.preventDefault();
     return true;
+  }
+
+  // ---------- the night's running money (main menu) ----------
+  const $night = document.getElementById('nightpanel');
+  function showNight() {
+    const n = S && S.phase === 'lobby' && S.nightMoney;
+    $night.hidden = !n; document.body.classList.toggle('hasnight', !!n); if (!n) return;
+    const sm = p => (p > 0 ? '+' : p < 0 ? '−' : '±') + money(Math.abs(p)), g = { racing: '🏇', bingo: '🎱', chippy: '🍟' };
+    const html = `<h3>💷 Tonight's money · all games</h3><div class="grid">${n.players.slice(0, 8).map(p => `<div class="nr">${head(p)}<span class="n">${esc(p.name)}</span><b class="${p.net > 0 ? 'up' : p.net < 0 ? 'down' : ''}">${sm(p.net)}</b></div>`).join('')}</div>`;
+    if ($night.dataset.h !== html) { $night.innerHTML = html; $night.dataset.h = html; }
+  }
+
+  // ---------- paused ----------
+  const $pause = document.getElementById('pausebox');
+  let pausedWas = false;
+  function showPause() {
+    const on = !!(S && S.paused);
+    document.body.classList.toggle('paused', on);
+    $pause.hidden = !on;
+    if (on) $pause.innerHTML = `<div class="pb"><div class="pi">⏸</div><h2>Paused</h2><p>Press <b>OK</b> to carry on · <b>Back</b> to end the game</p><small>Paused by ${S.pausedBy === 'tv' ? 'the remote' : 'the host'}</small></div>`;
+    if (on !== pausedWas) {
+      pausedWas = on;
+      if (on) { SFX.hold && SFX.hold(true); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
+      else {
+        SFX.hold && SFX.hold(false);
+        if (S.phase === 'race' && S.race && S.race.track) {
+          const tr = S.race.track, el = tr.elapsedMs || 0;
+          raceStart = performance.now() - el;
+          // the hooves were stopped for the pause: start them again for the rest of the race
+          if (el < tr.delay) SFX.gallop(tr.duration / 1000 + .6, (tr.delay - el) / 1000);
+          else if (tr.delay + tr.duration - el > 1500) SFX.gallop((tr.delay + tr.duration - el) / 1000 + .6, 0, .95);
+        }
+      }
+    }
   }
 
   // the bingo caller's voice: the Shield's own text-to-speech, or the browser's voice elsewhere
@@ -1709,8 +1777,9 @@
     const passed = prev && prev.bomb && S.bomb && prev.phase === 'question' && S.phase === 'question' && prev.bomb.holderId !== S.bomb.holderId && prev.bomb.number === S.bomb.number;
     const from = passed ? rectOf(prev.bomb.holderId) : null;
     render();
+    showPause(); showNight();
     if (passed) flyBomb(from, rectOf(S.bomb.holderId));
-    sounds();
+    if (!S.paused && !(prev && prev.paused)) sounds();
     if (SFX.unlocked) document.getElementById('soundhint').hidden = true;
   }
 
@@ -1729,7 +1798,7 @@
       if (sec !== lastSec && (S.phase === 'betting' || S.phase === 'cards') && sec > 0 && sec <= 5) SFX.play('tick');
       lastSec = sec;
     }
-    if (S.game === 'racing' && S.phase === 'race') raceFrame(t);
+    if (S.game === 'racing' && S.phase === 'race' && !S.paused) raceFrame(t);
     if (S.phase === 'question' && isFC()) {
       for (const p of S.players) {
         const el = document.querySelector(`.pod[data-id="${p.id}"]`); if (!el) continue;

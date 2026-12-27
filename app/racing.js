@@ -1,4 +1,5 @@
 'use strict';
+const { Clock } = require('./clock');
 // Derby Day: a horse racing game with Tote-style pool betting.
 // Everyone puts the same buy-in into the kitty and bets the same stake each race. All the stakes go into one
 // pot and the backers of the winner share it. If nobody backed the winner, the pot rolls over to the next race.
@@ -63,7 +64,8 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 class RacingGame {
-  constructor({ registry, onChange, dataDir }) {
+  constructor({ registry, onChange, dataDir, clock }) {
+    this.clock = clock || new Clock();
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir, 'racing-ledger.json');
@@ -75,18 +77,18 @@ class RacingGame {
     this.resetToLobby();
   }
   get players() { return this.registry.list; }
-  now() { return Date.now(); }
+  now() { return this.clock.now(); }
   changed() { this.onChange(); }
   player(id) { return this.players.find(p => p.id === id); }
   humans() { return this.players.filter(p => !p.bot); }
   host() { return this.players.find(p => p.connected && !p.bot) || this.players.find(p => !p.bot) || null; }
   isHost(id) { const h = this.host(); return !!h && h.id === id; }
   allowed(who) { return who === 'tv' || this.isHost(who); }
-  schedule(ms, fn) { clearTimeout(this.timer); this.timer = setTimeout(() => { this.timer = null; fn(); }, ms); }
+  schedule(ms, fn) { this.clock.clearTimeout(this.timer); this.timer = this.clock.setTimeout(() => { this.timer = null; fn(); }, ms); }
   setDeadline(ms) { this.deadline = ms ? this.now() + ms : null; this.deadlineTotal = ms || null; }
 
   resetToLobby() {
-    clearTimeout(this.timer); this.timer = null;
+    this.clock.clearTimeout(this.timer); this.timer = null;
     this.phase = 'lobby';
     this.raceNum = 0;
     this.race = null;
@@ -142,6 +144,7 @@ class RacingGame {
       stake: pick(s.stake, [50, 100, 200], this.settings.stake),
     };
     this.resetToLobby();
+    this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total
     this.buyInNewcomers();
     this.save(false);
     this.nextRace();
@@ -306,7 +309,7 @@ class RacingGame {
   }
 
   gameOver() {
-    clearTimeout(this.timer); this.timer = null;
+    this.clock.clearTimeout(this.timer); this.timer = null;
     // a race that's mid-way through gets its stakes handed back
     if (this.race && ['race'].includes(this.phase) && !this.race.result) {
       for (const [id, b] of this.race.bets) { const a = this.bank.get(id); if (a) a.balance += b.stake; }
@@ -327,6 +330,12 @@ class RacingGame {
 
   // registry changes from the hub
   setConnected(id, v) { const p = this.player(id); if (p) p.connected = v; if (this.phase === 'betting') this.checkAllIn(); this.changed(); }
+  // money in and money back per player, for the night's running total (stakes on a race that's running count as still yours)
+  money() {
+    const running = this.phase === 'race' && this.race ? this.race.bets : null;
+    return [...this.bank.values()].map(a => ({ id: a.id, name: a.name, avatar: a.avatar, colour: a.colour, paid: a.paid,
+      back: a.balance + (running && running.has(a.id) ? running.get(a.id).stake : 0) }));
+  }
   onGone(id) { if (this.race && this.phase === 'betting') { this.race.bets.delete(id); this.checkAllIn(); } }
 
   view(forId) {

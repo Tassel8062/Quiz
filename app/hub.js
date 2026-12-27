@@ -1,6 +1,8 @@
 'use strict';
 // The hub: one set of players, shared by Quiz Showdown and Derby Day (horse racing).
 const path = require('path');
+const fs = require('fs');
+const { Clock } = require('./clock');
 const { Game, COLOURS, AVATARS, SOUNDS } = require('./game');
 const { RacingGame } = require('./racing');
 const { BingoGame } = require('./bingo');
@@ -14,13 +16,19 @@ const GAMES = [
 ];
 
 class Hub {
-  constructor({ getQuestions, onChange, dataDir }) {
+  constructor({ getQuestions, onChange: notify, dataDir }) {
     this.registry = { list: [] };
+    dataDir = dataDir || path.join(__dirname, 'data');
+    this.clock = new Clock(); // one clock for every game, so the remote's pause freezes whatever's on
+    const onChange = () => { this.trackMoney(); notify(); };
     this.onChange = onChange;
-    this.quiz = new Game({ getQuestions, onChange, registry: this.registry });
-    this.racing = new RacingGame({ registry: this.registry, onChange, dataDir: dataDir || path.join(__dirname, 'data') });
-    this.chippy = new ChippyGame({ registry: this.registry, onChange, dataDir: dataDir || path.join(__dirname, 'data') });
-    this.bingo = new BingoGame({ registry: this.registry, onChange, dataDir: dataDir || path.join(__dirname, 'data') });
+    this.ledgerFile = path.join(dataDir, 'night-money.json');
+    this.ledger = this.loadLedger();
+    const clock = this.clock;
+    this.quiz = new Game({ getQuestions, onChange, registry: this.registry, clock });
+    this.racing = new RacingGame({ registry: this.registry, onChange, dataDir, clock });
+    this.chippy = new ChippyGame({ registry: this.registry, onChange, dataDir, clock });
+    this.bingo = new BingoGame({ registry: this.registry, onChange, dataDir, clock });
     this.mode = 'quiz';
     this.quiz.resetToLobby();
   }
@@ -30,6 +38,66 @@ class Hub {
   isHost(id) { const h = this.host(); return !!h && h.id === id; }
   allowed(who) { return who === 'tv' || this.isHost(who); }
   idle() { const a = this.active; return a.phase === 'lobby' || a.phase === 'gameOver'; }
+
+  // ---------- pause (the remote's Back button, or the host's phone) ----------
+  get paused() { return this.clock.paused; }
+  canPause() { return !['lobby', 'gameOver', 'settle'].includes(this.active.phase); }
+  pause(who) { if (!this.allowed(who) || this.paused || !this.canPause()) return; this.clock.pause(); this.pausedBy = who === 'tv' ? 'tv' : 'host'; this.onChange(); }
+  resume(who) { if (!this.allowed(who) || !this.paused) return; this.clock.resume(); this.onChange(); }
+  unpause() { if (this.paused) this.clock.resume(); }
+
+  // ---------- the night's money: a running total across Derby Day, Bingo and Chippy Link ----------
+  // Every money game reports what each player has put in and what they'd get back. Each game (or bingo night)
+  // is one "session"; the night's total is the sum of every session, saved to disk so a restart keeps it.
+  loadLedger() {
+    try { const d = JSON.parse(fs.readFileSync(this.ledgerFile, 'utf8')); if (d && d.sessions) return { since: d.since, sessions: d.sessions, cleared: d.cleared || [] }; } catch (e) {}
+    return { since: new Date().toISOString(), sessions: {}, cleared: [] };
+  }
+  saveLedger() {
+    clearTimeout(this.ledgerTimer);
+    this.ledgerTimer = setTimeout(() => {
+      try { fs.writeFileSync(this.ledgerFile + '.tmp', JSON.stringify(this.ledger, null, 1)); fs.renameSync(this.ledgerFile + '.tmp', this.ledgerFile); }
+      catch (e) { console.error('Could not save the night\'s money:', e.message); }
+    }, 500);
+  }
+  trackMoney() {
+    if (!this.ledger) return;
+    let changed = false;
+    for (const [id, g] of [['racing', this.racing], ['bingo', this.bingo], ['chippy', this.chippy]]) {
+      if (!g || !g.sessionId || this.ledger.cleared.includes(g.sessionId) || !g.money) continue;
+      const rows = g.money(); if (!rows.length) continue;
+      const players = {}; for (const r of rows) players[r.id] = { name: r.name, avatar: r.avatar, colour: r.colour, paid: r.paid, back: r.back };
+      const json = JSON.stringify(players), cur = this.ledger.sessions[g.sessionId];
+      if (cur && cur.json === json) continue;
+      this.ledger.sessions[g.sessionId] = { game: id, at: cur ? cur.at : new Date().toISOString(), players, json };
+      changed = true;
+    }
+    if (changed) this.saveLedger();
+  }
+  moneyTotals() {
+    const by = new Map();
+    for (const s of Object.values(this.ledger.sessions)) {
+      for (const [id, r] of Object.entries(s.players)) {
+        const live = this.players.find(p => p.id === id);
+        let t = by.get(id);
+        if (!t) { t = { id, name: r.name, avatar: r.avatar, colour: r.colour, paid: 0, back: 0, games: { racing: 0, bingo: 0, chippy: 0 } }; by.set(id, t); }
+        if (live) { t.name = live.name; t.avatar = live.avatar; t.colour = live.colour; }
+        t.paid += r.paid; t.back += r.back; t.games[s.game] += r.back - r.paid;
+      }
+    }
+    return [...by.values()].map(t => ({ ...t, net: t.back - t.paid })).sort((a, b) => b.net - a.net || a.name.localeCompare(b.name));
+  }
+  // clear tonight's running total (main menu only, so nothing's mid-game)
+  resetMoney(who) {
+    if (!this.allowed(who) || this.active.phase !== 'lobby') return;
+    for (const g of [this.racing, this.bingo, this.chippy]) {
+      if (g.sessionId) this.ledger.cleared.push(g.sessionId);
+      g.last = null; try { fs.unlinkSync(g.file); } catch (e) {}
+    }
+    this.ledger = { since: new Date().toISOString(), sessions: {}, cleared: this.ledger.cleared.slice(-50) };
+    this.saveLedger();
+    this.onChange();
+  }
 
   join(m) { return this.quiz.join(m); }
   setConnected(id, v) { this.quiz.setConnected(id, v); if (this.mode !== 'quiz') this.active.setConnected(id, v); }
@@ -41,6 +109,7 @@ class Hub {
 
   pickGame(who, id) {
     if (!this.allowed(who) || !GAMES.some(g => g.id === id) || id === this.mode || !this.idle()) return;
+    this.unpause();
     this.active.resetToLobby();
     for (const p of this.players) p.score = 0;
     this.mode = id;
@@ -51,6 +120,7 @@ class Hub {
   // from the end-of-game screen back to the lobby (the remote's Back button)
   toLobby(who) {
     if (!this.allowed(who) || !['gameOver', 'settle'].includes(this.active.phase)) return;
+    this.unpause();
     for (const p of this.players) p.score = 0;
     if (this.active.toLobby) return this.active.toLobby();
     this.active.resetToLobby();
@@ -62,6 +132,9 @@ class Hub {
     const v = this.mode !== 'quiz'
       ? { ...common, ...this.active.view(forId), mode: this.mode, ...(joinInfo || {}) }
       : { ...common, game: 'quiz', ...this.quiz.view(forId, null), mode: 'quiz', ...(joinInfo || {}) };
+    v.paused = this.paused; v.pausedBy = this.paused ? this.pausedBy : null; v.canPause = this.canPause();
+    const totals = this.moneyTotals();
+    v.nightMoney = totals.length ? { since: this.ledger.since, players: totals } : null;
     if (forId) {
       v.youId = forId;
       v.isHost = this.isHost(forId);

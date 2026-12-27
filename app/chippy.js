@@ -1,4 +1,5 @@
 'use strict';
+const { Clock } = require('./clock');
 // Chippy Link: a hold & spin slot machine, played in turns. The reels are on the TV; whoever's turn it is
 // presses SPIN on their phone. Everyone's buy-in goes into one pot; everyone gets the same number of spins;
 // every win is paid out of the pot and kept by the winner. When the spins run out (or the pot's cleaned out),
@@ -16,7 +17,8 @@ const JACKPOT_SHARE = { MINI: 0.04, MINOR: 0.10, MAJOR: 0.25, GRAND: 0.5 };
 const JACKPOT_FLOOR = { MINI: 10, MINOR: 25, MAJOR: 60, GRAND: 150 };
 
 class ChippyGame {
-  constructor({ registry, onChange, dataDir }) {
+  constructor({ registry, onChange, dataDir, clock }) {
+    this.clock = clock || new Clock();
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir || path.join(__dirname, 'data'), 'chippy-ledger.json');
@@ -26,16 +28,16 @@ class ChippyGame {
     this.resetToLobby();
   }
   get players() { return this.registry.list; }
-  now() { return Date.now(); }
+  now() { return this.clock.now(); }
   changed() { this.onChange(); }
   player(id) { return this.players.find(p => p.id === id); }
   humans() { return this.players.filter(p => !p.bot); }
   host() { return this.players.find(p => p.connected && !p.bot) || this.players.find(p => !p.bot) || null; }
   isHost(id) { const h = this.host(); return !!h && h.id === id; }
   allowed(who) { return who === 'tv' || this.isHost(who); }
-  clearTimers() { clearTimeout(this.timer); clearTimeout(this.idleTimer); this.timer = this.idleTimer = null; }
-  schedule(ms, fn) { clearTimeout(this.timer); this.timer = setTimeout(() => { this.timer = null; fn(); }, ms); }
-  idle(ms, fn) { clearTimeout(this.idleTimer); this.idleTimer = setTimeout(() => { this.idleTimer = null; fn(); }, ms); }
+  clearTimers() { this.clock.clearTimeout(this.timer); this.clock.clearTimeout(this.idleTimer); this.timer = this.idleTimer = null; }
+  schedule(ms, fn) { this.clock.clearTimeout(this.timer); this.timer = this.clock.setTimeout(() => { this.timer = null; fn(); }, ms); }
+  idle(ms, fn) { this.clock.clearTimeout(this.idleTimer); this.idleTimer = this.clock.setTimeout(() => { this.idleTimer = null; fn(); }, ms); }
 
   resetToLobby() {
     this.clearTimers();
@@ -73,6 +75,7 @@ class ChippyGame {
     const pick = (v, ok, d) => ok.includes(Number(v)) ? Number(v) : d;
     this.settings = { buyIn: pick(s.buyIn, [500, 1000, 2000], this.settings.buyIn), value: pick(s.value, [10, 20, 50], this.settings.value), perTurn: pick(s.perTurn, [1, 3, 5], this.settings.perTurn) };
     this.resetToLobby();
+    this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total
     const spins = Math.floor(this.settings.buyIn / this.settings.value);
     for (const p of this.humans()) {
       this.bank.set(p.id, { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: this.settings.buyIn, won: 0, spins, biggest: 0, features: 0, jackpots: [], share: 0 });
@@ -82,6 +85,10 @@ class ChippyGame {
     this.phase = 'playing';
     this.save(false);
     this.nextTurn();
+  }
+
+  money() {
+    return [...this.bank.values()].map(a => ({ id: a.id, name: a.name, avatar: a.avatar, colour: a.colour, paid: a.paid, back: a.won + a.share }));
   }
 
   nextTurn() {

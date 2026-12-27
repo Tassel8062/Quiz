@@ -92,6 +92,12 @@ A group pull, played in turns. The reels are on the TV and each phone is the SPI
 - **Jackpots grow with the pot:** Mini 4%, Minor 10%, Major 25% and Grand 50% of everyone's buy-ins (with a minimum so they're never tiny), capped at what's left. Someone can clean the chippy out in one go, and that's part of the game.
 - **End:** the game ends when everyone's spins are used up or the pot runs dry ("the chippy's been cleaned out"). Anything left in the pot is shared equally, then the TV shows who to pay.
 
+## Pausing, and tonight's money
+
+- **Pause:** press **Back** on the remote during any game and pick **Pause** (or the host taps *Pause* on their phone). Everything freezes: countdowns, the race, bingo calls, slot spins and the sound. Press **OK** (or *Carry on* on the host's phone) to pick up exactly where you left off; **Back** while paused lets you end the game instead.
+- **Tonight's money:** Derby Day, Bingo and Chippy Link all feed one running total per player (money put in, money back, up or down), shown on the TV's main menu and on everyone's phone. It's saved on the NAS (`data/night-money.json`), so a restart doesn't lose it.
+- **Reset:** on the main menu the host's phone has *Reset tonight's money*, which clears the running total and any unfinished-game notes.
+
 ## Sound on the TV
 The TV plays the main sound; phones only play small effects for your own taps. If the TV is silent, press **OK** once on the remote (a yellow "Sound is off" sign shows until you do). To check what the TV's sound is doing, open `http://192.168.1.22:8899/api/diag` on your phone.
 

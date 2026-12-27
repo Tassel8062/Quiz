@@ -1,4 +1,5 @@
 'use strict';
+const { Clock } = require('./clock');
 // Eyes Down: UK 90-ball bingo. The TV draws the balls and calls them; each phone has real 90-ball tickets
 // (3 rows x 9 columns, 15 numbers, 5 per row) that you dab yourself. Prizes: one line, two lines, full house.
 // A claim only counts if you've dabbed the numbers yourself: call it wrong and you're benched for a bit.
@@ -64,7 +65,8 @@ function makeTicket() {
 }
 
 class BingoGame {
-  constructor({ registry, onChange, dataDir }) {
+  constructor({ registry, onChange, dataDir, clock }) {
+    this.clock = clock || new Clock();
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir || path.join(__dirname, 'data'), 'bingo-ledger.json');
@@ -74,15 +76,15 @@ class BingoGame {
     this.resetToLobby();
   }
   get players() { return this.registry.list; }
-  now() { return Date.now(); }
+  now() { return this.clock.now(); }
   changed() { this.onChange(); }
   player(id) { return this.players.find(p => p.id === id); }
   humans() { return this.players.filter(p => !p.bot); }
   host() { return this.players.find(p => p.connected && !p.bot) || this.players.find(p => !p.bot) || null; }
   isHost(id) { const h = this.host(); return !!h && h.id === id; }
   allowed(who) { return who === 'tv' || this.isHost(who); }
-  clearTimers() { clearTimeout(this.timer); clearTimeout(this.nudgeTimer); this.timer = this.nudgeTimer = null; }
-  schedule(ms, fn) { clearTimeout(this.timer); this.timer = setTimeout(() => { this.timer = null; fn(); }, ms); }
+  clearTimers() { this.clock.clearTimeout(this.timer); this.clock.clearTimeout(this.nudgeTimer); this.timer = this.nudgeTimer = null; }
+  schedule(ms, fn) { this.clock.clearTimeout(this.timer); this.timer = this.clock.setTimeout(() => { this.timer = null; fn(); }, ms); }
   setDeadline(ms) { this.deadline = ms ? this.now() + ms : null; this.deadlineTotal = ms || null; }
 
   resetToLobby() {
@@ -124,6 +126,7 @@ class BingoGame {
       const pick = (v, ok, d) => ok.includes(Number(v)) ? Number(v) : d;
       this.settings = { speed: pick(s.speed, [6500, 4500, 3000], this.settings.speed), price: pick(s.price, [0, 10, 20, 50, 100], this.settings.price) };
       this.night = { games: 0, tally: new Map() };
+      this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total
       return this.openCards();
     }
     if (this.phase === 'gameOver') return this.openCards(); // next game of the night
@@ -239,7 +242,7 @@ class BingoGame {
   }
 
   win(ids) {
-    clearTimeout(this.nudgeTimer); this.nudgeTimer = null; this.sleeper = null;
+    this.clock.clearTimeout(this.nudgeTimer); this.nudgeTimer = null; this.sleeper = null;
     // anyone else who could also claim right now shares the prize
     const prize = PRIZES[this.prize];
     for (const [pid, c] of this.cards) {
@@ -269,7 +272,7 @@ class BingoGame {
     const want = PRIZES[this.prize].rows, called = new Set(this.called);
     const sleeper = [...this.cards].find(([, c]) => c.tickets && this.best(c, called) >= want);
     if (sleeper && !this.nudgeTimer && !this.sleeper) {
-      this.nudgeTimer = setTimeout(() => { this.nudgeTimer = null; if (this.phase === 'playing') { this.sleeper = sleeper[0]; this.changed(); } }, T.nudge);
+      this.nudgeTimer = this.clock.setTimeout(() => { this.nudgeTimer = null; if (this.phase === 'playing') { this.sleeper = sleeper[0]; this.changed(); } }, T.nudge);
     }
   }
 
@@ -303,6 +306,9 @@ class BingoGame {
   }
   playAgain(who) { if (!this.allowed(who)) return; if (this.phase === 'gameOver') this.openCards(); else if (this.phase === 'settle') { this.resetToLobby(); this.changed(); } }
   // Back on the remote at the end: settle up first if there's money involved, then the main menu
+  money() {
+    return this.night ? [...this.night.tally.values()].map(t => ({ id: t.id, name: t.name, avatar: t.avatar, colour: t.colour, paid: t.spent, back: t.won })) : [];
+  }
   toLobby() { if (this.phase === 'gameOver' && this.night) return this.settle(); this.resetToLobby(); this.changed(); }
   setConnected(id, v) { const p = this.player(id); if (p) p.connected = v; this.changed(); }
   onGone() {}
