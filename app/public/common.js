@@ -97,6 +97,8 @@ window.QS = (function () {
       '{name} backed the donkey and the donkey delivered. Unbelievable.'],
     raceLoser: ['{name} has just watched their money gallop off into the sunset.', 'Unlucky, {name}. Actually no, that was just a terrible pick.',
       '{name}, your horse is currently being turned into glue.', 'The money\'s gone, {name}. Wave it goodbye.'],
+    raceRollover: ['Nobody backed {name}! {pot} rolls over. Next race just got juicy.', '{name} won and not one of you had a penny on it. {pot} in the rollover, you clowns.',
+      'Rollover! {pot} up for grabs next race. Pick properly this time, for God\'s sake.', 'Not one of you fancied {name}. Northern intuition, everybody. {pot} rolls on.'],
     raceRefund: ['Nobody backed {name}, so everyone gets their stake back. Useless, the lot of you.', '{name} won and not one of you had a penny on it. Money back, you clowns.'],
     raceNoBets: ['Not one bet. Are you all skint, or just scared?', 'No bets on that race. Tighter than a turkey\'s backside, this family.'],
     raceSettle: ['{name} cleans up! {loser}, you might want to sit down.', '{name} is the big winner. {loser} is paying for the taxi home.',

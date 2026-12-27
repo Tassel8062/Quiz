@@ -13,6 +13,8 @@ import android.os.Looper;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
@@ -110,12 +112,27 @@ public class MainActivity extends Activity {
             public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
                 if (req.isForMainFrame()) failed(server);
             }
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                // browsers only allow sound after a tap or key press, so give the page a harmless tap in the corner
+                ui.postDelayed(MainActivity.this::tapToUnlockSound, 1200);
+                ui.postDelayed(MainActivity.this::tapToUnlockSound, 4000);
+            }
         });
         setContentView(web);
         web.setFocusable(true);
         web.requestFocus();
         web.loadUrl("http://" + server + "/tv");
         immersive();
+    }
+
+    private void tapToUnlockSound() {
+        if (web == null) return;
+        long t = SystemClock.uptimeMillis();
+        MotionEvent down = MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, 2, 2, 0);
+        MotionEvent up = MotionEvent.obtain(t, t + 40, MotionEvent.ACTION_UP, 2, 2, 0);
+        web.dispatchTouchEvent(down); web.dispatchTouchEvent(up);
+        down.recycle(); up.recycle();
     }
 
     private void failed(String server) {
@@ -215,11 +232,12 @@ public class MainActivity extends Activity {
     }
 
     private void showMenu() {
-        String[] items = {"Back to the game", "End the current game", "Reload", "Change server address (now " + currentServer() + ")", "Exit"};
+        String[] items = {"Back to the game", "End the game / back to the main menu", "Reload", "Change server address (now " + currentServer() + ")", "Exit"};
         new AlertDialog.Builder(this)
                 .setTitle("Quiz Showdown " + appVersion())
                 .setItems(items, (d, which) -> {
                     if (which == 1) web.evaluateJavascript("window.qsEndGame && window.qsEndGame()", null);
+                    if (which == 0 || which == 1) web.requestFocus();
                     else if (which == 2) web.reload();
                     else if (which == 3) { web.destroy(); web = null; showSetup(null); }
                     else if (which == 4) finish();

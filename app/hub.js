@@ -42,6 +42,14 @@ class Hub {
     this.onChange();
   }
 
+  // from the end-of-game screen back to the lobby (the remote's Back button)
+  toLobby(who) {
+    if (!this.allowed(who) || this.active.phase !== 'gameOver') return;
+    for (const p of this.players) p.score = 0;
+    this.active.resetToLobby();
+    this.onChange();
+  }
+
   view(forId, joinInfo) {
     const common = { colours: COLOURS, avatars: AVATARS, sounds: SOUNDS, games: GAMES, minPlayers: 1, hostId: this.host() ? this.host().id : null };
     const v = this.mode === 'racing'

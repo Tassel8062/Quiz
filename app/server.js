@@ -217,8 +217,9 @@ wss.on('connection', (ws, req) => {
         break;
       }
       case 'leave': if (c.playerId) { hub.leave(c.playerId); c.playerId = null; sendState(c); } break;
-      case 'bet': if (c.playerId && hub.mode === 'racing') hub.racing.bet(c.playerId, m.horse, m.stake); break;
+      case 'bet': if (c.playerId && hub.mode === 'racing') hub.racing.bet(c.playerId, m.horse); break;
       case 'pickGame': if (who) hub.pickGame(who, m.game); break;
+      case 'toLobby': if (who) hub.toLobby(who); break;
       case 'answer':
         if (c.playerId && hub.mode === 'quiz') hub.quiz.answer(c.playerId, m.choice);
         break;

@@ -371,7 +371,7 @@
   const money = p => (p < 0 ? '−' : '') + (Math.abs(p) < 100 && p !== 0 ? Math.abs(p) + 'p' : '£' + (Math.abs(p) % 100 === 0 ? Math.abs(p) / 100 : (Math.abs(p) / 100).toFixed(2)));
   const pence = p => p < 100 ? p + 'p' : money(p);
   const smoney = p => (p > 0 ? '+' : p < 0 ? '−' : '±') + money(Math.abs(p));
-  const rset = () => (hostSettings.racing = hostSettings.racing || { buyIn: 1000, races: 8, maxStake: 200 });
+  const rset = () => { const r = hostSettings.racing = hostSettings.racing || { buyIn: 1000, races: 8, stake: 100 }; if (!r.stake) r.stake = 100; return r; };
   let slip = { race: 0, horse: null, stake: null };
   const rcloth = h => `<span class="rcloth" style="--silk:${h.silk}">${h.n}</span>`;
   const rstars = n => `<span class="rstars">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
@@ -392,8 +392,8 @@
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host (and the bank)</span></div>
           <div class="lbl">Everyone puts in</div>${seg('buyIn', [500, 1000, 2000], money)}
           <div style="height:12px"></div><div class="lbl">Races</div>${seg('races', [5, 8, 10, 12], v => v)}
-          <div style="height:12px"></div><div class="lbl">Biggest bet per race</div>${seg('maxStake', [100, 200, 500], money)}
-          <div class="mid" style="margin-top:12px;font-size:15px">Collect <b>${money(r.buyIn)}</b> from each player before you start. The game works out what to send everyone back at the end.</div></div>
+          <div style="height:12px"></div><div class="lbl">Everyone bets, each race</div>${seg('stake', [50, 100, 200], money)}
+          <div class="mid" style="margin-top:12px;font-size:15px">Collect <b>${money(r.buyIn)}</b> from each player before you start. If nobody backs the winner, the pot rolls over. The game works out what to send everyone back at the end.</div></div>
         <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
         <div style="height:12px"></div><button class="btn go" id="rStartBtn">They're off! Start</button>
@@ -407,27 +407,25 @@
   function rTopLine() { return `<div class="topline"><span class="sticker" style="--bg:var(--pink);--fg:#fff">Race ${S.raceNum}/${S.raceCount}</span><span class="sticker" style="--r:2deg">${esc(S.race.name)}</span></div>`; }
 
   function rBetScreen() {
-    const r = S.race, bal = S.me ? S.me.balance : 0, max = S.settings.maxStake;
+    const r = S.race, bal = S.me ? S.me.balance : 0;
     if (slip.race !== S.raceNum) slip = { race: S.raceNum, horse: S.myBet ? S.myBet.horse : null, stake: S.myBet ? S.myBet.stake : null };
     if (!S.me) return `${rTopLine()}<div class="centre"><div class="huge">👀</div><div class="big">Watching this one</div><div class="mid">You'll be bought in from the next race.</div></div>${meBar()}`;
-    if (bal < 10 && !S.myBet) return `${rTopLine()}<div class="centre"><div class="huge">🪹</div><div class="big">You're skint!</div><div class="mid">No money left to bet. Cheer on everyone else (or heckle them).</div></div>${hostBar()}${meBar()}`;
+    const stake = S.settings.stake;
+    if (bal < stake && !S.myBet) return `${rTopLine()}<div class="centre"><div class="huge">🪹</div><div class="big">You're skint!</div><div class="mid">No money left to bet. Cheer on everyone else (or heckle them).</div></div>${hostBar()}${meBar()}`;
     if (S.myBet && !slip.editing) {
       const h = r.horses.find(x => x.n === S.myBet.horse);
       return `${rTopLine()}<div class="centre"><div class="huge pop">🎟️</div><div class="big">Bet placed!</div>
-        <div class="slip">${rcloth(h)}<div><b>${esc(h.name)}</b><br>${money(S.myBet.stake)} to win · pays ×${h.pays ? h.pays.toFixed(2) : '?'} right now</div></div>
+        <div class="slip">${rcloth(h)}<div><b>${esc(h.name)}</b><br>${money(S.myBet.stake)} on it · pays ×${h.pays ? h.pays.toFixed(2) : '?'} right now</div></div>
         <div class="mid">The odds change as other people bet. <span id="cnt"></span></div></div>
         <button class="btn alt" id="changeBet">Change my bet</button>${hostBar()}${meBar()}`;
     }
     if (S.myPass && !slip.editing) return `${rTopLine()}<div class="centre"><div class="huge">🙅</div><div class="big">Sitting this one out</div><div class="mid"><span id="cnt"></span></div></div><button class="btn alt" id="changeBet">Actually, I'll have a bet</button>${hostBar()}${meBar()}`;
-    const stakes = [10, 20, 50, 100, 200, 500].filter(v => v <= max && v <= bal);
-    if (slip.stake && !stakes.includes(slip.stake)) slip.stake = null;
     const h = r.horses.find(x => x.n === slip.horse);
-    return `${rTopLine()}<div class="info" style="margin:6px 0 8px">Pick a horse and a stake <span id="cnt"></span></div>
+    return `${rTopLine()}<div class="info" style="margin:6px 0 8px">Everyone bets ${money(stake)}. Pick your horse! <span id="cnt"></span></div>
+      ${S.rollover ? `<div class="info" style="margin:0 0 8px;color:var(--yellow)">🎰 ${money(S.rollover)} rollover in the pot!</div>` : ''}
       <div class="hlist">${r.horses.map(x => `<button class="hbtn ${slip.horse === x.n ? 'sel' : ''}" data-horse="${x.n}">${rcloth(x)}<span class="hn">${esc(x.name)}<br>${rstars(x.stars)}</span><span class="hp">${x.pays ? '×' + x.pays.toFixed(2) : '—'}</span></button>`).join('')}</div>
-      <div class="lbl" style="margin-top:10px;color:#fff">Stake (you've got ${money(bal)})</div>
-      <div class="seg stakes">${stakes.map(v => `<button data-stake="${v}" class="${slip.stake === v ? 'sel' : ''}">${pence(v)}</button>`).join('')}</div>
       <div style="height:10px"></div>
-      <button class="btn go" id="placeBet" ${h && slip.stake ? '' : 'disabled'}>${h && slip.stake ? `Bet ${pence(slip.stake)} on ${h.n}. ${esc(h.name)}` : 'Pick a horse and a stake'}</button>
+      <button class="btn go" id="placeBet" ${h ? '' : 'disabled'}>${h ? `${money(stake)} on ${h.n}. ${esc(h.name)}` : 'Pick a horse'}</button>
       <button class="link" id="passBet">No bet this race</button>${hostBar()}${meBar()}`;
   }
 
@@ -441,7 +439,7 @@
     const res = S.race.result, mine = res.payouts.find(p => p.id === S.youId), win = S.race.horses.find(x => x.n === S.race.winners[0]);
     let face = '🍿', title = 'You sat that out', sub = `${esc(win.name)} won.`, mood = '';
     if (mine) {
-      if (res.refund) { face = '↩️'; title = 'Stake back'; sub = `Nobody backed ${esc(win.name)}, so everyone gets their money back.`; }
+      if (res.rolled) { face = '🎰'; title = 'Rollover!'; sub = `Nobody backed ${esc(win.name)}. ${money(res.rolled)} rolls over to the next race.`; mood = 'bad'; }
       else if (mine.net > 0) { face = '🤑'; title = `You won ${money(mine.back)}!`; sub = `That's ${smoney(mine.net)} on the race.`; mood = 'good'; }
       else if (mine.back > 0) { face = '😅'; title = `Got ${money(mine.back)} back`; sub = `${smoney(mine.net)} on the race.`; }
       else { face = '😭'; title = `Lost ${money(mine.stake)}`; sub = `${esc(win.name)} won. Yours is probably still running.`; mood = 'bad'; }
@@ -576,7 +574,7 @@
     if (t.id === 'rStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: rset() }); return; }
     if (t.dataset.horse) { slip.horse = Number(t.dataset.horse); SFX.play && SFX.play('pop'); key = ''; render(); return; }
     if (t.dataset.stake) { slip.stake = Number(t.dataset.stake); key = ''; render(); return; }
-    if (t.id === 'placeBet') { conn.send({ type: 'bet', horse: slip.horse, stake: slip.stake }); slip.editing = false; if (navigator.vibrate) navigator.vibrate(30); key = ''; return; }
+    if (t.id === 'placeBet') { conn.send({ type: 'bet', horse: slip.horse }); slip.editing = false; if (navigator.vibrate) navigator.vibrate(30); key = ''; return; }
     if (t.id === 'passBet') { conn.send({ type: 'bet', horse: null }); slip.editing = false; key = ''; return; }
     if (t.id === 'changeBet') { slip.editing = true; key = ''; render(); return; }
     if (t.dataset.qpr) { hostSettings.questionsPerRound = Number(t.dataset.qpr); saveSettings(); return; }

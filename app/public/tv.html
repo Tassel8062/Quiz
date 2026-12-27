@@ -379,7 +379,10 @@
   .flash { position: absolute; inset: 0; background: #fff; animation: fade .7s ease-out both; pointer-events: none; z-index: 9; }
   .confetti { position: absolute; top: -5%; width: calc(var(--u)*1.1); height: calc(var(--u)*1.6); border: calc(var(--u)*.15) solid var(--ink); animation: fall linear infinite; z-index: 1; }
   .conn { position: absolute; right: calc(var(--u)*1); bottom: calc(var(--u)*.5); font-size: calc(var(--u)*1.1); opacity: .7; z-index: 20; }
-  .soundhint { position: absolute; right: calc(var(--u)*1.2); top: calc(var(--u)*.8); font-size: calc(var(--u)*1.25); opacity: .75; z-index: 20; }
+  .soundhint { position: absolute; left: 50%; bottom: calc(var(--u)*6); transform: translateX(-50%); z-index: 250; font-family: var(--title); text-transform: uppercase;
+    font-size: calc(var(--u)*1.8); background: var(--yellow); color: var(--ink); border: var(--ol); box-shadow: var(--sh); border-radius: calc(var(--u)*.8); padding: calc(var(--u)*.5) calc(var(--u)*1.6); animation: hintpulse 1.4s ease-in-out infinite; }
+  .soundhint[hidden] { display: none; }
+  @keyframes hintpulse { 50% { transform: translateX(-50%) scale(1.06); } }
 
   @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   @keyframes slam { 0% { transform: scale(2.2) rotate(-6deg); opacity: 0; } 100% { transform: scale(1) rotate(var(--r, 0deg)); opacity: 1; } }
@@ -427,7 +430,7 @@
   <div id="fx"></div>
   <div id="endbox" hidden></div>
   <div class="conn" id="conn">Connecting…</div>
-  <div class="soundhint" id="soundhint" hidden>Press OK on the remote to turn on sound 🔊</div>
+  <div class="soundhint" id="soundhint" hidden>🔇 Sound is off · press OK on the remote to turn it on 🔊</div>
 </div></div>
 <script src="/common.js"></script>
 <script src="/sfx.js"></script>
@@ -441,15 +444,19 @@
   (function () { let h = ''; for (let i = 0; i < 22; i++) h += `<i class="sparkle" style="left:${Math.random() * 100}%;top:${Math.random() * 60}%;animation-delay:${-Math.random() * 3}s;animation-duration:${2 + Math.random() * 3}s"></i>`; document.getElementById('sparkles').innerHTML = h; })();
 
   SFX.preloadAll();
-  function soundHint() { const ok = SFX.unlock(); document.getElementById('soundhint').hidden = ok || (S && S.phase !== 'lobby'); }
+  function soundHint() { const ok = SFX.unlock(); document.getElementById('soundhint').hidden = ok; }
   setTimeout(soundHint, 800);
+  setInterval(() => { if (!SFX.unlocked) soundHint(); else document.getElementById('soundhint').hidden = true; }, 2500);
 
   const conn = QS.connect('tv', msg => { if (msg.type === 'state') { if (msg.build) { if (window.__build && window.__build !== msg.build) return location.reload(); window.__build = msg.build; } prev = S; S = msg.state; onState(); } },
     ok => { document.getElementById('conn').textContent = ok ? '' : 'Reconnecting to game server…'; });
 
   document.addEventListener('keydown', e => {
+    const wasLocked = !SFX.unlocked;
     soundHint();
     if (!S) return;
+    // the first OK press in the lobby just turns the sound on, so it doesn't start a game by surprise
+    if (wasLocked && S.phase === 'lobby' && (e.key === 'Enter' || e.keyCode === 23)) return;
     if (endKeys(e)) return;
     if (e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack') { window.qsBack(); return; }
     const ok = e.key === 'Enter' || e.key === ' ' || e.key === 'MediaPlayPause' || e.keyCode === 23;
@@ -829,8 +836,8 @@
     return `<div class="lobby rlobby">
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
       <div class="lright">${gameTabs()}<div class="title y" style="font-size:calc(var(--u)*8)">Derby<br><span style="color:#fff">Day!</span> 🏇</div>
-        <div class="bubble rules">Everyone puts <b>${money(st.buyIn)}</b> in the kitty. Each race, bet up to <b>${money(st.maxStake)}</b> on a horse.
-          All the bets go into <b>one pot</b>, and whoever backed the winner <b>shares it</b>. ${st.races} races, then we settle up!</div>
+        <div class="bubble rules">Everyone puts <b>${money(st.buyIn)}</b> in the kitty. Each race, everyone bets <b>${money(st.stake)}</b> on the horse they fancy.
+          All the bets go into <b>one pot</b> and whoever backed the winner <b>shares it</b>. Nobody backed it? The pot <b>rolls over</b>! ${st.races} races, then we settle up.</div>
         <div class="money" style="justify-content:flex-start">${chips || '<span class="hint">Nobody here yet…</span>'}</div>
         ${last}
         <div class="hint">${host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : 'Scan the code with your phone camera to join.'}</div></div></div>`;
@@ -846,7 +853,7 @@
         <div><div class="nm">${esc(h.name)}</div><div class="form">${starsHTML(h.stars)} &nbsp;${FORM[h.stars]}</div></div>
         <div class="who">${h.backers.map(id => head(P(id) || acct(id))).join('')}</div>
         <div class="odds ${h.pays ? '' : 'none'}">${h.pays ? `<b>×${h.pays.toFixed(2)}</b><small>${money(h.pool)} on it</small>` : `<b>—</b><small>no money yet</small>`}</div></div>`).join('')}</div>
-      <div class="rfoot"><span class="potbig">Pot <b>${money(r.pot)}</b></span>
+      <div class="rfoot"><span class="potbig">Pot <b>${money(r.pot)}</b></span>${S.rollover ? `<span class="sticker" style="--bg:var(--red);--fg:#fff">🎰 Includes ${money(S.rollover)} rollover!</span>` : ''}
         <span class="sticker" style="--bg:#fff" id="betsin">${inn} of ${live} bets in</span>
         ${late.length ? `<span class="sticker" style="--bg:var(--cyan)">👋 ${esc(late.join(', '))} bought in for ${money(S.settings.buyIn)}</span>` : ''}
         <span class="bubble" style="font-size:calc(var(--u)*1.5)">${esc(line)}</span></div>`;
@@ -999,7 +1006,7 @@
     setupScene(scene);
     const tr = S.race.track, delay = tr.delay || 0;
     const el = now - raceStart, dt = lastNow ? Math.min(.1, (now - lastNow) / 1000) : 0; lastNow = now;
-    const W = scene.clientWidth, L = W * 5.5, x0 = W * .16, fx = x0 + L;
+    const W = scene.clientWidth, L = W * 8, x0 = W * .16, fx = x0 + L;
     const vFin = L / (tr.duration / 1000) * 1.05;
     const hs = S.race.horses, ps = hs.map(h => ({ h, p: trackPos(h.n, el) }));
     const wx = {};
@@ -1054,7 +1061,9 @@
       if (el > delay - 1400 && !said.flag) { said.flag = 1; msg = 'The flag\'s up…'; }
     } else if (!said.off) { said.off = 1; msg = "AND THEY'RE OFF!"; SFX.gates(); SFX.crowd.set(.55, .4); SFX.say('go'); }
     else if (frac > .22 && !said.q && el - commentAt > 2600) { said.q = 1; msg = pick(BACKMARKER).replace('{h}', last.h.name); }
+    else if (frac > .36 && !said.mid && el - commentAt > 2600) { said.mid = 1; msg = `${lead.h.name} setting the pace, ${second.h.name} tucked in behind.`; }
     else if (frac > .5 && !said.half && el - commentAt > 2200) { said.half = 1; msg = `Halfway, and it's ${lead.h.name} from ${second.h.name}!`; SFX.crowd.set(.65, 2); }
+    else if (frac > .64 && !said.push && el - commentAt > 2400) { said.push = 1; msg = pick(['The jockeys are getting the whips out!', 'They\'re turning for home!', `${second.h.name} is having a go!`, 'Somebody check on the punters, it\'s getting tense.']); SFX.crowd.set(.75, 2); }
     else if (frac > .78 && !said.fin && el - commentAt > 1500) { said.fin = 1; msg = `Into the final furlong! ${lead.h.name}! ${second.h.name} coming hard!`; SFX.crowd.set(1, 2.5); SFX.play('ooh'); }
     else if (frac > .92 && !said.close && second.p > lead.p - .02 && frac < 1 && el - commentAt > 800) { said.close = 1; msg = `It's neck and neck!`; }
     else if (lastLeader && lead.h.n !== lastLeader && frac < .95 && frac > .1 && el - commentAt > 2600) msg = `${lead.h.name} takes the lead!`;
@@ -1082,16 +1091,17 @@
     const pays = r.winners.map(n => res.pays[n]).filter(Boolean);
     const rows = r.order.map((n, i) => {
       const h = H(n), win = r.winners.includes(n);
-      return `<div class="rrow ${i === 0 ? 'first' : ''}" style="animation-delay:${i * .08}s"><span class="pl">${win && r.track && r.track.deadHeat ? '1st=' : ORD[i]}</span>${silkSVG(h)}${cloth(h)}<span>${esc(h.name)}</span><span class="pays">${win ? (res.refund ? 'No bets' : pays.length ? `×${pays[0].toFixed(2)}` : '') : ''}</span></div>`;
+      const paid = res.pays[n];
+      return `<div class="rrow ${i === 0 ? 'first' : ''}" style="animation-delay:${i * .08}s"><span class="pl">${win && r.track && r.track.deadHeat ? '1st=' : ORD[i]}</span>${silkSVG(h)}${cloth(h)}<span>${esc(h.name)}</span><span class="pays">${paid ? `×${paid.toFixed(2)}` : win && res.rolled ? 'No bets' : ''}</span></div>`;
     }).join('');
     const deltas = {}; res.payouts.forEach(p => { deltas[p.id] = p.net; });
     const prow = res.payouts.slice().sort((a, b) => b.net - a.net).map((p, i) => {
       const who = P(p.id) || acct(p.id) || { name: '?' }, h = H(p.horse);
-      return `<div class="prow" style="animation-delay:${.4 + i * .08}s">${head(who)}<div>${esc(who.name)}<small>${money(p.stake)} on ${h.n}. ${esc(h.name)}</small></div>${silkSVG(h)}<span class="net ${p.net > 0 ? 'up' : p.net < 0 ? 'down' : ''}">${res.refund ? 'Refund' : smoney(p.net)}</span></div>`;
+      return `<div class="prow" style="animation-delay:${.4 + i * .08}s">${head(who)}<div>${esc(who.name)}<small>${money(p.stake)} on ${h.n}. ${esc(h.name)}</small></div>${silkSVG(h)}<span class="net ${p.net > 0 ? 'up' : p.net < 0 ? 'down' : ''}">${smoney(p.net)}</span></div>`;
     }).join('');
     return `<div class="bpanel" style="padding:calc(var(--u)*.6) calc(var(--u)*1.4);margin:0 calc(var(--u)*1)">${raceHead(`<span class="potbig">Pot <b>${money(res.pot)}</b></span>`)}</div>
       <div class="resgrid"><div class="bpanel respanel"><div class="bhead"><span class="rn">Official result</span></div>${rows}</div>
-        <div class="bpanel respanel"><div class="bhead"><span class="rn">The bets</span>${res.refund ? '<span class="meta">nobody backed the winner: stakes back</span>' : ''}</div>${prow || '<div class="prow"><span></span><div>No bets on that one. Cowards.</div></div>'}</div></div>
+        <div class="bpanel respanel"><div class="bhead"><span class="rn">The bets</span>${res.rolled ? `<span class="meta" style="color:#ff8fa0">nobody backed the winner: ${money(res.rolled)} rolls over!</span>` : res.consolation ? `<span class="meta">last race, nobody backed the winner: pot goes to the best-placed horse with money on it</span>` : ''}</div>${prow || '<div class="prow"><span></span><div>No bets on that one. Cowards.</div></div>'}</div></div>
       <div style="margin-top:auto;padding-bottom:calc(var(--u)*1)"><div style="text-align:center;margin-bottom:calc(var(--u)*3)"><span class="bubble" style="display:inline-block;font-size:calc(var(--u)*1.7)">${esc(line)}</span></div>${moneyRow(deltas)}</div>`;
   }
 
@@ -1113,7 +1123,7 @@
     if (s.phase === 'result') {
       const res = s.race.result, win = s.race.winners.map(n => s.race.horses.find(h => h.n === n))[0];
       if (!res.payouts.length) return quip('raceNoBets');
-      if (res.refund) return quip('raceRefund', win.name);
+      if (res.rolled) return quip('raceRollover', win.name).replace('{pot}', money(res.rolled));
       const best = res.payouts.slice().sort((a, b) => b.net - a.net)[0], worst = res.payouts.slice().sort((a, b) => a.net - b.net)[0];
       const nm = id => ((P(id) || acct(id) || {}).name);
       if (win.stars <= 2 && best.net > 0) return quip('raceOutsider', nm(best.id));
@@ -1122,7 +1132,8 @@
     }
     if (s.phase === 'gameOver') {
       const rows = (s.bank || []).slice().sort((a, b) => (b.balance - b.paid) - (a.balance - a.paid));
-      return rows.length ? quip('raceSettle', rows[0].name).replace('{loser}', rows[rows.length - 1].name) : '';
+      if (rows.length < 2) return rows.length ? `${rows[0].name}, you've been betting against yourself. Seek help.` : '';
+      return quip('raceSettle', rows[0].name).replace('{loser}', rows[rows.length - 1].name);
     }
     return '';
   }
@@ -1141,7 +1152,7 @@
         setTimeout(() => SFX.bell(1.1), Math.max(0, d - 1300));
         SFX.gallop(tr.duration / 1000 + .6, d / 1000);
       }
-      if (s.phase === 'result') { SFX.crowd.set(.16, 2); SFX.play(s.race.result.refund ? 'wrong' : 'correct'); setTimeout(() => SFX.sample('applause-small', { vol: .8 }), 300); }
+      if (s.phase === 'result') { SFX.crowd.set(.16, 2); SFX.play(s.race.result.rolled ? 'wrong' : 'correct'); setTimeout(() => s.race.result.rolled ? SFX.play('ooh') : SFX.sample('applause-small', { vol: .8 }), 300); }
       if (s.phase === 'gameOver') { SFX.crowd.stop(2); SFX.play('drumroll'); setTimeout(() => { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 }); }, 1500); }
       if (s.phase === 'lobby') SFX.crowd.stop(1);
     }
@@ -1152,19 +1163,20 @@
   let endSel = 0;
   const inGame = () => S && !['lobby', 'gameOver'].includes(S.phase);
   function drawEnd() {
-    $end.innerHTML = `<div class="eb"><h2>End the game?</h2>
-      <p>${S.game === 'racing' ? 'Bets on a race that\'s running go back to their owners, then it\'s straight to the settle-up.' : 'Everyone goes back to the lobby and the scores are wiped.'}</p>
-      <div class="opts"><span class="opt ${endSel === 0 ? 'sel' : ''}">Keep playing</span><span class="opt danger ${endSel === 1 ? 'sel' : ''}">End the game</span></div>
+    const over = S.phase === 'gameOver';
+    $end.innerHTML = `<div class="eb"><h2>${over ? 'Back to the main menu?' : 'End the game?'}</h2>
+      <p>${over ? 'Pick a new game, change the settings or let more people join.' : S.game === 'racing' ? 'Bets on a race that\'s running go back to their owners, then it\'s straight to the settle-up.' : 'Everyone goes back to the main menu and the scores are wiped.'}</p>
+      <div class="opts"><span class="opt ${endSel === 0 ? 'sel' : ''}">${over ? 'Stay here' : 'Keep playing'}</span><span class="opt danger ${endSel === 1 ? 'sel' : ''}">${over ? 'Main menu' : S.game === 'racing' ? 'End & settle up' : 'End & main menu'}</span></div>
       <small>◀ ▶ to choose · OK to confirm · Back to cancel</small></div>`;
   }
   function openEnd() { endSel = 0; drawEnd(); $end.hidden = false; SFX.play('pop'); }
   function closeEnd() { $end.hidden = true; }
   window.qsBack = function () {
     if (!$end.hidden) { closeEnd(); return true; }
-    if (!inGame()) return false; // in the lobby the Shield app shows its own menu
+    if (!S || S.phase === 'lobby') return false; // in the lobby the Shield app shows its own menu
     openEnd(); return true;
   };
-  window.qsEndGame = function () { closeEnd(); conn.send({ type: 'endGame' }); };
+  window.qsEndGame = function () { closeEnd(); conn.send({ type: S && S.phase === 'gameOver' ? 'toLobby' : 'endGame' }); };
   function endKeys(e) {
     if ($end.hidden) return false;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { endSel = 1 - endSel; drawEnd(); }
@@ -1227,7 +1239,7 @@
 
   function onState() {
     fcRecv = performance.now();
-    if (!inGame()) closeEnd();
+    if (!S || S.phase === 'lobby' || (prev && prev.phase !== S.phase)) closeEnd();
     endsAt = S.remainingMs != null ? performance.now() + S.remainingMs : null;
     totalMs = S.totalMs;
     const passed = prev && prev.bomb && S.bomb && prev.phase === 'question' && S.phase === 'question' && prev.bomb.holderId !== S.bomb.holderId && prev.bomb.number === S.bomb.number;
@@ -1235,7 +1247,7 @@
     render();
     if (passed) flyBomb(from, rectOf(S.bomb.holderId));
     sounds();
-    if (S.phase !== 'lobby') document.getElementById('soundhint').hidden = true;
+    if (SFX.unlocked) document.getElementById('soundhint').hidden = true;
   }
 
   let lastSec = null, lastBomb = 0;
