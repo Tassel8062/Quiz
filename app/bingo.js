@@ -18,6 +18,8 @@ const PRIZES = [
   { id: 'house', name: 'Full house', rows: 3, share: 50 },
 ];
 const MAX_CARDS = 3;
+// the bingo night's ranking for tonight's table: a full house beats two lines beats a line (shared prizes are split)
+const SCORE = { line: 1, two: 2, house: 3 };
 const splitEvenly = (n, k) => { const b = Math.floor(n / k), out = Array(k).fill(b); for (let i = 0; i < n - b * k; i++) out[i]++; return out; };
 // traditional calls, with a few cheekier northern ones
 // the classic calls (said most of the time) ...
@@ -87,7 +89,7 @@ class BingoGame {
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir || path.join(__dirname, 'data'), 'bingo-ledger.json');
-    this.settings = { speed: 4500, price: 10 };
+    this.settings = { speed: 4500, cards: 2 }; // free cards, everyone the same number (tonight's table is by points)
     this.timer = null; this.nudgeTimer = null;
     this.last = this.loadLast();
     this.resetToLobby();
@@ -122,7 +124,7 @@ class BingoGame {
   // ---------- the night's tally (and the saved copy, in case the NAS restarts) ----------
   tallyFor(p) {
     let t = this.night.tally.get(p.id);
-    if (!t) { t = { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, games: 0, cards: 0, spent: 0, won: 0, line: 0, two: 0, house: 0 }; this.night.tally.set(p.id, t); }
+    if (!t) { t = { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, games: 0, cards: 0, spent: 0, won: 0, line: 0, two: 0, house: 0, score: 0 }; this.night.tally.set(p.id, t); }
     t.name = p.name; t.avatar = p.avatar; t.colour = p.colour;
     return t;
   }
@@ -141,7 +143,7 @@ class BingoGame {
     if (!this.allowed(who) || !this.humans().length) return;
     if (this.phase === 'lobby') {
       const pick = (v, ok, d) => ok.includes(Number(v)) ? Number(v) : d;
-      this.settings = { speed: pick(s.speed, [6500, 4500, 3000], this.settings.speed), price: pick(s.price, [0, 10, 20, 50], this.settings.price) };
+      this.settings = { speed: pick(s.speed, [6500, 4500, 3000], this.settings.speed), cards: pick(s.cards, [1, 2, 3], this.settings.cards), price: 0 };
       this.night = { games: 0, tally: new Map() };
       this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total
       return this.openCards();
@@ -172,12 +174,10 @@ class BingoGame {
   beginGame() {
     if (this.phase !== 'cards') return;
     this.clearTimers();
-    const price = this.settings.price, cards = new Map();
+    const price = 0, cards = new Map();
     for (const p of this.humans()) {
-      let want = (this.cards.get(p.id) || { n: p.connected ? 1 : 0 }).n;
-      const f = this.funds(p.id);
-      if (f != null && price > 0) want = Math.min(want, Math.floor(f / price));
-      if (!want) continue;
+      if (!p.connected) continue;
+      const want = this.settings.cards; // everyone gets the same number of free cards
       cards.set(p.id, { tickets: Array.from({ length: want }, makeTicket), dabs: new Set(), lockedUntil: 0 });
       const t = this.tallyFor(p); t.games++; t.cards += want; t.spent += want * price;
       this.pot += want * price;
@@ -270,7 +270,7 @@ class BingoGame {
       if (this.best(c, set) >= prize.rows) ids.push(pid);
     }
     const shares = splitEvenly(this.prizeMoney[this.prize], ids.length);
-    ids.forEach((id, i) => { const p = this.player(id); if (!p) return; const t = this.tallyFor(p); t.won += shares[i]; t[prize.id]++; });
+    ids.forEach((id, i) => { const p = this.player(id); if (!p) return; const t = this.tallyFor(p); t.won += shares[i]; t[prize.id]++; t.score += SCORE[prize.id] / ids.length; });
     this.winners.push({ prize: prize.id, ids, each: shares[0], amounts: shares, ball: this.called.length });
     this.lastWin = { prize: prize.id, name: prize.name, ids, each: shares[0] };
     this.phase = 'win';
@@ -325,6 +325,11 @@ class BingoGame {
   }
   playAgain(who) { if (!this.allowed(who)) return; if (this.phase === 'gameOver') this.openCards(); else if (this.phase === 'settle') { this.resetToLobby(); this.changed(); } }
   // Back on the remote at the end: settle up first if there's money involved, then the main menu
+  results() {
+    if (!this.sessionId || !this.night) return null;
+    const rows = [...this.night.tally.values()].map(t => ({ id: t.id, name: t.name, avatar: t.avatar, colour: t.colour, score: Math.round(t.score * 100) / 100 }));
+    return { sid: this.sessionId, final: this.phase === 'settle' && this.night.games > 0, rows };
+  }
   money() {
     return this.night ? [...this.night.tally.values()].map(t => ({ id: t.id, name: t.name, avatar: t.avatar, colour: t.colour, paid: t.spent, back: t.won })) : [];
   }

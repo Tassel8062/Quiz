@@ -37,7 +37,7 @@ class BlackjackGame {
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir || path.join(__dirname, 'data'), 'blackjack-ledger.json');
-    this.settings = { buyIn: 200, minBet: 20, hands: 10 };
+    this.settings = { buyIn: 1000, minBet: 50, hands: 10 }; // pretend chips: tonight's table is by points
     this.timer = null;
     this.last = this.loadLast();
     this.shoe = []; this.shoeSize = DECKS * 52;
@@ -77,7 +77,7 @@ class BlackjackGame {
   account(p) {
     let a = this.bank.get(p.id);
     if (!a) {
-      const f = this.funds(p.id), amt = f == null ? this.settings.buyIn : Math.min(this.settings.buyIn, f);
+      const amt = this.settings.buyIn;
       if (amt < this.settings.minBet) return null; // not enough left in the pit for the smallest bet
       a = { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: amt, stack: amt, bet: 0, hands: [], ready: false, sitOut: false, won: 0, lost: 0, bjs: 0, best: 0, last: null };
       this.bank.set(p.id, a);
@@ -86,6 +86,12 @@ class BlackjackGame {
     return a;
   }
   buyInNewcomers() { for (const p of this.humans()) if (!this.bank.has(p.id)) this.account(p); }
+  results() {
+    if (!this.sessionId) return null;
+    const rows = [...this.bank.values()].map(a => ({ id: a.id, name: a.name, avatar: a.avatar, colour: a.colour,
+      score: a.stack + a.hands.reduce((s, h) => s + (h.settled ? 0 : h.bet), 0) - a.paid }));
+    return { sid: this.sessionId, final: this.phase === 'gameOver' && this.handNum > 0, rows };
+  }
   money() {
     // chips in front of you plus anything on the table count as yours until the hand's settled
     return [...this.bank.values()].map(a => ({ id: a.id, name: a.name, avatar: a.avatar, colour: a.colour, paid: a.paid,
@@ -102,7 +108,7 @@ class BlackjackGame {
   start(who, s) {
     if (!this.allowed(who) || this.phase !== 'lobby' || !this.humans().length) return;
     const pick = (v, ok, d) => ok.includes(Number(v)) ? Number(v) : d;
-    this.settings = { buyIn: pick(s.buyIn, [200, 300, 500, 1000], this.settings.buyIn), minBet: pick(s.minBet, [20, 50, 100], this.settings.minBet), hands: pick(s.hands, [10, 12, 15, 20], this.settings.hands) };
+    this.settings = { buyIn: 1000, minBet: 50, hands: pick(s.hands, [10, 12, 15, 20], this.settings.hands) };
     this.resetToLobby();
     this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total
     this.buyInNewcomers();

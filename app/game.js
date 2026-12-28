@@ -89,10 +89,8 @@ function randId(n = 8) {
 }
 
 class Game {
-  constructor({ getQuestions, onChange, registry, clock, funds }) {
+  constructor({ getQuestions, onChange, registry, clock }) {
     this.clock = clock || new Clock();
-    this.funds = funds || (() => null); // tonight's pit: what a player can still stake (null = no pit)
-    this.stakeBank = new Map(); // the quiz stake: id -> { name, avatar, colour, paid, back }; kept after the game for the night's total
     this.getQuestions = getQuestions; // () => [{q, options[], answer, category}]
     this.onChange = onChange; // called whenever state changes
     this.registry = registry || { list: [] }; // players, shared with the other game
@@ -107,7 +105,7 @@ class Game {
     } catch (e) {}
     this.gameAnswers = new Set(); // answers already given this game, so 'Oasis' doesn't come up twice in one night
     this.gameAsked = new Set();
-    this.settings = { questionsPerRound: 5, categories: null, rounds: DEFAULT_ROUNDS.slice(), stake: 50 };
+    this.settings = { questionsPerRound: 5, categories: null, rounds: DEFAULT_ROUNDS.slice() };
     this.timer = null;
     this.fuseTimer = null;
     this.resetToLobby();
@@ -395,51 +393,23 @@ class Game {
       const r = settings.rounds.filter(x => ROUND_DEFS[x]);
       if (r.length) this.settings.rounds = r;
     }
-    if (settings.stake != null && [0, 20, 50, 100].includes(Number(settings.stake))) this.settings.stake = Number(settings.stake);
     for (const p of this.players) { p.score = 0; p.streak = 0; }
     this.resetToLobby();
     this.takeStakes();
     this.nextRound();
   }
 
-  // ---------- the quiz stake: everyone antes up, the top three share the pot (60/30/10) ----------
-  takeStakes() {
-    this.stakeBank = new Map(); this.stakeResult = null;
-    const ante = this.settings.stake;
-    if (!ante) return;
-    this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total
-    for (const p of this.connected()) {
-      if (p.bot) continue;
-      const f = this.funds(p.id);
-      if (f != null && f < ante) continue; // skint: plays for fun
-      this.stakeBank.set(p.id, { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: ante, back: 0 });
-    }
-    if (this.stakeBank.size < 2) this.stakeBank = new Map(); // no point staking against nobody
+  // ---------- night points: a quiz played to the end ranks everyone for tonight's table ----------
+  takeStakes() { this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  payStakes() {}
+  results() {
+    if (!this.sessionId) return null;
+    // the final countdown's order decides the top (it's never level); everyone else by points
+    const fr = this.finalRanking || [], n = fr.length;
+    const rows = this.players.filter(p => !p.bot).map(p => ({ id: p.id, name: p.name, avatar: p.avatar, colour: p.colour,
+      score: fr.includes(p.id) ? 1e6 + (n - fr.indexOf(p.id)) : p.score }));
+    return { sid: this.sessionId, final: this.phase === 'gameOver', rows };
   }
-  payStakes(refund) {
-    const bank = this.stakeBank; if (!bank.size || this.stakeResult) return;
-    const pot = [...bank.values()].reduce((s, a) => s + a.paid, 0);
-    if (refund) { for (const a of bank.values()) a.back = a.paid; this.stakeResult = { pot, refunded: true, payouts: [] }; return; }
-    // finishing order among the players who staked (the final countdown's order if there was one, else points)
-    const order = (this.finalRanking || []).filter(id => bank.has(id));
-    for (const p of this.players.slice().sort((a, b) => b.score - a.score)) if (bank.has(p.id) && !order.includes(p.id)) order.push(p.id);
-    const n = order.length, shares = n >= 4 ? [60, 30, 10] : n === 3 ? [70, 30] : [100];
-    // players level on points share the prizes for the places they cover (the final countdown order is never level)
-    const score = id => (this.players.find(p => p.id === id) || { score: 0 }).score;
-    const useScores = !(this.finalRanking && this.finalRanking.length);
-    let paid = 0, i = 0;
-    const amounts = shares.map((s, k) => (k === shares.length - 1 ? 0 : Math.floor(pot * s / 100)));
-    amounts[amounts.length - 1] = pot - amounts.reduce((s, x) => s + x, 0);
-    while (i < n && i < shares.length) {
-      let j = i + 1;
-      if (useScores) while (j < n && score(order[j]) === score(order[i])) j++;
-      const prize = amounts.slice(i, Math.min(j, amounts.length)).reduce((s, x) => s + x, 0), each = Math.floor(prize / (j - i));
-      for (let k = i; k < j; k++) { const amt = each + (k - i < prize - each * (j - i) ? 1 : 0); bank.get(order[k]).back += amt; paid += amt; }
-      i = j;
-    }
-    this.stakeResult = { pot, payouts: order.map(id => ({ id, amt: bank.get(id).back })).filter(x => x.amt > 0) };
-  }
-  money() { return [...this.stakeBank.values()].map(a => ({ ...a })); }
 
   playAgain(byId) {
     if (byId !== 'tv' && !this.isHost(byId)) return;
@@ -449,7 +419,6 @@ class Game {
 
   endGame(byId) {
     if (byId !== 'tv' && !this.isHost(byId)) return;
-    if (this.phase !== 'gameOver') this.payStakes(true); // ended early: everyone gets their stake back
     for (const p of this.players) p.score = 0;
     this.resetToLobby();
     this.changed();
@@ -601,7 +570,6 @@ class Game {
     if (tied.length >= 2 && !this.forceEnd) return this.startTiebreak(tied.map(p => p.id));
     this.forceEnd = false;
     this.phase = 'gameOver';
-    this.payStakes(false);
 
     this.q = null; this.reveal = null; this.bomb = null; this.buzz = null;
     this.setDeadline(0);
@@ -810,7 +778,6 @@ class Game {
       totalMs: this.deadlineTotal,
       hostId: this.host() ? this.host().id : null,
       settings: this.settings,
-      stakes: this.stakeBank.size ? { ante: this.settings.stake, pot: [...this.stakeBank.values()].reduce((s, a) => s + a.paid, 0), ids: [...this.stakeBank.keys()], result: this.stakeResult || null } : null,
       players: this.players.map(p => ({
         id: p.id, name: p.name, colour: p.colour, score: p.score, connected: p.connected,
         avatar: p.avatar, sound: p.sound, streak: p.streak || 0, bot: !!p.bot,

@@ -781,7 +781,6 @@
     return `<div class="centre" style="gap:calc(var(--u)*1)"><div class="burst"></div><div class="title y" style="font-size:calc(var(--u)*5.5)">${tie ? "It's a tie!" : `${esc(w.name)} wins!`}</div>
       ${line ? `<div class="bubble later" style="font-size:calc(var(--u)*1.6);animation-delay:3s">${esc(line)}</div>` : ''}
       <div class="winners">${steps}</div><div style="display:flex;gap:calc(var(--u)*1.2);flex-wrap:wrap;justify-content:center">${rest}</div>
-      ${S.stakes && S.stakes.result && S.stakes.result.payouts.length ? `<div class="sticker later" style="--bg:var(--yellow);--fg:var(--ink);--r:-1deg;font-size:calc(var(--u)*2);animation-delay:3.4s">💷 ${S.stakes.result.payouts.map(x => `${esc((P(x.id) || { name: '?' }).name)} wins ${money(x.amt)}`).join(' · ')}</div>` : ''}
       <div class="hint">Host: <b>Play again</b> on your phone, or <b>OK</b> on the remote</div></div>`;
   }
 
@@ -1002,8 +1001,8 @@
     return `<div class="lobby rlobby">
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
       <div class="lright">${gameTabs()}<div class="title y" style="font-size:calc(var(--u)*8)">Derby<br><span style="color:#fff">Day!</span> 🏇</div>
-        <div class="bubble rules">${potNight() ? `Everyone bets from their pot money: <b>${money(st.races * st.stake)}</b> each, enough for every race.` : `Everyone puts <b>${money(st.buyIn)}</b> in the kitty.`} Each race, everyone bets <b>${money(st.stake)}</b> on the horse they fancy.
-          All the bets go into <b>one pot</b> and whoever backed the winner <b>shares it</b>. Nobody backed it? The pot <b>rolls over</b>! ${st.races} races, then we settle up.</div>
+        <div class="bubble rules">Everyone gets <b>${money(st.races * st.stake)}</b> of pretend money. Each race, everyone bets <b>${money(st.stake)}</b> on the horse they fancy.
+          All the bets go into <b>one pot</b> and whoever backed the winner <b>shares it</b>. Nobody backed it? The pot <b>rolls over</b>! After ${st.races} races, the most money wins: ${ptsWords()}.</div>
         <div class="money" style="justify-content:flex-start">${chips || '<span class="hint">Nobody here yet…</span>'}</div>
         ${last}
         <div class="hint">${host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : 'Scan the code with your phone camera to join.'}</div></div></div>`;
@@ -1021,7 +1020,7 @@
         <div class="odds ${h.pays ? '' : 'none'}">${h.pays ? `<b>×${h.pays.toFixed(2)}</b><small>${money(h.pool)} on it</small>` : `<b>—</b><small>no money yet</small>`}</div></div>`).join('')}</div>
       <div class="rfoot"><span class="potbig">Pot <b>${money(r.pot)}</b></span>${S.rollover ? `<span class="sticker" style="--bg:var(--red);--fg:#fff">🎰 Includes ${money(S.rollover)} rollover!</span>` : ''}
         <span class="sticker" style="--bg:#fff" id="betsin">${inn} of ${live} bets in</span>
-        ${late.length ? `<span class="sticker" style="--bg:var(--cyan)">👋 ${esc(late.join(', '))} bought in for ${money(S.settings.buyIn)}</span>` : ''}
+        ${late.length ? `<span class="sticker" style="--bg:var(--cyan)">👋 ${esc(late.join(', '))} joined in</span>` : ''}
         <span class="bubble" style="font-size:calc(var(--u)*1.5)">${esc(line)}</span></div>`;
   }
 
@@ -1274,14 +1273,13 @@
 
   function rGameOver() {
     const rows = (S.bank || []).slice().sort((a, b) => b.balance - a.balance);
-    const best = rows[0];
-    return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="title y" style="font-size:calc(var(--u)*6.4)">Settle up! 💷</div>
+    return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="title y" style="font-size:calc(var(--u)*6.4)">Final results! 🏇</div>
       <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
-      <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Put in</th><th style="text-align:right">Gets back</th><th style="text-align:right">Up / down</th></tr></thead>
-      <tbody>${rows.map((a, i) => { const d = a.balance - a.paid; return `<tr><td>${i === 0 && d > 0 ? '👑 ' : ''}${head(a)}${esc(a.name)}</td><td class="n">${money(a.paid)}</td><td class="n big">${money(a.balance)}</td><td class="n ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${smoney(d)}</td></tr>`; }).join('')}</tbody>
-      <tfoot><tr><td>Totals ${S.kitty === S.held ? '✅ it all adds up' : '⚠️'}</td><td class="n">${money(S.kitty)}</td><td class="n">${money(S.held)}</td><td></td></tr></tfoot></table>
-      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">${potNight() ? '💰 Pot night: this all goes back into everyone’s balance in the pot, so there’s nothing to pay until the end of the night.' : 'Host: send everyone the amount in <b>Gets back</b>.'} Press <b>OK</b> for a new Derby Day.</div>`;
+      <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Finished on</th><th style="text-align:right">Up / down</th><th style="text-align:right">Points</th></tr></thead>
+      <tbody>${rows.map(a => { const d = a.balance - a.paid; return `<tr><td>${medalFor(a.id)}${head(a)}${esc(a.name)}</td><td class="n">${money(a.balance)}</td><td class="n ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${smoney(d)}</td><td class="n big">${ptsCell(a.id)}</td></tr>`; }).join('')}</tbody></table>
+      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">Pretend money, real night points. Press <b>OK</b> for a new Derby Day.</div>`;
   }
+
 
   function racingLine() {
     const s = S;
@@ -1333,14 +1331,14 @@
   let endOpts = [];
   function endChoices() {
     const over = S.phase === 'gameOver' || S.phase === 'settle';
-    const endLabel = ['racing', 'blackjack'].includes(S.game) ? 'End & settle up' : 'End & main menu';
+    const endLabel = ['racing', 'blackjack'].includes(S.game) ? 'End & score it' : 'End & main menu';
     if (S.game === 'bingo' && S.phase === 'gameOver')
-      return { h: 'End the bingo night?', p: `We'll show the final tally${S.settings.price ? ' and who pays who' : ''}.`,
-        o: [['Keep playing', closeEnd], [S.settings.price ? 'Settle up' : 'Final tally', () => window.qsEndGame(), 'danger']], sel: 0 };
+      return { h: 'End the bingo night?', p: `We'll show the final tally and hand out the night points.`,
+        o: [['Keep playing', closeEnd], ['Final tally', () => window.qsEndGame(), 'danger']], sel: 0 };
     if (over) return { h: 'Back to the main menu?', p: 'Pick a new game, change the settings or let more people join.', o: [['Stay here', closeEnd], ['Main menu', () => window.qsEndGame(), 'danger']], sel: 0 };
-    const endP = S.game === 'racing' ? 'Bets on a race that\'s running go back to their owners, then it\'s straight to the settle-up.'
-      : S.game === 'blackjack' ? 'Bets on the hand in play go back, then it\'s cash-out time.'
-      : S.game === 'bingo' ? 'Unclaimed prize money goes back, then it\'s the final tally.' : 'Everyone goes back to the main menu and the scores are wiped.';
+    const endP = S.game === 'racing' ? 'Bets on a race that\'s running go back, then it\'s the final results and night points.'
+      : S.game === 'blackjack' ? 'Bets on the hand in play go back, then it\'s the final table and night points.'
+      : S.game === 'bingo' ? 'Then it\'s the final tally and night points.' : 'Everyone goes back to the main menu and the scores are wiped (no night points for a quiz that\'s not finished).';
     if (S.paused) return { h: 'Game paused', p: 'Carry on where you left off, or end the game. ' + endP, o: [['▶ Carry on', () => { closeEnd(); conn.send({ type: 'resume' }); }], [endLabel, () => window.qsEndGame(), 'danger']], sel: 0 };
     return { h: 'Pause or end?', p: 'Pause freezes everything (timers, races, spins) until you carry on. ' + endP,
       o: [['Keep playing', closeEnd], ['⏸ Pause', () => { closeEnd(); conn.send({ type: 'pause' }); }], [endLabel, () => window.qsEndGame(), 'danger']], sel: 1 };
@@ -1369,47 +1367,50 @@
     return true;
   }
 
-  // ---------- the night's running money (main menu) ----------
-  const potNight = () => !!(S && S.nightMoney && S.nightMoney.pit);
+  // ---------- tonight's points table (main menu, end of every game, and the end of the night) ----------
+  const NIGHT_PTS = [10, 7, 5, 4, 3, 2, 1, 1];
+  const ptsWords = () => `night points <b>${NIGHT_PTS.slice(0, 4).join(', ')}…</b> by where you finish`;
+  const fmtPts = n => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+  const award = () => (S && S.nightPts && S.nightPts.award) || null;
+  const awardFor = id => (award() || []).find(x => x.id === id);
+  const ptsCell = id => { const a = awardFor(id); return a ? '+' + fmtPts(a.pts) : '—'; };
+  const medalFor = id => { const a = awardFor(id); return a && a.place <= 3 ? ['🥇 ', '🥈 ', '🥉 '][a.place - 1] : ''; };
   const $night = document.getElementById('nightpanel');
   function showNight() {
     showTicker();
-    const lobby = S && S.phase === 'lobby', n = lobby && S.nightMoney;
-    // before anything's chosen, or a fun night, or a money night with nobody in the pot yet
-    const note = lobby && (!S.night ? '<h3>💷 or 🎉?</h3><div class="nr">The host is choosing on their phone: money or just for fun?</div>'
-      : S.fun ? '<h3>🎉 Just for fun tonight</h3><div class="nr">Pretend money only: nothing counted.</div>'
-      : !n ? '<h3>💷 Playing for money</h3><div class="nr">The host is putting everyone in the pot…</div>' : '');
+    const lobby = S && S.phase === 'lobby', n = lobby && S.nightPts;
+    const note = lobby && !S.night ? '<h3>💷 or 🎉?</h3><div class="nr">The host is choosing on their phone: money or just for fun?</div>' : '';
     if (note) { $night.hidden = false; $night.classList.remove('full'); document.body.classList.add('hasnight'); if ($night.dataset.h !== note) { $night.innerHTML = note; $night.dataset.h = note; } return; }
     $night.hidden = !n; document.body.classList.toggle('hasnight', !!n); if (!n) return;
-    const sm = p => (p > 0 ? '+' : p < 0 ? '−' : '±') + money(Math.abs(p)), g = { racing: '🏇', bingo: '🎱', blackjack: '🃏' };
     $night.classList.toggle('full', !!n.closed);
+    const medal = p => (p.place && p.place <= 3 ? ['🥇', '🥈', '🥉'][p.place - 1] + ' ' : '');
+    const cuts = n.money ? (n.split === '100' ? 'Top of the table takes the pot' : `Top three share the pot: ${n.split.split('/').map((x, i) => ['🥇', '🥈', '🥉'][i] + ' ' + x + '%').join(' ')}`) : '';
+    const rows = n.players.slice().sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
     let html;
-    const keep = n.split === 'keep', medal = p => (!keep && p.place && p.place <= 3 ? ['🥇', '🥈', '🥉'][p.place - 1] + ' ' : '');
-    const cuts = keep ? 'Everyone keeps their balance' : `Top three share the pot: ${n.split.split('/').map((x, i) => ['🥇', '🥈', '🥉'][i] + ' ' + x + '%').join(' ')}`;
     if (n.closed) {
-      const rows = n.players.slice().sort((a, b) => (a.place || 99) - (b.place || 99) || b.gets - a.gets);
-      html = `<div class="logo" style="font-size:calc(var(--u)*5.4);text-align:center">🏁 Pay-out time!</div>
-        <div class="hint" style="text-align:center;margin-bottom:calc(var(--u)*.8)">${cuts}</div>
-        <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Put in</th><th style="text-align:right">Finished on</th><th style="text-align:right">Up / down</th><th style="text-align:right">Gets</th></tr></thead>
-        <tbody>${rows.map(p => `<tr><td>${medal(p) || (p.place ? `<span style="opacity:.6">${p.place}.</span> ` : '')}${head(p)}${esc(p.name)}</td><td class="n">${money(p.pitIn)}</td><td class="n">${money(p.balance)}</td><td class="n ${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${sm(p.balance - p.pitIn)}</td><td class="n big">${money(p.gets)}</td></tr>`).join('')}</tbody>
-        <tfoot><tr><td>The pot</td><td class="n">${money(n.pitTotal)}</td><td></td><td></td><td class="n">${money(n.payout)} ${n.payout === n.pitTotal ? '✅' : ''}</td></tr></tfoot></table>
-        <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1)">Pay everyone their <b>Gets</b>. The host starts a new night from their phone.</div>`;
-    } else if (n.pit) {
-      html = `<h3>💰 Tonight's pot · ${money(n.pitTotal)} in</h3><div class="grid">${n.players.slice().sort((a, b) => (a.place || 99) - (b.place || 99)).slice(0, 8).map(p => `<div class="nr">${head(p)}<span class="n">${medal(p)}${esc(p.name)}</span><b class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</b></div>`).join('')}</div>
-        <div class="nr" style="margin-top:calc(var(--u)*.5);font-size:calc(var(--u)*1.05);opacity:.85">🏆 ${cuts}${n.rollover ? ` · 🎰 Blackjack rollover ${money(n.rollover)}` : ''}</div>`;
-    } else html = `<h3>💷 Tonight's money · all games</h3><div class="grid">${n.players.slice(0, 8).map(p => `<div class="nr">${head(p)}<span class="n">${esc(p.name)}</span><b class="${p.net > 0 ? 'up' : p.net < 0 ? 'down' : ''}">${sm(p.net)}</b></div>`).join('')}</div>`;
+      html = `<div class="logo" style="font-size:calc(var(--u)*5.4);text-align:center">🏁 ${n.money ? 'Pay-out time!' : 'Final table!'}</div>
+        ${cuts ? `<div class="hint" style="text-align:center;margin-bottom:calc(var(--u)*.8)">${cuts}</div>` : ''}
+        <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Games</th><th style="text-align:right">Wins</th><th style="text-align:right">Points</th>${n.money ? '<th style="text-align:right">Gets</th>' : ''}</tr></thead>
+        <tbody>${rows.map(p => `<tr><td>${medal(p) || (p.place ? `<span style="opacity:.6">${p.place}.</span> ` : '')}${head(p)}${esc(p.name)}</td><td class="n">${p.played}</td><td class="n">${p.wins || '-'}</td><td class="n big">${fmtPts(p.pts)}</td>${n.money ? `<td class="n big">${money(p.gets)}</td>` : ''}</tr>`).join('')}</tbody>
+        ${n.money ? `<tfoot><tr><td>The pot</td><td></td><td></td><td></td><td class="n">${money(n.pot)} ✅</td></tr></tfoot>` : ''}</table>
+        <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1)">${n.money ? 'Pay the top three their <b>Gets</b>. ' : ''}The host starts a new night from their phone.</div>`;
+    } else {
+      html = `<h3>🏆 Tonight's table${n.money ? ` · pot ${money(n.pot)}` : ' · just for fun'}</h3>${n.games ? `<div class="grid">${rows.slice(0, 8).map(p => `<div class="nr">${head(p)}<span class="n">${medal(p)}${esc(p.name)}</span><b>${fmtPts(p.pts)}</b></div>`).join('')}</div>` : '<div class="nr">No points yet: finish a game to get on the board.</div>'}
+        <div class="nr" style="margin-top:calc(var(--u)*.5);font-size:calc(var(--u)*1.05);opacity:.85">${n.games ? `${n.games} game${n.games === 1 ? '' : 's'} played · ` : ''}Points: ${NIGHT_PTS.slice(0, 7).join(', ')}${cuts ? ' · ' + cuts : ''}</div>`;
+    }
     if ($night.dataset.h !== html) { $night.innerHTML = html; $night.dataset.h = html; }
   }
 
-  // ---------- everyone's totals along the bottom at the end of every game ----------
+  // ---------- the points this game handed out, and tonight's table, along the bottom at the end of every game ----------
   const $tick = document.getElementById('potticker');
   function showTicker() {
-    const over = S && ['gameOver', 'settle'].includes(S.phase);
-    const n = over && S.nightMoney && S.nightMoney.pit && S.nightMoney;
+    const over = S && ['gameOver', 'settle'].includes(S.phase), n = over && S.nightPts, a = n && n.award;
     let html = '';
-    const md = p => (n.split !== 'keep' && p.place && p.place <= 3 ? ['🥇', '🥈', '🥉'][p.place - 1] : esc(p.avatar || ''));
-    if (n) html = `<b>💰 Tonight's pot</b>${n.players.slice().sort((a, b) => (a.place || 99) - (b.place || 99)).map(p => `<span>${md(p)} ${esc(p.name)} <i class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</i></span>`).join('')}`;
-    else if (over && S.fun && S.game !== 'quiz') html = '<b>🎉 Just for fun tonight: pretend money, nobody pays anybody</b>';
+    if (a) {
+      const rows = n.players.slice().sort((x, y) => y.pts - x.pts);
+      html = `<b>🏆 Night points</b>${a.map(x => `<span>${x.place <= 3 ? ['🥇', '🥈', '🥉'][x.place - 1] : esc(x.avatar || '')} ${esc(x.name)} <i class="up">+${fmtPts(x.pts)}</i></span>`).join('')}
+        <b style="margin-left:calc(var(--u)*1.2)">Tonight</b>${rows.slice(0, 8).map(p => `<span>${esc(p.name)} <i>${fmtPts(p.pts)}</i></span>`).join('')}`;
+    }
     $tick.hidden = !html; document.body.classList.toggle('hasticker', !!html);
     if (html && $tick.dataset.h !== html) { $tick.innerHTML = html; $tick.dataset.h = html; }
   }
@@ -1458,9 +1459,8 @@
     return `<div class="lobby rlobby">
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
       <div class="lright">${gameTabs()}<div class="title y" style="font-size:calc(var(--u)*8)">Eyes<br><span style="color:#fff">Down!</span> 🎱</div>
-        <div class="bubble rules">Proper 90-ball bingo. The balls come out on the telly and your <b>cards are on your phone</b> (up to 3 a game). <b>Tap off</b> each number yourself, no help!
-          Prizes for a <b>line</b>, <b>two lines</b> and a <b>full house</b>, paid from the card money. Call it wrong and you're <b>benched</b>. We keep a tally all night, then settle up.</div>
-        ${S.lastNight ? `<div class="warnbox">⚠️ Last bingo night wasn't settled up (${S.lastNight.games} games). Where it stood: ${S.lastNight.tally.map(t => `<b>${esc(t.name)} ${smoney(t.net)}</b>`).join(' · ')}</div>` : ''}
+        <div class="bubble rules">Proper 90-ball bingo. The balls come out on the telly and your <b>free cards are on your phone</b> (${S.settings.cards || 2} each). <b>Tap off</b> each number yourself, no help!
+          Prizes for a <b>line</b>, <b>two lines</b> and a <b>full house</b>. Call it wrong and you're <b>benched</b>. Play as many games as you like: the whole session scores as one game, ${ptsWords()}.</div>
         <div class="money" style="justify-content:flex-start">${chips || '<span class="hint">Nobody here yet…</span>'}</div>
         <div class="hint">${host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : 'Scan the code with your phone camera to join.'}</div></div></div>`;
   }
@@ -1509,26 +1509,23 @@
       <div class="bgfoot">${needs}</div>${banner}${over}`;
   }
   function tallyTable(settle) {
-    const paid = S.settings.price > 0;
-    const rows = (S.tally || []).slice().sort((a, b) => b.net - a.net || (b.house * 9 + b.two * 3 + b.line) - (a.house * 9 + a.two * 3 + a.line));
+    const sc = t => t.house * 3 + t.two * 2 + t.line;
+    const rows = (S.tally || []).slice().sort((a, b) => sc(b) - sc(a) || b.house - a.house);
     const prizes = t => `${'🏠'.repeat(t.house)}${'✌️'.repeat(t.two)}${'➖'.repeat(t.line)}` || '—';
     if (!rows.length) return '';
-    return `<table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Cards</th><th>Prizes</th>${paid ? '<th style="text-align:right">Spent</th><th style="text-align:right">Won</th>' : ''}<th style="text-align:right">${paid ? (settle ? 'Settle up' : 'Up / down') : 'Wins'}</th></tr></thead>
-      <tbody>${rows.map((t, i) => `<tr><td>${i === 0 && (paid ? t.net > 0 : t.house + t.two + t.line > 0) ? '👑 ' : ''}${head(t)}${esc(t.name)}</td><td class="n">${t.cards}</td><td>${prizes(t)}</td>
-        ${paid ? `<td class="n">${money(t.spent)}</td><td class="n">${money(t.won)}</td>` : ''}
-        <td class="n ${t.net > 0 ? 'up' : t.net < 0 ? 'down' : ''} ${settle ? 'big' : ''}">${paid ? (settle ? (t.net > 0 ? `Gets ${money(t.net)}` : t.net < 0 ? `Pays ${money(-t.net)}` : 'Quits') : smoney(t.net)) : t.house + t.two + t.line}</td></tr>`).join('')}</tbody>
-      ${paid ? `<tfoot><tr><td colspan="3">Total card money ${S.tally.reduce((a, t) => a + t.spent, 0) === S.tally.reduce((a, t) => a + t.won, 0) ? '✅ all paid out' : ''}</td><td class="n">${money(S.tally.reduce((a, t) => a + t.spent, 0))}</td><td class="n">${money(S.tally.reduce((a, t) => a + t.won, 0))}</td><td></td></tr></tfoot>` : ''}</table>`;
+    return `<table class="settle"><thead><tr><th>Player</th><th>Prizes</th><th style="text-align:right">Wins</th>${settle ? '<th style="text-align:right">Points</th>' : ''}</tr></thead>
+      <tbody>${rows.map((t, i) => `<tr><td>${settle ? medalFor(t.id) : i === 0 && sc(t) ? '👑 ' : ''}${head(t)}${esc(t.name)}</td><td>${prizes(t)}</td>
+        <td class="n">${t.house + t.two + t.line}</td>${settle ? `<td class="n big">${ptsCell(t.id)}</td>` : ''}</tr>`).join('')}</tbody></table>`;
   }
+
   function bCards() {
-    const live = S.players.filter(p => p.connected), price = S.settings.price;
-    const pot = S.players.reduce((a, p) => a + p.cards * price, 0);
-    return `<div class="bgtop"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:calc(var(--u)*2.2)">🎱 Game ${S.gameNum + 1} · Get your cards</span>${rClock()}</div>
-      <div style="text-align:center;margin-top:calc(var(--u)*1)"><div class="title y" style="font-size:calc(var(--u)*6)">How many cards?</div>
-        <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1.2)">${price ? `Cards are <b>${money(price)}</b> each, up to ${S.maxCards}. Pick on your phone and press ready.` : 'Free bingo! Up to ' + S.maxCards + ' cards each. Pick on your phone and press ready.'}</span></div>
-      <div class="bgfoot" style="margin-top:calc(var(--u)*3)">${live.map(p => `<div class="need ${p.ready ? '' : 'hot'}" style="font-size:calc(var(--u)*2)">${head(p)}${esc(p.name)} · ${p.cards} card${p.cards === 1 ? '' : 's'} ${p.ready ? '✅' : '…'}</div>`).join('')}</div>
-      ${price ? `<div style="text-align:center;margin-top:calc(var(--u)*2)"><span class="potbig" style="font-size:calc(var(--u)*3.4)">Pot <b>${money(pot)}</b></span>
-        <div class="hint" style="margin-top:calc(var(--u)*.8)">Line ${money(Math.floor(pot * .2))} · Two lines ${money(Math.floor(pot * .3))} · Full house ${money(pot - Math.floor(pot * .2) - Math.floor(pot * .3))}</div></div>` : ''}`;
+    const live = S.players.filter(p => p.connected), n = S.settings.cards || 2;
+    return `<div class="bgtop"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:calc(var(--u)*2.2)">🎱 Game ${S.gameNum + 1} · Eyes down soon</span>${rClock()}</div>
+      <div style="text-align:center;margin-top:calc(var(--u)*1)"><div class="title y" style="font-size:calc(var(--u)*6)">${n} free card${n === 1 ? '' : 's'} each</div>
+        <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1.2)">Press <b>ready</b> on your phone.</span></div>
+      <div class="bgfoot" style="margin-top:calc(var(--u)*3)">${live.map(p => `<div class="need ${p.ready ? '' : 'hot'}" style="font-size:calc(var(--u)*2)">${head(p)}${esc(p.name)} ${p.ready ? '✅' : '…'}</div>`).join('')}</div>`;
   }
+
   function bOver() {
     const rows = S.prizes.map((pr, i) => {
       const w = S.winners.find(x => x.prize === pr.id);
@@ -1541,13 +1538,13 @@
       ${S.refunded ? `<div class="hint" style="text-align:center;margin-top:calc(var(--u)*.6)">Game ended early: ${money(S.refunded)} of unwon prize money went back to the card buyers.</div>` : ''}
       <div style="text-align:center;margin-top:calc(var(--u)*1.2)"><span class="sticker" style="--bg:var(--cyan)">The night so far · ${S.gameNum} game${S.gameNum === 1 ? '' : 's'}</span></div>
       <div style="transform:scale(.88);transform-origin:50% 0">${tallyTable(false)}</div>
-      <div class="hint" style="text-align:center;margin-top:auto;padding-bottom:calc(var(--u)*1)"><b>OK</b>: next game · <b>Back</b>: end the night and settle up</div>`;
+      <div class="hint" style="text-align:center;margin-top:auto;padding-bottom:calc(var(--u)*1)"><b>OK</b>: next game · <b>Back</b>: finish bingo and score it</div>`;
   }
   function bSettle() {
-    return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="title y" style="font-size:calc(var(--u)*6.4)">${S.settings.price ? 'Settle up! 💷' : 'Bingo night over! 🎱'}</div>
+    return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="title y" style="font-size:calc(var(--u)*6.4)">Bingo's done! 🎱</div>
       <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
       ${tallyTable(true)}
-      <div class="hint" style="text-align:center;margin:calc(var(--u)*1.2) calc(var(--u)*6) 0">${S.settings.price ? (potNight() ? '💰 Pot night: this all goes back into everyone’s balance in the pot, so there’s nothing to pay until the end of the night.<br>' : 'Collect from whoever <b>pays</b>, send whoever <b>gets</b>.<br>') : ''}<b>OK</b>: new bingo night · <b>Back</b>: main menu</div>`;
+      <div class="hint" style="text-align:center;margin:calc(var(--u)*1.2) calc(var(--u)*6) 0">Ranked by wins: a full house beats two lines beats a line.<br><b>OK</b>: new bingo session · <b>Back</b>: main menu</div>`;
   }
   function bingoLine() {
     const s = S, nm = id => ((P(id) || {}).name || 'someone');
@@ -1555,9 +1552,10 @@
     if (s.phase === 'win' && s.lastWin) return quip(s.lastWin.prize === 'house' ? 'bingoHouse' : 'bingoLine', s.lastWin.ids.map(nm).join(' and '));
     if (s.phase === 'gameOver') { const h = s.winners.find(w => w.prize === 'house'); return h ? quip('bingoHouse', h.ids.map(nm).join(' and ')) : quip('bingoLobby'); }
     if (s.phase === 'settle') {
-      const rows = (s.tally || []).slice().sort((a, b) => b.net - a.net);
-      if (rows.length < 2 || !s.settings.price) return quip('bingoLobby');
-      return quip('raceSettle', rows[0].name).replace('{loser}', rows[rows.length - 1].name);
+      const a = award();
+      if (!a || !a.length) return 'Not a single winner. The balls have won tonight.';
+      const top = a.filter(x => x.place === 1).map(x => x.name).join(' and ');
+      return pick([`${top}: bingo champion of the house!`, `All hail ${top}, ruler of the dabber.`, `${top} takes the bingo crown. Somebody check their cards.`]);
     }
     return '';
   }
@@ -1607,7 +1605,7 @@
     return `<div class="lobby rlobby">
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
       <div class="lright">${gameTabs()}<div class="logo" style="font-size:calc(var(--u)*7.4);margin:0">🃏 Blackpool<br>Blackjack</div>
-        <div class="bubble rules">${potNight() ? `Everyone plays with up to <b>${money(st.buyIn)}</b> of chips from their pot money.` : `Everyone buys <b>${money(st.buyIn)}</b> of chips from the host, who's <b>the bank</b>.`} Beat the dealer to 21 without going bust: <b>blackjack pays 3 to 2</b>, double down, split pairs. Bets from <b>${money(st.minBet)}</b>, ${st.hands} hands, all on your phone. Whatever the dealer wins goes in the 🎰 <b>rollover</b>: the next player to win a hand scoops the lot${S.rollover ? ` (<b>${money(S.rollover)}</b> in it now)` : ''}.</div>
+        <div class="bubble rules">Everyone gets <b>${money(st.buyIn)}</b> of pretend chips. Beat the dealer to 21 without going bust: <b>blackjack pays 3 to 2</b>, double down, split pairs. Bets from <b>${money(st.minBet)}</b>, ${st.hands} hands, all on your phone. Whatever the dealer wins goes in the 🎰 <b>rollover</b>: the next player to win a hand scoops the lot${S.rollover ? ` (<b>${money(S.rollover)}</b> in it now)` : ''}. Most chips at the end wins: ${ptsWords()}.</div>
         <div class="money" style="justify-content:flex-start">${chips || '<span class="hint">Nobody here yet…</span>'}</div>
         ${last}
         <div class="hint">${host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : 'Scan the code with your phone camera to join.'}</div></div></div>`;
@@ -1663,16 +1661,15 @@
   }
   function jOver() {
     const rows = (S.seats || []).slice().sort((a, b) => (b.stack - b.paid) - (a.stack - a.paid));
-    const paid = rows.reduce((s, a) => s + a.paid, 0), back = rows.reduce((s, a) => s + a.stack, 0), bank = paid - back;
-    const why = { hands: `That's all ${S.settings.hands} hands.`, broke: "Everyone's skint! The bank wins.", host: 'The host closed the table.' }[S.endReason] || '';
-    return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="logo" style="font-size:calc(var(--u)*6);display:inline-block">Cash out! 💷</div>
-      <div class="hint" style="margin-top:calc(var(--u)*.6)">${esc(why)} ${S.rollover ? `🎰 <b>${money(S.rollover)}</b> stays in the dealer's rollover for the next winner.` : potNight() ? '' : `The bank (the host) is <b>${bank >= 0 ? 'up ' + money(bank) : 'down ' + money(-bank)}</b>.`}</div>
+    const why = { hands: `That's all ${S.settings.hands} hands.`, broke: "Everyone's skint! The dealer wins.", host: 'The host closed the table.' }[S.endReason] || '';
+    return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="logo" style="font-size:calc(var(--u)*6);display:inline-block">Cash out! 🃏</div>
+      <div class="hint" style="margin-top:calc(var(--u)*.6)">${esc(why)} ${S.rollover ? `🎰 <b>${money(S.rollover)}</b> stays in the dealer's rollover for the next winner.` : ''}</div>
       <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
-      <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Bought in</th><th style="text-align:right">Blackjacks</th><th style="text-align:right">Biggest win</th><th style="text-align:right">Gets back</th><th style="text-align:right">Up / down</th></tr></thead>
-      <tbody>${rows.map((a, i) => { const d = a.stack - a.paid; return `<tr><td>${i === 0 && d > 0 ? '👑 ' : ''}${head(a)}${esc(a.name)}</td><td class="n">${money(a.paid)}</td><td class="n">${a.bjs}</td><td class="n">${a.best ? money(a.best) : '-'}</td><td class="n big">${money(a.stack)}</td><td class="n ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${smoney(d)}</td></tr>`; }).join('')}</tbody>
-      <tfoot><tr><td>Totals</td><td class="n">${money(paid)}</td><td></td><td></td><td class="n">${money(back)}</td><td class="n ${bank > 0 ? 'down' : bank < 0 ? 'up' : ''}">Bank ${smoney(bank)}</td></tr></tfoot></table>
-      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">${potNight() ? '💰 Pot night: this all goes back into everyone’s balance in the pot, so there’s nothing to pay until the end of the night.' : 'Pay everyone their <b>Gets back</b>.'} <b>OK</b>: new game · <b>Back</b>: main menu</div>`;
+      <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Blackjacks</th><th style="text-align:right">Biggest win</th><th style="text-align:right">Chips</th><th style="text-align:right">Up / down</th><th style="text-align:right">Points</th></tr></thead>
+      <tbody>${rows.map(a => { const d = a.stack - a.paid; return `<tr><td>${medalFor(a.id)}${head(a)}${esc(a.name)}</td><td class="n">${a.bjs}</td><td class="n">${a.best ? money(a.best) : '-'}</td><td class="n">${money(a.stack)}</td><td class="n ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${smoney(d)}</td><td class="n big">${ptsCell(a.id)}</td></tr>`; }).join('')}</tbody></table>
+      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">Pretend chips, real night points. <b>OK</b>: new game · <b>Back</b>: main menu</div>`;
   }
+
   function blackjackLine() {
     const s = S;
     if (s.phase === 'lobby') return quip('bjLobby');

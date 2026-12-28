@@ -70,7 +70,7 @@ class RacingGame {
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir, 'racing-ledger.json');
-    this.settings = { buyIn: 200, races: 6, stake: 50 }; // stakes sized so a £10 pit lasts the night (see README)
+    this.settings = { races: 6, stake: 100 }; // pretend money: £1 a race
     this.timer = null;
     this.usedFile = path.join(dataDir, 'racing-names-used.json');
     try { this.usedNames = JSON.parse(fs.readFileSync(this.usedFile, 'utf8')); } catch { this.usedNames = []; }
@@ -104,10 +104,8 @@ class RacingGame {
   account(p) {
     let a = this.bank.get(p.id);
     if (!a) {
-      // on a pot night you get enough betting money for a bet on every race (the most you can lose anyway),
-      // as long as it's in your pot balance; otherwise it's the buy-in collected for the kitty
-      const f = this.funds(p.id), amt = f == null ? this.settings.buyIn : Math.min(this.potStake(), f);
-      if (amt < this.settings.stake) return null; // not enough left in the pit for a single bet
+      // pretend money: enough for a bet on every race, so nobody's ever skint
+      const amt = this.potStake();
       a = { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: amt, balance: amt };
       this.bank.set(p.id, a);
     }
@@ -145,9 +143,8 @@ class RacingGame {
     if (!this.humans().length) return;
     const pick = (v, ok, d) => ok.includes(Number(v)) ? Number(v) : d;
     this.settings = {
-      buyIn: pick(s.buyIn, [200, 300, 500, 1000], this.settings.buyIn),
       races: pick(s.races, [5, 6, 8, 10], this.settings.races),
-      stake: pick(s.stake, [20, 50, 100], this.settings.stake),
+      stake: 100, // pretend £1 a race; nothing real is staked (tonight's table is by points)
     };
     this.resetToLobby();
     this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total
@@ -337,6 +334,13 @@ class RacingGame {
   // registry changes from the hub
   setConnected(id, v) { const p = this.player(id); if (p) p.connected = v; if (this.phase === 'betting') this.checkAllIn(); this.changed(); }
   // money in and money back per player, for the night's running total (stakes on a race that's running count as still yours)
+  results() {
+    if (!this.sessionId) return null;
+    const running = this.phase === 'race' && this.race ? this.race.bets : null;
+    const rows = [...this.bank.values()].map(a => ({ id: a.id, name: a.name, avatar: a.avatar, colour: a.colour,
+      score: a.balance + (running && running.has(a.id) ? running.get(a.id).stake : 0) - a.paid }));
+    return { sid: this.sessionId, final: this.phase === 'gameOver' && this.raceNum > 0, rows };
+  }
   money() {
     const running = this.phase === 'race' && this.race ? this.race.bets : null;
     return [...this.bank.values()].map(a => ({ id: a.id, name: a.name, avatar: a.avatar, colour: a.colour, paid: a.paid,

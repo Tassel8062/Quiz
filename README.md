@@ -60,67 +60,49 @@ Every question has one comedy answer in place of a wrong one. Pick it and the TV
 ## Derby Day 🏇 (horse racing)
 A second game in the same app. In the lobby, the host picks **Derby Day** on their phone (or press ◀ ▶ on the remote).
 
-- **Before you start:** the host chooses the buy-in (£5/£10/£20), the number of races and the stake everyone bets each race (50p/£1/£2), then collects the buy-in from everyone.
-- **Each race:** six horses, rated 1–5 stars (more stars means more likely to win). Everyone picks a horse on their phone (same stake for all), or sits it out.
-- **Pool betting (the Tote):** all the bets go into one pot, and the people who backed the winner share it in proportion to their stakes. The TV shows live odds as bets come in. If nobody backed the winner, **the pot rolls over** to the next race. On the last race a pot nobody won goes to the best-placed horse that had money on it, and any rollover left when a game ends early is shared out equally. In a dead heat, the pot is split between the two horses.
-- **The host never wins or loses money:** what's paid in always equals what's paid out, to the penny.
-- **Settle up:** at the end the TV and the host's phone show exactly how much to send each person. Late joiners are bought in from the next race.
-- **Safety net:** the money is saved after every race in `data/racing-ledger.json`. If the NAS restarts mid-game, the lobby shows where the money stood.
+- **Pretend money:** everyone gets £1 a race of pretend money (£6 for 6 races), so nobody's ever skint. The host picks the number of races.
+- **Each race:** six horses, rated 1–5 stars (more stars means more likely to win). Everyone picks a horse on their phone, or sits it out.
+- **Pool betting (the Tote):** all the bets go into one pot, and the people who backed the winner share it. The TV shows live odds as bets come in. If nobody backed the winner, **the pot rolls over** to the next race. On the last race a pot nobody won goes to the best-placed horse that had money on it, and any rollover left when a game ends early is shared out equally. In a dead heat, the pot is split between the two horses.
+- **Night points** go by who finishes with the most pretend money.
 
-**Back button:** on the Shield remote, Back during any game shows "End the game?", and on the final screen it offers "Back to the main menu" (◀ ▶ to choose, OK to confirm). In Derby Day it goes straight to the settle-up, and any bets on a race that's running are handed back.
-
-Private betting like this at home among family and friends is fine under the Gambling Act, as long as nobody takes a cut.
+**Back button:** on the Shield remote, Back during any game shows the pause/end menu, and on the final screen it offers "Back to the main menu" (◀ ▶ to choose, OK to confirm). Ending Derby Day early hands back any bets on a race that's running and goes to the final results.
 
 ## Eyes Down Bingo 🎱
 The third game. Pick it in the lobby on the host's phone (or ◀ ▶ on the remote).
 
-- **A bingo night** is as many games as you like. The host sets the card price (Free, 10p, 20p, 50p or £1) and the calling speed.
-- **Before each game** everyone picks 1–3 cards on their phone and presses ready. The card money is the pot: **20% line, 30% two lines, 50% full house**.
+- **A bingo session** is as many games as you like. The cards are free and everyone gets the same number (the host picks 1, 2 or 3, default 2) and the calling speed.
 - The TV draws the balls, **calls them out loud** (with the Shield app 1.6 or later) using the classic calls ("Two fat ladies, 88", "Gandhi's breakfast, 80"), with a cheeky grown-up call thrown in now and then for about two-thirds of the numbers, lights up the 1–90 board and shows who's close. Your phone shows the current number at the top and your cards below.
 - **You tap off the numbers yourself.** Prizes: one line, two lines, full house. Claim wrongly and you're benched for 10 seconds; two people at once share the prize.
-- **The tally** of cards, spent, won and prizes runs all night. **End the night** (host's phone, or Back on the remote) shows the settle-up: who pays and who gets paid. Every penny of the pot is paid out; a game ended early gives unwon prize money back to the card buyers.
+- **Finish bingo & score it** (host's phone, or Back on the remote) ends the session. The whole session counts as **one game** for night points, ranked by wins: a full house is worth 3, two lines 2, a line 1 (a shared prize is split). A session nobody won anything in gives no points.
 
 ## Blackpool Blackjack 🃏
 
-Casino-style blackjack against a computer dealer, with **the host as the bank**.
+Casino-style blackjack against a computer dealer.
 
-- **Money:** everyone buys chips from the host (£5, £10 or £20). At the end the host pays each player back **whatever chips they've got left**, The settle-up shows exactly who gets what.
+- **Pretend chips:** everyone gets £10 of chips, bets from 50p. **Night points** go by who finishes with the most chips.
 - **The rollover 🎰:** the dealer never keeps a penny. Whatever the dealer wins on a hand goes into the rollover, and the next player to win a hand scoops the lot (several winners on the same hand share it). It's shown on the TV table and the phones, the dealer announces it, and it carries over to the next game of blackjack that night.
 - **Play:** bet with chips on your phone (or sit a hand out), then everyone plays their hand at the same time: **Hit, Stand, Double, Split**. The cards are dealt on the TV and the dealer talks you through it.
-- **Rules:** 6-deck shoe, dealer stands on all 17s, blackjack pays 3 to 2, double on any two cards, one split (split aces get one card each), the dealer peeks for blackjack. 10, 15 or 25 hands; the game ends early if everyone's skint.
-- It counts towards tonight's money, and the remote's Back button pauses it like every other game.
+- **Rules:** 6-deck shoe, dealer stands on all 17s, blackjack pays 3 to 2, double on any two cards, one split (split aces get one card each), the dealer peeks for blackjack. 10, 12, 15 or 20 hands; the game ends early if everyone's skint.
 
-## Stakes: making the pot last the night
+## Game night points 🏆 (and the pot)
 
-The defaults are set for a **2 to 3 hour game night with £10 each in the pot** (about three rounds of all four games), worked out by simulating thousands of nights:
+No game has stakes. Every game you play to the end gives **night points for where you finish**:
 
-| Game | Default stake | Most one game can take |
-|---|---|---|
-| Quiz Showdown | 50p each, top three share the pot 60/30/10 | 50p |
-| Derby Day | 50p a race, 6 races | £2 (betting money each) |
-| Eyes Down Bingo | 10p a card (1 to 3 cards) | about 30p a game |
-| Blackpool Blackjack | 20p smallest bet, 10 hands | £2 (chips each) |
+| Place | 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th |
+|---|---|---|---|---|---|---|---|---|
+| Points | 10 | 7 | 5 | 4 | 3 | 2 | 1 | 1 |
 
-Over a 2 to 3 hour night that means only about 1 player in 20 runs out, most people finish between about −£7 and +£6, and the night's big winner is typically £6 or £7 up. Going up to £1 races and 50p blackjack bets with £10 each in the pot would leave nearly half the table skint by the end.
-
-If everyone puts in £20, you can roughly double the stakes and caps. The "most anyone can lose" settings (Derby Day's betting money, Blackjack's chips) matter most: they stop one bad game from wiping out someone's night.
-
-## Pausing, and tonight's money (the pot)
-
-- **Pause:** press **Back** on the remote during any game and pick **Pause** (or the host taps *Pause* on their phone). Everything freezes: countdowns, the race, bingo calls, slot spins, blackjack and the sound. Press **OK** (or *Carry on* on the host's phone) to pick up exactly where you left off; **Back** while paused lets you end the game instead.
-- **Money or just for fun?** The first thing the host's phone asks on the main menu. Nothing can start until it's answered.
-  - **Just for fun:** every game uses pretend money (quiz stakes and bingo cards are free) and nothing is counted.
-  - **Money:** the pot night below. The host can switch either way from the main menu between games.
-- **The pot (how a money night works):** everyone gives the host their money at the start of the night (**£10, £15 or £20**) and the **host enters it on their phone** on the main menu. Each player has a row with £10/£15/£20 plus −£1/+£1 for top-ups and odd amounts. Players can be entered before they've joined.
-  - Every money game (Quiz stakes, Derby Day, Bingo, Blackjack) then plays **from each player's balance in the pot**: a game's buy-in is taken from your balance (or whatever you've got left, if less) and whatever you finish with goes straight back. Nobody pays anything between games.
-  - **Totals:** the main menu (TV and phones) shows everyone's balance. At the end of every game, a strip along the bottom of the TV shows tonight's totals and your phone shows your balance. The **💷 button** in the corner of every phone opens everyone's totals at any time, mid-game included, with what each game has won or lost them.
-  - **The top three share the pot:** at the end of the night the whole pot is shared by who's furthest up on the night (up/down, so it's fair if people put in different amounts). The host picks the split on their phone: **50/30/20** (the default), **60/30/10** or **70/20/10**. Everyone else gets nothing; players level on up/down share their places' cut. With only two players the split is scaled to the top two. Or pick **Keep balances** to have everyone simply take home what they finished on.
-  - **Derby Day on a pot night:** everyone gets enough of their pot money to bet on every race (races × stake, e.g. 6 × 50p = £3), so nobody's skint mid-game while they've still got money in the pot.
-  - **Duplicate players:** if someone rejoins with the same name as an entry in tonight's pot that isn't in the game (after an update restart, or a phone that lost its sign-in), they carry on as that entry. Any older leftover shows on the host's phone as *not here* with **Merge into…** (combines its games' money with the player who's here) or **Remove** (if it never played a game). The pot is also saved the moment the server is stopped, so updating mid-night loses nothing.
-  - All night, the main menu shows 🥇🥈🥉 next to the current top three, and the phones show *If we stopped now: …* with what each would get.
-  - **End of the night:** the host taps *End the night & pay out*. The TV shows the pay-out table (place, put in, finished on, up/down, gets), and the host pays everyone their *Gets*. The *Gets* always add up to exactly what went in the pot, so the host is never out of pocket. Then *Paid up: start a new night* clears it all (rollover included) and asks money-or-fun again.
-- **Money night with no pot entered:** the games work as before (each with its own buy-in) and the main menu shows a running total of everyone's ups and downs.
-- It's all saved on the NAS (`data/night-money.json`), so a restart doesn't lose the night.
+- **Who finishes where:** the quiz by its final ranking (the final countdown decides the top), Derby Day by pretend winnings, Blackjack by chips, a bingo session by wins. Players level share the points of the places they cover (two people level for 2nd get 6 each).
+- **Everyone scores every game,** so nobody's out of it. A quiz ended early gives no points; Derby Day and Blackjack ended early score what was played.
+- **Why these numbers:** picked by simulating thousands of 2 to 3 hour nights of 4 and 6 players. Every game counts the same. With 4 players over 8 games, the best quizzer wins the night about 46% of the time but the weakest still wins about 1 in 9; the leader with a quarter of the night to go gets caught about 27% of the time; a tie for first is rare (about 3%). Giving each bingo game its own points made bingo a third of the night, so a bingo session counts as one game. Counting the quiz as 1½ games pushed the weakest player's chances down to 1 in 20, so it counts once.
+- **Money or just for fun?** The first thing the host's phone asks on the main menu (nothing can start until it's answered). Both keep tonight's points table.
+  - **Money:** everyone gives the host their money at the start (**£10, £15 or £20**) and the **host enters it on their phone** on the main menu (each player has a row with £10/£15/£20 plus −£1/+£1 for top-ups and odd amounts). At the end of the night **the top three on points share the pot**: **50/30/20** (the default), **60/30/10**, **70/20/10** or **winner takes all**, picked on the host's phone. Level players share their places' cut. The pay-out always adds up to exactly what went in.
+  - **Just for fun:** the same points table, no pot.
+- **Seeing the table:** the main menu (TV and phones) shows everyone's points with 🥇🥈🥉, and on a money night the phones show *If we stopped now: …* with what the top three would get. At the end of every game, the TV shows the points each player just earned along the bottom, and each phone shows yours (*You came 2nd: +7 pts*). The **🏆 button** in the corner of every phone opens the full table at any time.
+- **End of the night:** the host taps *End the night* on the main menu. The TV shows the final table (games, wins, points and, on a money night, what everyone gets). Then *start a new night* clears it all and asks money-or-fun again.
+- **Duplicate players:** if someone rejoins with the same name as someone on tonight's table who isn't in the game (after an update restart, or a phone that lost its sign-in), they carry on as them. Any older leftover shows on the host's phone as *not here* with **Merge into…** or **Remove** (if it has no points).
+- **Pause:** press **Back** on the remote during any game and pick **Pause** (or the host taps *Pause* on their phone). Everything freezes: countdowns, the race, bingo calls, blackjack and the sound. Press **OK** (or *Carry on* on the host's phone) to pick up where you left off; **Back** while paused lets you end the game instead.
+- It's all saved on the NAS (`data/night-points.json`), straight away when the server stops, so an update mid-night loses nothing.
 
 ## Sound on the TV
 The TV plays the main sound; phones only play small effects for your own taps. If the TV is silent, press **OK** once on the remote (a yellow "Sound is off" sign shows until you do). To check what the TV's sound is doing, open `http://192.168.1.22:8899/api/diag` on your phone.
