@@ -76,7 +76,7 @@ The third game. Pick it in the lobby on the host's phone (or ◀ ▶ on the remo
 
 - **A bingo night** is as many games as you like. The host sets the card price (Free, 10p, 20p, 50p or £1) and the calling speed.
 - **Before each game** everyone picks 1–3 cards on their phone and presses ready. The card money is the pot: **20% line, 30% two lines, 50% full house**.
-- The TV draws the balls, **calls them out loud** (with the Shield app 1.6 or later), lights up the 1–90 board and shows who's close. Your phone shows the current number at the top and your cards below.
+- The TV draws the balls, **calls them out loud** (with the Shield app 1.6 or later) using the classic calls ("Two fat ladies, 88", "Gandhi's breakfast, 80"), with a cheeky grown-up call thrown in now and then for about two-thirds of the numbers, lights up the 1–90 board and shows who's close. Your phone shows the current number at the top and your cards below.
 - **You tap off the numbers yourself.** Prizes: one line, two lines, full house. Claim wrongly and you're benched for 10 seconds; two people at once share the prize.
 - **The tally** of cards, spent, won and prizes runs all night. **End the night** (host's phone, or Back on the remote) shows the settle-up: who pays and who gets paid. Every penny of the pot is paid out; a game ended early gives unwon prize money back to the card buyers.
 
@@ -107,12 +107,15 @@ If everyone puts in £20, you can roughly double the stakes and caps. The "most 
 ## Pausing, and tonight's money (the pit)
 
 - **Pause:** press **Back** on the remote during any game and pick **Pause** (or the host taps *Pause* on their phone). Everything freezes: countdowns, the race, bingo calls, slot spins, blackjack and the sound. Press **OK** (or *Carry on* on the host's phone) to pick up exactly where you left off; **Back** while paused lets you end the game instead.
-- **The pit (how a game night works):** at the start of the night everyone puts money in once, **£10, £15 or £20**, by tapping it on their phone on the main menu (and sending it to the host). Players can top up later; the host can correct anyone's amount with −£5/+£5.
+- **Money or just for fun?** The first thing the host's phone asks on the main menu. Nothing can start until it's answered.
+  - **Just for fun:** every game uses pretend money (quiz stakes and bingo cards are free) and nothing is counted.
+  - **Money:** the pit night below. The host can switch either way from the main menu between games.
+- **The pit (how a money night works):** everyone gives the host their money at the start of the night (**£10, £15 or £20**) and the **host enters it on their phone** on the main menu. Each player has a row with £10/£15/£20 plus −£1/+£1 for top-ups and odd amounts. Players can be entered before they've joined.
   - Every money game (Quiz stakes, Derby Day, Bingo, Blackjack) then plays **from each player's pit balance**: a game's buy-in is taken from your balance (or whatever you've got left, if less) and whatever you finish with goes straight back. Nobody pays anything between games.
-  - The TV's main menu and everyone's phone show each balance all night.
-  - **End of the night:** the host taps *End the night & pay out*. The TV shows the pay-out table (put in, gets, up/down, and the bank's blackjack result), and the host pays everyone their *Gets*. Then *Paid up: start a new night* clears it all.
+  - **Totals:** the main menu (TV and phones) shows everyone's balance. At the end of every game, a strip along the bottom of the TV shows tonight's totals and your phone shows your balance. The **💷 button** in the corner of every phone opens everyone's totals at any time, mid-game included, with what each game has won or lost them.
+  - **End of the night:** the host taps *End the night & pay out*. The TV shows the pay-out table (put in, gets, up/down, and the bank's blackjack result), and the host pays everyone their *Gets*. Then *Paid up: start a new night* clears it all and asks money-or-fun again.
   - Quiz, Derby Day and Bingo are player-to-player, so the pit always balances; the only difference is the bank's (the host's) blackjack result.
-- **Without a pit**, the games work as before (each with its own buy-in) and the main menu just shows a running total of everyone's ups and downs.
+- **Money night with no pit entered:** the games work as before (each with its own buy-in) and the main menu shows a running total of everyone's ups and downs.
 - It's all saved on the NAS (`data/night-money.json`), so a restart doesn't lose the night.
 
 ## Sound on the TV

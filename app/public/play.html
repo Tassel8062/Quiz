@@ -56,6 +56,7 @@
   .err { color: #d1102a; font-weight: 900; text-align: center; min-height: 20px; margin: 10px 0 4px; }
   .grow { flex: 1; }
 
+  body.hasfab #app { padding-bottom: 64px; }
   .me { display: flex; align-items: center; gap: 10px; background: var(--ink); border: 3px solid var(--me); border-radius: 14px; padding: 6px 12px 6px 6px; margin-top: 12px; }
   .me .av { --s: 38px; }
   .me .nm { flex: 1; font-weight: 900; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -110,6 +111,17 @@
   .pauseov .pi { font-size: 90px; line-height: 1; }
   .pauseov .btn { max-width: 320px; }
   .nightcard .link { color: var(--ink); }
+  .modecard .modebtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .modecard .modebtns .btn { font-size: 20px; padding: 16px 6px; }
+  .pitrow { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-top: 1px solid rgba(10,10,31,.12); }
+  .pitrow .pn { font-weight: 900; } .pitrow .pn small { display: block; font-weight: 600; font-size: 12px; opacity: .75; }
+  .pitrow.missing .pn { opacity: .6; }
+  .pitrow .pb { display: flex; gap: 5px; } .pitrow .pb button { flex: 1; font-weight: 900; font-size: 14px; padding: 7px 0; border-radius: 10px; border: 3px solid #0a0a1f; background: #fff; color: #0a0a1f; }
+  .pitrow .pb button.sel { background: var(--pink); color: #fff; }
+  .up { color: #14a37a; } .down { color: #d10f2f; }
+  .moneyfab { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); opacity: .94; z-index: 70; background: #0a0a1f; color: var(--yellow); border: 3px solid var(--yellow); border-radius: 999px; padding: 6px 12px; font-family: var(--title); font-size: 16px; box-shadow: 0 4px 0 rgba(0,0,0,.4); }
+  .moneysheet { position: fixed; inset: 0; z-index: 85; background: rgba(10,10,31,.85); padding: 16px; overflow: auto; display: flex; align-items: flex-start; justify-content: center; }
+  .moneysheet .card { width: 100%; max-width: 420px; margin-top: 30px; }
   .nightcard .btn.alt { background: #0a0a1f; color: #fff; border-color: #0a0a1f; }
   .nightcard .payme { background: #0a0a1f; color: #fff; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; text-align: center; }
   .nightcard .payme b { display: block; font-family: var(--title); font-weight: 400; font-size: 34px; color: var(--yellow); }
@@ -326,7 +338,7 @@
   const myNight = () => S.nightMoney && S.nightMoney.players.find(p => p.id === S.youId);
   function meBar() {
     const m = me(); if (!m) return '';
-    if (S.phase === 'lobby' && myNight() && pitOn()) return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc"><small style="font-size:12px;opacity:.7">${S.nightMoney.closed ? 'Gets ' : 'Pit '}</small>${money(myNight().balance)}</div></div>`;
+    if (['lobby', 'gameOver', 'settle'].includes(S.phase) && myNight() && pitOn()) return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc"><small style="font-size:12px;opacity:.7">${S.nightMoney.closed ? 'Gets ' : 'Pit '}</small>${money(myNight().balance)}</div></div>`;
     if (S.phase === 'lobby' && myNight()) return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc"><small style="font-size:12px;opacity:.7">Tonight </small>${smoney(myNight().net)}</div></div>`;
     return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'blackjack' ? (S.me ? bmoney(S.me.stack) : '') : S.game === 'bingo' ? (myTally() && S.settings.price ? (myTally().net >= 0 ? '+' : '') + bmoney(myTally().net) : (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '')) : fmt(m.score)}</div></div>`;
   }
@@ -755,34 +767,55 @@
   // the host pays out at the end of the night. Without one, it's just a running total of each game's buy-ins.
   const pitOn = () => !!(S.nightMoney && S.nightMoney.pit);
   function nightCard() {
-    const n = S.nightMoney, me3 = n && n.players.find(p => p.id === S.youId), g = { racing: '🏇', bingo: '🎱', blackjack: '🃏' };
-    const breakdown = p => Object.entries(p.games).filter(([, v]) => v).map(([k, v]) => `${g[k]} ${smoney(v)}`).join(' · ');
-    // nothing yet: offer the pit
-    if (!n || (!n.pit && !n.players.length)) return `<div class="card nightcard"><div class="lbl">🍲 Tonight's pit</div>
-      <div class="mid" style="font-size:15px;margin-bottom:10px">Everyone puts money in the pit <b>once</b>, every game plays from it, and ${esc((P(S.hostId) || {}).name || 'the host')} pays out at the end of the night.</div>
-      <div class="lbl">Put in (send it to ${esc((P(S.hostId) || {}).name || 'the host')})</div><div class="seg">${[1000, 1500, 2000].map(v => `<button data-pit="${v}">${money(v)}</button>`).join('')}</div></div>`;
-    if (n.closed) return `<div class="card nightcard"><div class="lbl">🏁 The night's over: pay-out</div>
-      ${me3 ? `<div class="payme">You get <b>${money(me3.balance)}</b><small>${me3.pitIn ? `put in ${money(me3.pitIn)} · ` : ''}${me3.balance >= me3.pitIn ? 'up' : 'down'} ${money(Math.abs(me3.balance - me3.pitIn))}</small></div>` : ''}
-      <table class="ntab"><tr><th></th><th>Put in</th><th>Gets</th><th>Up/down</th></tr>
-      ${n.players.map(p => `<tr class="${p.id === S.youId ? 'mine' : ''}"><td>${esc(p.avatar || '')} ${esc(p.name)}</td><td>${money(p.pitIn)}</td><td><b>${money(p.balance)}</b></td><td class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${smoney(p.balance - p.pitIn)}</td></tr>`).join('')}</table>
+    const n = S.nightMoney, hostName = esc((P(S.hostId) || {}).name || 'the host');
+    // first thing on a night: money or just for fun?
+    if (!S.night) return S.isHost ? `<div class="card nightcard modecard"><div class="lbl">Tonight, are we playing for…</div>
+        <div class="modebtns"><button class="btn go" data-night="money">💷 Money</button><button class="btn alt" data-night="fun">🎉 Just for fun</button></div>
+        <div class="mid" style="font-size:14px;margin-top:8px">For money: you enter everyone's pit at the start, every game plays from it, and you pay out at the end. Just for fun: pretend money, nothing counted.</div></div>`
+      : `<div class="card nightcard"><div class="lbl">Tonight</div><div class="mid">Waiting for ${hostName} to choose: money or just for fun?</div></div>`;
+    if (S.fun) return `<div class="card nightcard"><div class="lbl">🎉 Just for fun tonight</div><div class="mid" style="font-size:15px">Pretend money only: nothing's counted and nobody pays anybody.</div>
+      ${S.isHost ? `<button class="link" data-night="money">Switch to playing for money</button>` : ''}</div>`;
+    const rows = (n ? n.players : []).slice();
+    for (const p of S.players) if (!rows.some(r => r.id === p.id) && !p.bot) rows.push({ id: p.id, name: p.name, avatar: p.avatar, pitIn: 0, balance: 0, games: {}, missing: true });
+    if (n && n.closed) {
+      const me3 = n.players.find(p => p.id === S.youId);
+      return `<div class="card nightcard"><div class="lbl">🏁 The night's over: pay-out</div>
+      ${me3 ? `<div class="payme">You get <b>${money(me3.balance)}</b><small>put in ${money(me3.pitIn)} · ${me3.balance >= me3.pitIn ? 'up' : 'down'} ${money(Math.abs(me3.balance - me3.pitIn))}</small></div>` : ''}
+      ${moneyTable(n.players, true)}
       ${S.isHost ? `<div class="mid" style="font-size:14px;margin-top:8px">Pit ${money(n.pitTotal)} in, ${money(n.payout)} to pay out${n.payout !== n.pitTotal ? ` (the bank's ${n.payout < n.pitTotal ? 'up' : 'down'} ${money(Math.abs(n.pitTotal - n.payout))} on blackjack)` : ''}.</div>
         <button class="btn go" id="newNightBtn" style="margin-top:10px">🧹 Paid up: start a new night</button><button class="link" id="reopenBtn">Oops, carry on the night</button>` : ''}</div>`;
-    if (n.pit) return `<div class="card nightcard"><div class="lbl">🍲 Tonight's pit · ${money(n.pitTotal)} in</div>
-      ${me3 && me3.pitIn ? `<div class="payme">Your balance <b>${money(me3.balance)}</b><small>put in ${money(me3.pitIn)} · ${smoney(me3.balance - me3.pitIn)} so far</small></div>
-        <div class="seg">${[500, 1000].map(v => `<button data-pit="${v}">Top up ${money(v)}</button>`).join('')}</div>`
-        : `<div class="mid" style="font-size:15px">You're not in the pit yet. Put in (send it to ${esc((P(S.hostId) || {}).name || 'the host')}):</div><div class="seg" style="margin-top:6px">${[1000, 1500, 2000].map(v => `<button data-pit="${v}">${money(v)}</button>`).join('')}</div>`}
-      <table class="ntab" style="margin-top:10px"><tr><th></th><th>Put in</th><th>Balance</th>${S.isHost ? '<th></th>' : ''}</tr>
-      ${n.players.map(p => `<tr class="${p.id === S.youId ? 'mine' : ''}"><td>${esc(p.avatar || '')} ${esc(p.name)}<div class="ng">${breakdown(p)}</div></td><td>${money(p.pitIn)}</td><td class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</td>${S.isHost ? `<td class="adj"><button data-pitfix="${p.id}:-500">−£5</button><button data-pitfix="${p.id}:500">+£5</button></td>` : ''}</tr>`).join('')}</table>
-      ${S.isHost ? `${S.players.filter(p => !n.players.some(x => x.id === p.id)).length ? `<div class="mid" style="font-size:13px;margin-top:6px">Not in yet: ${S.players.filter(p => !n.players.some(x => x.id === p.id)).map(p => esc(p.name)).join(', ')}</div>` : ''}
-        <button class="btn alt" id="endNightBtn" style="margin-top:10px">🏁 End the night &amp; pay out</button>` : ''}</div>`;
-    return `<div class="card nightcard"><div class="lbl">💷 Tonight's money, all games</div>
-      <table class="ntab"><tr><th></th><th>Put in</th><th>Gets back</th><th>Up/down</th></tr>
-      ${n.players.map(p => `<tr class="${p.id === S.youId ? 'mine' : ''}"><td>${esc(p.avatar || '')} ${esc(p.name)}<div class="ng">${breakdown(p)}</div></td><td>${money(p.paid)}</td><td>${money(p.back)}</td><td class="${p.net > 0 ? 'up' : p.net < 0 ? 'down' : ''}">${smoney(p.net)}</td></tr>`).join('')}</table>
-      ${S.isHost ? `<button class="btn alt" id="resetMoneyBtn" style="margin-top:10px">🧹 Reset tonight's money</button>` : ''}</div>`;
+    }
+    const total = n ? n.pitTotal : 0;
+    if (S.isHost) return `<div class="card nightcard"><div class="lbl">💷 Tonight's pit · ${money(total)} in</div>
+      <div class="mid" style="font-size:14px;margin-bottom:6px">Enter what everyone's put in (they send it to you). Tap again any time for top-ups.</div>
+      ${rows.map(p => `<div class="pitrow ${p.missing ? 'missing' : ''}"><div class="pn">${esc(p.avatar || '')} ${esc(p.name)}<small>${p.missing ? 'not in yet' : `in ${money(p.pitIn)} · now <b class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</b>`}</small></div>
+        <div class="pb">${[1000, 1500, 2000].map(v => `<button data-pitset="${p.id}:${v}" class="${p.pitIn === v ? 'sel' : ''}">${money(v)}</button>`).join('')}<button data-pitfix="${p.id}:-100">−£1</button><button data-pitfix="${p.id}:100">+£1</button></div></div>`).join('')}
+      ${n && n.players.length ? `<button class="btn alt" id="endNightBtn" style="margin-top:10px">🏁 End the night &amp; pay out</button>` : ''}
+      <button class="link" data-night="fun">Switch to just for fun</button></div>`;
+    return `<div class="card nightcard"><div class="lbl">💷 Tonight's pit · ${money(total)} in</div>
+      ${n && n.players.some(p => p.id === S.youId) ? moneyTable(n.players) : `<div class="mid" style="font-size:15px">Send ${hostName} your pit money and they'll put you in.</div>${n ? moneyTable(n.players) : ''}`}</div>`;
+  }
+  function moneyTable(players, payout) {
+    const g = { quiz: '🎤', racing: '🏇', bingo: '🎱', blackjack: '🃏' };
+    return `<table class="ntab"><tr><th></th><th>Put in</th><th>${payout ? 'Gets' : 'Now'}</th><th>Up/down</th></tr>
+      ${players.map(p => `<tr class="${p.id === S.youId ? 'mine' : ''}"><td>${esc(p.avatar || '')} ${esc(p.name)}<div class="ng">${Object.entries(p.games || {}).filter(([, v]) => v).map(([k, v]) => `${g[k] || ''} ${smoney(v)}`).join(' · ')}</div></td><td>${money(p.pitIn)}</td><td><b>${money(p.balance)}</b></td><td class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${smoney(p.balance - p.pitIn)}</td></tr>`).join('')}</table>`;
+  }
+  // the 💷 button: everyone's current totals, any time
+  let showMoney = false;
+  function moneyFab() {
+    if (!S.nightMoney || !S.nightMoney.players.length || showMoney) return '';
+    const mine = S.nightMoney.players.find(p => p.id === S.youId);
+    return `<button class="moneyfab" id="moneyFab">💷${mine ? ` ${money(mine.balance)}` : ''}</button>`;
+  }
+  function moneySheet() {
+    if (!showMoney || !S.nightMoney) return '';
+    return `<div class="moneysheet"><div class="card nightcard"><div class="lbl">💷 Tonight's totals ${S.phase !== 'lobby' ? '<small style="font-weight:600;opacity:.7">(live, this game included)</small>' : ''}</div>${moneyTable(S.nightMoney.players, S.nightMoney.closed)}
+      <button class="btn go" id="moneyClose" style="margin-top:10px">Close</button></div></div>`;
   }
   // "send the host £10" becomes "£10 comes out of your pit" on a pit night
   function stakeLine(amount, what) {
     const host = P(S.hostId), hn = esc(host ? host.name : 'the host');
+    if (S.fun) return `🎉 Just for fun: <b>${money(amount)}</b> of pretend money to play with.`;
     if (!pitOn()) return `Send <b>${hn}</b> <b>${money(amount)}</b> ${what}.`;
     if (S.nightMoney.closed) return `The night's over: see your pay-out below.`;
     if (S.myFunds == null || S.myFunds <= 0) return `You've nothing in the pit. Put some in below to play.`;
@@ -793,7 +826,8 @@
       ${S.isHost ? `<button class="btn go" id="resumeBtn">▶ Carry on</button><button class="link" id="endBtn">End the game</button>` : `<div class="mid">${S.pausedBy === 'tv' ? 'Paused on the telly.' : 'The host has paused the game.'} Hang fire…</div>`}</div>`;
   }
   function render() {
-    const k = keyFor() + '|' + (S && S.paused) + '|' + (S && S.phase === 'lobby' ? JSON.stringify(S.nightMoney) + S.myFunds : '');
+    const k = keyFor() + '|' + (S ? [S.paused, S.night, showMoney, (S.phase === 'lobby' || showMoney) ? JSON.stringify(S.nightMoney) + S.myFunds + JSON.stringify(S.players.map(p => [p.id, p.name, p.avatar])) : '',
+      S.nightMoney ? (S.nightMoney.players.find(p => p.id === S.youId) || {}).balance : ''].join('|') : '');
     if (k === key) return;
     const nmEl = document.getElementById('nm');
     if (nmEl) prof.name = nmEl.value;
@@ -808,13 +842,15 @@
     }
     const numEl = document.getElementById('numIn'), numVal = numEl ? numEl.value : '', numFocus = numEl && document.activeElement === numEl;
     let fn;
-    if (S.game === 'bingo' && !S.paused && !document.querySelector('.pauseov') && bPatch()) { bFlash(); return; }
+    if (S.game === 'bingo' && !S.paused && !showMoney && !document.querySelector('.pauseov') && !document.querySelector('.moneysheet') && bPatch()) { bFlash(); return; }
     if (S.game === 'blackjack') fn = S.phase === 'lobby' ? jLobbyScreen : S.phase === 'gameOver' ? jOverScreen : S.phase === 'betting' ? jBetScreen : jPlayScreen;
     else
     if (S.game === 'bingo') fn = { lobby: bLobbyScreen, cards: bBuyScreen, playing: bPlayScreen, win: bPlayScreen, gameOver: bOverScreen, settle: bSettleScreen }[S.phase];
     else if (S.game === 'racing') fn = { lobby: rLobbyScreen, betting: rBetScreen, race: rRaceScreen, result: rResultScreen, gameOver: rOverScreen }[S.phase];
     else fn = { lobby: lobbyScreen, roundIntro: introScreen, question: controller, reveal: revealScreen, bombExplode: explodeScreen, roundScores: () => scoresScreen(false), gameOver: () => scoresScreen(true) }[S.phase];
-    $app.innerHTML = (fn ? fn() : '') + (S.phase === 'lobby' ? nightCard() : '') + (S.paused && S.phase !== 'lobby' ? pausedOverlay() : '');
+    $app.innerHTML = (S.phase === 'lobby' && !S.night ? nightCard() : '') + (fn ? fn() : '') + (S.phase === 'lobby' && S.night ? nightCard() : '')
+      + (S.paused && S.phase !== 'lobby' ? pausedOverlay() : '') + moneyFab() + moneySheet();
+    document.body.classList.toggle('hasfab', !!(S.nightMoney && S.nightMoney.players.length));
     if (S.game === 'bingo' && ['playing', 'win'].includes(S.phase)) { const cl = document.getElementById('bclaim'); if (cl) cl.dataset.h = bClaimHTML(); bFlash(); }
     const n2 = document.getElementById('numIn'); if (n2 && numVal) { n2.value = numVal; } if (n2 && numFocus) n2.focus();
     if (editing && S.phase !== 'lobby' && S.phase !== 'menu') closeSheet();
@@ -934,7 +970,10 @@
     if (t.id === 'addBot') { conn.send({ type: 'addBot' }); SFX.play('pop'); return; }
     if (t.id === 'pauseBtn') { conn.send({ type: 'pause' }); return; }
     if (t.id === 'resumeBtn') { conn.send({ type: 'resume' }); return; }
-    if (t.dataset.pit) { conn.send({ type: 'pit', add: Number(t.dataset.pit) }); vib(30); return; }
+    if (t.dataset.night) { conn.send({ type: 'setNight', mode: t.dataset.night }); vib(30); return; }
+    if (t.dataset.pitset) { const [id, v] = t.dataset.pitset.split(':'); conn.send({ type: 'pit', id, set: Number(v) }); vib(20); return; }
+    if (t.id === 'moneyFab') { showMoney = true; render(); return; }
+    if (t.id === 'moneyClose') { showMoney = false; render(); return; }
     if (t.dataset.pitfix) { const [id, v] = t.dataset.pitfix.split(':'); conn.send({ type: 'pit', id, add: Number(v) }); return; }
     if (t.id === 'endNightBtn') { if (confirm("End the night? Everyone's balance is frozen and shown as the pay-out.")) conn.send({ type: 'endNight' }); return; }
     if (t.id === 'reopenBtn') { conn.send({ type: 'reopenNight' }); return; }

@@ -20,22 +20,38 @@ const PRIZES = [
 const MAX_CARDS = 3;
 const splitEvenly = (n, k) => { const b = Math.floor(n / k), out = Array(k).fill(b); for (let i = 0; i < n - b * k; i++) out[i]++; return out; };
 // traditional calls, with a few cheekier northern ones
+// the classic calls (said most of the time) ...
 const CALLS = {
   1: "Kelly's eye", 2: 'One little duck', 3: 'Cup of tea', 4: 'Knock at the door', 5: 'Man alive', 6: 'Tom Mix', 7: 'Lucky seven',
-  8: 'Garden gate', 9: "Doctor's orders", 10: "Uncle Gary's den", 11: 'Legs eleven', 12: 'One dozen', 13: 'Unlucky for some', 14: "Valentine's Day",
+  8: 'Garden gate', 9: "Doctor's orders", 10: 'Cock and hen', 11: 'Legs eleven', 12: 'One dozen', 13: 'Unlucky for some', 14: "Valentine's Day",
   15: 'Young and keen', 16: 'Sweet sixteen', 17: 'Dancing queen', 18: 'Coming of age', 19: 'Goodbye teens', 20: 'One score', 21: 'Key of the door',
   22: 'Two little ducks, quack quack', 23: 'Thee and me', 24: 'Two dozen', 25: 'Duck and dive', 26: 'Pick and mix', 27: 'Gateway to heaven',
-  28: 'Overweight, like our kid', 29: 'Rise and shine', 30: 'Dirty Gertie', 31: 'Get up and run', 32: 'Buckle my shoe', 33: 'All the threes, fish, chips and peas',
-  34: 'Ask for more', 35: 'Jump and jive', 36: 'Three dozen', 37: 'More than eleven', 38: 'Christmas cake', 39: 'Steps', 40: 'Naughty forty',
-  41: 'Time for fun', 42: 'Winnie the Pooh', 43: 'Down on your knees', 44: "Droopy drawers, like Grandad's", 45: 'Halfway there', 46: 'Up to tricks',
-  47: 'Four and seven', 48: 'Four dozen', 49: 'PC', 50: "Half a century, Mam's age, allegedly", 51: 'Tweak of the thumb', 52: 'Danny La Rue',
-  53: 'Stuck in the tree', 54: 'Clean the floor', 55: 'Snakes alive', 56: 'Was she worth it?', 57: 'Heinz varieties', 58: 'Make them wait',
-  59: 'Brighton line', 60: 'Five dozen', 61: "Baker's bun", 62: 'Tickety-boo', 63: 'Tickle me', 64: 'Red raw', 65: 'Old age pension',
-  66: 'Clickety click', 67: 'Stairway to heaven', 68: 'Saving grace', 69: 'Either way up, ooh matron', 70: 'Three score and ten', 71: 'Bang on the drum',
-  72: 'Six dozen', 73: 'Queen bee', 74: 'Candy store', 75: 'Strive and strive', 76: 'Trombones', 77: 'Sunset strip', 78: "Heaven's gate",
-  79: 'One more time', 80: 'Gandhi\'s breakfast, eight and nowt', 81: 'Stop and run', 82: 'Straight on through', 83: 'Time for tea', 84: 'Seven dozen',
-  85: 'Staying alive', 86: 'Between the sticks', 87: 'Torquay in Devon', 88: 'Two fat ladies, wobble wobble', 89: 'Nearly there', 90: 'Top of the shop',
+  28: 'In a state', 29: 'Rise and shine', 30: 'Dirty Gertie', 31: 'Get up and run', 32: 'Buckle my shoe', 33: 'Dirty knee', 34: 'Ask for more',
+  35: 'Jump and jive', 36: 'Three dozen', 37: 'More than eleven', 38: 'Christmas cake', 39: 'Steps', 40: 'Naughty forty', 41: 'Time for fun',
+  42: 'Winnie the Pooh', 43: 'Down on your knees', 44: 'Droopy drawers', 45: 'Halfway there', 46: 'Up to tricks', 47: 'Four and seven',
+  48: 'Four dozen', 49: 'PC', 50: 'Half a century', 51: 'Tweak of the thumb', 52: 'Danny La Rue', 53: 'Here comes Herbie', 54: 'Clean the floor',
+  55: 'Snakes alive', 56: 'Was she worth it?', 57: 'Heinz varieties', 58: 'Make them wait', 59: 'Brighton line', 60: 'Five dozen',
+  61: "Baker's bun", 62: 'Tickety-boo', 63: 'Tickle me', 64: 'Red raw', 65: 'Old age pension', 66: 'Clickety click', 67: 'Stairway to heaven',
+  68: 'Saving grace', 69: 'Either way up', 70: 'Three score and ten', 71: 'Bang on the drum', 72: 'Six dozen', 73: 'Queen bee', 74: 'Candy store',
+  75: 'Strive and strive', 76: 'Trombones', 77: 'Sunset strip', 78: "Heaven's gate", 79: 'One more time', 80: "Gandhi's breakfast",
+  81: 'Stop and run', 82: 'Straight on through', 83: 'Time for tea', 84: 'Seven dozen', 85: 'Staying alive', 86: 'Between the sticks',
+  87: 'Torquay in Devon', 88: 'Two fat ladies', 89: 'Nearly there', 90: 'Top of the shop',
 };
+// ... and cheeky ones for the grown-ups, short and sweet (the caller mixes them in)
+const CHEEKY = {
+  1: ['Had my fun'], 2: ['Peek-a-boo'], 3: ['Ménage à three'], 4: ['Pinned to the door'], 5: ['Sex drive', 'Feeling alive'], 6: ['Kinky kicks'],
+  7: ['Seventh heaven'], 8: ['Stayed out late', 'Up for a date'], 9: ['Bottle of wine'], 10: ['Do it again', "Uncle Gary's den"], 11: ['Legs akimbo'],
+  20: ['Getting plenty'], 21: ['Spread the fun'], 22: ['Ooh, me too'], 24: ['Up for more'], 25: ['Strip and dive'], 26: ['Dirty tricks'],
+  27: ['Saucy heaven'], 28: ['Overweight, like our kid', 'Late, late date'], 29: ['Bubbles and wine'], 30: ['Feeling flirty'], 31: ['Fun in the sun'],
+  32: ['Me and you'], 33: ['Fish, chips and peas'], 34: ['Back for more'], 35: ['Hot and alive'], 36: ['Up to tricks'], 37: ['A bit of heaven'],
+  38: ['Up till late'], 39: ['Feeling fine'], 40: ['Life begins, allegedly'], 41: ['Bit of fun'], 42: ['Ooh, you too'], 44: ["Like Grandad's"],
+  45: ['Still alive'], 47: ['Up for heaven'], 48: ["Can't wait"], 49: ['Ooh, divine'], 50: ['Nifty fifty', "Mam's age, allegedly"], 51: ['Still got some'],
+  52: ['Kiss me too'], 53: ['Cheeky wee'], 54: ['Lock the door'], 55: ['Wiggle and jive'], 59: ['Lovely and fine'], 60: ['Sexy sixty'],
+  61: ['Lots of fun'], 65: ['Still got drive'], 66: ['Dirty trick'], 67: ['Made in heaven'], 69: ['Your place or mine?', 'Ooh matron', 'Any way up'],
+  70: ['Still randy'], 72: ['Par for two'], 73: ['Saucy spree'], 74: ['Hit the floor'], 75: ['Hot and alive'], 78: ['Never too late'],
+  80: ['Eight and nowt'], 81: ['Fun at eighty-one'], 83: ['Ooh, cheeky'], 84: ['Give it more'], 88: ['Wobble wobble'], 89: ["Almost there, don't stop!"],
+};
+const callFor = n => (CHEEKY[n] && Math.random() < 0.45 ? CHEEKY[n][Math.floor(Math.random() * CHEEKY[n].length)] : CALLS[n]);
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -185,7 +201,7 @@ class BingoGame {
     if (this.phase !== 'playing') return;
     if (!this.bag.length) { this.schedule(T.tail, () => this.gameOver()); return this.changed(); }
     const n = this.bag.shift();
-    this.called.push(n);
+    this.called.push(n); this.callText = callFor(n);
     this.falseCall = null;
     this.checkSleepers();
     this.schedule(Math.round(this.settings.speed * SCALE), () => this.draw());
@@ -321,7 +337,7 @@ class BingoGame {
     const v = {
       game: 'bingo', phase: this.phase, settings: this.settings, paused: !!this.paused,
       remainingMs: this.deadline ? Math.max(0, this.deadline - this.now()) : null, totalMs: this.deadlineTotal,
-      called: this.called, last: this.called[this.called.length - 1] || null, call: this.called.length ? CALLS[this.called[this.called.length - 1]] : null,
+      called: this.called, last: this.called[this.called.length - 1] || null, call: this.called.length ? (this.callText || CALLS[this.called[this.called.length - 1]]) : null,
       prize: PRIZES[Math.min(this.prize, PRIZES.length - 1)], prizes: PRIZES, winners: this.winners, lastWin: this.lastWin,
       falseCall: this.falseCall, sleeper: this.sleeper, pot: this.pot, prizeMoney: this.prizeMoney, maxCards: MAX_CARDS,
       gameNum: this.night ? this.night.games : 0, tally, refunded: this.refunded || 0,
@@ -347,4 +363,4 @@ class BingoGame {
   }
 }
 
-module.exports = { BingoGame, makeTicket, CALLS, PRIZES };
+module.exports = { BingoGame, makeTicket, CALLS, CHEEKY, PRIZES };

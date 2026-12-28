@@ -285,6 +285,13 @@
   /* "End the game?" box for the remote's Back button */
   #nightpanel { position: absolute; left: calc(var(--u)*3.2); bottom: calc(var(--u)*1.2); width: calc(var(--u)*30); z-index: 50; background: rgba(10,10,31,.88); color: #fff; border: calc(var(--u)*.22) solid var(--yellow); border-radius: calc(var(--u)*1.2); padding: calc(var(--u)*.7) calc(var(--u)*1.1); }
   #nightpanel[hidden] { display: none; }
+  #pitticker { position: absolute; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: calc(var(--u)*.4) calc(var(--u)*1.6);
+    background: rgba(10,10,31,.94); border-top: calc(var(--u)*.22) solid var(--yellow); color: #fff; padding: calc(var(--u)*.6) calc(var(--u)*2); font-size: calc(var(--u)*1.55); font-weight: 800; }
+  #pitticker[hidden] { display: none; }
+  #pitticker b { color: var(--yellow); font-family: var(--title); font-weight: 400; text-transform: uppercase; }
+  #pitticker i { font-style: normal; font-family: var(--title); font-weight: 400; font-size: calc(var(--u)*1.8); margin-left: calc(var(--u)*.3); }
+  #pitticker .up { color: #2bd9a5; } #pitticker .down { color: #ff6b81; }
+  body.hasticker #screen { padding-bottom: calc(var(--u)*4.5); }
   #nightpanel.full { left: 50%; top: 50%; bottom: auto; width: auto; min-width: calc(var(--u)*70); transform: translate(-50%,-50%); z-index: 150; padding: calc(var(--u)*2) calc(var(--u)*3); background: rgba(10,10,31,.96); }
   #nightpanel.full .settle { margin-top: calc(var(--u)*1); }
   body.hasnight .join { transform: scale(.76); transform-origin: top center; }
@@ -552,6 +559,7 @@
   <div id="danger"></div>
   <div id="fx"></div>
   <div id="nightpanel" hidden></div>
+  <div id="pitticker" hidden></div>
   <div id="pausebox" hidden></div>
   <div id="endbox" hidden></div>
   <div class="conn" id="conn">Connecting…</div>
@@ -1359,7 +1367,13 @@
   const pitNight = () => !!(S && S.nightMoney && S.nightMoney.pit);
   const $night = document.getElementById('nightpanel');
   function showNight() {
-    const n = S && S.phase === 'lobby' && S.nightMoney;
+    showTicker();
+    const lobby = S && S.phase === 'lobby', n = lobby && S.nightMoney;
+    // before anything's chosen, or a fun night, or a money night with nobody in the pit yet
+    const note = lobby && (!S.night ? '<h3>💷 or 🎉?</h3><div class="nr">The host is choosing on their phone: money or just for fun?</div>'
+      : S.fun ? '<h3>🎉 Just for fun tonight</h3><div class="nr">Pretend money only: nothing counted.</div>'
+      : !n ? '<h3>💷 Playing for money</h3><div class="nr">The host is putting everyone in the pit…</div>' : '');
+    if (note) { $night.hidden = false; $night.classList.remove('full'); document.body.classList.add('hasnight'); if ($night.dataset.h !== note) { $night.innerHTML = note; $night.dataset.h = note; } return; }
     $night.hidden = !n; document.body.classList.toggle('hasnight', !!n); if (!n) return;
     const sm = p => (p > 0 ? '+' : p < 0 ? '−' : '±') + money(Math.abs(p)), g = { racing: '🏇', bingo: '🎱', blackjack: '🃏' };
     $night.classList.toggle('full', !!n.closed);
@@ -1375,6 +1389,18 @@
       html = `<h3>🍲 Tonight's pit · ${money(n.pitTotal)} in</h3><div class="grid">${n.players.slice(0, 8).map(p => `<div class="nr">${head(p)}<span class="n">${esc(p.name)}</span><b class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</b></div>`).join('')}</div>`;
     } else html = `<h3>💷 Tonight's money · all games</h3><div class="grid">${n.players.slice(0, 8).map(p => `<div class="nr">${head(p)}<span class="n">${esc(p.name)}</span><b class="${p.net > 0 ? 'up' : p.net < 0 ? 'down' : ''}">${sm(p.net)}</b></div>`).join('')}</div>`;
     if ($night.dataset.h !== html) { $night.innerHTML = html; $night.dataset.h = html; }
+  }
+
+  // ---------- everyone's totals along the bottom at the end of every game ----------
+  const $tick = document.getElementById('pitticker');
+  function showTicker() {
+    const over = S && ['gameOver', 'settle'].includes(S.phase);
+    const n = over && S.nightMoney && S.nightMoney.pit && S.nightMoney;
+    let html = '';
+    if (n) html = `<b>💷 Tonight's pit</b>${n.players.map(p => `<span>${esc(p.avatar || '')} ${esc(p.name)} <i class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</i></span>`).join('')}`;
+    else if (over && S.fun && S.game !== 'quiz') html = '<b>🎉 Just for fun tonight: pretend money, nobody pays anybody</b>';
+    $tick.hidden = !html; document.body.classList.toggle('hasticker', !!html);
+    if (html && $tick.dataset.h !== html) { $tick.innerHTML = html; $tick.dataset.h = html; }
   }
 
   // ---------- paused ----------
