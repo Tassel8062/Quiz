@@ -1002,7 +1002,7 @@
     return `<div class="lobby rlobby">
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
       <div class="lright">${gameTabs()}<div class="title y" style="font-size:calc(var(--u)*8)">Derby<br><span style="color:#fff">Day!</span> 🏇</div>
-        <div class="bubble rules">Everyone puts <b>${money(st.buyIn)}</b> in the kitty. Each race, everyone bets <b>${money(st.stake)}</b> on the horse they fancy.
+        <div class="bubble rules">${potNight() ? `Everyone bets from their pot money: <b>${money(st.races * st.stake)}</b> each, enough for every race.` : `Everyone puts <b>${money(st.buyIn)}</b> in the kitty.`} Each race, everyone bets <b>${money(st.stake)}</b> on the horse they fancy.
           All the bets go into <b>one pot</b> and whoever backed the winner <b>shares it</b>. Nobody backed it? The pot <b>rolls over</b>! ${st.races} races, then we settle up.</div>
         <div class="money" style="justify-content:flex-start">${chips || '<span class="hint">Nobody here yet…</span>'}</div>
         ${last}

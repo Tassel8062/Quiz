@@ -116,6 +116,8 @@
   .pitrow { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-top: 1px solid rgba(10,10,31,.12); }
   .pitrow .pn { font-weight: 900; } .pitrow .pn small { display: block; font-weight: 600; font-size: 12px; opacity: .75; }
   .pitrow.missing .pn { opacity: .6; }
+  .pitrow.orphan { background: rgba(255,45,85,.08); border-radius: 10px; padding: 8px; } .pitrow .gone { font-size: 11px; background: var(--pink); color: #fff; border-radius: 6px; padding: 1px 6px; vertical-align: middle; }
+  .pitrow.orphan .pb button { font-size: 12px; padding: 7px 4px; }
   .pitrow .pb { display: flex; gap: 5px; } .pitrow .pb button { flex: 1; font-weight: 900; font-size: 14px; padding: 7px 0; border-radius: 10px; border: 3px solid #0a0a1f; background: #fff; color: #0a0a1f; }
   .pitrow .pb button.sel { background: var(--pink); color: #fff; }
   .up { color: #14a37a; } .down { color: #d10f2f; }
@@ -497,7 +499,7 @@
           <div class="lbl">Everyone bets, each race</div>${seg('stake', [20, 50, 100], money)}
           <div style="height:12px"></div><div class="lbl">Races</div>${seg('races', [5, 6, 8, 10], v => v)}
           <div style="height:12px"></div><div class="lbl">Betting money each (the most anyone can lose)</div>${seg('buyIn', [200, 300, 500, 1000], money)}
-          <div class="mid" style="margin-top:12px;font-size:15px">Collect <b>${money(r.buyIn)}</b> from each player before you start. If nobody backs the winner, the pot rolls over. The game works out what to send everyone back at the end.</div>${potOn() ? `<div class="mid" style="margin-top:8px;font-size:14px;color:var(--pink)">💰 Pot night: each player plays with up to ${bmoney(r.buyIn)} of their pot money (or whatever they've got left), and it all goes back into their balance. Nothing to collect.</div>` : ''}</div>
+          <div class="mid" style="margin-top:12px;font-size:15px">Collect <b>${money(r.buyIn)}</b> from each player before you start. If nobody backs the winner, the pot rolls over. The game works out what to send everyone back at the end.</div>${potOn() ? `<div class="mid" style="margin-top:8px;font-size:14px;color:var(--pink)">💰 Pot night: everyone gets ${bmoney(r.races * r.stake)} of their pot money to bet with, enough for a bet on every race (or whatever they've got left), and it all goes back into their balance. The betting money setting above doesn't apply. Nothing to collect.</div>` : ''}</div>
         <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
         <div style="height:12px"></div><button class="btn go" id="rStartBtn">They're off! Start</button>
@@ -800,7 +802,7 @@
     const roll = n && n.rollover ? `<div class="mid" style="font-size:13px;margin-top:6px">🎰 Blackjack rollover: <b>${money(n.rollover)}</b> waiting for the next winner</div>` : '';
     if (S.isHost) return `<div class="card nightcard"><div class="lbl">💰 Tonight's pot · ${money(total)} in</div>
       <div class="mid" style="font-size:14px;margin-bottom:6px">Enter what everyone's put in the pot (they give it to you). Tap again any time for top-ups.</div>
-      ${rows.map(p => `<div class="pitrow ${p.missing ? 'missing' : ''}"><div class="pn">${medal(p) ? medal(p) + ' ' : esc(p.avatar || '') + ' '}${esc(p.name)}<small>${p.missing ? 'not in yet' : `in ${money(p.pitIn)} · now <b class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</b>`}</small></div>
+      ${rows.map(p => orphan(p) ? orphanRow(p) : `<div class="pitrow ${p.missing ? 'missing' : ''}"><div class="pn">${medal(p) ? medal(p) + ' ' : esc(p.avatar || '') + ' '}${esc(p.name)}<small>${p.missing ? 'not in yet' : `in ${money(p.pitIn)} · now <b class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</b>`}</small></div>
         <div class="pb">${[1000, 1500, 2000].map(v => `<button data-pitset="${p.id}:${v}" class="${p.pitIn === v ? 'sel' : ''}">${money(v)}</button>`).join('')}<button data-pitfix="${p.id}:-100">−£1</button><button data-pitfix="${p.id}:100">+£1</button></div></div>`).join('')}
       ${n ? `<div class="lbl" style="margin-top:10px">🏆 End of the night</div>
       <div class="splitbtns">${n.splits.map(k => `<button data-split="${k}" class="${n.split === k ? 'sel' : ''}">${k === 'keep' ? 'Keep balances' : k.replace(/\//g, ' / ')}</button>`).join('')}</div>
@@ -810,6 +812,14 @@
     return `<div class="card nightcard"><div class="lbl">💰 Tonight's pot · ${money(total)} in</div>
       ${n && n.players.some(p => p.id === S.youId) ? moneyTable(n.players) : `<div class="mid" style="font-size:15px">Give ${hostName} your pot money and they'll put you in.</div>${n ? moneyTable(n.players) : ''}`}
       ${n ? `<div class="mid" style="font-size:13px;margin-top:6px">🏆 ${cuts}</div>${ifNow(n)}${roll}` : ''}</div>`;
+  }
+  // an entry in tonight's pot for someone who's not in the game any more (usually the same person, reconnected)
+  const orphan = p => !p.missing && !S.players.some(x => x.id === p.id);
+  function orphanRow(p) {
+    const here = S.players.filter(x => !x.bot), same = here.filter(x => x.name.toLowerCase() === p.name.toLowerCase()), played = p.paid || p.back;
+    const targets = same.length ? same : here;
+    return `<div class="pitrow orphan"><div class="pn">${esc(p.avatar || '')} ${esc(p.name)} <span class="gone">not here</span><small>in ${money(p.pitIn)} · now ${money(p.balance)}${same.length ? ' · looks like a duplicate' : ''}</small></div>
+      <div class="pb">${targets.slice(0, 4).map(t => `<button data-merge="${p.id}:${t.id}">Merge into ${esc(t.name)}${same.length ? ' (here)' : ''}</button>`).join('')}${played ? '' : `<button data-rmwallet="${p.id}">Remove</button>`}</div></div>`;
   }
   // "if we stopped now": who'd get what
   function ifNow(n) {
@@ -996,6 +1006,8 @@
     if (t.id === 'resumeBtn') { conn.send({ type: 'resume' }); return; }
     if (t.dataset.night) { conn.send({ type: 'setNight', mode: t.dataset.night }); vib(30); return; }
     if (t.dataset.pitset) { const [id, v] = t.dataset.pitset.split(':'); conn.send({ type: 'pit', id, set: Number(v) }); vib(20); return; }
+    if (t.dataset.merge) { const [from, to] = t.dataset.merge.split(':'); if (confirm('Merge these into one player? Their games\' money is combined; if both have a pot amount, the player who\'s here keeps theirs.')) conn.send({ type: 'mergeWallet', from, to }); return; }
+    if (t.dataset.rmwallet) { conn.send({ type: 'removeWallet', id: t.dataset.rmwallet }); return; }
     if (t.dataset.split) { conn.send({ type: 'setSplit', split: t.dataset.split }); return; }
     if (t.id === 'moneyFab') { showMoney = true; render(); return; }
     if (t.id === 'moneyClose') { showMoney = false; render(); return; }

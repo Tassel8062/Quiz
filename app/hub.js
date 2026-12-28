@@ -24,6 +24,7 @@ function shareOut(rows, pot, split) {
   const out = new Map(rows.map(r => [r.id, { gets: pct ? 0 : r.balance, place: null }]));
   const ranked = rows.filter(r => r.pitIn > 0).sort((a, b) => (b.balance - b.pitIn) - (a.balance - a.pitIn));
   // places (1st, 2nd, =3rd…) by up/down
+  if (ranked.every(r => r.balance === r.pitIn)) return pct ? evenOut(rows, pot, out) : out;
   ranked.forEach((r, i) => { const prev = ranked[i - 1]; out.get(r.id).place = prev && prev.balance - prev.pitIn === r.balance - r.pitIn ? out.get(prev.id).place : i + 1; });
   if (!pct || !ranked.length) return out;
   const n = Math.min(3, ranked.length), w = pct.slice(0, n), tot = w.reduce((s, x) => s + x, 0);
@@ -35,6 +36,12 @@ function shareOut(rows, pot, split) {
     for (let q = i; q <= j; q++) out.get(ranked[q].id).gets = each + (q === i ? share - each * k : 0);
     i = j + 1;
   }
+  return out;
+}
+
+// nobody's up or down yet: no places, and the pot would go back evenly
+function evenOut(rows, pot, out) {
+  const r = rows.filter(x => x.pitIn > 0); r.forEach(x => { out.get(x.id).gets = x.pitIn; });
   return out;
 }
 
@@ -79,15 +86,20 @@ class Hub {
   // Every money game reports what each player has put in and what they'd get back. Each game (or bingo night)
   // is one "session"; the night's total is the sum of every session, saved to disk so a restart keeps it.
   loadLedger() {
-    try { const d = JSON.parse(fs.readFileSync(this.ledgerFile, 'utf8')); if (d && d.sessions) return { since: d.since, sessions: d.sessions, cleared: d.cleared || [], wallets: d.wallets || {}, closed: d.closed || null, night: d.night || null, split: d.split || DEFAULT_SPLIT, rollover: d.rollover || 0 }; } catch (e) {}
+    try { const d = JSON.parse(fs.readFileSync(this.ledgerFile, 'utf8')); if (d && d.sessions) return { since: d.since, sessions: d.sessions, cleared: d.cleared || [], wallets: d.wallets || {}, closed: d.closed || null, night: d.night || null, aliases: d.aliases || {}, split: d.split || DEFAULT_SPLIT, rollover: d.rollover || 0 }; } catch (e) {}
     return { since: new Date().toISOString(), sessions: {}, cleared: [], wallets: {}, closed: null, night: null, split: DEFAULT_SPLIT, rollover: 0 };
   }
   saveLedger() {
     clearTimeout(this.ledgerTimer);
-    this.ledgerTimer = setTimeout(() => {
-      try { fs.writeFileSync(this.ledgerFile + '.tmp', JSON.stringify(this.ledger, null, 1)); fs.renameSync(this.ledgerFile + '.tmp', this.ledgerFile); }
-      catch (e) { console.error('Could not save the night\'s money:', e.message); }
-    }, 500);
+    this.ledgerDirty = true;
+    this.ledgerTimer = setTimeout(() => this.flushLedger(), 500);
+  }
+  // write it now (also on shut-down, so an update never loses the last change)
+  flushLedger() {
+    clearTimeout(this.ledgerTimer);
+    if (!this.ledgerDirty) return;
+    try { fs.writeFileSync(this.ledgerFile + '.tmp', JSON.stringify(this.ledger, null, 1)); fs.renameSync(this.ledgerFile + '.tmp', this.ledgerFile); this.ledgerDirty = false; }
+    catch (e) { console.error('Could not save the night\'s money:', e.message); }
   }
   trackMoney() {
     if (!this.ledger || this.ledger.night !== 'money') return; // just for fun: nothing's counted
@@ -95,7 +107,8 @@ class Hub {
     for (const [id, g] of [['quiz', this.quiz], ['racing', this.racing], ['bingo', this.bingo], ['blackjack', this.blackjack]]) {
       if (!g || !g.sessionId || this.ledger.cleared.includes(g.sessionId) || !g.money) continue;
       const rows = g.money(); if (!rows.length) continue;
-      const players = {}; for (const r of rows) players[r.id] = { name: r.name, avatar: r.avatar, colour: r.colour, paid: r.paid, back: r.back };
+      const players = {}, al = this.ledger.aliases || {};
+      for (const r of rows) { const id = al[r.id] || r.id, x = players[id]; if (x) { x.paid += r.paid; x.back += r.back; } else players[id] = { name: r.name, avatar: r.avatar, colour: r.colour, paid: r.paid, back: r.back }; }
       const json = JSON.stringify(players), cur = this.ledger.sessions[g.sessionId];
       if (cur && cur.json === json) continue;
       this.ledger.sessions[g.sessionId] = { game: id, at: cur ? cur.at : new Date().toISOString(), players, json };
@@ -169,7 +182,54 @@ class Hub {
     this.onChange();
   }
 
-  join(m) { return this.quiz.join(m); }
+  // joining: if your name matches someone in tonight's pot who isn't here any more (the server was updated, or a
+  // phone lost its sign-in), you carry on as them rather than turning up as a second you
+  join(m) {
+    const before = new Set(this.players.map(p => p.id));
+    const r = this.quiz.join(m);
+    if (r.player && !before.has(r.player.id) && this.night === 'money') {
+      const old = this.orphanFor(r.player.name);
+      if (old) r.player.id = old;
+    }
+    return r;
+  }
+  ledgerIds() {
+    const ids = new Map();
+    for (const s of Object.values(this.ledger.sessions)) for (const [id, x] of Object.entries(s.players)) ids.set(id, x.name);
+    for (const [id, w] of Object.entries(this.ledger.wallets)) ids.set(id, w.name);
+    return ids;
+  }
+  orphanFor(name) {
+    const here = new Set(this.players.map(p => p.id)), nm = String(name || '').toLowerCase();
+    const c = [...this.ledgerIds()].filter(([id, n]) => !here.has(id) && String(n).toLowerCase() === nm).map(([id]) => id);
+    return c.find(id => this.ledger.wallets[id]) || c[0] || null;
+  }
+  // the host tidies up the pot: an old entry for someone who's not here gets merged into the player who is
+  // (keeping their games' money), or removed if it never played a game
+  mergeWallet(who, from, to) {
+    if (!this.allowed(who) || this.ledger.closed || !this.idle() || from === to) return;
+    if (this.players.some(p => p.id === from) || !this.players.some(p => p.id === to && !p.bot)) return;
+    const L = this.ledger;
+    for (const s of Object.values(L.sessions)) {
+      const a = s.players[from]; if (!a) continue;
+      const b = s.players[to];
+      if (b) { b.paid += a.paid; b.back += a.back; } else s.players[to] = a;
+      delete s.players[from]; s.json = null;
+    }
+    const wf = L.wallets[from], p = this.players.find(x => x.id === to);
+    if (wf) {
+      const wt = L.wallets[to] || (L.wallets[to] = { name: p.name, avatar: p.avatar, colour: p.colour, pitIn: 0, at: wf.at });
+      if (!wt.pitIn) wt.pitIn = wf.pitIn; // if both had money entered, the one who's here keeps theirs (check it after)
+      delete L.wallets[from];
+    }
+    (L.aliases || (L.aliases = {}))[from] = to;
+    this.saveLedger(); this.onChange();
+  }
+  removeWallet(who, id) {
+    if (!this.allowed(who) || this.ledger.closed || this.players.some(p => p.id === id)) return;
+    if (Object.values(this.ledger.sessions).some(s => s.players[id])) return; // played games: merge instead
+    delete this.ledger.wallets[id]; this.saveLedger(); this.onChange();
+  }
   setConnected(id, v) { this.quiz.setConnected(id, v); if (this.mode !== 'quiz') this.active.setConnected(id, v); }
   kick(by, id) { const p = this.quiz.kick(by, id); if (p) this.racing.onGone(p.id); return p; }
   leave(id) { this.quiz.leave(id); this.racing.onGone(id); }

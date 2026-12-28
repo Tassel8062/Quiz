@@ -104,7 +104,9 @@ class RacingGame {
   account(p) {
     let a = this.bank.get(p.id);
     if (!a) {
-      const f = this.funds(p.id), amt = f == null ? this.settings.buyIn : Math.min(this.settings.buyIn, f);
+      // on a pot night you get enough betting money for a bet on every race (the most you can lose anyway),
+      // as long as it's in your pot balance; otherwise it's the buy-in collected for the kitty
+      const f = this.funds(p.id), amt = f == null ? this.settings.buyIn : Math.min(this.potStake(), f);
       if (amt < this.settings.stake) return null; // not enough left in the pit for a single bet
       a = { id: p.id, name: p.name, avatar: p.avatar, colour: p.colour, paid: amt, balance: amt };
       this.bank.set(p.id, a);
@@ -112,6 +114,7 @@ class RacingGame {
     a.name = p.name; a.avatar = p.avatar; a.colour = p.colour;
     return a;
   }
+  potStake() { return this.settings.races * this.settings.stake; }
   // anyone who's turned up since the last race buys in now
   buyInNewcomers() {
     this.joinedLate = [];

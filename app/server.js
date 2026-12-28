@@ -75,6 +75,8 @@ QRCode.toString(JOIN_URL, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', c
 const clients = new Set(); // {ws, role, playerId}
 let tvDiag = null; // the TV's latest sound report
 const hub = new Hub({ getQuestions: allQuestions, onChange: () => broadcast(), dataDir: DATA_DIR });
+// save tonight's money before the container stops (an update restarts it)
+for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => { try { hub.flushLedger(); } catch (e) {} process.exit(0); });
 
 let pending = false;
 // changes whenever the app is updated, so open phones and the TV reload themselves onto the new version
@@ -266,6 +268,8 @@ wss.on('connection', (ws, req) => {
       case 'reopenNight': if (who) hub.reopenNight(who); break;
       case 'setNight': if (who) hub.setNight(who, m.mode); break;
       case 'setSplit': if (who) hub.setSplit(who, m.split); break;
+      case 'mergeWallet': if (who) hub.mergeWallet(who, m.from, m.to); break;
+      case 'removeWallet': if (who) hub.removeWallet(who, m.id); break;
       case 'kick': {
         if (!c.playerId) return;
         const gone = hub.kick(c.playerId, m.id);
