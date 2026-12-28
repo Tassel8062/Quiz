@@ -92,7 +92,7 @@ Casino-style blackjack against a computer dealer, with **the host as the bank**.
 
 ## Stakes: making the pot last the night
 
-The defaults are set for a **2 to 3 hour game night in the pot** (about three rounds of all four games), worked out by simulating thousands of nights:
+The defaults are set for a **2 to 3 hour game night with £10 each in the pot** (about three rounds of all four games), worked out by simulating thousands of nights:
 
 | Game | Default stake | Most one game can take |
 |---|---|---|
