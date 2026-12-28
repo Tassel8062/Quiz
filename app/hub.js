@@ -12,8 +12,31 @@ const GAMES = [
   { id: 'quiz', name: 'Quiz Showdown', emoji: '🎤', tagline: 'Buzz in, beat the bomb, win the crown' },
   { id: 'racing', name: 'Derby Day', emoji: '🏇', tagline: 'Back a horse, share the pot, settle up at the end' },
   { id: 'bingo', name: 'Eyes Down Bingo', emoji: '🎱', tagline: 'Balls on the telly, dab your card, shout house' },
-  { id: 'blackjack', name: 'Blackpool Blackjack', emoji: '🃏', tagline: 'Beat the dealer to 21, the host is the bank' },
+  { id: 'blackjack', name: 'Blackpool Blackjack', emoji: '🃏', tagline: 'Beat the dealer to 21; what the dealer wins rolls over' },
 ];
+
+// the end of a money night: the top three share the whole pot (or everyone just keeps their balance)
+const SPLITS = { '50/30/20': [50, 30, 20], '60/30/10': [60, 30, 10], '70/20/10': [70, 20, 10], keep: null };
+const DEFAULT_SPLIT = '50/30/20';
+// share the pot by finishing place; players level on up/down share their places' cut equally; odd pence go to the top
+function shareOut(rows, pot, split) {
+  const pct = SPLITS[split];
+  const out = new Map(rows.map(r => [r.id, { gets: pct ? 0 : r.balance, place: null }]));
+  const ranked = rows.filter(r => r.pitIn > 0).sort((a, b) => (b.balance - b.pitIn) - (a.balance - a.pitIn));
+  // places (1st, 2nd, =3rd…) by up/down
+  ranked.forEach((r, i) => { const prev = ranked[i - 1]; out.get(r.id).place = prev && prev.balance - prev.pitIn === r.balance - r.pitIn ? out.get(prev.id).place : i + 1; });
+  if (!pct || !ranked.length) return out;
+  const n = Math.min(3, ranked.length), w = pct.slice(0, n), tot = w.reduce((s, x) => s + x, 0);
+  const cut = w.map(x => Math.floor(pot * x / tot));
+  cut[0] += pot - cut.reduce((s, x) => s + x, 0);
+  for (let i = 0; i < ranked.length;) {
+    let j = i; while (j + 1 < ranked.length && ranked[j + 1].balance - ranked[j + 1].pitIn === ranked[i].balance - ranked[i].pitIn) j++;
+    const share = cut.slice(i, j + 1).reduce((s, x) => s + x, 0), k = j - i + 1, each = Math.floor(share / k);
+    for (let q = i; q <= j; q++) out.get(ranked[q].id).gets = each + (q === i ? share - each * k : 0);
+    i = j + 1;
+  }
+  return out;
+}
 
 class Hub {
   constructor({ getQuestions, onChange: notify, dataDir }) {
@@ -30,7 +53,11 @@ class Hub {
     this.quiz = new Game({ getQuestions, onChange, registry: this.registry, clock, funds });
     this.racing = new RacingGame({ registry: this.registry, onChange, dataDir, clock, funds });
     this.bingo = new BingoGame({ registry: this.registry, onChange, dataDir, clock, funds });
-    this.blackjack = new BlackjackGame({ registry: this.registry, onChange, dataDir, clock, funds });
+    // the dealer's rollover lasts the whole night (a fun night keeps its own pretend one)
+    this.funRoll = 0;
+    const rollover = { get: () => (this.night === 'money' ? this.ledger.rollover || 0 : this.funRoll),
+      set: v => { if (this.night === 'money') { this.ledger.rollover = v; this.saveLedger(); } else this.funRoll = v; } };
+    this.blackjack = new BlackjackGame({ registry: this.registry, onChange, dataDir, clock, funds, rollover });
     this.mode = 'quiz';
     this.quiz.resetToLobby();
   }
@@ -52,8 +79,8 @@ class Hub {
   // Every money game reports what each player has put in and what they'd get back. Each game (or bingo night)
   // is one "session"; the night's total is the sum of every session, saved to disk so a restart keeps it.
   loadLedger() {
-    try { const d = JSON.parse(fs.readFileSync(this.ledgerFile, 'utf8')); if (d && d.sessions) return { since: d.since, sessions: d.sessions, cleared: d.cleared || [], wallets: d.wallets || {}, closed: d.closed || null, night: d.night || null }; } catch (e) {}
-    return { since: new Date().toISOString(), sessions: {}, cleared: [], wallets: {}, closed: null, night: null };
+    try { const d = JSON.parse(fs.readFileSync(this.ledgerFile, 'utf8')); if (d && d.sessions) return { since: d.since, sessions: d.sessions, cleared: d.cleared || [], wallets: d.wallets || {}, closed: d.closed || null, night: d.night || null, split: d.split || DEFAULT_SPLIT, rollover: d.rollover || 0 }; } catch (e) {}
+    return { since: new Date().toISOString(), sessions: {}, cleared: [], wallets: {}, closed: null, night: null, split: DEFAULT_SPLIT, rollover: 0 };
   }
   saveLedger() {
     clearTimeout(this.ledgerTimer);
@@ -108,6 +135,10 @@ class Hub {
     this.ledger.closed = { at: new Date().toISOString() };
     this.saveLedger(); this.onChange();
   }
+  setSplit(who, split) {
+    if (!this.allowed(who) || !(split in SPLITS) || this.ledger.closed) return;
+    this.ledger.split = split; this.saveLedger(); this.onChange();
+  }
   reopenNight(who) { if (!this.allowed(who) || !this.ledger.closed) return; this.ledger.closed = null; this.saveLedger(); this.onChange(); }
 
   moneyTotals() {
@@ -132,7 +163,8 @@ class Hub {
       if (g.sessionId) this.ledger.cleared.push(g.sessionId);
       g.last = null; try { fs.unlinkSync(g.file); } catch (e) {}
     }
-    this.ledger = { since: new Date().toISOString(), sessions: {}, cleared: this.ledger.cleared.slice(-50), wallets: {}, closed: null, night: null };
+    this.ledger = { since: new Date().toISOString(), sessions: {}, cleared: this.ledger.cleared.slice(-50), wallets: {}, closed: null, night: null, split: this.ledger.split || DEFAULT_SPLIT, rollover: 0 };
+    this.funRoll = 0;
     this.saveLedger();
     this.onChange();
   }
@@ -181,7 +213,13 @@ class Hub {
     const totals = this.moneyTotals();
     v.night = this.night; v.fun = this.night === 'fun';
     v.nightMoney = this.night === 'money' && totals.length ? { since: this.ledger.since, players: totals, pit: this.pitOn, closed: !!this.ledger.closed,
-      pitTotal: totals.reduce((s, t) => s + t.pitIn, 0), payout: totals.reduce((s, t) => s + t.balance, 0) } : null;
+      pitTotal: totals.reduce((s, t) => s + t.pitIn, 0), split: this.ledger.split || DEFAULT_SPLIT, splits: Object.keys(SPLITS), rollover: this.ledger.rollover || 0 } : null;
+    if (v.nightMoney) {
+      // what everyone would get if the night ended now (top three share the pot, or everyone keeps their balance)
+      const sh = shareOut(totals, v.nightMoney.pitTotal, this.pitOn ? v.nightMoney.split : 'keep');
+      for (const t of totals) Object.assign(t, sh.get(t.id));
+      v.nightMoney.payout = totals.reduce((s, t) => s + t.gets, 0);
+    }
     if (forId && this.pitOn) v.myFunds = this.funds(forId);
     if (forId) {
       v.youId = forId;
@@ -192,4 +230,4 @@ class Hub {
   }
 }
 
-module.exports = { Hub, GAMES };
+module.exports = { Hub, GAMES, shareOut, SPLITS };

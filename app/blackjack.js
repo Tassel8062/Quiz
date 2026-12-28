@@ -27,8 +27,12 @@ function score(cards) {
 const isBJ = cards => cards.length === 2 && score(cards).total === 21;
 
 class BlackjackGame {
-  constructor({ registry, onChange, dataDir, clock, funds }) {
+  constructor({ registry, onChange, dataDir, clock, funds, rollover }) {
     this.clock = clock || new Clock();
+    // the dealer's rollover: whatever the dealer wins on a hand goes in, and the next hand's winners scoop it
+    // (kept by the hub for the whole night, so it carries over to the next game of blackjack)
+    let mem = 0;
+    this.roll = rollover || { get: () => mem, set: v => { mem = v; } };
     this.funds = funds || (() => null); // tonight's pit: what a player can still stake (null = no pit)
     this.registry = registry;
     this.onChange = onChange;
@@ -122,7 +126,7 @@ class BlackjackGame {
     this.phase = 'betting';
     this.dealer = []; this.reveal = false; this.msg = null;
     for (const a of this.bank.values()) {
-      a.hands = []; a.ready = false; a.last = null;
+      a.hands = []; a.ready = false; a.last = null; a.rollo = 0;
       // same bet as last time by default (if you can still afford it)
       a.bet = a.sitOut || !this.canPlay(a) ? 0 : Math.min(a.stack, Math.max(this.settings.minBet, a.lastBet || this.settings.minBet));
       if (a.bet > a.stack) a.bet = 0;
@@ -250,11 +254,28 @@ class BlackjackGame {
       a.last = net;
       if (net > 0) { a.won += net; a.best = Math.max(a.best, net); } else a.lost -= net;
     }
+    this.payRollover();
     this.phase = 'result';
     this.msg = dBJ ? 'Dealer blackjack' : dBust ? `Dealer bust with ${d}!` : `Dealer stands on ${d}`;
     this.save(false);
     this.changed();
     this.schedule(T.result, () => this.openBetting());
+  }
+
+  // the dealer never keeps a penny: what was in the rollover goes to this hand's winners (shared, any odd pence to
+  // the biggest winner), then the dealer's take on this hand goes in for the next winner
+  payRollover() {
+    const seats = this.seated(), take = -seats.reduce((s, a) => s + (a.last || 0), 0);
+    const pot = this.roll.get() || 0, winners = seats.filter(a => a.last > 0).sort((x, y) => y.last - x.last);
+    this.rollWin = null; this.rollAdded = 0;
+    for (const a of seats) a.rollo = 0;
+    if (pot > 0 && winners.length) {
+      const each = Math.floor(pot / winners.length);
+      winners.forEach((a, i) => { const share = each + (i === 0 ? pot - each * winners.length : 0); a.stack += share; a.rollo = share; a.won += share; });
+      this.rollWin = { amount: pot, ids: winners.map(a => a.id) };
+      this.roll.set(0);
+    }
+    if (take > 0) { this.roll.set((this.roll.get() || 0) + take); this.rollAdded = take; }
   }
 
   gameOver(reason) {
@@ -279,7 +300,7 @@ class BlackjackGame {
     const ds = score(dealer);
     const seat = a => ({
       id: a.id, name: a.name, avatar: a.avatar, colour: a.colour, stack: a.stack, paid: a.paid, bet: a.bet, ready: a.ready, sitOut: a.sitOut, last: a.last,
-      won: a.won, lost: a.lost, bjs: a.bjs, best: a.best, present: !!this.player(a.id), broke: a.stack < this.settings.minBet && !a.hands.some(h => !h.settled),
+      won: a.won, lost: a.lost, bjs: a.bjs, best: a.best, rollo: a.rollo || 0, present: !!this.player(a.id), broke: a.stack < this.settings.minBet && !a.hands.some(h => !h.settled),
       hands: a.hands.map(h => { const s = score(h.cards); return { cards: h.cards, bet: h.bet, done: h.done, doubled: h.doubled, split: h.split, bust: !!h.bust, bj: !!h.bj && !h.split, total: s.total, soft: s.soft, result: h.result || null, net: h.net == null ? null : h.net }; }),
     });
     const v = {
@@ -288,6 +309,7 @@ class BlackjackGame {
       seats: [...this.bank.values()].map(seat), shoeLeft: this.shoe.length, shoeSize: this.shoeSize, shuffled: !!this.shuffled,
       remainingMs: this.deadline ? Math.max(0, this.deadline - this.now()) : null, totalMs: this.deadlineTotal,
       kitty: [...this.bank.values()].reduce((s, a) => s + a.paid, 0),
+      rollover: this.roll.get() || 0, rollWin: this.phase === 'result' ? this.rollWin : null, rollAdded: this.phase === 'result' ? this.rollAdded : 0,
       last: this.phase === 'lobby' && this.last && !this.last.finished ? this.last : null,
       players: this.players.filter(p => !p.bot).map(p => ({ id: p.id, name: p.name, colour: p.colour, avatar: p.avatar, sound: p.sound, connected: p.connected, score: 0 })),
     };

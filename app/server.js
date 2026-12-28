@@ -265,6 +265,7 @@ wss.on('connection', (ws, req) => {
       case 'endNight': if (who) hub.endNight(who); break;
       case 'reopenNight': if (who) hub.reopenNight(who); break;
       case 'setNight': if (who) hub.setNight(who, m.mode); break;
+      case 'setSplit': if (who) hub.setSplit(who, m.split); break;
       case 'kick': {
         if (!c.playerId) return;
         const gone = hub.kick(c.playerId, m.id);

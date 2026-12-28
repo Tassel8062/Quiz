@@ -285,12 +285,12 @@
   /* "End the game?" box for the remote's Back button */
   #nightpanel { position: absolute; left: calc(var(--u)*3.2); bottom: calc(var(--u)*1.2); width: calc(var(--u)*30); z-index: 50; background: rgba(10,10,31,.88); color: #fff; border: calc(var(--u)*.22) solid var(--yellow); border-radius: calc(var(--u)*1.2); padding: calc(var(--u)*.7) calc(var(--u)*1.1); }
   #nightpanel[hidden] { display: none; }
-  #pitticker { position: absolute; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: calc(var(--u)*.4) calc(var(--u)*1.6);
+  #potticker { position: absolute; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: calc(var(--u)*.4) calc(var(--u)*1.6);
     background: rgba(10,10,31,.94); border-top: calc(var(--u)*.22) solid var(--yellow); color: #fff; padding: calc(var(--u)*.6) calc(var(--u)*2); font-size: calc(var(--u)*1.55); font-weight: 800; }
-  #pitticker[hidden] { display: none; }
-  #pitticker b { color: var(--yellow); font-family: var(--title); font-weight: 400; text-transform: uppercase; }
-  #pitticker i { font-style: normal; font-family: var(--title); font-weight: 400; font-size: calc(var(--u)*1.8); margin-left: calc(var(--u)*.3); }
-  #pitticker .up { color: #2bd9a5; } #pitticker .down { color: #ff6b81; }
+  #potticker[hidden] { display: none; }
+  #potticker b { color: var(--yellow); font-family: var(--title); font-weight: 400; text-transform: uppercase; }
+  #potticker i { font-style: normal; font-family: var(--title); font-weight: 400; font-size: calc(var(--u)*1.8); margin-left: calc(var(--u)*.3); }
+  #potticker .up { color: #2bd9a5; } #potticker .down { color: #ff6b81; }
   body.hasticker #screen { padding-bottom: calc(var(--u)*4.5); }
   #nightpanel.full { left: 50%; top: 50%; bottom: auto; width: auto; min-width: calc(var(--u)*70); transform: translate(-50%,-50%); z-index: 150; padding: calc(var(--u)*2) calc(var(--u)*3); background: rgba(10,10,31,.96); }
   #nightpanel.full .settle { margin-top: calc(var(--u)*1); }
@@ -402,6 +402,11 @@
   .bj .shoe { position: absolute; right: calc(var(--u)*2); top: calc(var(--u)*1.6); text-align: center; color: #ffe08c; font-weight: 800; font-size: calc(var(--u)*1.2); }
   .bj .shoe .box { width: calc(var(--u)*7.5); height: calc(var(--u)*6); background: linear-gradient(#3a2412, #24150a); border: calc(var(--u)*.2) solid #c99a4b; border-radius: calc(var(--u)*.6); position: relative; overflow: hidden; margin: 0 auto calc(var(--u)*.4); }
   .bj .shoe .box i { position: absolute; left: 12%; right: 12%; bottom: 8%; background: repeating-linear-gradient(90deg, #b3122e 0 2px, #fff 2px 3px); border-radius: 2px; }
+  .bj .rollo { position: absolute; left: calc(var(--u)*2); top: calc(var(--u)*5); background: #0a0a1f; border: calc(var(--u)*.2) solid #ffd60a; border-radius: calc(var(--u)*1); padding: calc(var(--u)*.4) calc(var(--u)*1); color: #fff; font-weight: 900; font-size: calc(var(--u)*1.3); box-shadow: 0 0 calc(var(--u)*1.5) rgba(255,214,10,.45); }
+  .bj .rollo b { color: #ffd60a; font-family: var(--title); font-weight: 400; font-size: calc(var(--u)*2.2); margin-left: calc(var(--u)*.4); }
+  .bj .rollo small { display: block; font-size: calc(var(--u)*.95); opacity: .75; font-weight: 700; }
+  .bj .rollo.won { animation: pop .5s cubic-bezier(.2,1.6,.4,1) both; background: #ffd60a; color: #0a0a1f; } .bj .rollo.won b { color: #b3122e; }
+  .bj .plate .st .rw { color: #ffd60a; }
   .bj .handno { position: absolute; left: calc(var(--u)*2); top: calc(var(--u)*1.6); }
   .bj .status { position: absolute; left: 50%; top: calc(var(--u)*31); transform: translateX(-50%); display: flex; gap: calc(var(--u)*1); align-items: center; white-space: nowrap; }
   .bj .status .msg { background: rgba(10,10,31,.8); color: #fff; font-family: var(--title); font-size: calc(var(--u)*2.2); text-transform: uppercase; padding: calc(var(--u)*.4) calc(var(--u)*1.6); border-radius: calc(var(--u)*1.2); border: calc(var(--u)*.2) solid #ffe08c; }
@@ -559,7 +564,7 @@
   <div id="danger"></div>
   <div id="fx"></div>
   <div id="nightpanel" hidden></div>
-  <div id="pitticker" hidden></div>
+  <div id="potticker" hidden></div>
   <div id="pausebox" hidden></div>
   <div id="endbox" hidden></div>
   <div class="conn" id="conn">Connecting…</div>
@@ -976,6 +981,7 @@
     if (!S.games || S.games.length < 2) return '';
     return `<div class="gtabs">${S.games.map(g => `<span class="gtab ${g.id === S.game ? 'on' : ''}">${g.emoji} ${esc(g.name)}</span>`).join('')}<small>◀ ▶ on the remote, or the host's phone, to switch</small></div>`;
   }
+  const sayMoney = p => p < 100 ? `${p} pence` : `£${Math.floor(p / 100)}${p % 100 ? ' ' + String(p % 100).padStart(2, '0') : ''}`;
   function moneyRow(deltas) {
     return `<div class="money">${(S.bank || []).map(a => {
       const d = deltas && deltas[a.id];
@@ -1274,7 +1280,7 @@
       <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Put in</th><th style="text-align:right">Gets back</th><th style="text-align:right">Up / down</th></tr></thead>
       <tbody>${rows.map((a, i) => { const d = a.balance - a.paid; return `<tr><td>${i === 0 && d > 0 ? '👑 ' : ''}${head(a)}${esc(a.name)}</td><td class="n">${money(a.paid)}</td><td class="n big">${money(a.balance)}</td><td class="n ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${smoney(d)}</td></tr>`; }).join('')}</tbody>
       <tfoot><tr><td>Totals ${S.kitty === S.held ? '✅ it all adds up' : '⚠️'}</td><td class="n">${money(S.kitty)}</td><td class="n">${money(S.held)}</td><td></td></tr></tfoot></table>
-      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">${pitNight() ? '🍲 Pit night: this all goes back into everyone’s balance, so there’s nothing to pay until the end of the night.' : 'Host: send everyone the amount in <b>Gets back</b>.'} Press <b>OK</b> for a new Derby Day.</div>`;
+      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">${potNight() ? '💰 Pot night: this all goes back into everyone’s balance in the pot, so there’s nothing to pay until the end of the night.' : 'Host: send everyone the amount in <b>Gets back</b>.'} Press <b>OK</b> for a new Derby Day.</div>`;
   }
 
   function racingLine() {
@@ -1364,40 +1370,45 @@
   }
 
   // ---------- the night's running money (main menu) ----------
-  const pitNight = () => !!(S && S.nightMoney && S.nightMoney.pit);
+  const potNight = () => !!(S && S.nightMoney && S.nightMoney.pit);
   const $night = document.getElementById('nightpanel');
   function showNight() {
     showTicker();
     const lobby = S && S.phase === 'lobby', n = lobby && S.nightMoney;
-    // before anything's chosen, or a fun night, or a money night with nobody in the pit yet
+    // before anything's chosen, or a fun night, or a money night with nobody in the pot yet
     const note = lobby && (!S.night ? '<h3>💷 or 🎉?</h3><div class="nr">The host is choosing on their phone: money or just for fun?</div>'
       : S.fun ? '<h3>🎉 Just for fun tonight</h3><div class="nr">Pretend money only: nothing counted.</div>'
-      : !n ? '<h3>💷 Playing for money</h3><div class="nr">The host is putting everyone in the pit…</div>' : '');
+      : !n ? '<h3>💷 Playing for money</h3><div class="nr">The host is putting everyone in the pot…</div>' : '');
     if (note) { $night.hidden = false; $night.classList.remove('full'); document.body.classList.add('hasnight'); if ($night.dataset.h !== note) { $night.innerHTML = note; $night.dataset.h = note; } return; }
     $night.hidden = !n; document.body.classList.toggle('hasnight', !!n); if (!n) return;
     const sm = p => (p > 0 ? '+' : p < 0 ? '−' : '±') + money(Math.abs(p)), g = { racing: '🏇', bingo: '🎱', blackjack: '🃏' };
     $night.classList.toggle('full', !!n.closed);
     let html;
+    const keep = n.split === 'keep', medal = p => (!keep && p.place && p.place <= 3 ? ['🥇', '🥈', '🥉'][p.place - 1] + ' ' : '');
+    const cuts = keep ? 'Everyone keeps their balance' : `Top three share the pot: ${n.split.split('/').map((x, i) => ['🥇', '🥈', '🥉'][i] + ' ' + x + '%').join(' ')}`;
     if (n.closed) {
-      const rows = n.players.slice().sort((a, b) => b.balance - a.balance);
+      const rows = n.players.slice().sort((a, b) => (a.place || 99) - (b.place || 99) || b.gets - a.gets);
       html = `<div class="logo" style="font-size:calc(var(--u)*5.4);text-align:center">🏁 Pay-out time!</div>
-        <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Put in</th><th style="text-align:right">Gets</th><th style="text-align:right">Up / down</th></tr></thead>
-        <tbody>${rows.map((p, i) => `<tr><td>${i === 0 && p.balance > p.pitIn ? '👑 ' : ''}${head(p)}${esc(p.name)}</td><td class="n">${money(p.pitIn)}</td><td class="n big">${money(p.balance)}</td><td class="n ${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${sm(p.balance - p.pitIn)}</td></tr>`).join('')}</tbody>
-        <tfoot><tr><td>The pit</td><td class="n">${money(n.pitTotal)}</td><td class="n">${money(n.payout)}</td><td class="n">${n.payout === n.pitTotal ? '✅ all square' : `Bank ${sm(n.pitTotal - n.payout)}`}</td></tr></tfoot></table>
+        <div class="hint" style="text-align:center;margin-bottom:calc(var(--u)*.8)">${cuts}</div>
+        <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Put in</th><th style="text-align:right">Finished on</th><th style="text-align:right">Up / down</th><th style="text-align:right">Gets</th></tr></thead>
+        <tbody>${rows.map(p => `<tr><td>${medal(p) || (p.place ? `<span style="opacity:.6">${p.place}.</span> ` : '')}${head(p)}${esc(p.name)}</td><td class="n">${money(p.pitIn)}</td><td class="n">${money(p.balance)}</td><td class="n ${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${sm(p.balance - p.pitIn)}</td><td class="n big">${money(p.gets)}</td></tr>`).join('')}</tbody>
+        <tfoot><tr><td>The pot</td><td class="n">${money(n.pitTotal)}</td><td></td><td></td><td class="n">${money(n.payout)} ${n.payout === n.pitTotal ? '✅' : ''}</td></tr></tfoot></table>
         <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1)">Pay everyone their <b>Gets</b>. The host starts a new night from their phone.</div>`;
     } else if (n.pit) {
-      html = `<h3>🍲 Tonight's pit · ${money(n.pitTotal)} in</h3><div class="grid">${n.players.slice(0, 8).map(p => `<div class="nr">${head(p)}<span class="n">${esc(p.name)}</span><b class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</b></div>`).join('')}</div>`;
+      html = `<h3>💰 Tonight's pot · ${money(n.pitTotal)} in</h3><div class="grid">${n.players.slice().sort((a, b) => (a.place || 99) - (b.place || 99)).slice(0, 8).map(p => `<div class="nr">${head(p)}<span class="n">${medal(p)}${esc(p.name)}</span><b class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</b></div>`).join('')}</div>
+        <div class="nr" style="margin-top:calc(var(--u)*.5);font-size:calc(var(--u)*1.05);opacity:.85">🏆 ${cuts}${n.rollover ? ` · 🎰 Blackjack rollover ${money(n.rollover)}` : ''}</div>`;
     } else html = `<h3>💷 Tonight's money · all games</h3><div class="grid">${n.players.slice(0, 8).map(p => `<div class="nr">${head(p)}<span class="n">${esc(p.name)}</span><b class="${p.net > 0 ? 'up' : p.net < 0 ? 'down' : ''}">${sm(p.net)}</b></div>`).join('')}</div>`;
     if ($night.dataset.h !== html) { $night.innerHTML = html; $night.dataset.h = html; }
   }
 
   // ---------- everyone's totals along the bottom at the end of every game ----------
-  const $tick = document.getElementById('pitticker');
+  const $tick = document.getElementById('potticker');
   function showTicker() {
     const over = S && ['gameOver', 'settle'].includes(S.phase);
     const n = over && S.nightMoney && S.nightMoney.pit && S.nightMoney;
     let html = '';
-    if (n) html = `<b>💷 Tonight's pit</b>${n.players.map(p => `<span>${esc(p.avatar || '')} ${esc(p.name)} <i class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</i></span>`).join('')}`;
+    const md = p => (n.split !== 'keep' && p.place && p.place <= 3 ? ['🥇', '🥈', '🥉'][p.place - 1] : esc(p.avatar || ''));
+    if (n) html = `<b>💰 Tonight's pot</b>${n.players.slice().sort((a, b) => (a.place || 99) - (b.place || 99)).map(p => `<span>${md(p)} ${esc(p.name)} <i class="${p.balance > p.pitIn ? 'up' : p.balance < p.pitIn ? 'down' : ''}">${money(p.balance)}</i></span>`).join('')}`;
     else if (over && S.fun && S.game !== 'quiz') html = '<b>🎉 Just for fun tonight: pretend money, nobody pays anybody</b>';
     $tick.hidden = !html; document.body.classList.toggle('hasticker', !!html);
     if (html && $tick.dataset.h !== html) { $tick.innerHTML = html; $tick.dataset.h = html; }
@@ -1536,7 +1547,7 @@
     return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="title y" style="font-size:calc(var(--u)*6.4)">${S.settings.price ? 'Settle up! 💷' : 'Bingo night over! 🎱'}</div>
       <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
       ${tallyTable(true)}
-      <div class="hint" style="text-align:center;margin:calc(var(--u)*1.2) calc(var(--u)*6) 0">${S.settings.price ? (pitNight() ? '🍲 Pit night: this all goes back into everyone’s balance, so there’s nothing to pay until the end of the night.<br>' : 'Collect from whoever <b>pays</b>, send whoever <b>gets</b>.<br>') : ''}<b>OK</b>: new bingo night · <b>Back</b>: main menu</div>`;
+      <div class="hint" style="text-align:center;margin:calc(var(--u)*1.2) calc(var(--u)*6) 0">${S.settings.price ? (potNight() ? '💰 Pot night: this all goes back into everyone’s balance in the pot, so there’s nothing to pay until the end of the night.<br>' : 'Collect from whoever <b>pays</b>, send whoever <b>gets</b>.<br>') : ''}<b>OK</b>: new bingo night · <b>Back</b>: main menu</div>`;
   }
   function bingoLine() {
     const s = S, nm = id => ((P(id) || {}).name || 'someone');
@@ -1596,7 +1607,7 @@
     return `<div class="lobby rlobby">
       <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
       <div class="lright">${gameTabs()}<div class="logo" style="font-size:calc(var(--u)*7.4);margin:0">🃏 Blackpool<br>Blackjack</div>
-        <div class="bubble rules">Everyone buys <b>${money(st.buyIn)}</b> of chips from the host, who's <b>the bank</b>. Beat the dealer to 21 without going bust: <b>blackjack pays 3 to 2</b>, double down, split pairs. Bets from <b>${money(st.minBet)}</b>, ${st.hands} hands, all on your phone. At the end the host pays you back <b>whatever chips you've got</b>.</div>
+        <div class="bubble rules">${potNight() ? `Everyone plays with up to <b>${money(st.buyIn)}</b> of chips from their pot money.` : `Everyone buys <b>${money(st.buyIn)}</b> of chips from the host, who's <b>the bank</b>.`} Beat the dealer to 21 without going bust: <b>blackjack pays 3 to 2</b>, double down, split pairs. Bets from <b>${money(st.minBet)}</b>, ${st.hands} hands, all on your phone. Whatever the dealer wins goes in the 🎰 <b>rollover</b>: the next player to win a hand scoops the lot${S.rollover ? ` (<b>${money(S.rollover)}</b> in it now)` : ''}.</div>
         <div class="money" style="justify-content:flex-start">${chips || '<span class="hint">Nobody here yet…</span>'}</div>
         ${last}
         <div class="hint">${host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : 'Scan the code with your phone camera to join.'}</div></div></div>`;
@@ -1633,12 +1644,16 @@
       const betChip = S.phase === 'betting' && a.bet ? `<div class="chipstk" style="--cc:${chipCol(a.bet)}">${money(a.bet)}</div>` : a.hands.length && !a.hands.some(h => h.result) ? `<div class="chipstk" style="--cc:${chipCol(a.hands[0].bet)}">${money(a.hands.reduce((s, h) => s + h.bet, 0))}</div>` : '';
       const out = S.phase === 'betting' ? (a.sitOut || a.broke) : (!a.hands.length && S.phase !== 'shuffle');
       return `<div class="seat"><div class="hands">${hands}${!a.hands.length ? betChip : ''}</div>${a.hands.length ? betChip : ''}${thinking}
-        <div class="plate ${S.phase === 'betting' && a.ready && a.bet ? 'ready' : ''} ${out ? 'out' : ''}">${head(a)}<div style="min-width:0"><div class="nm">${esc(a.name)}</div><div class="st">${a.broke ? 'Skint!' : `Chips ${money(a.stack)}`}${S.phase === 'betting' ? (a.sitOut ? ' · sitting out' : a.ready ? ' · ✔' : '') : ''}</div></div></div></div>`;
+        <div class="plate ${S.phase === 'betting' && a.ready && a.bet ? 'ready' : ''} ${out ? 'out' : ''}">${head(a)}<div style="min-width:0"><div class="nm">${esc(a.name)}</div><div class="st">${a.broke ? 'Skint!' : `Chips ${money(a.stack)}`}${a.rollo ? ` <span class="rw">+${money(a.rollo)} 🎰</span>` : ''}${S.phase === 'betting' ? (a.sitOut ? ' · sitting out' : a.ready ? ' · ✔' : '') : ''}</div></div></div></div>`;
     };
+    const rw = S.phase === 'result' && S.rollWin, winners = rw ? rw.ids.map(id => (seats.find(a => a.id === id) || {}).name).filter(Boolean) : [];
+    const rollo = rw ? `<div class="rollo won">🎰 Rollover! <b>${money(rw.amount)}</b><small>to ${esc(winners.join(' & '))}</small></div>`
+      : S.rollover ? `<div class="rollo">🎰 Rollover <b>${money(S.rollover)}</b><small>${S.phase === 'result' && S.rollAdded ? `dealer's take +${money(S.rollAdded)} · ` : ''}next winner scoops it</small></div>` : '';
     const big = S.phase === 'result' && S.dealer.bj ? 'Dealer Blackjack' : S.phase === 'result' && S.dealer.full > 21 ? 'Dealer Bust!' : S.phase === 'shuffle' ? '🔀 Shuffle up' : '';
     const shoePct = S.shoeSize ? S.shoeLeft / S.shoeSize : 1;
     return `<div class="bj"><div class="rail"></div>
       <div class="handno"><span class="sticker" style="--bg:#ffd60a;--fg:#111;--r:-2deg">🃏 Hand ${S.handNum} of ${S.settings.hands}</span></div>
+      ${rollo}
       <div class="shoe"><div class="box"><i style="height:${Math.round(shoePct * 70)}%"></i></div>Shoe</div>
       <div class="dealer"><div class="lab">Dealer</div><div class="hand">${dCards}</div>${dTot}</div>
       <div class="felt"><div class="f1">Blackjack pays 3 to 2</div><div class="f2">Dealer stands on all 17s · one split · double on any two</div></div>
@@ -1651,12 +1666,12 @@
     const paid = rows.reduce((s, a) => s + a.paid, 0), back = rows.reduce((s, a) => s + a.stack, 0), bank = paid - back;
     const why = { hands: `That's all ${S.settings.hands} hands.`, broke: "Everyone's skint! The bank wins.", host: 'The host closed the table.' }[S.endReason] || '';
     return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="logo" style="font-size:calc(var(--u)*6);display:inline-block">Cash out! 💷</div>
-      <div class="hint" style="margin-top:calc(var(--u)*.6)">${esc(why)} The bank (the host) is <b>${bank >= 0 ? 'up ' + money(bank) : 'down ' + money(-bank)}</b>.</div>
+      <div class="hint" style="margin-top:calc(var(--u)*.6)">${esc(why)} ${S.rollover ? `🎰 <b>${money(S.rollover)}</b> stays in the dealer's rollover for the next winner.` : potNight() ? '' : `The bank (the host) is <b>${bank >= 0 ? 'up ' + money(bank) : 'down ' + money(-bank)}</b>.`}</div>
       <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
       <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Bought in</th><th style="text-align:right">Blackjacks</th><th style="text-align:right">Biggest win</th><th style="text-align:right">Gets back</th><th style="text-align:right">Up / down</th></tr></thead>
       <tbody>${rows.map((a, i) => { const d = a.stack - a.paid; return `<tr><td>${i === 0 && d > 0 ? '👑 ' : ''}${head(a)}${esc(a.name)}</td><td class="n">${money(a.paid)}</td><td class="n">${a.bjs}</td><td class="n">${a.best ? money(a.best) : '-'}</td><td class="n big">${money(a.stack)}</td><td class="n ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${smoney(d)}</td></tr>`; }).join('')}</tbody>
       <tfoot><tr><td>Totals</td><td class="n">${money(paid)}</td><td></td><td></td><td class="n">${money(back)}</td><td class="n ${bank > 0 ? 'down' : bank < 0 ? 'up' : ''}">Bank ${smoney(bank)}</td></tr></tfoot></table>
-      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">${pitNight() ? '🍲 Pit night: this all goes back into everyone’s balance, so there’s nothing to pay until the end of the night.' : 'Pay everyone their <b>Gets back</b>.'} <b>OK</b>: new game · <b>Back</b>: main menu</div>`;
+      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">${potNight() ? '💰 Pot night: this all goes back into everyone’s balance in the pot, so there’s nothing to pay until the end of the night.' : 'Pay everyone their <b>Gets back</b>.'} <b>OK</b>: new game · <b>Back</b>: main menu</div>`;
   }
   function blackjackLine() {
     const s = S;
@@ -1698,7 +1713,12 @@
       if (s.dealer.full > 21) { SFX.play('fanfare'); SFX.sample('applause-small', { vol: .7 }); }
       else if (won.length) { SFX.play('correct'); setTimeout(() => SFX.sample('chips'), 300); }
       else if ((s.seats || []).some(a => a.last < 0)) setTimeout(() => SFX.play('ooh'), 200);
-      if (!s.dealer.bj && s.dealer.full <= 21) setTimeout(() => speak(`Dealer stands on ${s.dealer.full}.` + (won.length ? ` Winners: ${won.map(a => a.name).join(', ')}.` : ' House wins.')), 400);
+      // the rollover: a winner scoops it, or the dealer's take goes in for the next winner
+      const rw = s.rollWin, rwNames = rw ? (s.seats || []).filter(a => rw.ids.includes(a.id)).map(a => a.name).join(' and ') : '';
+      const roll = rw ? ` Rollover! ${rwNames} ${rw.ids.length > 1 ? 'share' : 'scoops'} ${sayMoney(rw.amount)}.` : s.rollAdded ? ` ${sayMoney(s.rollAdded)} goes in the rollover.` : '';
+      if (rw) setTimeout(() => { SFX.play('fanfare'); SFX.sample('chips'); }, 900);
+      if (!s.dealer.bj && s.dealer.full <= 21) setTimeout(() => speak(`Dealer stands on ${s.dealer.full}.` + (won.length ? ` Winners: ${won.map(a => a.name).join(', ')}.` : ' House wins.') + roll), 400);
+      else if (roll) setTimeout(() => speak(roll.trim()), 2200);
     }
     if (s.phase === 'shuffle' && p.phase !== 'shuffle') speak('Shuffle up.');
     if (s.phase === 'gameOver' && p.phase !== 'gameOver') { SFX.play('drumroll'); setTimeout(() => { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 }); }, 1500); }
