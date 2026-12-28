@@ -17,7 +17,7 @@ const COLOURS = [
   { id: 'cyan', hex: '#1fe0e0', name: 'Cyan' },
 ];
 
-const AVATARS = ['🎅', '🦌', '⛄', '🐧', '🦊', '🐸', '🐼', '🐵', '🦄', '🐙', '🦖', '👽', '🤖', '👻', '🐱', '🐶'];
+const AVATARS = ['🦁', '🐯', '🐨', '🐧', '🦊', '🐸', '🐼', '🐵', '🦄', '🐙', '🦖', '👽', '🤖', '👻', '🐱', '🐶'];
 const SOUNDS = ['boing', 'bell', 'gong', 'doorbell', 'popper', 'cannon', 'woof', 'burp', 'roar', 'splash', 'smash', 'cork'];
 
 const ROUND_DEFS = {

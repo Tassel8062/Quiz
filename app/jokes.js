@@ -3,20 +3,20 @@
 
 const YEARS = [
   'Last Tuesday', 'Before Wi-Fi, so the Stone Age', 'When Nan was still fun', 'Next Thursday', '3 BC (Before Crocs)',
-  'The year Dad last said sorry', 'Round about teatime', 'The year of the dry turkey', 'Back when Dad had hair',
+  'The year Dad last said sorry', 'Round about teatime', 'The year of the dry Sunday roast', 'Back when Dad had hair',
   'Before your mum was a twinkle', 'The day Greggs opened', 'Roughly the Jurassic',
 ];
 
 const NUMBERS = [
   '69 (nice)', 'Loads', 'Eleventy', 'Over 9,000', 'Two and a bit', 'Minus four', 'A baker\'s dozen',
-  'Same as Dad\'s pint count', 'How many Quality Street Mum\'s hidden', 'More than you\'ve had hot dinners',
+  'Same as Dad\'s pint count', 'How many biscuits Mum\'s hidden', 'More than you\'ve had hot dinners',
   'One, but a big one', 'Infinity and beyond', 'Seven-ish, give or take', 'Your IQ, so not many',
 ];
 
 const GENERAL = [
   'Your nan after two sherries', 'A Greggs steak bake', 'Keith from the pub', 'The cat, probably', 'Whatever\'s growing in the fridge',
   'Uncle Gary\'s wig', 'Dad\'s internet history', 'The remote, down the back of the sofa', 'A Tesco meal deal', 'A haunted Furby',
-  'Sprouts', 'Barry from Accounts', 'Your ex', 'A traffic cone', 'Kevin', 'A pint of Stella and regret', 'Cheesy chips at 3am',
+  'Mushy peas', 'Barry from Accounts', 'Your ex', 'A traffic cone', 'Kevin', 'A pint of Stella and regret', 'Cheesy chips at 3am',
   'Grandad\'s false teeth', 'A Ginsters pasty in a lay-by', 'Crocs with socks', 'Next door\'s Ring doorbell', 'Wetherspoons',
   'A pigeon with one leg', 'Preston bus station', 'Your mum', 'Lynx Africa', 'A suspicious rash', 'The bloke off Bargain Hunt',
   'A wet weekend in Skegness', 'Absolutely no idea, mate',
@@ -51,7 +51,7 @@ const BY_CATEGORY = {
   ],
   'Food & Drink': [
     'Turkey Twizzlers', 'A Pot Noodle', 'Spam fritters', 'Gravy granules', 'Pineapple on pizza', 'Prawn cocktail crisps',
-    'Mum\'s dry turkey', 'Babycham', 'A Fray Bentos pie', 'Microwaved fish in the office', 'Angel Delight', 'A Pot Noodle sandwich',
+    'Mum\'s dry roast', 'Babycham', 'A Fray Bentos pie', 'Microwaved fish in the office', 'Angel Delight', 'A Pot Noodle sandwich',
     'Vimto', 'Whatever Dad does to a barbecue',
   ],
   'Geography': [

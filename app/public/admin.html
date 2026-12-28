@@ -63,7 +63,7 @@
     <p class="sub">Use a <b>CSV</b> (from Excel, Google Sheets or an AI chatbot) or a <b>JSON</b> file. <a href="/question-template.csv" download>Download the template</a>, fill it in, then drop it here.</p>
     <div class="tabs"><button class="on" data-tab="file">File</button><button data-tab="paste">Paste text</button></div>
     <div id="tab-file"><div class="drop" id="drop"><b>Drop a .csv or .json file here</b>or tap to choose one<input type="file" id="file" accept=".csv,.json,.txt,text/csv,application/json" hidden></div></div>
-    <div id="tab-paste" hidden><textarea id="paste" placeholder="question,correct,wrong1,wrong2,wrong3,category&#10;Who burnt the turkey?,Dad,Mum,Nan,The dog,Family"></textarea>
+    <div id="tab-paste" hidden><textarea id="paste" placeholder="question,correct,wrong1,wrong2,wrong3,category&#10;Who burnt the tea?,Dad,Mum,Nan,The dog,Family"></textarea>
       <div style="margin-top:8px"><button class="dark" id="checkPaste">Check it</button></div></div>
     <div class="row" style="margin-top:4px">
       <div class="grow"><label for="defcat">Category (for rows without one)</label><input type="text" id="defcat" maxlength="30" placeholder="Uses the file name if blank"></div>
@@ -85,7 +85,7 @@
 
   <section class="card">
     <h2>✏️ Add one question</h2>
-    <label for="q">Question</label><textarea id="q" style="min-height:64px;font-family:inherit;font-size:15px" maxlength="220" placeholder="Who burnt the turkey in 2019?"></textarea>
+    <label for="q">Question</label><textarea id="q" style="min-height:64px;font-family:inherit;font-size:15px" maxlength="220" placeholder="Who burnt the Sunday roast in 2019?"></textarea>
     <label>Answers (tick the right one)</label><div id="opts"></div>
     <label for="cat">Category</label><input type="text" id="cat" value="Family" maxlength="30">
     <div class="row" style="margin-top:14px"><button class="go" id="addOne">Add question</button><span class="msg" id="onemsg"></span></div>
@@ -105,7 +105,7 @@ Who always falls asleep after dinner?,Grandad,Dad,The dog,Aunty Sue,Family
     <p class="sub"><b>JSON:</b></p>
     <pre>{ "category": "Family",
   "questions": [
-    { "question": "Who burnt the turkey?", "correct": "Dad", "wrong": ["Mum", "Nan", "The dog"] }
+    { "question": "Who burnt the tea?", "correct": "Dad", "wrong": ["Mum", "Nan", "The dog"] }
   ] }</pre>
     <p class="sub">Rules: 3 wrong answers per question, all 4 answers different, questions up to 220 characters and answers up to 80. The game shuffles the answer order every time. Duplicate questions are skipped automatically.</p>
   </section>

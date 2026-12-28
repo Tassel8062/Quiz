@@ -227,7 +227,7 @@ wss.on('connection', (ws, req) => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     const who = c.role === 'tv' ? 'tv' : c.playerId;
     // while the game's paused, nobody can play a move
-    if (hub.paused && ['bet', 'dab', 'claim', 'buy', 'bjBet', 'bjAct', 'bjDeal', 'answer', 'passTo', 'buzz', 'start', 'playAgain', 'pickGame', 'addBot'].includes(m.type)) return;
+    if (hub.paused && ['bet', 'dab', 'claim', 'buy', 'bjBet', 'bjAct', 'bjDeal', 'hlPick', 'answer', 'passTo', 'buzz', 'start', 'playAgain', 'pickGame', 'addBot'].includes(m.type)) return;
     switch (m.type) {
       case 'join': {
         if (c.role !== 'player') return;
@@ -249,6 +249,7 @@ wss.on('connection', (ws, req) => {
       case 'bjBet': if (c.playerId && hub.mode === 'blackjack') hub.blackjack.placeBet(c.playerId, m.amount, m.ready); break;
       case 'bjAct': if (c.playerId && hub.mode === 'blackjack') hub.blackjack.act(c.playerId, m.act); break;
       case 'bjDeal': if (who && hub.mode === 'blackjack') hub.blackjack.dealNow(who); break;
+      case 'hlPick': if (c.playerId && hub.mode === 'hilo') hub.hilo.pick(c.playerId, m.choice); break;
       case 'toLobby': if (who) hub.toLobby(who); break;
       case 'answer':
         if (c.playerId && hub.mode === 'quiz') hub.quiz.answer(c.playerId, m.choice);

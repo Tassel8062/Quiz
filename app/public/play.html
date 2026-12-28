@@ -97,6 +97,12 @@
   .jres.win, .jres.blackjack { background: #2bd9a5; color: #062417; } .jres.blackjack { background: var(--yellow); } .jres.lose, .jres.bust { background: var(--red); color: #fff; } .jres.push { background: #ddd; color: #111; }
   .jacts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
   .jbtn { font-family: var(--title); font-size: 30px; text-transform: uppercase; border: 4px solid #0a0a1f; border-radius: 18px; padding: 18px 0; box-shadow: 0 6px 0 #0a0a1f; color: #0a0a1f; }
+  .hlcard .jc { transform: scale(2.1); margin: 40px 0 34px; display: inline-flex; }
+  .hlbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .hlb { font-family: var(--title); font-size: 28px; text-transform: uppercase; border: 4px solid #0a0a1f; border-radius: 18px; padding: 22px 0; box-shadow: 0 6px 0 #0a0a1f; color: #0a0a1f; width: 100%; }
+  .hlb:active { transform: translateY(5px); box-shadow: 0 1px 0 #0a0a1f; }
+  .hlb.hi { background: #2bd9a5; } .hlb.lo { background: #ff6b81; } .hlb.st { background: var(--yellow); font-size: 20px; padding: 14px 0; margin-top: 10px; }
+  .hlb.sel { outline: 5px solid #fff; outline-offset: -10px; }
   .jbtn:active { transform: translateY(5px); box-shadow: 0 1px 0 #0a0a1f; }
   .jbtn.hit { background: #2bd9a5; } .jbtn.stand { background: #ff6b81; } .jbtn.dbl { background: var(--yellow); } .jbtn.spl { background: #1e9bff; color: #fff; }
   .jbtn:disabled { opacity: .4; }
@@ -351,7 +357,7 @@
     const m = me(); if (!m) return '';
     const mn = myNight();
     if (['lobby', 'gameOver', 'settle'].includes(S.phase) && mn) return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc"><small style="font-size:12px;opacity:.7">${mn.place ? ord(mn.place) + ' · ' : 'Tonight '}</small>${pts(mn.pts)}</div></div>`;
-    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'blackjack' ? (S.me ? bmoney(S.me.stack) : '') : S.game === 'bingo' ? (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '') : fmt(m.score)}</div></div>`;
+    return `<div class="me">${av(m)}<div class="nm">${esc(m.name)}</div><div class="sc">${S.game === 'racing' ? (S.me ? money(S.me.balance) : '') : S.game === 'blackjack' ? (S.me ? bmoney(S.me.stack) : '') : S.game === 'hilo' ? (S.me ? `${S.me.total}<small style="font-size:12px;opacity:.7"> score</small>` : '') : S.game === 'bingo' ? (m.wins && m.wins.length ? '🏆'.repeat(m.wins.length) : '') : fmt(m.score)}</div></div>`;
   }
   // the points this game has just handed out (top of the end-of-game screen)
   function awardCard() {
@@ -478,6 +484,55 @@
 
   function hostBar() {
     return S.isHost && S.phase !== 'lobby' && S.phase !== 'gameOver' ? `${S.canPause ? `<button class="link" id="pauseBtn">⏸ Host: pause</button>` : ''}<button class="link" id="endBtn">Host: end game</button>` : '';
+  }
+
+  // ================= Higher or Lower =================
+  const hlset = () => { const c = hostSettings.hilo = hostSettings.hilo || { rows: 5 }; return c; };
+  const hlWord = c => ({ J: 'Jack', Q: 'Queen', K: 'King', A: 'Ace' }[c.r] || c.r);
+  function hLobbyScreen() {
+    const host = P(S.hostId), changeBtn = `<button class="btn alt" id="editBtn">✏️ Change name, face, colour or buzzer</button>`;
+    if (S.isHost) {
+      const c = hlset();
+      const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-hs="${key}:${v}" class="${c[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
+      return `<div class="grow">${gamePicker()}
+        <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host</span></div>
+          <div class="lbl">Rows of cards</div>${seg('rows', [3, 5, 8], v => v)}
+          <div class="mid" style="margin-top:12px;font-size:15px">Six cards a row. Call higher or lower for each: right calls win 1, 2, 3, 4, 5 points along the row, a wrong one loses the row's points. Stick any time to bank them; a pair is safe; clear the row for +5. ${PTS_LINE}</div></div>
+        <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
+        <div style="height:12px"></div>${changeBtn}</div>
+        <div style="height:12px"></div><button class="btn go" id="hStartBtn">Let's play!</button>
+        <button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+    }
+    return `${gamePicker()}<div class="centre"><div class="huge bob">🔼</div><div class="big">You're in!</div>
+      <div class="mid">Higher or lower? Waiting for <b>${esc(host ? host.name : 'the host')}</b> to start…</div>${waitSpin()}</div>
+      ${changeBtn}<button class="link" id="leaveBtn">Leave game</button>${meBar()}`;
+  }
+  function hPlayScreen() {
+    const a = S.me, top = `<div class="topline"><span class="sticker" style="--bg:var(--pink);--fg:#fff">🔼 Row ${S.rowNum || 1}/${S.settings.rows}</span><span class="sticker" style="--r:2deg">Score ${a ? a.total : 0}</span></div>`;
+    if (S.phase === 'starting') return `${top}<div class="centre"><div class="huge bob">🃏</div><div class="big">Get ready!</div><div class="mid">Shuffling up…</div></div>${meBar()}`;
+    const cur = S.cards[S.pos], card = cur ? `<div class="hlcard">${jcard(cur)}</div>` : '';
+    if (!a) return `${top}<div class="centre">${card}<div class="big">Watching this one</div><div class="mid">You're in from the next row.</div></div>${meBar()}`;
+    const r = a.result;
+    if (S.phase === 'guess') {
+      if (a.status !== 'in') return `${top}<div class="centre">${card}<div class="big">${a.status === 'bust' ? 'Out of this row' : a.status === 'stuck' ? `Banked ${r && r.banked || 0}` : 'Watching'}</div><div class="mid">Watch the others sweat. Back in next row.</div></div>${hostBar()}${meBar()}`;
+      return `${top}<div class="centre" style="justify-content:flex-start;padding-top:6px">${card}
+        <div class="big" style="font-size:26px">Higher or lower than ${esc(hlWord(cur))}?</div>
+        <div class="mid" style="font-size:15px">Row so far: <b>${a.row}</b> · this card's worth <b>+${S.next}</b></div></div>
+        <div class="hlbtns"><button class="hlb hi ${a.choice === 'higher' ? 'sel' : ''}" data-hl="higher">▲ Higher</button><button class="hlb lo ${a.choice === 'lower' ? 'sel' : ''}" data-hl="lower">▼ Lower</button></div>
+        <button class="hlb st ${a.choice === 'stick' ? 'sel' : ''}" data-hl="stick">✋ Stick${a.row ? `: bank ${a.row}` : ' (out of this row)'}</button>
+        ${a.choice ? `<div class="mid" style="text-align:center;margin-top:8px">✔ You said <b>${a.choice}</b>. Change your mind any time before the card turns.</div>` : ''}${hostBar()}${meBar()}`;
+    }
+    // reveal / end of row: how did I do?
+    const msg = !r ? ['👀', 'Watching'] : r.kind === 'right' ? ['🎉', `Right! +${r.gain}`] : r.kind === 'wrong' ? ['💥', r.lost ? `Wrong! Lost ${r.lost}` : 'Wrong!'] : r.kind === 'stick' ? ['✋', `Banked ${r.banked}`] : r.kind === 'cleared' ? ['🏆', `Row cleared! +${r.banked}`] : ['🤝', 'A pair: safe!'];
+    const turned = S.last ? `${hlWord(S.last.to)}: ${S.last.dir === 'same' ? 'a pair' : S.last.dir}` : '';
+    return `${top}<div class="centre">${S.last ? `<div class="hlcard">${jcard(S.last.to)}</div>` : card}<div class="mid">${esc(turned)}</div><div class="huge pop">${msg[0]}</div><div class="big">${msg[1]}</div>
+      ${a.status === 'in' ? `<div class="mid">Row so far: <b>${a.row}</b></div>` : ''}${S.phase === 'rowEnd' ? '<div class="mid">Next row coming up…</div>' : ''}</div>${hostBar()}${meBar()}`;
+  }
+  function hOverScreen() {
+    const a = S.me, rows = (S.table || []).slice().sort((x, y) => y.total - x.total), rank = a ? rows.findIndex(x => x.id === a.id) + 1 : 0;
+    return `${awardCard()}<div class="centre"><div class="huge pop">${['🏆', '🥈', '🥉'][rank - 1] || '👏'}</div><div class="big">${a ? `Scored ${a.total}` : 'Game over'}</div>
+      ${a ? `<div class="mid">${a.rights} right call${a.rights === 1 ? '' : 's'}, ${a.cleared} row${a.cleared === 1 ? '' : 's'} cleared.</div>` : ''}</div>
+      ${S.isHost ? `<button class="btn go" id="againBtn">New game</button>` : ''}${meBar()}`;
   }
 
   // ================= Derby Day (horse racing) =================
@@ -740,6 +795,12 @@
   function keyFor() {
     if (!S || !S.youId || !me()) return 'join:' + (S ? JSON.stringify(S.players.map(p => [p.colour, p.avatar])) : '') + joinErr + JSON.stringify(prof);
     const m = me();
+    if (S.game === 'hilo') {
+      let k = ['hl', S.phase, S.rowNum, S.pos, JSON.stringify(S.me), JSON.stringify(S.last), m.name, m.avatar, m.colour, S.isHost, JSON.stringify(hostSettings.hilo), JSON.stringify(S.settings)].join('|');
+      if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
+      if (S.phase === 'gameOver') k += JSON.stringify(S.table);
+      return k;
+    }
     if (S.game === 'blackjack') {
       let k = ['bj', S.phase, S.handNum, S.dealId, S.msg, JSON.stringify(S.me), JSON.stringify(S.dealer), JSON.stringify(jbet), m.name, m.avatar, m.colour, S.isHost, JSON.stringify(hostSettings.blackjack), JSON.stringify(S.settings)].join('|');
       if (S.phase === 'lobby') k += JSON.stringify(S.players.map(p => [p.id, p.name, p.connected, p.avatar, p.colour])) + S.hostId;
@@ -827,7 +888,7 @@
     return top.length && n.games ? `<div class="ifnow">If we stopped now: ${top.map(p => `${medalOf(p)}${esc(p.name)} <b>${money(p.gets)}</b>`).join(' · ')}</div>` : '';
   }
   function pointsTable(players, final) {
-    const g = { quiz: '🎤', racing: '🏇', bingo: '🎱', blackjack: '🃏' }, n = S.nightPts, cash = n && n.money && final;
+    const g = { quiz: '🎤', racing: '🏇', bingo: '🎱', blackjack: '🃏', hilo: '🔼' }, n = S.nightPts, cash = n && n.money && final;
     const rows = players.slice().sort((a, b) => b.pts - a.pts || (a.place || 99) - (b.place || 99));
     return `<table class="ntab"><tr><th></th><th>Games</th><th>Points</th>${cash ? '<th>Gets</th>' : ''}</tr>
       ${rows.map(p => `<tr class="${p.id === S.youId ? 'mine' : ''}"><td>${medalOf(p) || (p.place ? `<small>${p.place}.</small>` : '')} ${esc(p.avatar || '')} ${esc(p.name)}<div class="ng">${Object.entries(p.games || {}).filter(([, v]) => v).map(([k, v]) => `${g[k] || ''} ${npts(v)}`).join(' · ')}</div></td><td>${p.played}${p.wins ? ` <small>(${p.wins}🏆)</small>` : ''}</td><td><b>${npts(p.pts)}</b></td>${cash ? `<td><b>${money(p.gets)}</b></td>` : ''}</tr>`).join('')}</table>`;
@@ -870,6 +931,7 @@
     let fn;
     if (S.game === 'bingo' && !S.paused && !showMoney && !document.querySelector('.pauseov') && !document.querySelector('.moneysheet') && bPatch()) { bFlash(); return; }
     if (S.game === 'blackjack') fn = S.phase === 'lobby' ? jLobbyScreen : S.phase === 'gameOver' ? jOverScreen : S.phase === 'betting' ? jBetScreen : jPlayScreen;
+    else if (S.game === 'hilo') fn = S.phase === 'lobby' ? hLobbyScreen : S.phase === 'gameOver' ? hOverScreen : hPlayScreen;
     else
     if (S.game === 'bingo') fn = { lobby: bLobbyScreen, cards: bBuyScreen, playing: bPlayScreen, win: bPlayScreen, gameOver: bOverScreen, settle: bSettleScreen }[S.phase];
     else if (S.game === 'racing') fn = { lobby: rLobbyScreen, betting: rBetScreen, race: rRaceScreen, result: rResultScreen, gameOver: rOverScreen }[S.phase];
@@ -957,6 +1019,9 @@
       else { t.classList.remove('nope'); void t.offsetWidth; t.classList.add('nope'); vib([30, 40, 30]); bingoMsg = `${n} hasn't been called yet, you cheeky sod`; const b = document.getElementById('bmsg'); if (b) b.textContent = bingoMsg; }
       return;
     }
+    if (t.dataset.hs) { const [k, v] = t.dataset.hs.split(':'); hlset()[k] = Number(v); saveSettings(); return; }
+    if (t.dataset.hl) { conn.send({ type: 'hlPick', choice: t.dataset.hl }); vib(40); SFX.play('pop'); return; }
+    if (t.id === 'hStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: hlset() }); return; }
     if (t.dataset.js) { const [k, v] = t.dataset.js.split(':'); jset()[k] = Number(v); saveSettings(); return; }
     if (t.id === 'jStartBtn') { SFX.unlock(); conn.send({ type: 'start', settings: jset() }); return; }
     if (t.dataset.jchip && S.me) { jbet.touched = true; jbet.amount = Math.min(S.me.stack, jbet.amount + Number(t.dataset.jchip)); conn.send({ type: 'bjBet', amount: jbet.amount, ready: false }); render(); vib(20); return; }

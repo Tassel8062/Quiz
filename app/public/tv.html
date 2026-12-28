@@ -376,6 +376,31 @@
   /* ================= Blackpool Blackjack ================= */
   body.blackjack #stage { background: radial-gradient(ellipse 85% 75% at 50% 35%, #1d7a4a 0%, #0f5132 55%, #062417 100%); }
   body.blackjack .beam { opacity: .18; } body.blackjack .floor { display: none; }
+  /* ---- Higher or Lower ---- */
+  body.hilo #stage { background: radial-gradient(ellipse 90% 80% at 50% 30%, #3b1d8f 0%, #1e0b52 55%, #0b0322 100%); }
+  .hl { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: calc(var(--u)*1.4) calc(var(--u)*3) 0; }
+  .hl .top { width: 100%; display: flex; align-items: center; gap: calc(var(--u)*1.2); }
+  .hl .top .rclock { margin-left: auto; }
+  .hl .ask { font-family: var(--title); text-transform: uppercase; color: #ffd60a; font-size: calc(var(--u)*4.2); text-shadow: 0 calc(var(--u)*.35) 0 #0a0a1f; margin-top: calc(var(--u)*.6); text-align: center; line-height: 1.05; }
+  .hl .ask small { display: block; color: #fff; font-size: .42em; text-shadow: none; font-family: var(--body); font-weight: 800; text-transform: none; margin-top: calc(var(--u)*.3); }
+  .hl .row { display: flex; gap: calc(var(--u)*1.4); margin-top: calc(var(--u)*1.6); align-items: flex-end; }
+  .hl .slot { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u)*.5); }
+  .hl .slot .pc { width: calc(var(--u)*10); height: calc(var(--u)*14); margin: 0 !important; border-radius: calc(var(--u)*.9); }
+  .hl .slot .pc .c1 { font-size: calc(var(--u)*2.6); } .hl .slot .pc .c1 i { font-size: calc(var(--u)*2.1); } .hl .slot .pc .cm { font-size: calc(var(--u)*6.4); }
+  .hl .slot.now .pc { outline: calc(var(--u)*.45) solid #ffd60a; box-shadow: 0 0 calc(var(--u)*3) rgba(255,214,10,.7); }
+  .hl .slot.flip .pc { animation: hlflip .6s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes hlflip { 0% { transform: rotateY(90deg) scale(.9); } 100% { transform: none; } }
+  .hl .slot .pts { font-family: var(--title); color: #fff; font-size: calc(var(--u)*1.6); background: rgba(255,255,255,.12); border-radius: 999px; padding: 0 calc(var(--u)*.8); }
+  .hl .slot.next .pts { background: #ffd60a; color: #0a0a1f; }
+  .hl .verdict { font-family: var(--title); text-transform: uppercase; font-size: calc(var(--u)*5.2); margin-top: calc(var(--u)*1); animation: pop .5s cubic-bezier(.2,1.6,.4,1) both; text-shadow: 0 calc(var(--u)*.4) 0 #0a0a1f; }
+  .hl .verdict.higher { color: #2bd9a5; } .hl .verdict.lower { color: #ff6b81; } .hl .verdict.same { color: #ffd60a; }
+  .hl .seats { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u)*1); margin-top: auto; padding-bottom: calc(var(--u)*1.6); }
+  .hl .seat { background: rgba(10,10,31,.75); border: calc(var(--u)*.2) solid rgba(255,255,255,.25); border-radius: calc(var(--u)*1); padding: calc(var(--u)*.5) calc(var(--u)*1); display: flex; align-items: center; gap: calc(var(--u)*.7); color: #fff; min-width: calc(var(--u)*17); }
+  .hl .seat .head { width: calc(var(--u)*3.2); height: calc(var(--u)*3.2); font-size: calc(var(--u)*2); }
+  .hl .seat .nm { font-weight: 900; font-size: calc(var(--u)*1.5); } .hl .seat .st { font-size: calc(var(--u)*1.15); font-weight: 800; color: #c9b8ff; }
+  .hl .seat .tot { margin-left: auto; font-family: var(--title); font-size: calc(var(--u)*2.4); color: #ffd60a; }
+  .hl .seat.locked { border-color: #2bd9a5; } .hl .seat.out { opacity: .5; } .hl .seat.bust { border-color: #ff2d55; } .hl .seat.cleared { border-color: #ffd60a; box-shadow: 0 0 calc(var(--u)*1.5) rgba(255,214,10,.6); }
+  .hl .seat .rs { font-weight: 900; font-size: calc(var(--u)*1.3); } .hl .rs.right { color: #2bd9a5; } .hl .rs.wrong { color: #ff6b81; } .hl .rs.stick, .hl .rs.cleared { color: #ffd60a; }
   .bj { position: absolute; inset: 0; }
   .bj .rail { position: absolute; left: 50%; bottom: calc(var(--u)*-62); width: calc(var(--u)*150); height: calc(var(--u)*90); transform: translateX(-50%); border-radius: 50%; border: calc(var(--u)*1.6) solid #5b3216; box-shadow: inset 0 0 0 calc(var(--u)*.35) #c99a4b, 0 0 0 calc(var(--u)*.35) #2a1608; pointer-events: none; }
   .bj .felt { position: absolute; left: 0; right: 0; top: calc(var(--u)*24); text-align: center; font-family: var(--title); text-transform: uppercase; color: rgba(255,224,140,.32); letter-spacing: .08em; }
@@ -821,6 +846,11 @@
 
   // ---------- render ----------
   function keyFor(s) {
+    if (s.game === 'hilo') {
+      let k = 'hilo:' + s.phase + ':' + s.rowNum + ':' + s.pos + ':' + JSON.stringify(s.table) + JSON.stringify(s.cards) + !!(s.nightPts && s.nightPts.award);
+      if (s.phase === 'lobby') k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected])) + s.hostId + (s.qrSvg ? 1 : 0) + JSON.stringify(s.settings);
+      return k;
+    }
     if (s.game === 'blackjack') {
       let k = 'bj:' + s.phase + ':' + s.handNum + ':' + s.dealId + ':' + s.msg + ':' + JSON.stringify(s.dealer) + JSON.stringify((s.seats || []).map(a => [a.name, a.avatar, a.colour, a.present, a.stack, a.bet, a.ready, a.sitOut, a.hands]));
       if (s.phase === 'lobby') k += JSON.stringify(s.players.map(p => [p.name, p.colour, p.avatar, p.connected])) + s.hostId + (s.qrSvg ? 1 : 0) + JSON.stringify(s.settings) + !!s.last;
@@ -853,13 +883,15 @@
     if (k !== screenKey) {
       screenKey = k;
       const lp = S.game + ':' + S.phase + ':' + (S.raceNum || '') + ':' + (S.lastWin ? S.lastWin.prize : '') + ':' + S.roundIndex + ':' + S.qNum + ':' + (S.bomb ? S.bomb.number : '') + ':' + (S.caseNum || '') + ':' + (S.taskNum || '');
-      if (lp !== linePhase) { linePhase = lp; line = S.game === 'racing' ? racingLine() : S.game === 'bingo' ? bingoLine() : S.game === 'blackjack' ? blackjackLine() : pickLine(); }
+      if (lp !== linePhase) { linePhase = lp; line = S.game === 'racing' ? racingLine() : S.game === 'bingo' ? bingoLine() : S.game === 'blackjack' ? blackjackLine() : S.game === 'hilo' ? hiloLine() : pickLine(); }
       document.body.classList.toggle('blackjack', S.game === 'blackjack');
       document.body.classList.toggle('racing', S.game === 'racing');
       document.body.classList.toggle('bingo', S.game === 'bingo');
+      document.body.classList.toggle('hilo', S.game === 'hilo');
       let fn;
       if (S.game === 'racing') fn = { lobby: rLobby, betting: rBetting, race: rRace, result: rResult, gameOver: rGameOver }[S.phase];
       else if (S.game === 'blackjack') fn = S.phase === 'lobby' ? jLobby : S.phase === 'gameOver' ? jOver : jTable;
+      else if (S.game === 'hilo') fn = S.phase === 'lobby' ? hLobby : S.phase === 'gameOver' ? hOver : hTable;
       else if (S.game === 'bingo') fn = { lobby: bLobby, cards: bCards, playing: bPlay, win: bPlay, gameOver: bOver, settle: bSettle }[S.phase];
       else fn = { lobby, roundIntro, question: questionScreen, reveal: revealScreen, bombExplode: explodeScreen, roundScores: scoresScreen, gameOver: gameOverScreen }[S.phase];
       towerFrom = null;
@@ -1331,13 +1363,14 @@
   let endOpts = [];
   function endChoices() {
     const over = S.phase === 'gameOver' || S.phase === 'settle';
-    const endLabel = ['racing', 'blackjack'].includes(S.game) ? 'End & score it' : 'End & main menu';
+    const endLabel = ['racing', 'blackjack', 'hilo'].includes(S.game) ? 'End & score it' : 'End & main menu';
     if (S.game === 'bingo' && S.phase === 'gameOver')
       return { h: 'End the bingo night?', p: `We'll show the final tally and hand out the night points.`,
         o: [['Keep playing', closeEnd], ['Final tally', () => window.qsEndGame(), 'danger']], sel: 0 };
     if (over) return { h: 'Back to the main menu?', p: 'Pick a new game, change the settings or let more people join.', o: [['Stay here', closeEnd], ['Main menu', () => window.qsEndGame(), 'danger']], sel: 0 };
     const endP = S.game === 'racing' ? 'Bets on a race that\'s running go back, then it\'s the final results and night points.'
       : S.game === 'blackjack' ? 'Bets on the hand in play go back, then it\'s the final table and night points.'
+      : S.game === 'hilo' ? 'Anyone still in the row banks what they\'ve got, then it\'s the final table and night points.'
       : S.game === 'bingo' ? 'Then it\'s the final tally and night points.' : 'Everyone goes back to the main menu and the scores are wiped (no night points for a quiz that\'s not finished).';
     if (S.paused) return { h: 'Game paused', p: 'Carry on where you left off, or end the game. ' + endP, o: [['▶ Carry on', () => { closeEnd(); conn.send({ type: 'resume' }); }], [endLabel, () => window.qsEndGame(), 'danger']], sel: 0 };
     return { h: 'Pause or end?', p: 'Pause freezes everything (timers, races, spins) until you carry on. ' + endP,
@@ -1720,12 +1753,104 @@
     if (s.phase === 'shuffle' && p.phase !== 'shuffle') speak('Shuffle up.');
     if (s.phase === 'gameOver' && p.phase !== 'gameOver') { SFX.play('drumroll'); setTimeout(() => { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 }); }, 1500); }
   }
+  // ================= Higher or Lower =================
+  const CARD_WORD = { J: 'jack', Q: 'queen', K: 'king', A: 'ace', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' };
+  const aCard = c => (['A', '8'].includes(c.r) ? 'an ' : 'a ') + CARD_WORD[c.r];
+  let hlFlipped = '';
+  function hLobby() {
+    const host = P(S.hostId), st = S.settings;
+    const chips = S.players.map(p => `<div class="chip">${head(p)}${esc(p.name)}${p.id === S.hostId ? ' ★' : ''}</div>`).join('');
+    return `<div class="lobby rlobby">
+      <div class="join"><div class="qr">${S.qrSvg || ''}</div><div class="code"><small>Scan or go to</small><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div></div>
+      <div class="lright">${gameTabs()}<div class="logo" style="font-size:calc(var(--u)*7.4);margin:0">🔼 Higher<br>or Lower 🔽</div>
+        <div class="bubble rules">A row of six cards. For each one, call <b>higher</b> or <b>lower</b> on your phone. Right: you win <b>1, 2, 3, 4, 5</b> points as you go along the row. Wrong: you <b>lose the row's points</b> and you're out. <b>Stick</b> any time to bank them. A <b>pair is safe</b>. Clear the whole row for a <b>+${S.bonus || 5} bonus</b>. Aces high, ${st.rows} rows, most points wins: ${ptsWords()}.</div>
+        <div class="money" style="justify-content:flex-start">${chips || '<span class="hint">Nobody here yet…</span>'}</div>
+        <div class="hint">${host ? `<b>${esc(host.name)}</b> is the host: hit <b>Start</b> on your phone, or <b>OK</b> on the remote` : 'Scan the code with your phone camera to join.'}</div></div></div>`;
+  }
+  function hTable() {
+    if (S.phase === 'starting') return `<div class="hl"><div class="ask" style="margin-top:calc(var(--u)*14)">Let's play<br>Higher or Lower!<small>Shuffling up…</small></div></div>`;
+    const flipKey = S.rowNum + ':' + S.pos, flipNow = S.phase === 'reveal' && hlFlipped !== flipKey;
+    if (flipNow) hlFlipped = flipKey;
+    const slots = Array.from({ length: S.rowLen }, (_, i) => {
+      const c = S.cards[i], now = S.phase === 'guess' && i === S.pos, nxt = S.phase === 'guess' && i === S.pos + 1;
+      const card = c ? pcHTML(c) : '<div class="pc back"></div>';
+      return `<div class="slot ${now ? 'now' : ''} ${nxt ? 'next' : ''} ${flipNow && i === S.pos ? 'flip' : ''}">${card}<div class="pts">${i === 0 ? 'start' : '+' + S.steps[i - 1]}</div></div>`;
+    }).join('');
+    const cur = S.cards[S.pos];
+    let ask = '';
+    if (S.phase === 'guess') ask = `Higher or lower than ${esc(aCard(cur))}?<small>Next card's worth <b>+${S.next}</b>. Call it on your phone, or stick.</small>`;
+    const verdict = S.last && S.phase !== 'guess' ? `<div class="verdict ${S.last.dir}">${S.last.dir === 'same' ? 'A pair! Everyone\'s safe' : `${CARD_WORD[S.last.to.r]}: ${S.last.dir}!`}</div>` : '';
+    const rowDone = S.phase === 'rowEnd';
+    const seat = a => {
+      const r = a.result, live = a.status === 'in';
+      const rs = !r ? '' : r.kind === 'right' ? `<span class="rs right">✔ +${r.gain}</span>` : r.kind === 'wrong' ? `<span class="rs wrong">✖ ${r.lost ? `lost ${r.lost}` : 'out'}</span>`
+        : r.kind === 'stick' ? `<span class="rs stick">${r.auto ? '⏰' : '✋'} banked ${r.banked}</span>` : r.kind === 'cleared' ? `<span class="rs cleared">🏆 +${r.banked}</span>` : `<span class="rs">🤝 pair</span>`;
+      const st = S.phase === 'guess' ? (live ? (a.locked ? '✔ called' : 'thinking…') : a.status === 'bust' ? 'out this row' : a.status === 'stuck' ? 'stuck' : 'watching')
+        : live ? `row ${a.row}` : a.status === 'bust' ? 'out this row' : a.status === 'stuck' ? 'stuck' : a.status === 'cleared' ? 'cleared the row!' : '';
+      const cls = S.phase === 'guess' ? (live ? (a.locked ? 'locked' : '') : 'out') : a.status;
+      return `<div class="seat ${cls}">${head(a)}<div><div class="nm">${esc(a.name)}</div><div class="st">${st}${live && S.phase === 'guess' && a.row ? ` · row ${a.row}` : ''} ${S.phase !== 'guess' ? rs : ''}</div></div><div class="tot">${a.total}</div></div>`;
+    };
+    return `<div class="hl"><div class="top"><span class="sticker" style="--bg:#ffd60a;--fg:#111;--r:-2deg">🔼 Row ${S.rowNum} of ${S.settings.rows}</span>
+        ${rowDone ? '<span class="sticker" style="--bg:var(--pink);--fg:#fff;--r:1deg">End of the row</span>' : ''}${S.phase === 'guess' && S.remainingMs != null ? rClock() : ''}</div>
+      ${ask ? `<div class="ask">${ask}</div>` : verdict}
+      <div class="row">${slots}</div>
+      <div class="seats">${(S.table || []).filter(a => a.present || a.total).map(seat).join('')}</div></div>`;
+  }
+  function hOver() {
+    const rows = (S.table || []).slice().sort((a, b) => b.total - a.total);
+    return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="logo" style="font-size:calc(var(--u)*6);display:inline-block">Good game! 🔼</div>
+      <span class="bubble" style="display:block;margin:calc(var(--u)*1) auto 0;width:fit-content">${esc(line)}</span></div>
+      <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Right calls</th><th style="text-align:right">Rows cleared</th><th style="text-align:right">Best row</th><th style="text-align:right">Score</th><th style="text-align:right">Points</th></tr></thead>
+      <tbody>${rows.map(a => `<tr><td>${medalFor(a.id)}${head(a)}${esc(a.name)}</td><td class="n">${a.rights}</td><td class="n">${a.cleared}</td><td class="n">${a.best}</td><td class="n">${a.total}</td><td class="n big">${ptsCell(a.id)}</td></tr>`).join('')}</tbody></table>
+      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)"><b>OK</b>: new game · <b>Back</b>: main menu</div>`;
+  }
+  function hiloLine() {
+    const s = S;
+    if (s.phase === 'lobby') return quip('hiloLobby');
+    if (s.phase === 'gameOver') {
+      const r = (s.table || []).slice().sort((a, b) => b.total - a.total);
+      if (!r.length) return '';
+      return quip('winner', r[0].name) + (r.length > 1 ? ' ' + quip('loser', r[r.length - 1].name) : '');
+    }
+    return '';
+  }
+  // the host's patter: asks each card, calls the turn, cheers a cleared row
+  function hiloSounds() {
+    if (!prev || prev.game !== 'hilo') return;
+    const s = S, p = prev;
+    if (s.phase === 'lobby') for (const x of s.players) { const b = p.players.find(y => y.id === x.id); if (!b || b.sound !== x.sound) { SFX.buzzer(x.sound); break; } }
+    if (s.phase === 'starting' && p.phase !== 'starting') { SFX.play('sting'); speak(pick(['Let\'s play Higher or Lower!', 'Higher or Lower! Good luck, you\'ll need it.', 'Cards on the table. Let\'s play!'])); }
+    if (s.phase === 'guess' && (p.phase !== 'guess' || p.pos !== s.pos)) {
+      SFX.sample('card-deal', { vol: .8 });
+      const c = s.cards[s.pos];
+      speak((s.pos === 0 ? `Row ${s.rowNum}. ` : '') + pick([`Higher or lower than ${aCard(c)}?`, `${aCard(c)[0].toUpperCase() + aCard(c).slice(1)}. Higher or lower?`, `It's ${aCard(c)}. What do you reckon?`]));
+    }
+    if (s.phase === 'guess' && p.phase === 'guess') {
+      const n = (s.table || []).filter(a => a.locked).length, b = (p.table || []).filter(a => a.locked).length;
+      if (n > b) SFX.play('pop');
+    }
+    if (s.phase === 'reveal' && p.phase !== 'reveal' && s.last) {
+      SFX.sample('card-flip');
+      const rights = (s.table || []).filter(a => a.result && a.result.kind === 'right'), wrongs = (s.table || []).filter(a => a.result && a.result.kind === 'wrong');
+      setTimeout(() => { if (s.last.dir === 'same') SFX.play('ooh'); else if (wrongs.length && !rights.length) SFX.play('wrong'); else if (rights.length) SFX.play('correct'); }, 350);
+      const said = s.last.dir === 'same' ? `${aCard(s.last.to)}! A pair. Everyone's safe.`
+        : `${aCard(s.last.to)[0].toUpperCase() + aCard(s.last.to).slice(1)}! ${s.last.dir === 'higher' ? 'Higher' : 'Lower'}!` + (wrongs.length ? ` ${wrongs.map(a => a.name).join(' and ')} ${wrongs.length > 1 ? 'are' : 'is'} out.` : '') + (!wrongs.length && rights.length > 1 ? ' Good call, everyone.' : '');
+      speak(said);
+    }
+    if (s.phase === 'rowEnd' && p.phase !== 'rowEnd') {
+      const cl = (s.table || []).filter(a => a.status === 'cleared');
+      if (cl.length) { SFX.play('fanfare'); SFX.sample('applause-small', { vol: .7 }); setTimeout(() => speak(`${cl.map(a => a.name).join(' and ')} cleared the row! Good game, good game!`), 600); }
+      else setTimeout(() => speak(pick(['Nobody got to the end of that row. Shocking.', 'End of the row. Next one!', 'And that\'s the row. Bank it or bin it.'])), 400);
+    }
+    if (s.phase === 'gameOver' && p.phase !== 'gameOver') { SFX.play('drumroll'); setTimeout(() => { SFX.play('fanfare'); SFX.sample('applause-big', { vol: .8 }); }, 1500); }
+  }
   // ---------- sounds ----------
   function sounds() {
     if (!prev) return;
     if (S.game !== 'racing' && SFX.crowd.on) SFX.crowd.stop(1);
     if (S.game === 'bingo') { if (SFX.tension.running) SFX.tension.stop(); bingoSounds(); return; }
     if (S.game === 'blackjack') { if (SFX.tension.running) SFX.tension.stop(); blackjackSounds(); return; }
+    if (S.game === 'hilo') { if (SFX.tension.running) SFX.tension.stop(); hiloSounds(); return; }
    
     if (S.game === 'racing' || prev.game === 'racing') { if (SFX.tension.running) SFX.tension.stop(); if (S.game === 'racing') racingSounds(); return; }
     const s = S, p = prev;
@@ -1800,7 +1925,7 @@
       num.textContent = sec;
       box.classList.toggle('urgent', sec <= 5);
       if (sec !== lastSec && S.phase === 'question' && sec > 0) SFX.play(sec <= 5 ? 'tick' : 'tock');
-      if (sec !== lastSec && (S.phase === 'betting' || S.phase === 'cards') && sec > 0 && sec <= 5) SFX.play('tick');
+      if (sec !== lastSec && (S.phase === 'betting' || S.phase === 'cards' || S.phase === 'guess') && sec > 0 && sec <= 5) SFX.play('tick');
       lastSec = sec;
     }
     if (S.game === 'racing' && S.phase === 'race' && !S.paused) raceFrame(t);

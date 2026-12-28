@@ -14,12 +14,14 @@ const { Game, COLOURS, AVATARS, SOUNDS } = require('./game');
 const { RacingGame } = require('./racing');
 const { BingoGame } = require('./bingo');
 const { BlackjackGame } = require('./blackjack');
+const { HiLoGame } = require('./hilo');
 
 const GAMES = [
   { id: 'quiz', name: 'Quiz Showdown', emoji: '🎤', tagline: 'Buzz in, beat the bomb, win the crown' },
   { id: 'racing', name: 'Derby Day', emoji: '🏇', tagline: 'Back a horse, share the winnings, top the table' },
   { id: 'bingo', name: 'Eyes Down Bingo', emoji: '🎱', tagline: 'Balls on the telly, dab your card, shout house' },
   { id: 'blackjack', name: 'Blackpool Blackjack', emoji: '🃏', tagline: 'Beat the dealer to 21; what the dealer wins rolls over' },
+  { id: 'hilo', name: 'Higher or Lower', emoji: '🔼', tagline: 'Call the cards, stick or twist, clear the row' },
 ];
 
 const PLACE_POINTS = [10, 7, 5, 4, 3, 2, 1, 1];
@@ -76,12 +78,13 @@ class Hub {
     // the dealer's (pretend) rollover lasts the whole night
     const rollover = { get: () => this.ledger.rollover || 0, set: v => { this.ledger.rollover = v; this.saveLedger(); } };
     this.blackjack = new BlackjackGame({ registry: this.registry, onChange, dataDir, clock, rollover });
+    this.hilo = new HiLoGame({ registry: this.registry, onChange, clock });
     this.mode = 'quiz';
     this.quiz.resetToLobby();
   }
   get players() { return this.registry.list; }
-  get games() { return [['quiz', this.quiz], ['racing', this.racing], ['bingo', this.bingo], ['blackjack', this.blackjack]]; }
-  get active() { return { racing: this.racing, bingo: this.bingo, blackjack: this.blackjack }[this.mode] || this.quiz; }
+  get games() { return [['quiz', this.quiz], ['racing', this.racing], ['bingo', this.bingo], ['blackjack', this.blackjack], ['hilo', this.hilo]]; }
+  get active() { return { racing: this.racing, bingo: this.bingo, blackjack: this.blackjack, hilo: this.hilo }[this.mode] || this.quiz; }
   host() { return this.players.find(p => p.connected && !p.bot) || this.players.find(p => !p.bot) || null; }
   isHost(id) { const h = this.host(); return !!h && h.id === id; }
   allowed(who) { return who === 'tv' || this.isHost(who); }
@@ -168,7 +171,7 @@ class Hub {
 
   table() {
     const by = new Map(), live = id => this.players.find(p => p.id === id);
-    const row = (id, x) => by.get(id) || by.set(id, { id, name: x.name, avatar: x.avatar, colour: x.colour, pts: 0, played: 0, wins: 0, pitIn: 0, games: { quiz: 0, racing: 0, bingo: 0, blackjack: 0 } }).get(id);
+    const row = (id, x) => by.get(id) || by.set(id, { id, name: x.name, avatar: x.avatar, colour: x.colour, pts: 0, played: 0, wins: 0, pitIn: 0, games: { quiz: 0, racing: 0, bingo: 0, blackjack: 0, hilo: 0 } }).get(id);
     for (const [id, w] of Object.entries(this.ledger.wallets)) row(id, w).pitIn = w.pitIn;
     for (const g of Object.values(this.ledger.games)) for (const [id, x] of Object.entries(g.rows)) {
       const t = row(id, x); t.pts = Math.round((t.pts + x.pts) * 10) / 10; t.played++; if (x.place === 1) t.wins++;

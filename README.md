@@ -1,12 +1,12 @@
 # Quiz Showdown 🎤
-A Buzz!-style quiz show for up to 8 players. The TV shows the game and everyone plays on their own phone. It all runs on your home network, so no internet or accounts are needed.
+A family game night for up to 8 players: Quiz Showdown (Buzz!-style), Derby Day, Eyes Down Bingo, Blackpool Blackjack and Higher or Lower, with night points across them all. The TV shows the game and everyone plays on their own phone. It all runs on your home network, so no internet or accounts are needed.
 
 ## What's in the box
 
 | Folder / file | What it is |
 |---|---|
 | `app/` | The game server, TV screen, phone buzzer and question bank |
-| `app/questions/` | Over 1,000 built-in questions across 11 categories (editable JSON) |
+| `app/questions/` | Over 1,300 built-in questions across 12 categories (editable JSON) |
 | `docker-compose.yml` | Runs the game on your QNAP |
 | `shield-app/` | Source for the Shield TV launcher app (GitHub Actions builds the APK) |
 
@@ -84,6 +84,15 @@ Casino-style blackjack against a computer dealer.
 - **Play:** bet with chips on your phone (or sit a hand out), then everyone plays their hand at the same time: **Hit, Stand, Double, Split**. The cards are dealt on the TV and the dealer talks you through it.
 - **Rules:** 6-deck shoe, dealer stands on all 17s, blackjack pays 3 to 2, double on any two cards, one split (split aces get one card each), the dealer peeks for blackjack. 10, 12, 15 or 20 hands; the game ends early if everyone's skint.
 
+## Higher or Lower 🔼
+
+The card game from the telly. Pick it on the host's phone (or ◀ ▶ on the remote).
+
+- **A row of six cards** goes across the TV; the first is face up. For each of the next five, everyone calls **Higher** or **Lower** on their phone (12 seconds), or **Sticks**.
+- **Right:** your row points go up by 1, 2, 3, 4, then 5 as you go along the row. **Wrong:** you lose this row's points and you're out until the next row. **Stick** banks what you've got and takes you out of the row. **A pair is safe:** nobody gains, nobody loses. No call in time counts as sticking.
+- **Clear the whole row** and you bank it all plus a **+5 bonus** (up to 20 a row).
+- Aces are high, a fresh deck every row, and the host picks 3, 5 or 8 rows. The TV asks each card out loud and calls the turn. Most points at the end wins the night points.
+
 ## Game night points 🏆 (and the pot)
 
 No game has stakes. Every game you play to the end gives **night points for where you finish**:
@@ -92,8 +101,8 @@ No game has stakes. Every game you play to the end gives **night points for wher
 |---|---|---|---|---|---|---|---|---|
 | Points | 10 | 7 | 5 | 4 | 3 | 2 | 1 | 1 |
 
-- **Who finishes where:** the quiz by its final ranking (the final countdown decides the top), Derby Day by pretend winnings, Blackjack by chips, a bingo session by wins. Players level share the points of the places they cover (two people level for 2nd get 6 each).
-- **Everyone scores every game,** so nobody's out of it. A quiz ended early gives no points; Derby Day and Blackjack ended early score what was played.
+- **Who finishes where:** the quiz by its final ranking (the final countdown decides the top), Derby Day by pretend winnings, Blackjack by chips, a bingo session by wins, Higher or Lower by score. Players level share the points of the places they cover (two people level for 2nd get 6 each).
+- **Everyone scores every game,** so nobody's out of it. A quiz ended early gives no points; Derby Day, Blackjack and Higher or Lower ended early score what was played.
 - **Why these numbers:** picked by simulating thousands of 2 to 3 hour nights of 4 and 6 players. Every game counts the same. With 4 players over 8 games, the best quizzer wins the night about 46% of the time but the weakest still wins about 1 in 9; the leader with a quarter of the night to go gets caught about 27% of the time; a tie for first is rare (about 3%). Giving each bingo game its own points made bingo a third of the night, so a bingo session counts as one game. Counting the quiz as 1½ games pushed the weakest player's chances down to 1 in 20, so it counts once.
 - **Money or just for fun?** The first thing the host's phone asks on the main menu (nothing can start until it's answered). Both keep tonight's points table.
   - **Money:** everyone gives the host their money at the start (**£10, £15 or £20**) and the **host enters it on their phone** on the main menu (each player has a row with £10/£15/£20 plus −£1/+£1 for top-ups and odd amounts). At the end of the night **the top three on points share the pot**: **50/30/20** (the default), **60/30/10**, **70/20/10** or **winner takes all**, picked on the host's phone. Level players share their places' cut. The pay-out always adds up to exactly what went in.
@@ -123,7 +132,11 @@ Sound effects are real CC0 recordings (credits in `app/public/sfx/CREDITS.txt`),
 
 When joining, each player picks a face, a colour and a wacky buzzer sound (boing, shop bell, gong, ding dong, party popper, cannon, clown honk, air horn, duck, cow, slide whistle or raspberry). The TV plays your sound when you buzz in or lock in an answer, and you can change it from the lobby.
 
-## Question banks 🎄
+## Home turf 🏠
+
+The banter all the way through (the TV host's lines, the bingo caller, the Derby Day race cards and horses, the blackjack dealer) has digs at **Preston, Blackpool, Leicester and Manchester**, shared out evenly. There's also a **Home Turf** quiz category with questions about all four places.
+
+## Question banks
 
 Manage questions at **`http://192.168.1.22:8899/admin`**, where you can:
 - **Upload a file** (CSV or JSON) with a preview before anything is saved. Choose whether to add to or replace a category.

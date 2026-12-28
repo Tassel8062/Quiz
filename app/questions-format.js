@@ -3,14 +3,14 @@
 //
 // CSV (recommended: works with Excel, Google Sheets, Numbers, any AI chatbot)
 //   question,correct,wrong1,wrong2,wrong3,category
-//   "Who burnt the turkey in 2019?",Dad,Mum,Nan,The dog,Family
+//   "Who burnt the Sunday roast in 2019?",Dad,Mum,Nan,The dog,Family
 //   - The header row is required. Column order doesn't matter; names are case-insensitive.
 //   - category is optional (falls back to the category chosen when uploading, or the file name).
 //   - Wrap a value in "double quotes" if it contains a comma. Use "" for a quote inside quotes.
 //
 // JSON
 //   { "category": "Family", "questions": [
-//       { "question": "Who burnt the turkey?", "correct": "Dad", "wrong": ["Mum", "Nan", "The dog"] }
+//       { "question": "Who burnt the tea?", "correct": "Dad", "wrong": ["Mum", "Nan", "The dog"] }
 //   ] }
 //   A plain array of questions is fine too. The older built-in style
 //   { "q": "...", "options": [4 answers], "answer": 0 } is also accepted.

@@ -34,6 +34,12 @@ const HORSE_NAMES = [
   'Whopper From Whitby', 'Big In Bolton', 'Seven Inches Of Snow', 'Stiff Breeze In Blackpool', 'Hard Frost In Hyde',
   'Wet And Windy Wendy', 'Morning Glory', 'Morning Wood', 'Firm But Fair', 'Keep Your Pecker Up',
   'Get Your Coat You\'ve Pulled', 'Pulled In Prestwich', 'Fondled In Fleetwood', 'Nice Pair Of Knockers',
+  // home turf
+  'Once Every Preston Guild', 'Fumble On Fishergate', 'Deep In Deepdale', 'Lilywhite Lingerie', 'Bus Station Quickie',
+  'Saucy Seaside Postcard', 'Cheeky Blackpool Landlady', 'Stick Of Blackpool Rock', 'Tower Of Power', 'Under The Pier',
+  'Golden Mile High Club', 'Donkey Ride Doris', 'Ride The Big One', 'Red Hot Leicester', 'Ay Up Me Duck',
+  'Foxy In Leicester', 'Found In A Car Park', 'Hot Night On Belgrave Road', 'Wet Weekend In Manchester', 'Our Kid\'s Knickers',
+  'Curry Mile High Club', 'Northern Quarter Pounder', 'Arndale After Dark', 'Mint Night In Manny',
   'Sausage In A Barm', 'Meat And Two Veg', 'Two Scoops Please', 'Cream Horn Colin', 'Hairy Biker', 'Ride \'Em Cowgirl',
   'Saddle Sore Sandra', 'Bucking Bronco Brenda', 'Strap Yourself In', 'Rub Down Rodney', 'Groom Me Gently',
   'Stable Relationship', 'Rides Like A Dream', 'Can\'t Get Up The Hill', 'Gets Up Every Morning', 'Happy Ending Harry',
@@ -51,10 +57,15 @@ const HORSE_NAMES = [
   'Big Ol\' Hooters', 'Lips Like Velvet', 'Pants On Fire', 'Rock Hard Rhonda',
 ];
 const RACE_NAMES = [
-  'The Chippy Tea Stakes', 'The Gravy Gold Cup', 'The Boxing Day Bumper', 'The Pie And Peas Plate', 'The Ginnel Handicap',
+  'The Chippy Tea Stakes', 'The Gravy Gold Cup', 'The Pie And Peas Plate', 'The Ginnel Handicap',
   'The Black Pudding Sprint', 'The Last Orders Derby', 'The Mardy Mile', 'The Lager Top Trophy', 'The Eccles Cake Classic',
   'The Barm Cake Chase', 'The Hot Pot Hurdle', 'The Whippet Novice', 'The Pint Of Mild Maiden', 'The Ee By Gum Gallop',
   'The Grand Northern National',
+  // home turf: Preston, Blackpool, Leicester and Manchester
+  'The Deepdale Derby', 'The Golden Mile Handicap', 'The Illuminations Stakes', 'The Pleasure Beach Plate', 'The Fishergate Flyer',
+  'The Guild Year Gold Cup', 'The Tower Ballroom Trophy', 'The Three Piers Chase', 'The Ribble Valley Hurdle', 'The Belgrave Road Bumper',
+  'The Car Park King Stakes', 'The Walkers Crisps Cup', 'The Foxes Fairytale Handicap', 'The Red Leicester Plate', 'The Corrie Cup',
+  'The Curry Mile Classic', 'The Arndale Sprint', 'The Rainy City Steeplechase', 'The Worker Bee Novice', 'The Vimto Vase',
 ];
 const SILKS = ['#ff2d55', '#1e9bff', '#ffd60a', '#2bd9a5', '#a855f7', '#ff8a00', '#f5f5f5', '#14b8a6'];
 const STAR_WEIGHT = [0, 1, 1.5, 2.2, 3.1, 4.3]; // win chance weight by stars (1–5)
@@ -148,6 +159,7 @@ class RacingGame {
     };
     this.resetToLobby();
     this.sessionId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // for the night's running money total
+    this.raceNames = shuffle(RACE_NAMES.slice()); // a different card of races every time
     this.buyInNewcomers();
     this.save(false);
     this.nextRace();
@@ -166,7 +178,7 @@ class RacingGame {
     const stars = shuffle([5, 4, 3, 3, 2, 1]);
     const silks = shuffle(SILKS);
     this.race = {
-      name: RACE_NAMES[(this.raceNum - 1) % RACE_NAMES.length],
+      name: (this.raceNames && this.raceNames[this.raceNum - 1]) || RACE_NAMES[(this.raceNum - 1) % RACE_NAMES.length],
       horses: names.map((name, i) => ({ n: i + 1, name, stars: stars[i], silk: silks[i] })),
       bets: new Map(), // id -> { horse, stake }
       done: new Set(), // players who chose not to bet

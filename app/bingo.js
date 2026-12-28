@@ -53,7 +53,15 @@ const CHEEKY = {
   70: ['Still randy'], 72: ['Par for two'], 73: ['Saucy spree'], 74: ['Hit the floor'], 75: ['Hot and alive'], 78: ['Never too late'],
   80: ['Eight and nowt'], 81: ['Fun at eighty-one'], 83: ['Ooh, cheeky'], 84: ['Give it more'], 88: ['Wobble wobble'], 89: ["Almost there, don't stop!"],
 };
-const callFor = n => (CHEEKY[n] && Math.random() < 0.45 ? CHEEKY[n][Math.floor(Math.random() * CHEEKY[n].length)] : CALLS[n]);
+// ... and home turf: Preston, Blackpool, Leicester and Manchester
+const LOCAL = {
+  1: ['Proud Preston, number one'], 3: ['Three piers, Blackpool'], 5: ['Ay up me duck'], 12: ['King in the car park'],
+  16: ['Foxes win the league'], 20: ['Every Preston Guild'], 30: ['Rainy day in Manchester'], 48: ['Manchester Baby'],
+  58: ['Preston bypass'], 60: ['Corrie\'s first night'], 79: ['Lights on in Blackpool'], 88: ['Two fat donkeys on the beach'],
+  94: ['The Big One'], 96: ['Oasis at Maine Road'], 99: ['United\'s treble'],
+};
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+const callFor = n => { const r = Math.random(); return LOCAL[n] && r < 0.35 ? pickOne(LOCAL[n]) : CHEEKY[n] && r < 0.65 ? pickOne(CHEEKY[n]) : CALLS[n]; };
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -368,4 +376,4 @@ class BingoGame {
   }
 }
 
-module.exports = { BingoGame, makeTicket, CALLS, CHEEKY, PRIZES };
+module.exports = { LOCAL, BingoGame, makeTicket, CALLS, CHEEKY, PRIZES };
