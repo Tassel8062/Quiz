@@ -91,18 +91,18 @@ Casino-style blackjack against a computer dealer, with **the host as the bank**.
 
 ## Stakes: making the pit last the night
 
-The defaults are sized so a **£10 pit** lasts a full night (worked out by simulating thousands of nights of 2 quizzes, 2 Derby Days, 2 bingo sessions and 2 blackjack tables):
+The defaults are set for a **2 to 3 hour game night on a £10 pit** (about three rounds of all four games), worked out by simulating thousands of nights:
 
-| Game | Default stake | Most one game can take | Typical swing per game |
-|---|---|---|---|
-| Quiz Showdown | 50p each, top three share the pot 60/30/10 | 50p | ±50p |
-| Derby Day | 50p a race, 6 races | £3 (betting money each) | ±£3 |
-| Eyes Down Bingo | 10p a card (1 to 3 cards) | about 30p a game | ±50p over 4 games |
-| Blackpool Blackjack | 20p smallest bet, 12 hands | £3 (chips each) | ±£2 |
+| Game | Default stake | Most one game can take |
+|---|---|---|
+| Quiz Showdown | 50p each, top three share the pot 60/30/10 | 50p |
+| Derby Day | 50p a race, 6 races | £2 (betting money each) |
+| Eyes Down Bingo | 10p a card (1 to 3 cards) | about 30p a game |
+| Blackpool Blackjack | 20p smallest bet, 10 hands | £2 (chips each) |
 
-With these, on a £10 pit only about 3 or 4 players in 100 ever drop under £1 during the night, and most people end within about ±£6. With the old settings (£1 races, £10 of blackjack chips) half the table could be skint before the end. If everyone's put in £20, you can roughly double the stakes and caps.
+Over a 2 to 3 hour night that means only about 1 player in 20 runs out, most people finish between about −£7 and +£6, and the night's big winner is typically £6 or £7 up. Going up to £1 races and 50p blackjack bets with a £10 pit would leave nearly half the table skint by the end.
 
-The "most anyone can lose" settings (Derby Day's betting money, Blackjack's chips) are the important ones: they stop one bad game from wiping out someone's night.
+If everyone puts in £20, you can roughly double the stakes and caps. The "most anyone can lose" settings (Derby Day's betting money, Blackjack's chips) matter most: they stop one bad game from wiping out someone's night.
 
 ## Pausing, and tonight's money (the pit)
 

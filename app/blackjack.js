@@ -33,7 +33,7 @@ class BlackjackGame {
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir || path.join(__dirname, 'data'), 'blackjack-ledger.json');
-    this.settings = { buyIn: 300, minBet: 20, hands: 12 };
+    this.settings = { buyIn: 200, minBet: 20, hands: 10 };
     this.timer = null;
     this.last = this.loadLast();
     this.shoe = []; this.shoeSize = DECKS * 52;

@@ -70,7 +70,7 @@ class RacingGame {
     this.registry = registry;
     this.onChange = onChange;
     this.file = path.join(dataDir, 'racing-ledger.json');
-    this.settings = { buyIn: 300, races: 6, stake: 50 }; // stakes sized so a £10 pit lasts the night (see README)
+    this.settings = { buyIn: 200, races: 6, stake: 50 }; // stakes sized so a £10 pit lasts the night (see README)
     this.timer = null;
     this.usedFile = path.join(dataDir, 'racing-names-used.json');
     try { this.usedNames = JSON.parse(fs.readFileSync(this.usedFile, 'utf8')); } catch { this.usedNames = []; }
