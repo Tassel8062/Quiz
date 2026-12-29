@@ -259,7 +259,8 @@ wss.on('connection', (ws, req) => {
       case 'profile': if (c.playerId) hub.updateProfile(c.playerId, m); break;
       case 'addBot': if (who) hub.addBot(who); break;
       case 'start': if (who) hub.start(who, m.settings || {}); break;
-      case 'playAgain': if (who && hub.active) hub.active.playAgain(who); break;
+      case 'playAgain': if (who) hub.playAgain(who); break;
+      case 'skipStep': if (who) hub.skipStep(who); break;
       case 'endGame': if (who && hub.active) { if (hub.allowed(who)) hub.unpause(); hub.active.endGame(who); } break;
       case 'pause': if (who) hub.pause(who); break;
       case 'resume': if (who) hub.resume(who); break;

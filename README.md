@@ -6,7 +6,7 @@ A family game night for up to 8 players: Quiz Showdown (Buzz!-style), Derby Day,
 | Folder / file | What it is |
 |---|---|
 | `app/` | The game server, TV screen, phone buzzer and question bank |
-| `app/questions/` | Over 1,300 built-in questions across 12 categories (editable JSON) |
+| `app/questions/` | Over 1,400 built-in questions across 12 categories (editable JSON) |
 | `docker-compose.yml` | Runs the game on your QNAP |
 | `shield-app/` | Source for the Shield TV launcher app (GitHub Actions builds the APK) |
 
@@ -104,7 +104,10 @@ No game has stakes. Every game you play to the end gives **night points for wher
 - **Who finishes where:** the quiz by its final ranking (the final countdown decides the top), Derby Day by pretend winnings, Blackjack by chips, a bingo session by wins, Higher or Lower by score. Players level share the points of the places they cover (two people level for 2nd get 6 each).
 - **Everyone scores every game,** so nobody's out of it. A quiz ended early gives no points; Derby Day, Blackjack and Higher or Lower ended early score what was played.
 - **Why these numbers:** picked by simulating thousands of 2 to 3 hour nights of 4 and 6 players. Every game counts the same. With 4 players over 8 games, the best quizzer wins the night about 46% of the time but the weakest still wins about 1 in 9; the leader with a quarter of the night to go gets caught about 27% of the time; a tie for first is rare (about 3%). Giving each bingo game its own points made bingo a third of the night, so a bingo session counts as one game. Counting the quiz as 1½ games pushed the weakest player's chances down to 1 in 20, so it counts once.
-- **Money or just for fun?** The first thing the host's phone asks on the main menu (nothing can start until it's answered). Both keep tonight's points table.
+- **How are we playing tonight?** The first thing the host's phone asks on the main menu (nothing can start until it's answered). All three keep tonight's points table.
+  - **🏆 Game night with a pot:** a set programme of nine games with their settings fixed: Quiz, Bingo, Higher or Lower, Quiz, Bingo, Blackjack, Quiz, Bingo, then **Derby Day as the Grand Finale, worth double points**. The programme picks each game in turn (shown along the top of the TV and on the phones); the host just presses Start, and after each game OK moves on to the next one. Each bingo step is one game of bingo (2 free cards each). Blackjack is 10 hands, Higher or Lower 5 rows, Derby Day 6 races; the quiz uses the host's quiz settings (questions per round, categories). A quiz ended early gives no points and stays as the current game; the host can **Skip this game** from their phone. After the finale the TV says it's the end of the game night and the host ends the night to pay out.
+  - **Why a double-points finale, and why Derby Day:** simulating thousands of these nights for 7 players, without it the winner was already decided before the last game in about 1 night in 5; with any game doubled as the finale that drops to 3%, and it stays just as fair (everyone wins 12-17% of nights). Derby Day was picked because nobody's knocked out, everyone watches the same race card, it's mostly luck so the back of the table still has hope, and the leader going in still holds on just over half the time.
+  - **💷 Free play with a pot:** pick any games, as many as you like; same pot and points.
   - **Money:** everyone gives the host their money at the start (**£10, £15 or £20**) and the **host enters it on their phone** on the main menu (each player has a row with £10/£15/£20 plus −£1/+£1 for top-ups and odd amounts). At the end of the night **the top three on points share the pot**: **50/30/20** (the default), **60/30/10**, **70/20/10** or **winner takes all**, picked on the host's phone. Level players share their places' cut. The pay-out always adds up to exactly what went in.
   - **Just for fun:** the same points table, no pot.
 - **Seeing the table:** the main menu (TV and phones) shows everyone's points with 🥇🥈🥉, and on a money night the phones show *If we stopped now: …* with what the top three would get. At the end of every game, the TV shows the points each player just earned along the bottom, and each phone shows yours (*You came 2nd: +7 pts*). The **🏆 button** in the corner of every phone opens the full table at any time.
@@ -131,6 +134,10 @@ This downloads the latest version from this repo, keeps your own questions and y
 Sound effects are real CC0 recordings (credits in `app/public/sfx/CREDITS.txt`), plus a few synthesised wacky ones.
 
 When joining, each player picks a face, a colour and a wacky buzzer sound (boing, shop bell, gong, ding dong, party popper, cannon, clown honk, air horn, duck, cow, slide whistle or raspberry). The TV plays your sound when you buzz in or lock in an answer, and you can change it from the lobby.
+
+## New general knowledge 🧠
+
+The General Knowledge category has a spread of old and new for all ages: from the Coronation, Blue Peter and pre-decimal money, through Fawlty Towers, Live Aid, Only Fools and the Spice Girls era, to Wordle, Squid Game, Euro 2024 and The Traitors. Every question has its own joke answer.
 
 ## Home turf 🏠
 

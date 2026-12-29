@@ -134,6 +134,11 @@
   .jroll { background: #0a0a1f; border: 3px solid var(--yellow); border-radius: 14px; padding: 6px 12px; margin: 8px 0; text-align: center; color: #fff; font-weight: 800; }
   .jroll b { color: var(--yellow); font-family: var(--title); font-weight: 400; font-size: 22px; margin-left: 4px; } .jroll small { display: block; font-size: 12px; opacity: .75; }
   .jroll.won { background: var(--yellow); color: #0a0a1f; animation: pop .5s both; } .jroll.won b { color: #b3122e; }
+  .modebtns3 { display: grid; gap: 10px; } .modebtns3 .btn { text-align: left; padding: 14px 16px; font-size: 20px; } .modebtns3 .btn small { display: block; font-family: var(--body); font-size: 13px; text-transform: none; font-weight: 700; opacity: .8; margin-top: 2px; }
+  .progcard .link { color: #0a0a1f; opacity: .8; }
+  .progcard .pnow { font-family: var(--title); font-size: 26px; margin: 4px 0 6px; } .progcard .x2 { display: block; font-size: 15px; color: var(--pink); letter-spacing: .5px; }
+  .progcard .psteps { display: flex; flex-wrap: wrap; gap: 5px; } .progcard .psteps span { background: rgba(0,0,0,.08); border-radius: 8px; padding: 3px 7px; font-size: 15px; font-weight: 800; }
+  .progcard .psteps .done { opacity: .45; } .progcard .psteps .now { background: var(--pink); color: #fff; }
   .splitbtns { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 2px; } .splitbtns button { flex: 1 1 22%; font-weight: 900; font-size: 13px; padding: 7px 2px; border-radius: 10px; border: 3px solid #0a0a1f; background: #fff; color: #0a0a1f; } .splitbtns button.sel { background: var(--pink); color: #fff; }
   .nightcard .ifnow { font-size: 13px; margin-top: 6px; opacity: .85; }
   .nightcard .payme { background: #0a0a1f; color: #fff; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; text-align: center; }
@@ -363,7 +368,7 @@
   function awardCard() {
     const n = S.nightPts, a = n && n.award; if (!a) return '';
     const mine = a.find(x => x.id === S.youId), mn = myNight();
-    return `<div class="card awardcard"><div class="lbl">🏆 Night points</div>
+    return `<div class="card awardcard"><div class="lbl">🏆 Night points${a[0] && a[0].double ? ' · Grand Finale, double points!' : ''}</div>
       ${mine ? `<div class="aw">${mine.place <= 3 ? ['🥇', '🥈', '🥉'][mine.place - 1] + ' ' : ''}You came ${ord(mine.place)}: <b>+${pts(mine.pts)}</b></div>` : '<div class="mid">You weren\'t in this one.</div>'}
       ${mn ? `<div class="mid" style="font-size:14px">That's <b>${pts(mn.pts)}</b> tonight${mn.place ? `, ${ord(mn.place)} on the table` : ''}.</div>` : ''}
       <div class="awl">${a.map(x => `<span>${esc(x.avatar || '')} ${esc(x.name)} <b>+${Number.isInteger(x.pts) ? x.pts : x.pts.toFixed(1)}</b></span>`).join('')}</div></div>`;
@@ -476,7 +481,7 @@
     const rank = S.ranking.indexOf(S.youId) + 1, n = S.ranking.length;
     const ord = r => r + (r === 1 ? 'st' : r === 2 ? 'nd' : r === 3 ? 'rd' : 'th');
     const face = over ? (['🏆', '🥈', '🥉'][rank - 1] || '👏') : (rank === 1 ? '👑' : '📊');
-    const host = over && S.isHost ? `<button class="btn go" id="againBtn">Play again</button>` : '';
+    const host = over && S.isHost ? `<button class="btn go" id="againBtn">${nextLabel('Play again')}</button>` : '';
     const ahead = !over && rank > 1 ? (() => { const a = P(S.ranking[rank - 2]), m = me(); return `<div class="ans-was">${fmt(a.score - m.score)} points behind ${esc(a.name)}</div>`; })() : '';
     return `${over ? awardCard() : ''}<div class="centre"><div class="huge pop">${face}</div><div class="big">${over ? (rank === 1 ? 'You win!' : `You came ${ord(rank)}`) : `You're ${ord(rank)} of ${n}`}</div>
       ${ahead}<div class="mid">${over ? quizWinnings() : 'Check the scoreboard on the TV'}</div></div>${host}${over ? '' : hostBar()}${meBar()}`;
@@ -496,7 +501,7 @@
       const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-hs="${key}:${v}" class="${c[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
       return `<div class="grow">${gamePicker()}
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host</span></div>
-          <div class="lbl">Rows of cards</div>${seg('rows', [3, 5, 8], v => v)}
+          ${setOn() ? '' : '<div class="lbl">Rows of cards</div>' + seg('rows', [3, 5, 8], v => v)}
           <div class="mid" style="margin-top:12px;font-size:15px">Six cards a row. Call higher or lower for each: right calls win 1, 2, 3, 4, 5 points along the row, a wrong one loses the row's points. Stick any time to bank them; a pair is safe; clear the row for +5. ${PTS_LINE}</div></div>
         <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
@@ -532,7 +537,7 @@
     const a = S.me, rows = (S.table || []).slice().sort((x, y) => y.total - x.total), rank = a ? rows.findIndex(x => x.id === a.id) + 1 : 0;
     return `${awardCard()}<div class="centre"><div class="huge pop">${['🏆', '🥈', '🥉'][rank - 1] || '👏'}</div><div class="big">${a ? `Scored ${a.total}` : 'Game over'}</div>
       ${a ? `<div class="mid">${a.rights} right call${a.rights === 1 ? '' : 's'}, ${a.cleared} row${a.cleared === 1 ? '' : 's'} cleared.</div>` : ''}</div>
-      ${S.isHost ? `<button class="btn go" id="againBtn">New game</button>` : ''}${meBar()}`;
+      ${S.isHost ? `<button class="btn go" id="againBtn">${nextLabel('New game')}</button>` : ''}${meBar()}`;
   }
 
   // ================= Derby Day (horse racing) =================
@@ -545,7 +550,19 @@
   const rstars = n => `<span class="rstars">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
 
   const PTS_LINE = 'Night points for where you finish: 10, 7, 5, 4, 3, 2, 1.';
+  const prog = () => S.nightPts && S.nightPts.programme;
+  const setOn = () => { const p = prog(); return !!(p && !p.finished); };
+  const nextLabel = def => (setOn() ? 'Next game ▶' : def);
+  function programmeCard() {
+    const p = prog(); if (!p) return '';
+    const cur = p.current, st = p.steps[cur];
+    return `<div class="card progcard"><div class="lbl">🏆 Tonight's game night${p.finished ? ': all done!' : ` · game ${cur + 1} of ${p.steps.length}`}</div>
+      ${st && !p.finished ? `<div class="pnow">${st.double ? '<span class="x2">🏁 GRAND FINALE · DOUBLE POINTS</span>' : ''}${st.emoji} ${esc(st.name)}</div>` : '<div class="mid">That\'s all nine games. The host ends the night to pay out.</div>'}
+      <div class="psteps">${p.steps.map((x, i) => `<span class="${x.done ? 'done' : ''} ${i === cur && !p.finished ? 'now' : ''}">${x.done ? (x.skipped ? '⏭' : '✔') : x.emoji}${x.double ? ' ×2' : ''}</span>`).join('')}</div>
+      ${S.isHost && !p.finished ? `<div class="mid" style="font-size:13px;margin-top:6px">The games and their settings are set for tonight.</div><button class="link" id="skipStepBtn">Skip this game</button>` : ''}</div>`;
+  }
   function gamePicker() {
+    if (prog()) return programmeCard();
     if (!S.games || S.games.length < 2) return '';
     if (!S.isHost) { const g = S.games.find(x => x.id === S.game); return g ? `<div class="mid" style="margin-bottom:8px">Game: <b>${g.emoji} ${esc(g.name)}</b></div>` : ''; }
     return `<div class="card"><div class="lbl">Which game?</div><div class="seg gpick">${S.games.map(g => `<button data-game="${g.id}" class="${g.id === S.game ? 'sel' : ''}" style="font-size:17px">${g.emoji} ${esc(g.name)}</button>`).join('')}</div></div><div style="height:12px"></div>`;
@@ -559,7 +576,7 @@
       const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-rs="${key}:${v}" class="${r[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
       return `<div class="grow">${gamePicker()}
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host</span></div>
-          <div class="lbl">Races</div>${seg('races', [5, 6, 8, 10], v => v)}
+          ${setOn() ? '' : '<div class="lbl">Races</div>' + seg('races', [5, 6, 8, 10], v => v)}
           <div class="mid" style="margin-top:12px;font-size:15px">Everyone gets <b>£${r.races}</b> of pretend money: £1 on a horse every race, and the winners share the race's pot. ${PTS_LINE}</div></div>
         <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
@@ -621,7 +638,7 @@
     const mine = a ? `<div class="huge pop">${a.balance > a.paid ? '🤑' : a.balance < a.paid ? '😭' : '😐'}</div><div class="big">${a.balance >= a.paid ? 'Up' : 'Down'} ${money(Math.abs(a.balance - a.paid))}</div>
       <div class="mid">Pretend money: you finished on ${money(a.balance)} from ${money(a.paid)}.</div>` : '<div class="big">Game over</div>';
     return `${awardCard()}<div class="centre">${mine}</div>
-      ${S.isHost ? `<button class="btn go" id="againBtn">New Derby Day</button>` : ''}${meBar()}`;
+      ${S.isHost ? `<button class="btn go" id="againBtn">${prog() && prog().finished ? 'Back to the main menu' : nextLabel('New Derby Day')}</button>` : ''}${meBar()}`;
   }
 
   // ================= Eyes Down Bingo =================
@@ -639,8 +656,8 @@
       const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-bs="${key}:${v}" class="${b[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
       return `<div class="grow">${gamePicker()}
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the caller</span></div>
-          <div class="lbl">Calling speed</div>${seg('speed', [6500, 4500, 3000], v => ({ 6500: 'Steady', 4500: 'Normal', 3000: 'Rapid' })[v])}
-          <div style="height:12px"></div><div class="lbl">Cards each (free, everyone the same)</div>${seg('cards', [1, 2, 3], v => v)}
+          ${setOn() ? '' : '<div class="lbl">Calling speed</div>' + seg('speed', [6500, 4500, 3000], v => ({ 6500: 'Steady', 4500: 'Normal', 3000: 'Rapid' })[v])}
+          ${setOn() ? '' : '<div class="lbl">Cards each (free, everyone the same)</div>' + seg('cards', [1, 2, 3], v => v)}
           <div class="mid" style="margin-top:12px;font-size:15px">Play as many games as you like; the whole bingo session counts as one game for tonight's table, ranked by wins (a full house beats two lines beats a line). ${PTS_LINE}</div></div>
         <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
@@ -712,7 +729,7 @@
         <div class="mid">Spent ${bmoney(t.spent)} on ${t.cards} cards, won ${bmoney(t.won)}.</div>${!S.isHost && host && t.net ? `<div class="mid">${t.net > 0 ? `${esc(host.name)} will pay you.` : `Pay ${esc(host.name)}.`}</div>` : ''}`
       : `<div class="huge pop">🎱</div><div class="big">${t.house + t.two + t.line} prize${t.house + t.two + t.line === 1 ? '' : 's'} tonight</div><div class="mid">${t.house} house · ${t.two} two lines · ${t.line} lines</div>`;
     const list = S.isHost && price ? `<div class="card" style="margin-top:12px"><div class="lbl">Settle up</div><div class="plist">${(S.tally || []).slice().sort((a, b) => b.net - a.net).map(x => `<div>${av(x)}<span>${esc(x.name)}</span><b>${x.net > 0 ? 'gets ' + bmoney(x.net) : x.net < 0 ? 'pays ' + bmoney(-x.net) : 'quits'}</b></div>`).join('')}</div></div>` : '';
-    return `${awardCard()}<div class="centre">${mine}</div>${list}${S.isHost ? `<button class="btn go" id="againBtn">New bingo session</button>` : ''}${meBar()}`;
+    return `${awardCard()}<div class="centre">${mine}</div>${list}${S.isHost ? `<button class="btn go" id="againBtn">${nextLabel('New bingo session')}</button>` : ''}${meBar()}`;
   }
   function bOverScreen() {
     const mine = S.winners.filter(w => w.ids.includes(S.youId)), t = myTally(), price = S.settings.price;
@@ -720,7 +737,7 @@
     return `<div class="centre"><div class="huge pop">${mine.length ? '🏆' : '🎱'}</div><div class="big">${mine.length ? `You won ${mine.map(w => S.prizes.find(p => p.id === w.prize).name.toLowerCase()).join(' and ')}!` : 'Not this game'}</div>
       <div class="mid">${mine.length ? (price ? `That's ${bmoney(won)}. ` : '') + 'Look at you, bingo royalty.' : 'There\'s always next game. Or not.'}</div>
       ${t && price ? `<div class="ans-was">Tonight so far: ${t.net >= 0 ? 'up' : 'down'} ${bmoney(Math.abs(t.net))}</div>` : ''}</div>
-      ${S.isHost ? `<button class="btn go" id="againBtn">Next game</button><button class="btn alt" id="endNight" style="margin-top:10px">Finish bingo &amp; score it</button>` : '<div class="mid" style="text-align:center">Waiting for the host to start the next game…</div>'}${meBar()}`;
+      ${S.isHost ? (setOn() ? `<button class="btn go" id="againBtn">Score it &amp; carry on ▶</button>` : `<button class="btn go" id="againBtn">Next game</button><button class="btn alt" id="endNight" style="margin-top:10px">Finish bingo &amp; score it</button>`) : '<div class="mid" style="text-align:center">Waiting for the host to start the next game…</div>'}${meBar()}`;
   }
 
   // ================= Blackpool Blackjack =================
@@ -735,7 +752,7 @@
       const seg = (key, vals, lab) => `<div class="seg">${vals.map(v => `<button data-js="${key}:${v}" class="${c[key] === v ? 'sel' : ''}">${lab(v)}</button>`).join('')}</div>`;
       return `<div class="grow">${gamePicker()}
         <div class="card"><div style="margin-bottom:14px"><span class="sticker" style="--bg:var(--pink);--fg:#fff;font-size:18px">★ You're the host</span></div>
-          <div class="lbl">Hands</div>${seg('hands', [10, 12, 15, 20], v => v)}
+          ${setOn() ? '' : '<div class="lbl">Hands</div>' + seg('hands', [10, 12, 15, 20], v => v)}
           <div class="mid" style="margin-top:12px;font-size:15px">Everyone gets <b>£10</b> of pretend chips (bets from 50p). Whatever the dealer wins goes in the 🎰 <b>rollover</b>, and the next player to win a hand scoops the lot. Most chips at the end wins. ${PTS_LINE}</div></div>
         <div class="card"><div class="lbl">Players (${S.players.length})</div><div class="plist">${S.players.map(p => `<div>${av(p)}<span>${esc(p.name)}${p.connected ? '' : ' <small style="opacity:.6">(away)</small>'}</span>${p.id !== S.youId ? `<button data-kick="${p.id}">Remove</button>` : ''}</div>`).join('')}</div></div>
         <div style="height:12px"></div>${changeBtn}</div>
@@ -787,7 +804,7 @@
     const a = S.me;
     const mine = a ? `<div class="huge pop">${a.stack > a.paid ? '🤑' : a.stack < a.paid ? '😭' : '😐'}</div><div class="big">Finished on ${bmoney(a.stack)}</div>
       <div class="mid">Pretend chips: ${a.stack >= a.paid ? 'up' : 'down'} ${bmoney(Math.abs(a.stack - a.paid))}.${a.bjs ? ` ${a.bjs} blackjack${a.bjs > 1 ? 's' : ''}!` : ''}</div>` : '<div class="big">Table closed</div>';
-    return `${awardCard()}<div class="centre">${mine}</div>${S.isHost ? `<button class="btn go" id="againBtn">New game</button>` : ''}${meBar()}`;
+    return `${awardCard()}<div class="centre">${mine}</div>${S.isHost ? `<button class="btn go" id="againBtn">${nextLabel('New game')}</button>` : ''}${meBar()}`;
   }
 
 
@@ -837,10 +854,12 @@
   function nightCard() {
     const n = S.nightPts, hostName = esc((P(S.hostId) || {}).name || 'the host');
     // first thing on a night: money or just for fun?
-    if (!S.night) return S.isHost ? `<div class="card nightcard modecard"><div class="lbl">Tonight, are we playing for…</div>
-        <div class="modebtns"><button class="btn go" data-night="money">💷 Money</button><button class="btn alt" data-night="fun">🎉 Just for fun</button></div>
-        <div class="mid" style="font-size:14px;margin-top:8px">Every game gives night points for where you finish (10, 7, 5, 4, 3, 2, 1). <b>Money:</b> everyone puts in the pot and the top three on points share it at the end. <b>Just for fun:</b> just the glory.</div></div>`
-      : `<div class="card nightcard"><div class="lbl">Tonight</div><div class="mid">Waiting for ${hostName} to choose: money or just for fun?</div></div>`;
+    if (!S.night) return S.isHost ? `<div class="card nightcard modecard"><div class="lbl">How are we playing tonight?</div>
+        <div class="modebtns3"><button class="btn go" data-night="set">🏆 Game night with a pot<small>9 games, set for you, Derby Day finale worth double</small></button>
+        <button class="btn" data-night="money">💷 Free play with a pot<small>Pick any games, as many as you like</small></button>
+        <button class="btn alt" data-night="fun">🎉 Just for fun<small>Points only, no money</small></button></div>
+        <div class="mid" style="font-size:14px;margin-top:8px">Every game gives night points for where you finish (10, 7, 5, 4, 3, 2, 1). With a pot, everyone puts money in at the start and the top three on points share it at the end.</div></div>`
+      : `<div class="card nightcard"><div class="lbl">Tonight</div><div class="mid">Waiting for ${hostName} to choose how we're playing tonight…</div></div>`;
     const rows = (n ? n.players : []).slice();
     for (const p of S.players) if (!rows.some(r => r.id === p.id) && !p.bot) rows.push({ id: p.id, name: p.name, avatar: p.avatar, pitIn: 0, pts: 0, played: 0, games: {}, missing: true });
     const cuts = n && n.money ? `Top ${n.split === '100' ? 'scorer takes the pot' : `three share the pot: ${n.split.split('/').map((x, i) => ['🥇', '🥈', '🥉'][i] + x + '%').join(' ')}`}` : '';
@@ -868,7 +887,7 @@
       <div class="mid" style="font-size:13px">${n.split === '100' ? 'Top of the table takes the whole pot.' : `The top three on points share the whole pot (${n.split.replace(/\//g, ' / ')}%). Level players share.`}</div>
       <div style="margin-top:10px">${table}</div>${ifNow(n)}
       ${n.players.length ? `<button class="btn alt" id="endNightBtn" style="margin-top:10px">🏁 End the night &amp; pay out</button>` : ''}
-      <button class="link" data-night="fun">Switch to just for fun</button></div>`;
+      ${prog() ? '<button class="link" data-night="money">Switch to free play (keeps the pot and points)</button>' : '<button class="link" data-night="set">Switch to the set game night</button>'}<button class="link" data-night="fun">Switch to just for fun</button></div>`;
     return `<div class="card nightcard"><div class="lbl">💰 Tonight's pot · ${money(n.pot)} in</div>
       ${n.players.some(p => p.id === S.youId && p.pitIn) ? '' : `<div class="mid" style="font-size:15px">Give ${hostName} your pot money and they'll put you in.</div>`}
       <div class="mid" style="font-size:13px;margin-bottom:6px">🏆 ${cuts}</div>${table}${ifNow(n)}</div>`;
@@ -1064,6 +1083,7 @@
     if (t.dataset.pitset) { const [id, v] = t.dataset.pitset.split(':'); conn.send({ type: 'pit', id, set: Number(v) }); vib(20); return; }
     if (t.dataset.merge) { const [from, to] = t.dataset.merge.split(':'); if (confirm('Merge these into one player? Their games\' money is combined; if both have a pot amount, the player who\'s here keeps theirs.')) conn.send({ type: 'mergeWallet', from, to }); return; }
     if (t.dataset.rmwallet) { conn.send({ type: 'removeWallet', id: t.dataset.rmwallet }); return; }
+    if (t.id === 'skipStepBtn') { if (confirm('Skip this game? It won\'t give any points.')) conn.send({ type: 'skipStep' }); return; }
     if (t.dataset.split) { conn.send({ type: 'setSplit', split: t.dataset.split }); return; }
     if (t.id === 'moneyFab') { showMoney = true; render(); return; }
     if (t.id === 'moneyClose') { showMoney = false; render(); return; }

@@ -122,6 +122,7 @@
   .gtab { font-family: var(--title); text-transform: uppercase; font-size: calc(var(--u)*1.6); padding: calc(var(--u)*.35) calc(var(--u)*1.1); border-radius: calc(var(--u)*.7);
     border: var(--ol); background: rgba(255,255,255,.14); color: rgba(255,255,255,.7); }
   .gtab.on { background: var(--yellow); color: var(--ink); box-shadow: var(--sh); transform: rotate(-2deg); }
+  .progtabs .gtab { padding: calc(var(--u)*.4) calc(var(--u)*.8); font-size: calc(var(--u)*1.8); } .progtabs .gtab.done { opacity: .4; }
   .gtabs small { font-size: calc(var(--u)*1.3); opacity: .75; margin-left: calc(var(--u)*.6); }
   body.racing #stage { background: radial-gradient(ellipse 90% 70% at 50% 0%, #1f5a3a 0%, #0f3324 50%, #071a14 100%); }
   body.racing .beam, body.racing .floor, body.racing #sparkles { display: none; }
@@ -285,6 +286,13 @@
   /* "End the game?" box for the remote's Back button */
   #nightpanel { position: absolute; left: calc(var(--u)*3.2); bottom: calc(var(--u)*1.2); width: calc(var(--u)*30); z-index: 50; background: rgba(10,10,31,.88); color: #fff; border: calc(var(--u)*.22) solid var(--yellow); border-radius: calc(var(--u)*1.2); padding: calc(var(--u)*.7) calc(var(--u)*1.1); }
   #nightpanel[hidden] { display: none; }
+  #finalebadge { position: absolute; top: calc(var(--u)*.6); left: 50%; transform: translateX(-50%); z-index: 61; background: var(--pink); color: #fff; font-weight: 900; font-size: calc(var(--u)*1.4);
+    padding: calc(var(--u)*.3) calc(var(--u)*1.4); border-radius: 999px; border: calc(var(--u)*.2) solid #ffd60a; box-shadow: 0 0 calc(var(--u)*2) rgba(255,45,85,.6); animation: bob 2.4s ease-in-out infinite; }
+  #finalebadge b { color: #ffd60a; }
+  #nightpanel .prog { display: flex; flex-wrap: wrap; gap: calc(var(--u)*.35); margin: calc(var(--u)*.2) 0 calc(var(--u)*.6); }
+  #nightpanel .prog span { background: rgba(255,255,255,.12); border-radius: calc(var(--u)*.5); padding: 0 calc(var(--u)*.5); font-size: calc(var(--u)*1.2); font-weight: 900; }
+  #nightpanel .prog .done { opacity: .4; } #nightpanel .prog .now { background: var(--pink); }
+  #nightpanel .pnow { font-weight: 900; font-size: calc(var(--u)*1.4); } #nightpanel .pnow b { color: #ffd60a; }
   #potticker { position: absolute; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: calc(var(--u)*.4) calc(var(--u)*1.6);
     background: rgba(10,10,31,.94); border-top: calc(var(--u)*.22) solid var(--yellow); color: #fff; padding: calc(var(--u)*.6) calc(var(--u)*2); font-size: calc(var(--u)*1.55); font-weight: 800; }
   #potticker[hidden] { display: none; }
@@ -590,6 +598,7 @@
   <div id="fx"></div>
   <div id="nightpanel" hidden></div>
   <div id="potticker" hidden></div>
+  <div id="finalebadge" hidden>🏁 GRAND FINALE · <b>DOUBLE POINTS</b></div>
   <div id="pausebox" hidden></div>
   <div id="endbox" hidden></div>
   <div class="conn" id="conn">Connecting…</div>
@@ -879,7 +888,7 @@
 
   let linePhase = '';
   function render() {
-    const k = keyFor(S);
+    const k = keyFor(S) + '|' + JSON.stringify(S.nightPts && S.nightPts.programme);
     if (k !== screenKey) {
       screenKey = k;
       const lp = S.game + ':' + S.phase + ':' + (S.raceNum || '') + ':' + (S.lastWin ? S.lastWin.prize : '') + ':' + S.roundIndex + ':' + S.qNum + ':' + (S.bomb ? S.bomb.number : '') + ':' + (S.caseNum || '') + ':' + (S.taskNum || '');
@@ -1009,6 +1018,10 @@
   const GOING = ['Heavy (it\'s Lancashire)', 'Soft, like our Gary', 'Good to Grim', 'Waterlogged', 'Sticky', 'Good to Soggy', 'Firm, unlike Uncle Gary', 'Like a bog roll in the rain'];
   function goingFor(n) { return GOING[(n * 7 + (S.race ? S.race.name.length : 0)) % GOING.length]; }
   function gameTabs() {
+    // the set game night: the programme in place of the game tabs
+    const pg = S.nightPts && S.nightPts.programme;
+    if (pg) return `<div class="gtabs progtabs">${pg.steps.map((x, i) => `<span class="gtab ${i === pg.current && !pg.finished ? 'on' : ''} ${x.done ? 'done' : ''}">${x.done ? (x.skipped ? '⏭' : '✔') : x.emoji}${x.double ? ' ×2' : ''}</span>`).join('')}
+      <small>${pg.finished ? 'That\'s the game night!' : `Game ${pg.current + 1} of ${pg.steps.length}${pg.steps[pg.current].double ? ': <b style="color:#ffd60a">GRAND FINALE, DOUBLE POINTS</b>' : ''}`}</small></div>`;
     if (!S.games || S.games.length < 2) return '';
     return `<div class="gtabs">${S.games.map(g => `<span class="gtab ${g.id === S.game ? 'on' : ''}">${g.emoji} ${esc(g.name)}</span>`).join('')}<small>◀ ▶ on the remote, or the host's phone, to switch</small></div>`;
   }
@@ -1309,7 +1322,7 @@
       <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
       <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Finished on</th><th style="text-align:right">Up / down</th><th style="text-align:right">Points</th></tr></thead>
       <tbody>${rows.map(a => { const d = a.balance - a.paid; return `<tr><td>${medalFor(a.id)}${head(a)}${esc(a.name)}</td><td class="n">${money(a.balance)}</td><td class="n ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${smoney(d)}</td><td class="n big">${ptsCell(a.id)}</td></tr>`; }).join('')}</tbody></table>
-      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">Pretend money, real night points. Press <b>OK</b> for a new Derby Day.</div>`;
+      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">Pretend money, real night points. Press <b>OK</b> for ${okNext('a new Derby Day')}.</div>`;
   }
 
 
@@ -1402,6 +1415,8 @@
 
   // ---------- tonight's points table (main menu, end of every game, and the end of the night) ----------
   const NIGHT_PTS = [10, 7, 5, 4, 3, 2, 1, 1];
+  // on the set game night, OK moves on to the next game in the programme
+  const okNext = def => { const pg = S && S.nightPts && S.nightPts.programme; return pg ? (pg.finished ? 'main menu' : 'next game in the programme') : def; };
   const ptsWords = () => `night points <b>${NIGHT_PTS.slice(0, 4).join(', ')}…</b> by where you finish`;
   const fmtPts = n => (Number.isInteger(n) ? String(n) : n.toFixed(1));
   const award = () => (S && S.nightPts && S.nightPts.award) || null;
@@ -1412,7 +1427,7 @@
   function showNight() {
     showTicker();
     const lobby = S && S.phase === 'lobby', n = lobby && S.nightPts;
-    const note = lobby && !S.night ? '<h3>💷 or 🎉?</h3><div class="nr">The host is choosing on their phone: money or just for fun?</div>' : '';
+    const note = lobby && !S.night ? '<h3>🏆 💷 🎉</h3><div class="nr">The host is choosing on their phone: the set game night, free play with a pot, or just for fun?</div>' : '';
     if (note) { $night.hidden = false; $night.classList.remove('full'); document.body.classList.add('hasnight'); if ($night.dataset.h !== note) { $night.innerHTML = note; $night.dataset.h = note; } return; }
     $night.hidden = !n; document.body.classList.toggle('hasnight', !!n); if (!n) return;
     $night.classList.toggle('full', !!n.closed);
@@ -1428,7 +1443,10 @@
         ${n.money ? `<tfoot><tr><td>The pot</td><td></td><td></td><td></td><td class="n">${money(n.pot)} ✅</td></tr></tfoot>` : ''}</table>
         <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1)">${n.money ? 'Pay the top three their <b>Gets</b>. ' : ''}The host starts a new night from their phone.</div>`;
     } else {
-      html = `<h3>🏆 Tonight's table${n.money ? ` · pot ${money(n.pot)}` : ' · just for fun'}</h3>${n.games ? `<div class="grid">${rows.slice(0, 8).map(p => `<div class="nr">${head(p)}<span class="n">${medal(p)}${esc(p.name)}</span><b>${fmtPts(p.pts)}</b></div>`).join('')}</div>` : '<div class="nr">No points yet: finish a game to get on the board.</div>'}
+      const pg = n.programme, st = pg && !pg.finished ? pg.steps[pg.current] : null;
+      const progHtml = pg ? `<div class="pnow">${pg.finished ? '🏁 That\'s the game night! The host ends the night to pay out.' : `Game ${pg.current + 1} of ${pg.steps.length}: ${st.emoji} ${esc(st.name)}${st.double ? ' · <b>GRAND FINALE, DOUBLE POINTS</b>' : ''}`}</div>
+` : '';
+      html = `${progHtml}<h3>🏆 Tonight's table${n.money ? ` · pot ${money(n.pot)}` : ' · just for fun'}</h3>${n.games ? `<div class="grid">${rows.slice(0, 8).map(p => `<div class="nr">${head(p)}<span class="n">${medal(p)}${esc(p.name)}</span><b>${fmtPts(p.pts)}</b></div>`).join('')}</div>` : '<div class="nr">No points yet: finish a game to get on the board.</div>'}
         <div class="nr" style="margin-top:calc(var(--u)*.5);font-size:calc(var(--u)*1.05);opacity:.85">${n.games ? `${n.games} game${n.games === 1 ? '' : 's'} played · ` : ''}Points: ${NIGHT_PTS.slice(0, 7).join(', ')}${cuts ? ' · ' + cuts : ''}</div>`;
     }
     if ($night.dataset.h !== html) { $night.innerHTML = html; $night.dataset.h = html; }
@@ -1441,10 +1459,12 @@
     let html = '';
     if (a) {
       const rows = n.players.slice().sort((x, y) => y.pts - x.pts);
-      html = `<b>🏆 Night points</b>${a.map(x => `<span>${x.place <= 3 ? ['🥇', '🥈', '🥉'][x.place - 1] : esc(x.avatar || '')} ${esc(x.name)} <i class="up">+${fmtPts(x.pts)}</i></span>`).join('')}
+      html = `<b>🏆 Night points${a[0] && a[0].double ? ' ×2' : ''}</b>${a.map(x => `<span>${x.place <= 3 ? ['🥇', '🥈', '🥉'][x.place - 1] : esc(x.avatar || '')} ${esc(x.name)} <i class="up">+${fmtPts(x.pts)}</i></span>`).join('')}
         <b style="margin-left:calc(var(--u)*1.2)">Tonight</b>${rows.slice(0, 8).map(p => `<span>${esc(p.name)} <i>${fmtPts(p.pts)}</i></span>`).join('')}`;
     }
     $tick.hidden = !html; document.body.classList.toggle('hasticker', !!html);
+    const pg = S && S.nightPts && S.nightPts.programme;
+    document.getElementById('finalebadge').hidden = !(pg && pg.double && !pg.finished && S.phase !== 'lobby' && !['gameOver', 'settle'].includes(S.phase));
     if (html && $tick.dataset.h !== html) { $tick.innerHTML = html; $tick.dataset.h = html; }
   }
 
@@ -1571,13 +1591,13 @@
       ${S.refunded ? `<div class="hint" style="text-align:center;margin-top:calc(var(--u)*.6)">Game ended early: ${money(S.refunded)} of unwon prize money went back to the card buyers.</div>` : ''}
       <div style="text-align:center;margin-top:calc(var(--u)*1.2)"><span class="sticker" style="--bg:var(--cyan)">The night so far · ${S.gameNum} game${S.gameNum === 1 ? '' : 's'}</span></div>
       <div style="transform:scale(.88);transform-origin:50% 0">${tallyTable(false)}</div>
-      <div class="hint" style="text-align:center;margin-top:auto;padding-bottom:calc(var(--u)*1)"><b>OK</b>: next game · <b>Back</b>: finish bingo and score it</div>`;
+      <div class="hint" style="text-align:center;margin-top:auto;padding-bottom:calc(var(--u)*1)">${S.nightPts && S.nightPts.programme && !S.nightPts.programme.finished ? '<b>OK</b> or <b>Back</b>: score it and carry on' : '<b>OK</b>: next game · <b>Back</b>: finish bingo and score it'}</div>`;
   }
   function bSettle() {
     return `<div style="text-align:center;margin-top:calc(var(--u)*.6)"><div class="title y" style="font-size:calc(var(--u)*6.4)">Bingo's done! 🎱</div>
       <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
       ${tallyTable(true)}
-      <div class="hint" style="text-align:center;margin:calc(var(--u)*1.2) calc(var(--u)*6) 0">Ranked by wins: a full house beats two lines beats a line.<br><b>OK</b>: new bingo session · <b>Back</b>: main menu</div>`;
+      <div class="hint" style="text-align:center;margin:calc(var(--u)*1.2) calc(var(--u)*6) 0">Ranked by wins: a full house beats two lines beats a line.<br><b>OK</b>: ${okNext('new bingo session')} · <b>Back</b>: main menu</div>`;
   }
   function bingoLine() {
     const s = S, nm = id => ((P(id) || {}).name || 'someone');
@@ -1700,7 +1720,7 @@
       <span class="bubble" style="display:inline-block;margin-top:calc(var(--u)*1)">${esc(line)}</span></div>
       <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Blackjacks</th><th style="text-align:right">Biggest win</th><th style="text-align:right">Chips</th><th style="text-align:right">Up / down</th><th style="text-align:right">Points</th></tr></thead>
       <tbody>${rows.map(a => { const d = a.stack - a.paid; return `<tr><td>${medalFor(a.id)}${head(a)}${esc(a.name)}</td><td class="n">${a.bjs}</td><td class="n">${a.best ? money(a.best) : '-'}</td><td class="n">${money(a.stack)}</td><td class="n ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${smoney(d)}</td><td class="n big">${ptsCell(a.id)}</td></tr>`; }).join('')}</tbody></table>
-      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">Pretend chips, real night points. <b>OK</b>: new game · <b>Back</b>: main menu</div>`;
+      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)">Pretend chips, real night points. <b>OK</b>: ${okNext('new game')} · <b>Back</b>: main menu</div>`;
   }
 
   function blackjackLine() {
@@ -1802,7 +1822,7 @@
       <span class="bubble" style="display:block;margin:calc(var(--u)*1) auto 0;width:fit-content">${esc(line)}</span></div>
       <table class="settle"><thead><tr><th>Player</th><th style="text-align:right">Right calls</th><th style="text-align:right">Rows cleared</th><th style="text-align:right">Best row</th><th style="text-align:right">Score</th><th style="text-align:right">Points</th></tr></thead>
       <tbody>${rows.map(a => `<tr><td>${medalFor(a.id)}${head(a)}${esc(a.name)}</td><td class="n">${a.rights}</td><td class="n">${a.cleared}</td><td class="n">${a.best}</td><td class="n">${a.total}</td><td class="n big">${ptsCell(a.id)}</td></tr>`).join('')}</tbody></table>
-      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)"><b>OK</b>: new game · <b>Back</b>: main menu</div>`;
+      <div class="hint" style="text-align:center;margin-top:calc(var(--u)*1.2)"><b>OK</b>: ${okNext('new game')} · <b>Back</b>: main menu</div>`;
   }
   function hiloLine() {
     const s = S;
@@ -1846,6 +1866,14 @@
   }
   // ---------- sounds ----------
   function sounds() {
+    // the set game night: announce each game in the programme, and make a fuss of the finale
+    const pg = S.nightPts && S.nightPts.programme, ppg = prev && prev.nightPts && prev.nightPts.programme;
+    if (pg && !pg.finished && S.phase === 'lobby' && (!ppg || ppg.current !== pg.current || ppg.finished)) {
+      const st = pg.steps[pg.current];
+      if (st.double) { SFX.play('fanfare'); setTimeout(() => speak(`It's the grand finale! ${st.name}, and every point counts double. Anyone can still win this.`), 700); }
+      else if (prev) setTimeout(() => speak(pick([`Game ${pg.current + 1} of ${pg.steps.length}: ${st.name}.`, `Next up: ${st.name}.`, `On to game ${pg.current + 1}: ${st.name}.`])), 500);
+    }
+    if (pg && pg.finished && ppg && !ppg.finished) setTimeout(() => { SFX.play('fanfare'); speak('That\'s the game night! Time to see who\'s getting paid.'); }, 600);
     if (!prev) return;
     if (S.game !== 'racing' && SFX.crowd.on) SFX.crowd.stop(1);
     if (S.game === 'bingo') { if (SFX.tension.running) SFX.tension.stop(); bingoSounds(); return; }
