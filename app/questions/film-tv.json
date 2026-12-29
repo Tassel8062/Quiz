@@ -882,17 +882,6 @@
    "joke": "Peter Kay's Car Share"
   },
   {
-   "q": "Which TV soap is set in Weatherfield?",
-   "options": [
-    "Coronation Street",
-    "EastEnders",
-    "Emmerdale",
-    "Doctors"
-   ],
-   "answer": 0,
-   "joke": "Hollyoaks"
-  },
-  {
    "q": "Which film won the first-ever Oscar for Best Animated Feature, in 2002?",
    "options": [
     "Shrek",

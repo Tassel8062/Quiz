@@ -277,17 +277,6 @@
    "joke": "A sparrow that's had a few"
   },
   {
-   "q": "Which football club is nicknamed 'The Seasiders'?",
-   "options": [
-    "Blackpool",
-    "Brighton",
-    "Southend United",
-    "Morecambe"
-   ],
-   "answer": 0,
-   "joke": "Preston (sorry, we had to)"
-  },
-  {
    "q": "What colour shirts do Blackpool FC traditionally wear?",
    "options": [
     "Tangerine",
@@ -673,17 +662,6 @@
    "joke": "The Lilywhite Laundrette"
   },
   {
-   "q": "Preston North End won the first ever Football League title in which season?",
-   "options": [
-    "1888–89",
-    "1900–01",
-    "1920–21",
-    "1872–73"
-   ],
-   "answer": 0,
-   "joke": "Before Nan's nan was born"
-  },
-  {
    "q": "Which Blackpool legend scored a hat-trick in the 1953 FA Cup final?",
    "options": [
     "Stan Mortensen",
@@ -704,17 +682,6 @@
    ],
    "answer": 0,
    "joke": "The Fish and Chip Final"
-  },
-  {
-   "q": "Which Preston North End legend was known as 'the Preston Plumber'?",
-   "options": [
-    "Tom Finney",
-    "Bill Shankly",
-    "Stanley Matthews",
-    "Nat Lofthouse"
-   ],
-   "answer": 0,
-   "joke": "The Preston Plumber's apprentice, Dave"
   },
   {
    "q": "How many players are on a volleyball team on court?",
@@ -979,28 +946,6 @@
    ],
    "answer": 0,
    "joke": "Belgium"
-  },
-  {
-   "q": "What is the name of Blackpool FC's stadium?",
-   "options": [
-    "Bloomfield Road",
-    "Deepdale",
-    "Turf Moor",
-    "Ewood Park"
-   ],
-   "answer": 0,
-   "joke": "The Pleasure Beach"
-  },
-  {
-   "q": "What is the name of Preston North End's stadium?",
-   "options": [
-    "Deepdale",
-    "Bloomfield Road",
-    "Turf Moor",
-    "Highbury"
-   ],
-   "answer": 0,
-   "joke": "The bus station"
   },
   {
    "q": "Which club are Blackpool's fiercest local rivals?",

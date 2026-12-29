@@ -1344,28 +1344,6 @@
    "joke": "Depends how many Dad's spent"
   },
   {
-   "q": "Before decimalisation, how many old pennies made a shilling?",
-   "options": [
-    "12",
-    "10",
-    "20",
-    "8"
-   ],
-   "answer": 0,
-   "joke": "About three, if you were Nan"
-  },
-  {
-   "q": "In which year did Britain switch to decimal currency?",
-   "options": [
-    "1971",
-    "1966",
-    "1979",
-    "1985"
-   ],
-   "answer": 0,
-   "joke": "Not yet, Grandad still uses shillings"
-  },
-  {
    "q": "In which English seaside town is Fawlty Towers set?",
    "options": [
     "Torquay",
@@ -1419,17 +1397,6 @@
    ],
    "answer": 0,
    "joke": "Fawlty Towers: The Next Generation"
-  },
-  {
-   "q": "Which seaside sitcom followed the Home Guard of Walmington-on-Sea?",
-   "options": [
-    "Dad's Army",
-    "It Ain't Half Hot Mum",
-    "Hi-de-Hi!",
-    "Allo 'Allo!"
-   ],
-   "answer": 0,
-   "joke": "Dad's Army of One, on the sofa"
   },
   {
    "q": "Which British group won Eurovision in 1981 by ripping their skirts off?",
@@ -1518,17 +1485,6 @@
    ],
    "answer": 0,
    "joke": "In the future, by a wizard"
-  },
-  {
-   "q": "What is the name of the coffee shop in Friends?",
-   "options": [
-    "Central Perk",
-    "Perk Avenue",
-    "The Daily Grind",
-    "Java Joe's"
-   ],
-   "answer": 0,
-   "joke": "Starbucks, but nobody pays"
   },
   {
    "q": "Ant and Dec first found fame in which children's drama?",
@@ -1652,17 +1608,6 @@
    "joke": "When Mary Berry's soggy bottom moved house"
   },
   {
-   "q": "Which city is Peaky Blinders set in?",
-   "options": [
-    "Birmingham",
-    "Manchester",
-    "Liverpool",
-    "Leeds"
-   ],
-   "answer": 0,
-   "joke": "Leicester, by order of the Peaky Foxes"
-  },
-  {
    "q": "Which video game, released in 2017, made 'battle royale' and the floss dance famous?",
    "options": [
     "Fortnite",
@@ -1716,17 +1661,6 @@
    ],
    "answer": 0,
    "joke": "Ed Shearer, the Suffolk sheep farmer"
-  },
-  {
-   "q": "Which anti-corruption unit does Line of Duty follow?",
-   "options": [
-    "AC-12",
-    "CID",
-    "MI5",
-    "The Sweeney"
-   ],
-   "answer": 0,
-   "joke": "AC/DC, mother of God"
   },
   {
    "q": "Which word game, bought by the New York Times in 2022, gives you six goes to guess a five-letter word?",
@@ -1839,17 +1773,6 @@
    "joke": "Ant and Dec"
   },
   {
-   "q": "Which city hosted the 2024 Summer Olympics?",
-   "options": [
-    "Paris",
-    "Los Angeles",
-    "Tokyo",
-    "Rome"
-   ],
-   "answer": 0,
-   "joke": "Preston, it was the Guild year"
-  },
-  {
    "q": "Which British band announced a reunion tour in 2024, with brothers back together for 2025?",
    "options": [
     "Oasis",
@@ -1859,94 +1782,6 @@
    ],
    "answer": 0,
    "joke": "The Chuckle Brothers"
-  },
-  {
-   "q": "Which singer's 'Eras Tour' became the highest-grossing concert tour of all time?",
-   "options": [
-    "Taylor Swift",
-    "Beyoncé",
-    "Ed Sheeran",
-    "Coldplay"
-   ],
-   "answer": 0,
-   "joke": "Dad's 'Errors' Tour of the karaoke"
-  },
-  {
-   "q": "How many sides does a 50p coin have?",
-   "options": [
-    "7",
-    "6",
-    "8",
-    "5"
-   ],
-   "answer": 0,
-   "joke": "Two, heads and tails"
-  },
-  {
-   "q": "How many squares are there on a chessboard?",
-   "options": [
-    "64",
-    "100",
-    "36",
-    "81"
-   ],
-   "answer": 0,
-   "joke": "Enough for the dog to knock over"
-  },
-  {
-   "q": "What do the letters 'NHS' stand for?",
-   "options": [
-    "National Health Service",
-    "National Hospital System",
-    "New Health Scheme",
-    "National Healing Service"
-   ],
-   "answer": 0,
-   "joke": "Nan's Hot Soup"
-  },
-  {
-   "q": "How many minutes are there in a full day?",
-   "options": [
-    "1,440",
-    "1,000",
-    "2,400",
-    "3,600"
-   ],
-   "answer": 0,
-   "joke": "Not enough, says everyone at 7am"
-  },
-  {
-   "q": "Which is the longest river in the United Kingdom?",
-   "options": [
-    "The Severn",
-    "The Thames",
-    "The Trent",
-    "The Ribble"
-   ],
-   "answer": 0,
-   "joke": "The queue for the Big One"
-  },
-  {
-   "q": "What is the highest mountain in Britain?",
-   "options": [
-    "Ben Nevis",
-    "Snowdon",
-    "Scafell Pike",
-    "Helvellyn"
-   ],
-   "answer": 0,
-   "joke": "The pile of washing in the utility room"
-  },
-  {
-   "q": "What colour are the cheapest properties on the UK Monopoly board?",
-   "options": [
-    "Brown",
-    "Light blue",
-    "Pink",
-    "Orange"
-   ],
-   "answer": 0,
-   "joke": "The colour of Dad's tea"
   },
   {
    "q": "Which 1990s Saturday night BBC show introduced Mr Blobby?",

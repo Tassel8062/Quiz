@@ -6,7 +6,7 @@ A family game night for up to 8 players: Quiz Showdown (Buzz!-style), Derby Day,
 | Folder / file | What it is |
 |---|---|
 | `app/` | The game server, TV screen, phone buzzer and question bank |
-| `app/questions/` | Over 1,400 built-in questions across 12 categories (editable JSON) |
+| `app/questions/` | Over 1,400 built-in questions across 12 categories, all checked for correct answers (editable JSON) |
 | `docker-compose.yml` | Runs the game on your QNAP |
 | `shield-app/` | Source for the Shield TV launcher app (GitHub Actions builds the APK) |
 

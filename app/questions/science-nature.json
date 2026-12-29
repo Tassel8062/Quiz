@@ -805,17 +805,6 @@
    "joke": "Chris Packham's dad"
   },
   {
-   "q": "What is the largest ocean animal by weight?",
-   "options": [
-    "The blue whale",
-    "The whale shark",
-    "The sperm whale",
-    "The giant squid"
-   ],
-   "answer": 0,
-   "joke": "A massive cod"
-  },
-  {
    "q": "Which planet has a day longer than its year?",
    "options": [
     "Venus",

@@ -838,17 +838,6 @@
    "joke": "Girders juice (it really is just girders)"
   },
   {
-   "q": "Vimto was first made in which city?",
-   "options": [
-    "Manchester",
-    "Leeds",
-    "Glasgow",
-    "Liverpool"
-   ],
-   "answer": 0,
-   "joke": "Vimtoville, Wigan"
-  },
-  {
    "q": "Which famous Lancashire dish is a meat and potato stew baked in a pot?",
    "options": [
     "Lancashire hotpot",
@@ -880,17 +869,6 @@
    ],
    "answer": 0,
    "joke": "A very squeaky Wensleydale Mouse"
-  },
-  {
-   "q": "Which fruit is used to make guacamole?",
-   "options": [
-    "Avocado",
-    "Lime",
-    "Mango",
-    "Kiwi"
-   ],
-   "answer": 0,
-   "joke": "A green tennis ball"
   },
   {
    "q": "What is the main ingredient of a Yorkshire curd tart?",
@@ -1122,17 +1100,6 @@
    ],
    "answer": 0,
    "joke": "A takeaway in Penwortham"
-  },
-  {
-   "q": "Which famous cooking show features Paul Hollywood handshakes?",
-   "options": [
-    "The Great British Bake Off",
-    "MasterChef",
-    "Saturday Kitchen",
-    "Hell's Kitchen"
-   ],
-   "answer": 0,
-   "joke": "Come Dine with Me"
   },
   {
    "q": "What is crème brûlée topped with?",

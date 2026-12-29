@@ -651,7 +651,7 @@
    "joke": "The Bolton Wanderers' sign"
   },
   {
-   "q": "Which county town is the administrative centre of Lancashire?",
+   "q": "Which city is the administrative centre of Lancashire, home to County Hall?",
    "options": [
     "Preston",
     "Lancaster",
@@ -825,17 +825,6 @@
    ],
    "answer": 0,
    "joke": "Iceland (the supermarket)"
-  },
-  {
-   "q": "Which river runs through Preston?",
-   "options": [
-    "The Ribble",
-    "The Mersey",
-    "The Lune",
-    "The Wyre"
-   ],
-   "answer": 0,
-   "joke": "The River Wyre (wrong river)"
   },
   {
    "q": "Which city is on the River Mersey?",
@@ -1144,17 +1133,6 @@
    ],
    "answer": 0,
    "joke": "The A6 (and it's always slow)"
-  },
-  {
-   "q": "Which Lancashire town is famous for its pleasure pier and is home to the Winter Gardens?",
-   "options": [
-    "Blackpool",
-    "Morecambe",
-    "Southport",
-    "Lytham"
-   ],
-   "answer": 0,
-   "joke": "Wigan"
   },
   {
    "q": "Which seaside town is famous for the statue of comedian Eric Morecambe?",

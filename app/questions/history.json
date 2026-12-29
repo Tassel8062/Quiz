@@ -959,7 +959,7 @@
    "joke": "The bloke who invented the kettle"
   },
   {
-   "q": "Who was the first man to sail around the world, whose expedition finished in 1522?",
+   "q": "Whose expedition was the first to sail all the way around the world, finishing in 1522?",
    "options": [
     "Ferdinand Magellan's expedition",
     "Christopher Columbus",
@@ -979,17 +979,6 @@
    ],
    "answer": 0,
    "joke": "Ronald McDonald"
-  },
-  {
-   "q": "Which Preston celebration has been held every 20 years since 1542?",
-   "options": [
-    "Preston Guild",
-    "Preston Fair",
-    "The Preston Pageant",
-    "The Ribble Regatta"
-   ],
-   "answer": 0,
-   "joke": "The day the bus station got painted"
   },
   {
    "q": "In which year was the last Preston Guild held?",
@@ -1012,17 +1001,6 @@
    ],
    "answer": 0,
    "joke": "The Battle of Deepdale"
-  },
-  {
-   "q": "In which year did Blackpool Tower open?",
-   "options": [
-    "1894",
-    "1910",
-    "1851",
-    "1923"
-   ],
-   "answer": 0,
-   "joke": "When Nan's nan was a lass"
   },
   {
    "q": "Which Blackpool landmark was inspired by the Eiffel Tower?",
@@ -1080,7 +1058,7 @@
    "joke": "A seagull called Steve"
   },
   {
-   "q": "Which famous British comedian duo were Stan and Ollie?",
+   "q": "Which famous comedy double act were Stan and Ollie?",
    "options": [
     "Laurel and Hardy",
     "Morecambe and Wise",
