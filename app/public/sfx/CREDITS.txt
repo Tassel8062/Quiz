@@ -15,8 +15,3 @@ Converted to mono MP3 and loudness-normalised for the game.
   - race-crowd / race-roar: built from the SFX Kit applause recordings (Wyzowl, CC0), slowed and layered
   - race-bugle / race-bell / race-gates: made for this game
 - card-deal / card-flip / chips (Blackjack): made for this game
-- More buzzers (all CC0, via the AntumMT/mod-sounds collection, freesound.org): bike horn (AntumDeluge), moo (JosephSardin),
-  quack (DrMaysta), goat (Stephan), baa (mikewest), cock-a-doodle (poorenglishjuggler), evil laugh (AntumDeluge),
-  chunder (Anko6), pig squeal (MediaCollege.com), elephant (vataaa), squeaky toy (LamaMakesMusic), gobble (JarredGibb),
-  wolf howl (killyourpepe), seagull (squashy555); kerching: SFX Kit by Wyzowl (CC0)
-- air horn / sad trombone / guff: made for this game

@@ -21,8 +21,7 @@ const COLOURS = [
 const AVATARS = ['🦁', '🐯', '🐨', '🐧', '🦊', '🐸', '🐼', '🐵', '🦄', '🐙', '🦖', '👽', '🤖', '👻', '🐱', '🐶',
   '💩', '🍆', '🍑', '🍌', '🤡', '💀', '🗿', '🐐', '🥴', '😏', '🤪', '🥵', '🤑', '🤓', '🧐', '🥸',
   '😈', '🤬', '🤯', '🙈', '🤌', '🦆', '🍺', '🍷'];
-const SOUNDS = ['boing', 'bell', 'gong', 'doorbell', 'popper', 'cannon', 'woof', 'burp', 'roar', 'splash', 'smash', 'cork',
-  'airhorn', 'sadtrombone', 'fart', 'chunder', 'laugh', 'kerching', 'seagull', 'honk', 'squeak', 'quack', 'moo', 'sheep', 'goat', 'pig', 'turkey', 'rooster', 'elephant', 'howl'];
+const SOUNDS = ['boing', 'bell', 'gong', 'doorbell', 'popper', 'cannon', 'woof', 'burp', 'roar', 'splash', 'smash', 'cork'];
 
 const ROUND_DEFS = {
   points: {
