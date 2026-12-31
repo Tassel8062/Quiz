@@ -171,21 +171,25 @@ window.QS = (function () {
   }
 
   function connect(role, onMessage, onStatus) {
-    let ws, retry = 0;
+    let ws, retry = 0, timer = null;
     const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+    // only ever one live socket: a stale one closing (e.g. after the phone wakes up) never starts a second
     function open() {
-      ws = new WebSocket(`${proto}://${location.host}/ws?role=${role}`);
-      ws.onopen = () => { retry = 0; onStatus && onStatus(true); };
-      ws.onmessage = e => { try { onMessage(JSON.parse(e.data)); } catch (err) { console.error(err); } };
-      ws.onclose = () => {
+      clearTimeout(timer); timer = null;
+      if (ws && ws.readyState <= 1) return;
+      const s = ws = new WebSocket(`${proto}://${location.host}/ws?role=${role}`);
+      s.onopen = () => { if (s !== ws) return; retry = 0; onStatus && onStatus(true); };
+      s.onmessage = e => { if (s !== ws) return; try { onMessage(JSON.parse(e.data)); } catch (err) { console.error(err); } };
+      s.onclose = () => {
+        if (s !== ws) return;
         onStatus && onStatus(false);
-        setTimeout(open, Math.min(4000, 400 + retry++ * 600));
+        clearTimeout(timer); timer = setTimeout(open, Math.min(4000, 400 + retry++ * 600));
       };
-      ws.onerror = () => { try { ws.close(); } catch (e) {} };
+      s.onerror = () => { try { s.close(); } catch (e) {} };
     }
     open();
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && ws.readyState > 1) open();
+      if (document.visibilityState === 'visible' && (!ws || ws.readyState > 1)) open();
     });
     return {
       send(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); },

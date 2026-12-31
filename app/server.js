@@ -77,6 +77,12 @@ let tvDiag = null; // the TV's latest sound report
 const hub = new Hub({ getQuestions: allQuestions, onChange: () => broadcast(), dataDir: DATA_DIR });
 // save tonight's money before the container stops (an update restarts it)
 for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => { try { hub.flushLedger(); } catch (e) {} process.exit(0); });
+// game night must go on: a bug in one game's timer is logged, not allowed to take the whole server (and everyone's
+// phones) down mid-game. Tonight's points are saved straight away just in case.
+for (const ev of ['uncaughtException', 'unhandledRejection']) process.on(ev, e => {
+  console.error(`[${new Date().toISOString()}] ${ev}:`, e && e.stack || e);
+  try { hub.flushLedger(); } catch (x) {}
+});
 
 let pending = false;
 // changes whenever the app is updated, so open phones and the TV reload themselves onto the new version
@@ -215,7 +221,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 // ---------- websocket ----------
-const wss = new WebSocketServer({ server, path: '/ws' });
+const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 256 * 1024 });
 wss.on('connection', (ws, req) => {
   const role = new URL(req.url, 'http://x').searchParams.get('role') === 'tv' ? 'tv' : 'player';
   const c = { ws, role, playerId: null, alive: true };
@@ -225,6 +231,10 @@ wss.on('connection', (ws, req) => {
 
   ws.on('message', raw => {
     let m; try { m = JSON.parse(raw); } catch { return; }
+    if (!m || typeof m !== 'object' || typeof m.type !== 'string') return;
+    try { handle(c, m); } catch (e) { console.error(`Message "${m.type}" failed:`, e && e.stack || e); }
+  });
+  function handle(c, m) {
     const who = c.role === 'tv' ? 'tv' : c.playerId;
     // while the game's paused, nobody can play a move
     if (hub.paused && ['bet', 'dab', 'claim', 'buy', 'bjBet', 'bjAct', 'bjDeal', 'hlPick', 'answer', 'passTo', 'buzz', 'start', 'playAgain', 'pickGame', 'addBot'].includes(m.type)) return;
@@ -281,7 +291,7 @@ wss.on('connection', (ws, req) => {
       case 'ping': send(c, { type: 'pong', t: m.t }); break;
       case 'diag': if (c.role === 'tv' && m.diag && typeof m.diag === 'object') tvDiag = { at: new Date().toISOString(), ...m.diag }; break;
     }
-  });
+  }
 
   ws.on('close', () => {
     clients.delete(c);
