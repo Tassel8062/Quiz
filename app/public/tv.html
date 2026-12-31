@@ -1854,7 +1854,7 @@
       const rights = (s.table || []).filter(a => a.result && a.result.kind === 'right'), wrongs = (s.table || []).filter(a => a.result && a.result.kind === 'wrong');
       setTimeout(() => { if (s.last.dir === 'same') SFX.play('ooh'); else if (wrongs.length && !rights.length) SFX.play('wrong'); else if (rights.length) SFX.play('correct'); }, 350);
       const said = s.last.dir === 'same' ? `${aCard(s.last.to)}! A pair. Everyone's safe.`
-        : `${aCard(s.last.to)[0].toUpperCase() + aCard(s.last.to).slice(1)}! ${s.last.dir === 'higher' ? 'Higher' : 'Lower'}!` + (wrongs.length ? ` ${wrongs.map(a => a.name).join(' and ')} ${wrongs.length > 1 ? 'are' : 'is'} out.` : '') + (!wrongs.length && rights.length > 1 ? ' Good call, everyone.' : '');
+        : `${aCard(s.last.to)[0].toUpperCase() + aCard(s.last.to).slice(1)}! ${s.last.dir === 'higher' ? 'Higher' : 'Lower'}!` + (!wrongs.length && rights.length > 1 ? ' Good call, everyone.' : ''); // (no "X is out" callout: it got repetitive)
       speak(said);
     }
     if (s.phase === 'rowEnd' && p.phase !== 'rowEnd') {
