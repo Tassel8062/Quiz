@@ -17,8 +17,12 @@ const COLOURS = [
   { id: 'cyan', hex: '#1fe0e0', name: 'Cyan' },
 ];
 
-const AVATARS = ['🦁', '🐯', '🐨', '🐧', '🦊', '🐸', '🐼', '🐵', '🦄', '🐙', '🦖', '👽', '🤖', '👻', '🐱', '🐶'];
-const SOUNDS = ['boing', 'bell', 'gong', 'doorbell', 'popper', 'cannon', 'woof', 'burp', 'roar', 'splash', 'smash', 'cork'];
+// the faces: animals first, then the cheeky ones (all emoji the Shield TV's Android can draw)
+const AVATARS = ['🦁', '🐯', '🐨', '🐧', '🦊', '🐸', '🐼', '🐵', '🦄', '🐙', '🦖', '👽', '🤖', '👻', '🐱', '🐶',
+  '💩', '🍆', '🍑', '🍌', '🤡', '💀', '🗿', '🐐', '🥴', '😏', '🤪', '🥵', '🤑', '🤓', '🧐', '🥸',
+  '😈', '🤬', '🤯', '🙈', '🤌', '🦆', '🍺', '🍷'];
+const SOUNDS = ['boing', 'bell', 'gong', 'doorbell', 'popper', 'cannon', 'woof', 'burp', 'roar', 'splash', 'smash', 'cork',
+  'airhorn', 'sadtrombone', 'fart', 'chunder', 'laugh', 'kerching', 'seagull', 'honk', 'squeak', 'quack', 'moo', 'sheep', 'goat', 'pig', 'turkey', 'rooster', 'elephant', 'howl'];
 
 const ROUND_DEFS = {
   points: {
